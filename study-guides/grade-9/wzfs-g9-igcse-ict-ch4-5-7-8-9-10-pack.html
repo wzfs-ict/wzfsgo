@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 IGCSE ICT (0417) Study Guide: Theory Units Ch 4, 5, 7, 8, 9 &amp; 10 — WZFS Computing Study Guide</title>
+  <style>
+    :root { --ink: #0f172a; --muted: #475569; --border: #e2e8f0; --bg: #f8fafc; --accent: #1d4ed8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px; }
+    .kicker { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 10px; }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 20px; }
+    .summary { font-weight: 600; color: #1e293b; }
+    .callout { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-top: 14px; }
+    .callout pre { margin: 8px 0 0; white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 13px; }
+    .pitfall { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 14px; margin-top: 12px; }
+    .pitfall p { margin: 6px 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    .term-cell { font-weight: 600; width: 24%; }
+    .ko-term { font-weight: 400; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .example-cell { color: var(--muted); width: 32%; }
+    .quiz-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .quiz-opts { display: grid; gap: 8px; margin: 10px 0; }
+    .quiz-opt { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+    .quiz-feedback { font-size: 13px; padding: 8px 12px; border-radius: 6px; background: #f1f5f9; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-primary { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    @media print { .actions, button { display: none; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">Weihai Zhongshi Foreign School · Grade 9 · IGCSE ICT 0417 (2026-2028) - Grade 9 - Ch 4, Ch 5, Ch 7, Ch 8, Ch 9, Ch 10 · AY 2026-27</div>
+      <h1>Grade 9 IGCSE ICT (0417) Study Guide: Theory Units Ch 4, 5, 7, 8, 9 &amp; 10</h1>
+      <p>This comprehensive study guide prepares Grade 9 students at Weihai Zhongshi Foreign School (WZFS) for Cambridge IGCSE ICT Paper 1 Theory. It covers six core theory chapters from the 2026-2028 syllabus: Networks (Ch 4), Effects of Using IT (Ch 5), Systems Life Cycle (Ch 7), Safety and Security (Ch 8), Audiences (Ch 9), and Communication (Ch 10).</p>
+      <div class="actions"><a class="btn-primary" href="http://ict01-office:8080" target="_blank" rel="noopener noreferrer">Open Class Submission Portal</a></div>
+    </header>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>AO1: Recall and define key hardware, network, security, and systems life cycle terminology accurately.</li>
+<li>AO2: Apply ICT concepts to real-world scenarios, including microprocessor devices, testing data, validation, and safe internet/email use.</li>
+<li>AO3: Analyse, compare, and evaluate ICT solutions such as network types, implementation methods, security controls, and audience-focused designs.</li></ul>
+    </section>
+
+    <section class="card">
+      <h2>Key Terminology</h2>
+      <table>
+        <thead><tr><th>Term (EN / KO)</th><th>Definition</th><th>Context Example</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="term-cell">
+          <div>Router</div>
+          <div class="ko-term">라우터</div>
+        </td>
+        <td>A network device that forwards data packets between different networks using IP addresses.</td>
+        <td class="example-cell">A school router connects the internal LAN to the internet.</td>
+      </tr>
+
+      <tr>
+        <td class="term-cell">
+          <div>MAC Address</div>
+          <div class="ko-term">MAC 주소</div>
+        </td>
+        <td>A unique, permanent physical address assigned to a Network Interface Card (NIC) by the manufacturer.</td>
+        <td class="example-cell">00:1A:2B:3C:4D:5E</td>
+      </tr>
+
+      <tr>
+        <td class="term-cell">
+          <div>Repetitive Strain Injury (RSI)</div>
+          <div class="ko-term">반복성 긴장 장애</div>
+        </td>
+        <td>Pain or damage to muscles, tendons, and nerves caused by repeating the same movement, such as typing or clicking a mouse.</td>
+        <td class="example-cell">Using an ergonomic keyboard and taking regular breaks prevents RSI.</td>
+      </tr>
+
+      <tr>
+        <td class="term-cell">
+          <div>Parallel Running</div>
+          <div class="ko-term">병행 운영</div>
+        </td>
+        <td>A system implementation method where the old and new systems run together for a period before the old system is switched off.</td>
+        <td class="example-cell">A hospital runs both paper records and a new database for one month to ensure data accuracy.</td>
+      </tr>
+
+      <tr>
+        <td class="term-cell">
+          <div>Phishing</div>
+          <div class="ko-term">피싱</div>
+        </td>
+        <td>Sending fraudulent emails disguised as legitimate organisations to trick users into revealing personal data.</td>
+        <td class="example-cell">An email claiming to be from a bank asking you to click a link and enter your password.</td>
+      </tr>
+
+      <tr>
+        <td class="term-cell">
+          <div>Encryption</div>
+          <div class="ko-term">암호화</div>
+        </td>
+        <td>Scrambling data using an algorithm and a key so that it cannot be understood by unauthorised users.</td>
+        <td class="example-cell">HTTPS uses SSL/TLS encryption to protect online banking details.</td>
+      </tr>
+
+      <tr>
+        <td class="term-cell">
+          <div>Copyright</div>
+          <div class="ko-term">저작권</div>
+        </td>
+        <td>A legal right that protects the creator of original work (such as software, music, or text) from unauthorised copying or distribution.</td>
+        <td class="example-cell">Using a product key or licence agreement to prevent illegal software copying.</td>
+      </tr>
+
+      <tr>
+        <td class="term-cell">
+          <div>Blind Carbon Copy (BCC)</div>
+          <div class="ko-term">숨은 참조</div>
+        </td>
+        <td>An email field that sends a copy of the message to recipients without revealing their email addresses to other recipients.</td>
+        <td class="example-cell">A teacher emails parents using BCC so parents cannot see each other&#39;s email addresses.</td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    
+      <section class="card">
+        <h2>1. Chapter 4: Networks and the Effects of Using Them</h2>
+        <p class="summary">Covers network hardware, IP vs MAC addresses, LAN/WLAN/WAN, cloud computing, authentication, and electronic conferencing.</p>
+        <p>A Local Area Network (LAN) covers a small geographical area such as a school, whereas a Wide Area Network (WAN) covers a large geographical area. A Wireless LAN (WLAN) uses radio waves via a Wireless Access Point (WAP) instead of cables. Network hardware includes switches (connect devices in a LAN using MAC addresses) and routers (connect networks using IP addresses). Cloud computing stores data on remote servers accessed via the internet. Electronic conferencing (video, audio, web) reduces travel costs and time.</p>
+        <div class="callout">
+          <strong>Worked Example</strong>
+          <pre>PAR Model - Explain why a school uses a switch rather than a hub: Problem: A hub broadcasts data to all connected devices, causing network congestion and security risks. Action: A switch reads the destination MAC address of each packet and sends it only to the intended device. Result: Network traffic is reduced and data security is improved.</pre>
+        </div>
+        <div class="pitfall">
+          <strong>Common Exam Mistake</strong>
+          <p>Confusing MAC addresses (permanent hardware address) with IP addresses (logical address assigned by a network/router).</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Chapter 5: The Effects of Using IT</h2>
+        <p class="summary">Covers microprocessor-controlled devices in the home and transport, plus potential health problems and ergonomic prevention.</p>
+        <p>Microprocessor-controlled devices (such as washing machines, central heating, and autonomous braking systems) automate tasks, save time, and improve safety, though they can lead to over-reliance and job losses in certain sectors. Prolonged IT use can cause health issues: Repetitive Strain Injury (RSI), eye strain, back/neck pain, and headaches. Prevention includes ergonomic chairs, wrist rests, anti-glare screens, adjustable monitors at eye level, and taking regular breaks.</p>
+        <div class="callout">
+          <strong>Worked Example</strong>
+          <pre>PAR Model - Explain how to prevent eye strain when using a computer: Problem: Staring at a bright screen with glare for long periods causes dry eyes and headaches. Action: Position the monitor at arm&#39;s length, use an anti-glare filter, and follow the 20-20-20 rule (look 20 feet away for 20 seconds every 20 minutes). Result: Eye fatigue is significantly reduced.</pre>
+        </div>
+        <div class="pitfall">
+          <strong>Common Exam Mistake</strong>
+          <p>Writing &#39;get a better computer&#39; instead of specific ergonomic solutions like &#39;use an adjustable chair with lumbar support&#39; or &#39;use a wrist rest&#39;.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Chapter 7: The Systems Life Cycle</h2>
+        <p class="summary">Covers Analysis, Design, Development &amp; Testing, Implementation, Documentation, and Evaluation.</p>
+        <p>1. Analysis: Gather requirements using observation, interviews, questionnaires, and examining existing documents. 2. Design: Create data capture forms, screen/report layouts, and validation rules (range, type, length, presence, format check). 3. Testing: Test with normal data (expected), abnormal data (invalid), extreme data (boundary values), and live data (real data). 4. Implementation: Direct (fast, risky), Parallel (safe, expensive), Pilot (one branch first), Phased (module by module). 5. Documentation: Technical (for developers/maintainers) vs User (for end-users). 6. Evaluation: Compare the final system against original user requirements.</p>
+        <div class="callout">
+          <strong>Worked Example</strong>
+          <pre>For a test score field accepting 0 to 100: Normal = 55; Extreme = 0 or 100; Abnormal = -5 or &#39;abc&#39;.</pre>
+        </div>
+        <div class="pitfall">
+          <strong>Common Exam Mistake</strong>
+          <p>Confusing validation (checks if data is reasonable/follows rules) with verification (checks if data matches the original source, e.g., double entry or visual check).</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Chapter 8: Safety and Security</h2>
+        <p class="summary">Covers physical safety in ICT rooms, eSafety, security threats (hacking, phishing, pharming, malware), and security controls.</p>
+        <p>Physical safety prevents accidents: trailing cables (use cable trunking), overloaded sockets (use circuit breakers), heavy equipment falling (sturdy desks), and fire hazards (CO2 fire extinguishers, no drinks near PCs). eSafety protects personal data online (do not share address/phone number, use privacy settings). Threats include phishing (fake emails), pharming (malicious code redirecting to fake websites), and malware (viruses, spyware, ransomware). Controls include encryption, SSL/TLS, firewalls (filter incoming/outgoing traffic), biometrics, and Two-Factor Authentication (2FA).</p>
+        <div class="callout">
+          <strong>Worked Example</strong>
+          <pre>PAR Model - Explain how Two-Factor Authentication (2FA) improves security: Problem: Passwords alone can be guessed or stolen via phishing. Action: 2FA requires a second form of verification, such as a one-time code sent to a mobile phone, in addition to the password. Result: Even if a hacker steals the password, they cannot access the account without the second factor.</pre>
+        </div>
+        <div class="pitfall">
+          <strong>Common Exam Mistake</strong>
+          <p>Confusing phishing (relies on the user clicking a link in an email/message) with pharming (redirects the user automatically via DNS poisoning/malware even if they type the correct URL).</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5. Chapter 9: Audiences</h2>
+        <p class="summary">Covers audience appreciation, design choices, and copyright/software piracy protection.</p>
+        <p>ICT solutions must be tailored to the target audience&#39;s age, experience, language, and accessibility needs (e.g., large fonts and high contrast for elderly or visually impaired users; bright colours and simple vocabulary for young children). Copyright protects original software and digital media. Software piracy (illegal copying/distribution) is prevented using product keys, licence agreements, holograms, dongles, and online activation.</p>
+        <div class="callout">
+          <strong>Worked Example</strong>
+          <pre>Design for young children (ages 5-7): Use large sans-serif fonts, bright primary colours, simple words, and audio/icon navigation instead of dense text.</pre>
+        </div>
+        <div class="pitfall">
+          <strong>Common Exam Mistake</strong>
+          <p>Giving generic answers like &#39;make it look nice&#39; instead of linking specific design features (font size, colour contrast, vocabulary) to the specific audience.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>6. Chapter 10: Communication</h2>
+        <p class="summary">Covers effective use of email and the internet (WWW, URLs, search engines, and evaluating reliability).</p>
+        <p>Email fields include To (main recipient), CC (Carbon Copy - visible to all), BCC (Blind Carbon Copy - hidden from others), Subject, and Attachments. Netiquette means polite, clear, professional online communication. The World Wide Web (WWW) is accessed via web browsers using URLs (protocol + domain name + path). Effective searching uses keywords and Boolean operators (AND, OR, NOT). Website reliability is evaluated by checking the author/organisation, date of last update, domain type (.gov, .edu), and cross-referencing with other sources.</p>
+        <div class="callout">
+          <strong>Worked Example</strong>
+          <pre>URL breakdown: https://www.school.edu/ict/notes.htm -&gt; Protocol: https, Domain: www.school.edu, Path/File: /ict/notes.htm.</pre>
+        </div>
+        <div class="pitfall">
+          <strong>Common Exam Mistake</strong>
+          <p>Assuming the internet and the World Wide Web are the same thing (the internet is the global network infrastructure; the WWW is the collection of web pages accessed over it).</p>
+        </div>
+      </section>
+
+    <section class="card">
+      <h2>Quick Knowledge Check</h2>
+      
+      <div class="quiz-item" data-correct="2">
+        <p class="quiz-q"><strong>Q1.</strong> Which network device connects a school LAN to the internet using IP addresses?</p>
+        <div class="quiz-opts">
+          
+            <label class="quiz-opt">
+              <input type="radio" name="q0" value="0" />
+              <span>Hub</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q0" value="1" />
+              <span>Switch</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q0" value="2" />
+              <span>Router</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q0" value="3" />
+              <span>Repeater</span>
+            </label>
+        </div>
+        <p class="quiz-feedback" hidden>A router forwards data packets between different networks using IP addresses.</p>
+      </div>
+
+      <div class="quiz-item" data-correct="1">
+        <p class="quiz-q"><strong>Q2.</strong> In a school markbook accepting integers from 0 to 100, which value is an example of EXTREME test data?</p>
+        <div class="quiz-opts">
+          
+            <label class="quiz-opt">
+              <input type="radio" name="q1" value="0" />
+              <span>50</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q1" value="1" />
+              <span>100</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q1" value="2" />
+              <span>105</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q1" value="3" />
+              <span>ABC</span>
+            </label>
+        </div>
+        <p class="quiz-feedback" hidden>Extreme data sits at the exact boundary of acceptable values (0 or 100).</p>
+      </div>
+
+      <div class="quiz-item" data-correct="1">
+        <p class="quiz-q"><strong>Q3.</strong> Which security threat redirects a user to a fake website even when they type the correct URL into their web browser?</p>
+        <div class="quiz-opts">
+          
+            <label class="quiz-opt">
+              <input type="radio" name="q2" value="0" />
+              <span>Phishing</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q2" value="1" />
+              <span>Pharming</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q2" value="2" />
+              <span>Spam</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q2" value="3" />
+              <span>Shoulder surfing</span>
+            </label>
+        </div>
+        <p class="quiz-feedback" hidden>Pharming alters DNS or host files so the user is redirected to a fraudulent site automatically.</p>
+      </div>
+
+      <div class="quiz-item" data-correct="2">
+        <p class="quiz-q"><strong>Q4.</strong> Which email field should be used to send a message to 30 parents without allowing them to see each other&#39;s email addresses?</p>
+        <div class="quiz-opts">
+          
+            <label class="quiz-opt">
+              <input type="radio" name="q3" value="0" />
+              <span>To</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q3" value="1" />
+              <span>CC</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q3" value="2" />
+              <span>BCC</span>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q3" value="3" />
+              <span>Subject</span>
+            </label>
+        </div>
+        <p class="quiz-feedback" hidden>BCC (Blind Carbon Copy) hides recipient email addresses from other recipients.</p>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" onclick="checkAll()">Check Answers</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    function checkAll() {
+      document.querySelectorAll('.quiz-item').forEach(function(item) {
+        var correct = item.getAttribute('data-correct');
+        var checked = item.querySelector('input[type="radio"]:checked');
+        var fb = item.querySelector('.quiz-feedback');
+        fb.hidden = false;
+        if (!checked) {
+          fb.textContent = 'Select an option first. ' + fb.textContent;
+          return;
+        }
+        var prefix = checked.value === correct ? 'Correct — ' : 'Review — ';
+        if (!fb.textContent.startsWith('Correct') && !fb.textContent.startsWith('Review')) {
+          fb.textContent = prefix + fb.textContent;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
