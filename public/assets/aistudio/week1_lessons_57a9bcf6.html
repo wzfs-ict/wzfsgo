@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 1 Lessons · ICT 0417 · Mr Glen Joshua · WZFS</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f;--panel:#0e1320;--panel2:#141b2d;
+  --border:rgba(255,255,255,.09);--border2:rgba(255,255,255,.18);
+  --orange:#ff5a1a;--gold:#ffb800;--blue:#4da3ff;
+  --green:#1fd97a;--red:#ff4848;--purple:#a78bfa;
+  --white:#fff;--muted:rgba(255,255,255,.6);
+}
+html{font-size:15px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);display:flex;height:100vh;overflow:hidden;}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+
+/* SIDEBAR */
+.sidebar{width:240px;flex-shrink:0;background:#070c14;border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;}
+.sb-logo{padding:1.1rem 1rem;border-bottom:1px solid var(--border);}
+.sb-logo h1{font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:800;color:var(--orange);line-height:1.3;}
+.sb-logo p{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.sb-sec{padding:.5rem .8rem .2rem;font-size:.58rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.28);margin-top:.5rem;}
+.nav-btn{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.45rem .8rem;font-size:.78rem;border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:6px;transition:all .15s;}
+.nav-btn:hover{background:rgba(255,255,255,.05);color:#fff;}
+.nav-btn.active{background:rgba(255,90,26,.12);color:var(--orange);font-weight:700;}
+.nav-btn .ndot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.nav-btn .nbadge{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:rgba(255,255,255,.25);}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;padding:0;}
+.view{display:none;padding:2rem 2.5rem 4rem;}
+.view.active{display:block;}
+.view-h1{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:800;margin-bottom:.25rem;}
+.view-sub{font-size:.9rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border);}
+
+/* PAR PHASES */
+.par-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin-bottom:1.8rem;}
+.par-box{border-radius:10px;padding:1rem 1.2rem;}
+.par-p{background:rgba(61,155,255,.1);border:1.5px solid rgba(61,155,255,.35);}
+.par-a{background:rgba(255,184,0,.08);border:1.5px solid rgba(255,184,0,.35);}
+.par-r{background:rgba(31,217,122,.08);border:1.5px solid rgba(31,217,122,.35);}
+.par-phase{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem;}
+.par-title{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;}
+.par-time{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+
+/* CARDS */
+.card{background:var(--panel);border:1.5px solid var(--border);border-radius:10px;padding:1.2rem 1.4rem;margin-bottom:1rem;}
+.card-o{border-color:rgba(255,90,26,.4);background:rgba(255,90,26,.06);}
+.card-b{border-color:rgba(61,155,255,.35);background:rgba(61,155,255,.06);}
+.card-g{border-color:rgba(255,184,0,.35);background:rgba(255,184,0,.06);}
+.card-gr{border-color:rgba(31,217,122,.35);background:rgba(31,217,122,.06);}
+.card-r{border-color:rgba(255,66,66,.35);background:rgba(255,66,66,.06);}
+.card-pu{border-color:rgba(167,139,250,.35);background:rgba(167,139,250,.06);}
+.card-label{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);margin-bottom:.4rem;}
+.card-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+.card-body{font-size:.83rem;color:var(--muted);line-height:1.65;}
+
+/* SECTION HEADINGS */
+.sh{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;margin:1.6rem 0 .7rem;border-bottom:1px solid var(--border);padding-bottom:.4rem;display:flex;align-items:center;gap:.5rem;}
+.sh .unit-tag{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:.12rem .5rem;border-radius:4px;}
+.ut-ao1{background:rgba(61,155,255,.2);color:var(--blue);}
+.ut-ao3{background:rgba(31,217,122,.2);color:var(--green);}
+.ut-eal{background:rgba(255,184,0,.2);color:var(--gold);}
+.ut-exam{background:rgba(255,90,26,.2);color:var(--orange);}
+.ut-task{background:rgba(167,139,250,.2);color:var(--purple);}
+
+/* KEYWORD GLOSSARY */
+.glos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem;margin-bottom:1rem;}
+.glos-card{background:var(--panel2);border:1.5px solid var(--border2);border-radius:8px;padding:.85rem 1rem;}
+.glos-en{font-family:'Space Grotesk',sans-serif;font-size:.92rem;font-weight:700;color:var(--white);margin-bottom:.15rem;}
+.glos-kr{font-family:'Noto Sans KR',sans-serif;font-size:.88rem;color:var(--gold);margin-bottom:.35rem;}
+.glos-def{font-size:.78rem;color:var(--muted);line-height:1.55;}
+.glos-eal{font-size:.74rem;color:rgba(255,184,0,.75);margin-top:.35rem;border-top:1px dashed rgba(255,184,0,.2);padding-top:.3rem;line-height:1.45;}
+.glos-eal::before{content:'💡 ';} 
+
+/* EXAM Q */
+.exam-q{background:var(--panel2);border:1.5px solid rgba(255,90,26,.35);border-radius:8px;padding:1rem 1.2rem;margin-bottom:.85rem;}
+.eq-meta{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);margin-bottom:.3rem;}
+.eq-q{font-size:.9rem;color:#fff;line-height:1.6;margin-bottom:.4rem;}
+.eq-marks{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);}
+.eq-freq{display:inline-block;font-size:.6rem;font-weight:800;padding:.1rem .45rem;border-radius:3px;background:rgba(255,90,26,.2);color:var(--orange);margin-left:.5rem;vertical-align:middle;}
+.ans-box{background:rgba(31,217,122,.07);border-left:3px solid var(--green);padding:.65rem .9rem;border-radius:0 6px 6px 0;margin-top:.5rem;font-size:.8rem;color:#fff;line-height:1.65;}
+.ans-label{font-size:.6rem;font-weight:800;text-transform:uppercase;color:var(--green);margin-bottom:.25rem;}
+.ans-tip{background:rgba(255,184,0,.07);border-left:3px solid var(--gold);padding:.5rem .8rem;border-radius:0 5px 5px 0;margin-top:.4rem;font-size:.76rem;color:var(--muted);line-height:1.5;}
+.ans-tip::before{content:'🌏 EAL: ';}
+
+/* TASK CARDS */
+.task{background:var(--panel2);border:1.5px solid rgba(255,184,0,.3);border-radius:8px;padding:.9rem 1.1rem;margin-bottom:.75rem;}
+.task-head{font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:700;color:var(--gold);margin-bottom:.5rem;display:flex;align-items:center;justify-content:space-between;}
+.task-time{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);}
+.task-q{display:flex;gap:.75rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px dashed rgba(255,255,255,.06);}
+.task-q:last-child{border-bottom:none;}
+.tqn{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#000;font-weight:800;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Space Grotesk',sans-serif;}
+.task-qt{font-size:.84rem;color:#fff;line-height:1.5;flex:1;}
+.task-hint{font-size:.74rem;color:var(--muted);font-style:italic;margin-top:.12rem;}
+
+/* CHECKLIST */
+.chklist{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+.chklist li{display:flex;gap:.7rem;align-items:flex-start;font-size:.83rem;color:var(--muted);line-height:1.5;}
+.chklist li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--orange);margin-top:.42rem;flex-shrink:0;}
+.chklist.g li::before{background:var(--green);}
+.chklist.b li::before{background:var(--blue);}
+.chklist.pu li::before{background:var(--purple);}
+
+/* WARN / INFO */
+.warn{background:rgba(255,66,66,.08);border:1.5px solid rgba(255,66,66,.3);border-radius:8px;padding:.85rem 1.1rem;margin-bottom:.85rem;}
+.warn-t{font-weight:700;color:#ff7070;font-size:.85rem;margin-bottom:.2rem;}
+.warn p,.ibox p{font-size:.82rem;color:var(--muted);line-height:1.6;}
+.ibox{background:rgba(61,155,255,.07);border:1.5px solid rgba(61,155,255,.28);border-radius:8px;padding:.85rem 1.1rem;margin-bottom:.85rem;}
+
+/* BADGE */
+.badge{display:inline-flex;padding:.15rem .6rem;border-radius:99px;font-size:.65rem;font-weight:700;}
+.badge-o{background:rgba(255,90,26,.2);color:var(--orange);}
+.badge-b{background:rgba(61,155,255,.2);color:var(--blue);}
+.badge-g{background:rgba(255,184,0,.2);color:var(--gold);}
+.badge-gr{background:rgba(31,217,122,.2);color:var(--green);}
+.badge-pu{background:rgba(167,139,250,.2);color:var(--purple);}
+
+/* G2 */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;}
+
+/* LESSON HEADER */
+.lesson-banner{background:var(--panel);border:1.5px solid var(--border2);border-radius:12px;padding:1.1rem 1.4rem;margin-bottom:1.5rem;display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;}
+.lb-period{font-family:'JetBrains Mono',monospace;}
+.lb-p{font-size:2rem;font-weight:700;line-height:1;color:var(--muted);}
+.lb-pname{font-size:.72rem;color:rgba(255,255,255,.3);margin-top:.1rem;}
+.lb-body{flex:1;}
+.lb-title{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:.2rem;}
+.lb-desc{font-size:.8rem;color:var(--muted);line-height:1.5;}
+.lb-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem;}
+
+/* MISSING FLAG */
+.missing{background:rgba(255,66,66,.07);border:1.5px dashed rgba(255,66,66,.35);border-radius:8px;padding:.85rem 1.1rem;margin-bottom:.85rem;}
+.missing-t{font-weight:700;color:#ff9090;font-size:.82rem;margin-bottom:.2rem;display:flex;align-items:center;gap:.4rem;}
+.missing p{font-size:.79rem;color:var(--muted);line-height:1.55;}
+
+/* INKSCAPE STEP */
+.step-row{display:flex;gap:.9rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px dashed var(--border);}
+.step-row:last-child{border-bottom:none;}
+.step-n{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Space Grotesk',sans-serif;}
+.step-body{flex:1;}
+.step-t{font-size:.88rem;font-weight:700;color:#fff;}
+.step-s{font-size:.79rem;color:var(--muted);margin-top:.1rem;line-height:1.5;}
+.step-cmd{font-family:'JetBrains Mono',monospace;font-size:.73rem;background:rgba(255,255,255,.06);padding:.15rem .5rem;border-radius:4px;color:var(--blue);}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <h1>Week 1 Lessons<br>4–5 Sep 2026</h1>
+    <p>Mr Glen Joshua · WZFS · ICT 0417</p>
+  </div>
+
+  <div class="sb-sec">Grade 10 · Unit 1</div>
+  <button class="nav-btn active" onclick="show('g10-overview')"><span class="ndot" style="background:var(--gold)"></span>Overview & Plan<span class="nbadge">3 periods</span></button>
+  <button class="nav-btn" onclick="show('g10-p1')"><span class="ndot" style="background:var(--gold)"></span>Period 1 · Hardware & Software</button>
+  <button class="nav-btn" onclick="show('g10-p2')"><span class="ndot" style="background:var(--gold)"></span>Period 2 · CPU · Memory · OS</button>
+  <button class="nav-btn" onclick="show('g10-p3')"><span class="ndot" style="background:var(--gold)"></span>Period 3 · Exam Writing Practice</button>
+  <button class="nav-btn" onclick="show('g10-glos')"><span class="ndot" style="background:var(--gold)"></span>Keyword Glossary 🇰🇷 EN</button>
+
+  <div class="sb-sec">Grade 9 · Units 11–17</div>
+  <button class="nav-btn" onclick="show('g9-overview')"><span class="ndot" style="background:var(--green)"></span>Overview & Differentiation</button>
+  <button class="nav-btn" onclick="show('g9-p1')"><span class="ndot" style="background:var(--green)"></span>Period 1 · Units 11–16 Recap</button>
+  <button class="nav-btn" onclick="show('g9-p2')"><span class="ndot" style="background:var(--green)"></span>Period 2 · Doc Production Intro</button>
+  <button class="nav-btn" onclick="show('g9-p3')"><span class="ndot" style="background:var(--green)"></span>Period 3 · Word Practical Task</button>
+  <button class="nav-btn" onclick="show('g9-missing')"><span class="ndot" style="background:var(--red)"></span>⚠ What to Prepare</button>
+
+  <div class="sb-sec">Grade 8 · Inkscape</div>
+  <button class="nav-btn" onclick="show('g8-overview')"><span class="ndot" style="background:var(--blue)"></span>Overview</button>
+  <button class="nav-btn" onclick="show('g8-p1')"><span class="ndot" style="background:var(--blue)"></span>Period 1 · Vector vs Raster</button>
+  <button class="nav-btn" onclick="show('g8-p2')"><span class="ndot" style="background:var(--blue)"></span>Period 2 · Inkscape Core Tools</button>
+  <button class="nav-btn" onclick="show('g8-p3')"><span class="ndot" style="background:var(--blue)"></span>Period 3 · Guided Task</button>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ══════════ G10 OVERVIEW ══════════ -->
+<div id="g10-overview" class="view active">
+  <div class="view-h1" style="color:var(--gold)">Grade 10 · Unit 1 — Computer Systems</div>
+  <div class="view-sub">3 periods · ~45 min each · EAL-first · 3 new students (non-Cambridge ICT background) · All students forgot content — full recap + exam writing</div>
+
+  <div class="g2" style="margin-bottom:1.5rem;">
+    <div class="card card-g">
+      <div class="card-label">Teaching Approach</div>
+      <div class="card-title">You teach → They do → They write</div>
+      <div class="card-body">Active learning structure: teacher introduces concept (5 min max per concept), class discusses or matches, then students immediately write a Cambridge-style answer. Returning students become peer supporters for new students during pair tasks.</div>
+    </div>
+    <div class="card card-b">
+      <div class="card-label">New Students (3 students)</div>
+      <div class="card-title">ICT background ≠ Cambridge ICT</div>
+      <div class="card-body">They know the ideas but not the exam vocabulary or writing style. Key message: "The concepts you know — but the way Cambridge wants you to say it is specific." Pair each new student with a returning student for all written tasks.</div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-exam">Exam Pattern</span>Most-Repeated Question Types — Unit 1</div>
+  <div class="ibox"><p><strong>Based on past papers 2019–2024:</strong> The five question types below appear in almost every series. These are what students must be able to write under timed conditions — not just say aloud.</p></div>
+
+  <div class="g2">
+    <div>
+      <div class="exam-q">
+        <div class="eq-meta">Appears in nearly every paper <span class="eq-freq">★★★★★ Most repeated</span></div>
+        <div class="eq-q">"State <strong>two</strong> differences between ROM and RAM."</div>
+        <div class="eq-marks">[2 marks]</div>
+      </div>
+      <div class="exam-q">
+        <div class="eq-meta">Feb/Mar 2024 · Nov 2023 · 2022 · 2021 <span class="eq-freq">★★★★★ Most repeated</span></div>
+        <div class="eq-q">"Explain what the following types of software provide: (i) system software (ii) application software. Give <strong>two</strong> examples of each."</div>
+        <div class="eq-marks">[4 marks]</div>
+      </div>
+      <div class="exam-q">
+        <div class="eq-meta">Appears every 2 years <span class="eq-freq">★★★★ High frequency</span></div>
+        <div class="eq-q">"Describe the role of the CPU. Include the functions of the Control Unit and the ALU."</div>
+        <div class="eq-marks">[4 marks]</div>
+      </div>
+    </div>
+    <div>
+      <div class="exam-q">
+        <div class="eq-meta">Specimen + 2023 <span class="eq-freq">★★★ Recurring</span></div>
+        <div class="eq-q">"Circle <strong>two</strong> items which are internal hardware components: Actuator · Keyboard · Monitor · Processor · Sound card · Printer"</div>
+        <div class="eq-marks">[2 marks]</div>
+      </div>
+      <div class="exam-q">
+        <div class="eq-meta">Nov 2024 · 2022 · 2020 <span class="eq-freq">★★★★ High frequency</span></div>
+        <div class="eq-q">"State <strong>two</strong> characteristics of RAM."</div>
+        <div class="eq-marks">[2 marks]</div>
+      </div>
+      <div class="exam-q">
+        <div class="eq-meta">Emerging every recent series <span class="eq-freq">★★★ Watch this</span></div>
+        <div class="eq-q">"Describe the impact of Artificial Intelligence / emerging technologies on everyday life."</div>
+        <div class="eq-marks">[3–4 marks]</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">3-Period Plan at a Glance</div>
+  <div class="card">
+    <div class="card-body" style="display:flex;flex-direction:column;gap:.6rem;">
+      <div style="display:flex;gap:1rem;align-items:center;"><span class="badge badge-g">P1</span><span>Hardware vs Software · Internal vs External · EAL keyword anchoring · Pair task: sort 12 items</span></div>
+      <div style="display:flex;gap:1rem;align-items:center;"><span class="badge badge-g">P2</span><span>CPU (CU + ALU) · RAM vs ROM · Operating Systems (GUI vs CLI) · Types of computer</span></div>
+      <div style="display:flex;gap:1rem;align-items:center;"><span class="badge badge-g">P3</span><span>Exam writing workshop · 5 past-paper Qs under timed conditions · Peer mark · Identify lost marks</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ G10 PERIOD 1 ══════════ -->
+<div id="g10-p1" class="view">
+  <div class="view-h1">G10 · Period 1 · Hardware & Software</div>
+  <div class="view-sub">45 min · PAR · EAL scaffolded · New students: pair with returnees</div>
+
+  <div class="par-strip">
+    <div class="par-box par-p"><div class="par-phase" style="color:var(--blue)">P — Present · 15 min</div><div class="par-title">Hardware vs Software · Internal vs External</div><div class="par-time">Teacher presents · Students annotate keyword cards</div></div>
+    <div class="par-box par-a"><div class="par-phase" style="color:var(--gold)">A — Apply · 15 min</div><div class="par-title">Sort task · Write-a-definition · Pair work</div><div class="par-time">Active · No devices for writing task</div></div>
+    <div class="par-box par-r"><div class="par-phase" style="color:var(--green)">R — Reflect · 12 min</div><div class="par-title">Reveal answers · Exam Q [2 marks] together</div><div class="par-time">Class share · Model answer on board</div></div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-eal">EAL Concept</span>P — Present: What to say and how to say it</div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-label">Concept 1 · Hardware</div>
+      <div class="card-title">하드웨어 (Hardware)</div>
+      <div class="card-body"><strong>Definition:</strong> The physical components of a computer system that you can touch.<br><br>Internal: CPU, RAM, ROM, Motherboard, Graphics card, Sound card, NIC, HDD/SSD<br>External: Keyboard, Mouse, Monitor, Printer, Scanner, Webcam</div>
+      <div style="background:rgba(255,184,0,.07);border-left:3px solid var(--gold);padding:.5rem .8rem;border-radius:0 5px 5px 0;margin-top:.6rem;font-size:.78rem;color:var(--muted);">💡 EAL anchor: "Hard = 만질 수 있는 것 (you can touch it)." If you can drop it on your foot, it's hardware.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Concept 2 · Software</div>
+      <div class="card-title">소프트웨어 (Software)</div>
+      <div class="card-body"><strong>Definition:</strong> Programs and instructions that tell the hardware what to do. Cannot be physically touched.<br><br><strong>System software:</strong> Manages the computer (OS, drivers, utilities)<br><strong>Application software:</strong> Helps the user do a task (word processor, spreadsheet, browser)</div>
+      <div style="background:rgba(255,184,0,.07);border-left:3px solid var(--gold);padding:.5rem .8rem;border-radius:0 5px 5px 0;margin-top:.6rem;font-size:.78rem;color:var(--muted);">💡 EAL: System software = 컴퓨터 관리자 (the computer's manager). App software = 컴퓨터 직원 (the workers who do the actual job).</div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-task">A — Apply</span>Pair Sort Task (paper-based · 15 min)</div>
+  <div class="task">
+    <div class="task-head">Sort these 12 items into the correct column. Then write a one-sentence definition for Hardware and Software. <span class="task-time">12 min</span></div>
+    <div style="background:var(--panel);border:1.5px solid var(--border2);border-radius:8px;padding:.9rem;font-size:.82rem;margin-bottom:.75rem;">
+      <div style="font-weight:700;margin-bottom:.5rem;color:var(--gold);">Items to sort:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Keyboard</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Microsoft Word</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">RAM chip</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Windows OS</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Monitor</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Antivirus program</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">CPU</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Web browser</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Graphics card</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Spreadsheet app</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Printer</span>
+        <span style="background:rgba(255,255,255,.06);padding:.2rem .6rem;border-radius:4px;">Device driver</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:.75rem;font-size:.78rem;">
+        <div style="background:rgba(61,155,255,.08);border:1px solid rgba(61,155,255,.25);border-radius:6px;padding:.5rem;text-align:center;"><strong style="color:var(--blue);">Internal Hardware</strong></div>
+        <div style="background:rgba(31,217,122,.08);border:1px solid rgba(31,217,122,.25);border-radius:6px;padding:.5rem;text-align:center;"><strong style="color:var(--green);">External Hardware</strong></div>
+        <div style="background:rgba(255,184,0,.08);border:1px solid rgba(255,184,0,.25);border-radius:6px;padding:.5rem;text-align:center;"><strong style="color:var(--gold);">Software</strong></div>
+      </div>
+    </div>
+    <div class="task-q"><div class="tqn">✓</div><div class="task-qt"><strong>Answers:</strong> Internal HW: RAM, CPU, Graphics card. External HW: Keyboard, Monitor, Printer. Software: Microsoft Word, Windows OS, Antivirus, Web browser, Spreadsheet app, Device driver.</div></div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-exam">R — Reflect</span>Period 1 Exam Question</div>
+  <div class="exam-q">
+    <div class="eq-meta">Past Paper Style · AO1 · Feb/Mar 2024 type <span class="eq-freq">★★★★★ Most repeated</span></div>
+    <div class="eq-q">A computer system consists of both hardware and software.<br>(a) Explain what <strong>system software</strong> provides in a computer system. <br>(b) Give <strong>two</strong> examples of system software.</div>
+    <div class="eq-marks">[2 + 2 marks]</div>
+    <div class="ans-box">
+      <div class="ans-label">✓ Model Answer</div>
+      (a) System software provides the services that the computer requires to <strong>operate</strong> — it manages the hardware and controls basic functions such as memory management and the user interface. [1 mark for the purpose, 1 for a specific function]<br><br>
+      (b) Operating system (e.g. Windows / macOS / Linux) [1] · Device driver [1] · Utility software / antivirus [1 — any valid example]
+    </div>
+    <div class="ans-tip">Command word "Explain" = give purpose + say HOW. Don't just say "it manages the computer" — say what it manages (hardware, memory, user interface). Each mark = one distinct, checkable point.</div>
+  </div>
+</div>
+
+<!-- ══════════ G10 PERIOD 2 ══════════ -->
+<div id="g10-p2" class="view">
+  <div class="view-h1">G10 · Period 2 · CPU · Memory · OS</div>
+  <div class="view-sub">45 min · Dense content → visual anchors + immediate writing practice</div>
+
+  <div class="par-strip">
+    <div class="par-box par-p"><div class="par-phase" style="color:var(--blue)">P — Present · 18 min</div><div class="par-title">CPU components · RAM vs ROM · GUI vs CLI · Types of computer</div><div class="par-time">Teacher + whiteboard diagram</div></div>
+    <div class="par-box par-a"><div class="par-phase" style="color:var(--gold)">A — Apply · 15 min</div><div class="par-title">RAM vs ROM comparison table · OS match task</div><div class="par-time">Individual notebook work</div></div>
+    <div class="par-box par-r"><div class="par-phase" style="color:var(--green)">R — Reflect · 10 min</div><div class="par-title">[4-mark] CPU exam Q · Write then peer-mark</div><div class="par-time">Timed 4 min · Swap · Mark with model</div></div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-eal">EAL Concepts</span>CPU · RAM · ROM · OS</div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="card-label">CPU — 중앙 처리 장치</div>
+        <div class="card-title">The brain of the computer</div>
+        <div class="card-body">
+          <strong>Control Unit (제어 장치 CU):</strong> Fetches and decodes instructions. Controls all input/output.<br>
+          <strong>Arithmetic Logic Unit (연산 논리 장치 ALU):</strong> Performs calculations (add, subtract) and logical comparisons (greater than, equal to).<br><br>
+          Draw this on the board: <code style="background:rgba(255,255,255,.07);padding:.1rem .4rem;border-radius:3px;font-size:.78rem;">[CU] + [ALU] + [RAM] = CPU</code>
+        </div>
+        <div style="background:rgba(255,184,0,.07);border-left:3px solid var(--gold);padding:.5rem .8rem;margin-top:.6rem;border-radius:0 5px 5px 0;font-size:.78rem;color:var(--muted);">💡 EAL: CU = 관리자 (manager — reads instructions). ALU = 계산기 (calculator — does the maths).</div>
+      </div>
+      <div class="card" style="margin-top:.75rem;">
+        <div class="card-label">Operating Systems — 운영체제</div>
+        <div class="card-title">GUI vs CLI</div>
+        <div class="card-body">
+          <strong>GUI (Graphical User Interface):</strong> Icons, windows, mouse. Used by everyday users. Easy to learn. Example: Windows, macOS.<br>
+          <strong>CLI (Command Line Interface):</strong> Text commands typed by user. Used by developers/technicians. Faster for experts but hard to learn.
+        </div>
+        <div style="background:rgba(255,184,0,.07);border-left:3px solid var(--gold);padding:.5rem .8rem;margin-top:.6rem;border-radius:0 5px 5px 0;font-size:.78rem;color:var(--muted);">💡 EAL: GUI = 마우스로 클릭 (click with a mouse). CLI = 타이핑으로 명령 (type commands). Exam loves asking for advantages/disadvantages of each.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-label">RAM vs ROM · 가장 자주 나오는 문제</div>
+        <div class="card-title">Most-repeated comparison in Unit 1</div>
+        <div style="background:var(--panel2);border-radius:7px;overflow:hidden;font-size:.79rem;margin-top:.4rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;background:#0d1930;">
+            <div style="padding:.4rem .7rem;font-weight:700;color:rgba(255,255,255,.4);font-size:.65rem;text-transform:uppercase;">Feature</div>
+            <div style="padding:.4rem .7rem;font-weight:700;color:var(--blue);">RAM</div>
+            <div style="padding:.4rem .7rem;font-weight:700;color:var(--green);">ROM</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(255,255,255,.06);">
+            <div style="padding:.45rem .7rem;color:var(--muted);">Data retention</div>
+            <div style="padding:.45rem .7rem;">Lost when power off (volatile)</div>
+            <div style="padding:.45rem .7rem;">Kept when power off (non-volatile)</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(255,255,255,.06);">
+            <div style="padding:.45rem .7rem;color:var(--muted);">Read/Write</div>
+            <div style="padding:.45rem .7rem;">Can be written to and read from</div>
+            <div style="padding:.45rem .7rem;">Can only be read — not changed</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(255,255,255,.06);">
+            <div style="padding:.45rem .7rem;color:var(--muted);">Contains</div>
+            <div style="padding:.45rem .7rem;">Running programs and open files</div>
+            <div style="padding:.45rem .7rem;">BIOS / start-up instructions</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(255,255,255,.06);">
+            <div style="padding:.45rem .7rem;color:var(--muted);">Korean</div>
+            <div style="padding:.45rem .7rem;color:var(--blue);">랜덤 접근 메모리</div>
+            <div style="padding:.45rem .7rem;color:var(--green);">읽기 전용 메모리</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,184,0,.07);border-left:3px solid var(--gold);padding:.5rem .8rem;margin-top:.6rem;border-radius:0 5px 5px 0;font-size:.78rem;color:var(--muted);">💡 EAL memory trick: RAM = 화이트보드 (whiteboard — write, erase, reuse). ROM = 책에 인쇄된 글 (text printed in a book — permanent, cannot change).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-task">A — Apply</span>Notebook Tasks</div>
+  <div class="task">
+    <div class="task-head">Individual work — no devices <span class="task-time">15 min</span></div>
+    <div class="task-q"><div class="tqn">1</div><div><div class="task-qt">Complete this sentence twice: "RAM is different from ROM because RAM _____ whereas ROM _____." Write two different differences.</div><div class="task-hint">Use the comparison table. Each sentence = 1 exam mark.</div></div></div>
+    <div class="task-q"><div class="tqn">2</div><div><div class="task-qt">A school secretary uses a desktop computer to type reports. A technician uses the same computer to configure the network via a text command window. Name the type of interface each person uses and give one advantage for each person's choice.</div><div class="task-hint">Secretary = GUI. Technician = CLI. Advantage must match the user's situation.</div></div></div>
+    <div class="task-q"><div class="tqn">3</div><div><div class="task-qt">State the two components of the CPU and write one function for each. (AO1 — state is enough here, no "because" needed.)</div></div></div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-exam">R — Reflect</span>Timed Exam Q — 4 minutes, then peer-mark</div>
+  <div class="exam-q">
+    <div class="eq-meta">Appears every 2 years · AO1 · [4 marks] <span class="eq-freq">★★★★ High frequency</span></div>
+    <div class="eq-q">Computers contain a Central Processing Unit (CPU).<br>Describe the role of the CPU in a computer system. In your answer, include the functions of the <strong>Control Unit</strong> and the <strong>Arithmetic Logic Unit</strong>.</div>
+    <div class="eq-marks">[4 marks]</div>
+    <div class="ans-box">
+      <div class="ans-label">✓ Model Answer — 4 separate sentences, 4 separate marks</div>
+      The CPU processes all instructions in a computer system. [1]<br>
+      The Control Unit fetches instructions from memory and decodes them to determine what action to take. [1]<br>
+      The Arithmetic Logic Unit (ALU) performs mathematical calculations such as addition and subtraction. [1]<br>
+      The ALU also performs logical comparisons (e.g., greater than, equal to) to make decisions. [1]
+    </div>
+    <div class="ans-tip">"Describe" = give main features/characteristics. Write 4 sentences minimum for 4 marks. 4 marks = 4 ideas. Students who write one paragraph almost always score 1–2. Students who write 4 numbered points almost always score 3–4.</div>
+  </div>
+</div>
+
+<!-- ══════════ G10 PERIOD 3 ══════════ -->
+<div id="g10-p3" class="view">
+  <div class="view-h1">G10 · Period 3 · Exam Writing Workshop</div>
+  <div class="view-sub">45 min · 5 past-paper questions · Timed → self-mark → peer-mark → identify lost marks · AO1 + AO3 focus</div>
+
+  <div class="ibox"><p><strong>Structure:</strong> Students attempt each Q under timed conditions (time shown on board). Swap books. Mark using model answer. Count marks. Identify why marks were lost — vocabulary, length, or missing point? The goal is for students to understand <em>how</em> marking works, not just what the right answer is.</p></div>
+
+  <div class="sh"><span class="unit-tag ut-exam">5 Timed Questions</span>All from past papers — do in order</div>
+
+  <div class="exam-q">
+    <div class="eq-meta">Q1 · AO1 · 3 min <span class="eq-freq">★★★★★ Most common opener</span></div>
+    <div class="eq-q">State <strong>two</strong> characteristics of RAM.</div>
+    <div class="eq-marks">[2 marks]</div>
+    <div class="ans-box">
+      <div class="ans-label">✓ Mark scheme accepts any two of:</div>
+      RAM is volatile — data is lost when the computer is switched off. [1]<br>
+      RAM can be written to and read from. [1]<br>
+      RAM temporarily stores programs and data currently in use. [1]
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="eq-meta">Q2 · AO1 · 4 min <span class="eq-freq">★★★★★ Appears every series</span></div>
+    <div class="eq-q">Explain what the following types of software provide in a computer system:<br>(i) System software &nbsp;&nbsp; (ii) Application software<br>Give <strong>two</strong> examples of each.</div>
+    <div class="eq-marks">[4 marks — 1 per part, 1 per examples]</div>
+    <div class="ans-box">
+      <div class="ans-label">✓ Model Answer</div>
+      (i) System software provides the services the <strong>computer</strong> requires to operate — e.g. operating system, device driver. [1+1]<br>
+      (ii) Application software provides the services the <strong>user</strong> requires to solve a task — e.g. word processor, spreadsheet. [1+1]
+    </div>
+    <div class="ans-tip">The key distinction: system software serves the COMPUTER. Application software serves the USER. Students who blur this lose marks every time.</div>
+  </div>
+
+  <div class="exam-q">
+    <div class="eq-meta">Q3 · AO1 · 4 min <span class="eq-freq">★★★★ High frequency</span></div>
+    <div class="eq-q">Explain <strong>two</strong> differences between ROM and RAM.</div>
+    <div class="eq-marks">[4 marks — 1 per difference stated, 1 per difference explained]</div>
+    <div class="ans-box">
+      <div class="ans-label">✓ Model Answer</div>
+      ROM is non-volatile — data is retained when the computer is switched off; RAM is volatile — data is lost when power is removed. [1+1]<br>
+      ROM can only be read from and cannot be written to; RAM can be both read from and written to. [1+1]
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="eq-meta">Q4 · AO3 · 5 min <span class="eq-freq">★★★ Recurring</span></div>
+    <div class="eq-q">A school is considering replacing all desktop computers with tablet computers.<br>Give <strong>two</strong> advantages and <strong>two</strong> disadvantages of using tablet computers in a school.</div>
+    <div class="eq-marks">[4 marks]</div>
+    <div class="ans-box">
+      <div class="ans-label">✓ Model Answer</div>
+      Advantage 1: Tablets are portable — students can use them anywhere in the school, including outdoors. [1]<br>
+      Advantage 2: Tablets have touchscreens — easier for interactive activities and younger students. [1]<br>
+      Disadvantage 1: Tablets have smaller screens and no physical keyboard — harder for extended typing tasks. [1]<br>
+      Disadvantage 2: Tablets have less storage and processing power — may not run all required software. [1]
+    </div>
+    <div class="ans-tip">AO3 "give advantages AND disadvantages" — always give both sides, even number of each. Context matters: answers must reference "in a school." Generic advantages without context score half marks.</div>
+  </div>
+
+  <div class="exam-q">
+    <div class="eq-meta">Q5 · AO3 · 6 min · Emerging topic <span class="eq-freq">★★★ Watch — growing frequency</span></div>
+    <div class="eq-q">Describe <strong>two</strong> ways that Artificial Intelligence (AI) is impacting everyday life. For each impact, state whether it is positive or negative and explain why.</div>
+    <div class="eq-marks">[4 marks]</div>
+    <div class="ans-box">
+      <div class="ans-label">✓ Model Answer</div>
+      AI is used in medical diagnosis — this is a positive impact because it can detect diseases faster and more accurately than human doctors, improving patient outcomes. [1+1]<br>
+      AI is replacing human workers in factories — this is a negative impact because it causes unemployment and workers may need expensive retraining. [1+1]
+    </div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-task">After the 5 Qs</span>Self-analysis — students do this in their notebook</div>
+  <div class="task">
+    <div class="task-head">Mark your own work · Then answer these 3 reflection questions <span class="task-time">5 min</span></div>
+    <div class="task-q"><div class="tqn">A</div><div><div class="task-qt">Total marks: ___ / 18. Which question did you score lowest on? Write the question number.</div></div></div>
+    <div class="task-q"><div class="tqn">B</div><div><div class="task-qt">For your lowest-scoring question — did you lose marks because: (a) you didn't know the content, (b) you knew it but didn't write enough, or (c) you used the wrong vocabulary?</div><div class="task-hint">Be honest. The diagnosis tells you how to improve.</div></div></div>
+    <div class="task-q"><div class="tqn">C</div><div><div class="task-qt">Write the model answer for your lowest-scoring question in your own words — without looking at the model. Then compare.</div></div></div>
+  </div>
+</div>
+
+<!-- ══════════ G10 GLOSSARY ══════════ -->
+<div id="g10-glos" class="view">
+  <div class="view-h1">Unit 1 · Keyword Glossary 🇰🇷 Korean + English</div>
+  <div class="view-sub">Print or project · Students copy Korean + definition into their notebooks as a reference · EAL anchor for every key term</div>
+
+  <div class="ibox"><p>Each card shows: English term · Korean term · Cambridge definition · EAL analogy. These are the exact terms Cambridge uses in mark schemes. Knowing the Korean helps EAL students anchor the meaning before they write in English.</p></div>
+
+  <div class="glos-grid">
+    <div class="glos-card"><div class="glos-en">Hardware</div><div class="glos-kr">하드웨어</div><div class="glos-def">The physical components of a computer system that can be touched.</div><div class="glos-eal">만질 수 있으면 하드웨어 · If you can touch it → hardware</div></div>
+    <div class="glos-card"><div class="glos-en">Software</div><div class="glos-kr">소프트웨어</div><div class="glos-def">Programs and instructions that tell the hardware what to do. Cannot be touched.</div><div class="glos-eal">보이지 않는 명령어 · Invisible instructions that run on hardware</div></div>
+    <div class="glos-card"><div class="glos-en">System Software</div><div class="glos-kr">시스템 소프트웨어</div><div class="glos-def">Software that provides services the computer needs to operate (e.g. OS, drivers).</div><div class="glos-eal">컴퓨터 관리자 · The computer's own manager</div></div>
+    <div class="glos-card"><div class="glos-en">Application Software</div><div class="glos-kr">응용 소프트웨어</div><div class="glos-def">Software that provides services the user needs to complete a task (e.g. word processor).</div><div class="glos-eal">사용자 도구 · Tools for the user</div></div>
+    <div class="glos-card"><div class="glos-en">CPU (Central Processing Unit)</div><div class="glos-kr">중앙 처리 장치</div><div class="glos-def">The component that processes all instructions in a computer system.</div><div class="glos-eal">컴퓨터의 뇌 · The brain of the computer</div></div>
+    <div class="glos-card"><div class="glos-en">Control Unit (CU)</div><div class="glos-kr">제어 장치</div><div class="glos-def">Part of the CPU that fetches and decodes instructions and controls I/O devices.</div><div class="glos-eal">명령어를 읽고 해석하는 관리자 · The manager who reads instructions</div></div>
+    <div class="glos-card"><div class="glos-en">ALU (Arithmetic Logic Unit)</div><div class="glos-kr">연산 논리 장치</div><div class="glos-def">Part of the CPU that performs calculations and logical comparisons.</div><div class="glos-eal">계산기 · The calculator inside the CPU</div></div>
+    <div class="glos-card"><div class="glos-en">RAM (Random Access Memory)</div><div class="glos-kr">램 / 랜덤 접근 메모리</div><div class="glos-def">Temporary internal memory. Volatile — data is lost when power is removed.</div><div class="glos-eal">화이트보드 — 전원 끄면 지워짐 · Whiteboard — erased when power off</div></div>
+    <div class="glos-card"><div class="glos-en">ROM (Read Only Memory)</div><div class="glos-kr">롬 / 읽기 전용 메모리</div><div class="glos-def">Permanent internal memory. Non-volatile — stores BIOS. Cannot be written to by the user.</div><div class="glos-eal">책에 인쇄된 글 · Like text printed in a book — permanent</div></div>
+    <div class="glos-card"><div class="glos-en">Volatile</div><div class="glos-kr">휘발성</div><div class="glos-def">Data is lost when the power supply is removed.</div><div class="glos-eal">전원 끄면 사라짐 · Lost when power is cut → RAM</div></div>
+    <div class="glos-card"><div class="glos-en">Non-volatile</div><div class="glos-kr">비휘발성</div><div class="glos-def">Data is retained even when the power supply is removed.</div><div class="glos-eal">전원 꺼도 남아있음 · Kept even without power → ROM, SSD</div></div>
+    <div class="glos-card"><div class="glos-en">Operating System (OS)</div><div class="glos-kr">운영 체제</div><div class="glos-def">System software that manages the hardware and controls basic computer functions.</div><div class="glos-eal">컴퓨터 전체 관리 프로그램 · Windows / macOS / Linux</div></div>
+    <div class="glos-card"><div class="glos-en">GUI (Graphical User Interface)</div><div class="glos-kr">그래픽 사용자 인터페이스</div><div class="glos-def">Interface using icons, windows and a mouse. Easy to use. Used by general users.</div><div class="glos-eal">마우스로 클릭하는 화면 · Click icons with mouse → Windows</div></div>
+    <div class="glos-card"><div class="glos-en">CLI (Command Line Interface)</div><div class="glos-kr">명령줄 인터페이스</div><div class="glos-def">Interface where users type text commands. Used by programmers and technicians.</div><div class="glos-eal">타이핑으로 명령 · Type commands in text → used by developers</div></div>
+    <div class="glos-card"><div class="glos-en">BIOS</div><div class="glos-kr">바이오스</div><div class="glos-def">Basic Input/Output System. Stored in ROM. Runs when the computer starts to check hardware.</div><div class="glos-eal">컴퓨터 시작 명령 · The "start-up checklist" stored in ROM</div></div>
+    <div class="glos-card"><div class="glos-en">Microprocessor</div><div class="glos-kr">마이크로프로세서</div><div class="glos-def">A single integrated circuit that performs the functions of a CPU.</div><div class="glos-eal">CPU가 하나의 칩에 · CPU on one chip — used in phones, tablets</div></div>
+    <div class="glos-card"><div class="glos-en">Device Driver</div><div class="glos-kr">장치 드라이버</div><div class="glos-def">System software that enables a hardware device to communicate with the operating system.</div><div class="glos-eal">하드웨어와 OS의 통역사 · Translator between hardware and OS</div></div>
+    <div class="glos-card"><div class="glos-en">Emerging Technologies</div><div class="glos-kr">신기술 / 새로운 기술</div><div class="glos-def">New technologies with significant potential impact, e.g. AI, augmented reality, quantum computing.</div><div class="glos-eal">AI, AR, 양자 컴퓨팅 · New tech changing everyday life — exam growing topic</div></div>
+  </div>
+
+  <div class="warn"><div class="warn-t">⚠ Never use brand names in exam answers</div><p>"No marks will be awarded for using brand names of software packages or hardware." — Cambridge mark scheme. Write "operating system" not "Windows." Write "word processing software" not "Microsoft Word." This applies to ALL units.</p></div>
+</div>
+
+<!-- ══════════ G9 OVERVIEW ══════════ -->
+<div id="g9-overview" class="view">
+  <div class="view-h1" style="color:var(--green)">Grade 9 · Units 11–16 Recap + Document Production</div>
+  <div class="view-sub">3 periods · ~45 min · Microsoft Word practical · Two tracks: G8-background vs new students</div>
+
+  <div class="g2" style="margin-bottom:1.2rem;">
+    <div class="card card-gr">
+      <div class="card-label">Track A · G8 Background (most students)</div>
+      <div class="card-title">Quick recap → jump to practical fast</div>
+      <div class="card-body">They've seen Units 11–16 content in Grade 8. Period 1 is a 15-min quick-fire review, not a re-teach. Periods 2–3 go straight into Word practical tasks with more challenging specifications.</div>
+    </div>
+    <div class="card card-b">
+      <div class="card-label">Track B · New Students (no prior ICT)</div>
+      <div class="card-title">Scaffolded entry — pair support</div>
+      <div class="card-body">Pair each new student with a Track A peer. Give them the <em>Unit_11-17_Study_Guide.pdf</em> printed — this is their reference card for the whole unit. Period 1 for them = read + highlight while class does the recap activity.</div>
+    </div>
+  </div>
+
+  <div class="sh">3-Period Plan</div>
+  <div class="card">
+    <div class="card-body" style="display:flex;flex-direction:column;gap:.6rem;">
+      <div style="display:flex;gap:1rem;align-items:center;"><span class="badge badge-gr">P1</span><span>Units 11–16 quick-fire recap (15 min) → File management task + evidence screenshot (30 min)</span></div>
+      <div style="display:flex;gap:1rem;align-items:center;"><span class="badge badge-gr">P2</span><span>Document Production intro: page setup, margins, columns, headers/footers → Microsoft Word warm-up task</span></div>
+      <div style="display:flex;gap:1rem;align-items:center;"><span class="badge badge-gr">P3</span><span>Full timed Word practical task (35 min) → evidence document → print or screenshot</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ G9 PERIOD 1 ══════════ -->
+<div id="g9-p1" class="view">
+  <div class="view-h1">G9 · Period 1 · Units 11–16 Quick Recap</div>
+  <div class="view-sub">45 min · Fast-paced · Track A: quick-fire · Track B: guided reading + highlight</div>
+
+  <div class="sh"><span class="unit-tag ut-task">P — Quick-Fire Recap · 15 min</span>Units 11–16 — what you must already know</div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="card-label">Unit 11 · File Management</div>
+      <div class="card-body" style="font-size:.8rem;">
+        <ul class="chklist g">
+          <li>Save in correct folder + sensible file name</li>
+          <li>Application formats: .docx .xlsx .accdb .pptx</li>
+          <li>Generic formats: .csv .pdf .css .htm .jpg .png</li>
+          <li>Compress using .zip or .rar</li>
+          <li>Screenshot showing file name, type, size</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">Unit 12 · Images</div>
+      <div class="card-body" style="font-size:.8rem;">
+        <ul class="chklist g">
+          <li>Place, resize maintaining aspect ratio</li>
+          <li>Crop, rotate, reflect (flip H or V)</li>
+          <li>Adjust brightness and contrast</li>
+          <li>Group, layer, move to front/back</li>
+          <li>File size = resolution × colour depth</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">Unit 13 · Layout</div>
+      <div class="card-body" style="font-size:.8rem;">
+        <ul class="chklist g">
+          <li>Enter + edit text and numbers accurately</li>
+          <li>Place objects from multiple sources</li>
+          <li>Wrap text: above/below, square, tight</li>
+          <li>Tables: insert/delete rows, merge, align</li>
+          <li>Headers and footers: file name, page no.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">Unit 14 · Styles</div>
+      <div class="card-body" style="font-size:.8rem;">
+        <ul class="chklist g">
+          <li>Create and apply named styles</li>
+          <li>Style contains: font, size, colour, alignment, spacing</li>
+          <li>Purpose of house style = consistency</li>
+          <li>Never format manually — use Styles pane</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">Unit 15 · Proofing</div>
+      <div class="card-body" style="font-size:.8rem;">
+        <ul class="chklist g">
+          <li>Spell-check: run but verify every change</li>
+          <li>Widows and orphans: fix with "keep with next"</li>
+          <li>Check: consistent spacing, case, character spacing</li>
+          <li>Validation (automatic) vs verification (human check)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">Unit 16 · Graphs & Charts</div>
+      <div class="card-body" style="font-size:.8rem;">
+        <ul class="chklist g">
+          <li>Chart title, legend, both axis titles, data labels</li>
+          <li>Set axis min, max, increments exactly</li>
+          <li>Explode (pull out) a pie sector when asked</li>
+          <li>B&amp;W patterns for printing — not just grey shades</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-task">A — Apply · File Management Task · 25 min</span>Both tracks — do together</div>
+  <div class="task">
+    <div class="task-head">File Management + Evidence Screenshot <span class="task-time">25 min</span></div>
+    <div class="task-q"><div class="tqn">1</div><div><div class="task-qt">Create a new folder on the desktop named: <code style="background:rgba(255,255,255,.07);padding:.1rem .4rem;border-radius:3px;">Grade9_ICT_[YourName]</code>. Inside it, create three sub-folders: <code>Documents</code>, <code>Images</code>, <code>Evidence</code>.</div></div></div>
+    <div class="task-q"><div class="tqn">2</div><div><div class="task-qt">Inside <code>Documents</code>, create a new Word document named <code>Unit17_Practice.docx</code>. Inside <code>Images</code>, save any one image file. Ensure file extensions are visible.</div></div></div>
+    <div class="task-q"><div class="tqn">3</div><div><div class="task-qt">Take a screenshot of your folder in "Detail" view showing: file name, type, and size. Paste it into your Evidence Document. Add your name, centre number, and candidate number electronically in the header.</div><div class="task-hint">Zero marks if candidate details are handwritten. Must be typed electronically.</div></div></div>
+    <div class="task-q"><div class="tqn">4</div><div><div class="task-qt">Track A extension: Open Word and set up an automated footer with the file path (Insert → Field → FileName + Path). Take a screenshot of the Footer with the field code visible.</div></div></div>
+  </div>
+</div>
+
+<!-- ══════════ G9 PERIOD 2 ══════════ -->
+<div id="g9-p2" class="view">
+  <div class="view-h1">G9 · Period 2 · Document Production Intro</div>
+  <div class="view-sub">45 min · Microsoft Word · Page setup, margins, columns, headers/footers, styles</div>
+
+  <div class="sh"><span class="unit-tag ut-eal">Key Rules</span>Zero-Tolerance Checklist — say this out loud to the class</div>
+  <div class="warn">
+    <div class="warn-t">These score zero — every time — no partial credit</div>
+    <p>
+      1. Manually typed file name/path in footer → ZERO. Must be an automated field.<br>
+      2. Candidate details written by hand on a printout → ZERO. Must be typed electronically before printing.<br>
+      3. Applying formatting manually instead of using a named Style → ZERO for the style mark.<br>
+      4. Two-column layout with no screenshot of the column-settings dialog → 0 for the spacing mark (even if it looks right).
+    </p>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-task">P — Present · 15 min</span>Teacher demonstrates in Word — students watch then copy</div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="card-label">Page Setup (must know for every task)</div>
+        <div class="card-body" style="font-size:.8rem;">
+          <strong>1. Page size:</strong> Layout → Size → A4<br>
+          <strong>2. Orientation:</strong> Layout → Orientation → Portrait / Landscape<br>
+          <strong>3. Margins:</strong> Layout → Margins → Custom Margins (type exact values)<br>
+          <strong>4. Columns:</strong> Layout → Columns → specify number + gap width<br><br>
+          <span style="color:var(--orange);">Screenshot the Columns dialog box — not just the result.</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-label">Headers & Footers — the automated way</div>
+        <div class="card-body" style="font-size:.8rem;">
+          <strong>Header:</strong> Insert → Header → name left-aligned, page number right-aligned (Insert → Page Number → Current Position)<br><br>
+          <strong>Footer — file path:</strong> Insert → Footer → Insert → Field → FileName → check "Add path to filename"<br><br>
+          <span style="color:var(--orange);">The field must update automatically. If you type the path manually it scores zero.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-task">A + R — Apply & Reflect</span>Mini Word Task — 25 min</div>
+  <div class="task">
+    <div class="task-head">Set up a document to the following specification and produce evidence <span class="task-time">25 min</span></div>
+    <div class="task-q"><div class="tqn">1</div><div><div class="task-qt">Page: A4, portrait, margins: top 2cm, bottom 2cm, left 2.5cm, right 2cm.</div></div></div>
+    <div class="task-q"><div class="tqn">2</div><div><div class="task-qt">Header: Your full name left-aligned. Page number right-aligned (automated).</div></div></div>
+    <div class="task-q"><div class="tqn">3</div><div><div class="task-qt">Footer: Automated file name and full path, left-aligned. Screenshot the footer with the field code visible (not just the result).</div></div></div>
+    <div class="task-q"><div class="tqn">4</div><div><div class="task-qt">Apply a two-column layout to the body text with 1.5cm spacing between columns. Screenshot the Columns dialog box showing the exact spacing value.</div></div></div>
+    <div class="task-q"><div class="tqn">5</div><div><div class="task-qt">Create a Style named "TCS-Body": Arial, 12pt, 1.15 line spacing, left-aligned, 6pt space before and after. Apply it to a paragraph of placeholder text. Print the style list as evidence.</div></div></div>
+  </div>
+</div>
+
+<!-- ══════════ G9 PERIOD 3 ══════════ -->
+<div id="g9-p3" class="view">
+  <div class="view-h1">G9 · Period 3 · Full Timed Practical Task</div>
+  <div class="view-sub">45 min · Cambridge-style Document Production task · Evidence document · 35 min task + 10 min evidence check</div>
+
+  <div class="ibox"><p>This mirrors the format of the actual Cambridge Paper 2 Task 2. Students complete each step in order, produce evidence (screenshots of settings dialogs + final document), and place everything in an Evidence Document before printing.</p></div>
+
+  <div class="sh"><span class="unit-tag ut-task">Full Task Specification</span>Complete in order — read every word carefully</div>
+  <div class="task">
+    <div class="task-head">Document Production · Practice Task 1 · Mr Joshua · WZFS <span class="task-time">35 min</span></div>
+    <div class="task-q"><div class="tqn">1</div><div><div class="task-qt">Open a new Word document. Save it as <code>Unit17_Task1_[YourName].docx</code> in your <code>Grade9_ICT_[YourName]/Documents</code> folder.</div></div></div>
+    <div class="task-q"><div class="tqn">2</div><div><div class="task-qt">Set page to A4, landscape orientation, margins: 2cm all sides.</div></div></div>
+    <div class="task-q"><div class="tqn">3</div><div><div class="task-qt">Header: your full name, left-aligned. Auto page number, right-aligned. Footer: automated file name and full path, left-aligned.</div><div class="task-hint">Both must be automated fields — not typed manually.</div></div></div>
+    <div class="task-q"><div class="tqn">4</div><div><div class="task-qt">Create and apply these two named styles: <br><strong>TCS-Heading:</strong> Arial Black, 16pt, bold, centred, 12pt before, 6pt after.<br><strong>TCS-Body:</strong> Arial, 11pt, 1.5 line spacing, justified, 6pt before and after.</div><div class="task-hint">Build in Styles pane. Never format manually.</div></div></div>
+    <div class="task-q"><div class="tqn">5</div><div><div class="task-qt">Type any 2 headings using TCS-Heading style and 3 paragraphs of text using TCS-Body style.</div></div></div>
+    <div class="task-q"><div class="tqn">6</div><div><div class="task-qt">Insert an image (any) into the document. Resize to exactly 5cm wide maintaining aspect ratio. Wrap text: tight. Align to top-left of the second column.</div><div class="task-hint">Screenshot the Format Picture dialog showing the exact 5cm width.</div></div></div>
+    <div class="task-q"><div class="tqn">7</div><div><div class="task-qt">Evidence document: collect screenshots of (a) column dialog, (b) styles list, (c) format picture size dialog, (d) footer with field visible. Place in Evidence_[YourName].docx with candidate details in the header.</div></div></div>
+    <div class="task-q"><div class="tqn">8</div><div><div class="task-qt">Save both documents. Print or show Mr Joshua before the end of the period.</div></div></div>
+  </div>
+</div>
+
+<!-- ══════════ G9 MISSING ══════════ -->
+<div id="g9-missing" class="view">
+  <div class="view-h1">⚠ What to Prepare Before These Lessons</div>
+  <div class="view-sub">Flagged gaps — resources missing or needing preparation before you teach</div>
+
+  <div class="missing">
+    <div class="missing-t">⚠ Missing: Sample text/images for the practical tasks</div>
+    <p>The timed task in Period 3 requires students to insert and format a provided image. Prepare a .zip file with: 1 image file (any school-appropriate photo), 1 short text passage (~150 words) for students to paste in. Saves time and ensures everyone has the same source material.</p>
+  </div>
+  <div class="missing">
+    <div class="missing-t">⚠ Missing: Printed catch-up resource for Track B students</div>
+    <p>Print <strong>Unit_11-17_Study_Guide.pdf</strong> (already in your uploads) — one copy per new student. Hand out at the start of Period 1. This is their reference card for the whole unit so they're not lost.</p>
+  </div>
+  <div class="missing">
+    <div class="missing-t">⚠ Prepare: A Cambridge-style evidence document template</div>
+    <p>Create a .docx template with your name, school, and a placeholder header/footer already set up. Students open this, rename it, and add their own candidate details. Removes the setup confusion in Period 3.</p>
+  </div>
+  <div class="missing">
+    <div class="missing-t">⚠ Check: Are file extensions visible on school computers?</div>
+    <p>In Windows: File Explorer → View → Show → File name extensions. Without this, students cannot confirm .docx vs .doc etc. Check before Period 1 begins.</p>
+  </div>
+  <div class="ibox"><p><strong>What you already have (from uploads):</strong> Unit_11-17_Study_Guide.pdf · Paper_3_Revision_Checklist.pdf · Spring_2026_Final_Exam_Study_Guide.pdf · grade9_revision.pptx (Units 20–21 has web content, Units 1–6 has some theory overlap useful for EAL anchoring).</p></div>
+</div>
+
+<!-- ══════════ G8 OVERVIEW ══════════ -->
+<div id="g8-overview" class="view">
+  <div class="view-h1" style="color:var(--blue)">Grade 8 · Image Editing with Inkscape</div>
+  <div class="view-sub">3 periods · Most students have used Inkscape before → skip install → go straight to purposeful tasks · Link to Unit 12 syllabus and IGCSE skills</div>
+
+  <div class="g2" style="margin-bottom:1.2rem;">
+    <div class="card card-b">
+      <div class="card-label">Why Inkscape + Why Now</div>
+      <div class="card-title">Raster vs Vector — making it real</div>
+      <div class="card-body">Students learned the theory (raster vs vector) in Day 1. Inkscape is a free, professional vector editor — using it converts theory into practice. Every task is tied to a specific Cambridge Unit 12 skill (crop, reflect, resize, group, layer).</div>
+    </div>
+    <div class="card card-b">
+      <div class="card-label">Approach</div>
+      <div class="card-title">Demo → guided → independent</div>
+      <div class="card-body">Period 1: theory bridge + Inkscape interface orientation (5 min). Periods 2–3: guided tasks with specific tool targets. Students produce a final SVG output and export a PNG — directly mirrors what Cambridge expects (edit image → save in correct format → correct file name).</div>
+    </div>
+  </div>
+
+  <div class="sh">Cambridge Skills This Week Covers</div>
+  <div class="g3">
+    <div class="card"><div class="card-label">Unit 12.1</div><div class="card-body" style="font-size:.82rem;">Place an image with precision · Resize maintaining aspect ratio</div></div>
+    <div class="card"><div class="card-label">Unit 12.2</div><div class="card-body" style="font-size:.82rem;">Crop · Rotate · Reflect (flip horizontally and vertically)</div></div>
+    <div class="card"><div class="card-label">Unit 12.3</div><div class="card-body" style="font-size:.82rem;">Group and layer images · Move to front / send to back</div></div>
+  </div>
+</div>
+
+<!-- ══════════ G8 PERIOD 1 ══════════ -->
+<div id="g8-p1" class="view">
+  <div class="view-h1">G8 · Period 1 · Vector Recap + Inkscape Interface</div>
+  <div class="view-sub">45 min · Bridge from Day 1 theory → practical tools</div>
+
+  <div class="sh"><span class="unit-tag ut-eal">P — Rapid Bridge · 10 min</span>What they already know → connect it to today</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-label">Raster — remind them</div>
+      <div class="card-body" style="font-size:.82rem;">Made of pixels. Formats: .jpg .png .bmp. Gets blurry when enlarged. File size depends on resolution (pixels) and colour depth (bits per pixel). Examples: photos, screenshots.</div>
+    </div>
+    <div class="card card-b">
+      <div class="card-label">Vector — this is what Inkscape does</div>
+      <div class="card-body" style="font-size:.82rem;">Made of mathematical paths (lines, curves, fills). Format: .svg. Scales to ANY size with no quality loss. File size is independent of display size. Examples: logos, icons, diagrams. <strong>Inkscape = professional SVG editor.</strong></div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-task">A — Inkscape Interface Orientation · 20 min</span>Teacher demos — students follow along</div>
+  <div class="card">
+    <div class="card-label">Key areas to point out (project + explain)</div>
+    <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.4rem;">
+      <div class="step-row">
+        <div class="step-n">1</div>
+        <div class="step-body"><div class="step-t">Canvas and document properties</div><div class="step-s">File → Document Properties → set canvas to 1920×1080px. This is where you control document size — mirrors the Cambridge specification concept.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">2</div>
+        <div class="step-body"><div class="step-t">Selection tool (S or F1) and Transform handles</div><div class="step-s">Click an object → 8 handles appear. Corner handles = resize. Click again → rotation handles. Hold <span class="step-cmd">Ctrl</span> while resizing = maintain aspect ratio.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">3</div>
+        <div class="step-body"><div class="step-t">Object → Flip / Rotate</div><div class="step-s">Object menu → Flip Horizontal / Flip Vertical / Rotate 90° CW / Rotate 90° CCW. This is the "reflect" and "rotate" that Cambridge directly tests. Students must know the menu path.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">4</div>
+        <div class="step-body"><div class="step-t">Layers panel</div><div class="step-s">Layer → Layers panel. Demonstrate: add object to Layer 1, add another to Layer 2. Show how Layer 2 appears on top. Move objects between layers. This = the "layering" Cambridge skill.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">5</div>
+        <div class="step-body"><div class="step-t">Export PNG (File → Export PNG Image)</div><div class="step-s">Critical: Inkscape's native format is SVG. Cambridge often asks you to save as a different format (.png). File → Export PNG Image → set width/height → Export As → name the file correctly. Filename matters — an incorrectly named file breaks the HTML reference and loses marks.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-task">R — Reflect · 12 min</span>Mini task to confirm understanding</div>
+  <div class="task">
+    <div class="task-head">Complete all 4 steps — show Mr Joshua before end of period <span class="task-time">12 min</span></div>
+    <div class="task-q"><div class="tqn">1</div><div><div class="task-qt">Open Inkscape. Draw any shape using the Rectangle tool. Fill it with any colour.</div></div></div>
+    <div class="task-q"><div class="tqn">2</div><div><div class="task-qt">Resize the rectangle to exactly 200px wide × 100px tall using the W and H fields in the toolbar. Lock the aspect ratio icon must be UNLOCKED for this (since we're setting both independently).</div></div></div>
+    <div class="task-q"><div class="tqn">3</div><div><div class="task-qt">Flip the rectangle horizontally. Then rotate it 90° clockwise. Use Object menu — not the handles.</div></div></div>
+    <div class="task-q"><div class="tqn">4</div><div><div class="task-qt">Export the result as a PNG named <code>task1_[yourname].png</code> at 300dpi. Save to your ICT folder.</div></div></div>
+  </div>
+</div>
+
+<!-- ══════════ G8 PERIOD 2 ══════════ -->
+<div id="g8-p2" class="view">
+  <div class="view-h1">G8 · Period 2 · Inkscape Core Tools</div>
+  <div class="view-sub">45 min · Import raster → crop → group → layer → precise resizing</div>
+
+  <div class="sh"><span class="unit-tag ut-task">Guided Task — Importing and Editing a Raster Image</span></div>
+  <div class="ibox"><p>Inkscape can import raster images (.jpg/.png) and work with them alongside vector elements. This mirrors what Cambridge expects: take a provided image, edit it (crop, reflect, resize), and export in the correct format with the correct filename. Every step below is a Cambridge mark point.</p></div>
+
+  <div class="card">
+    <div class="card-label">Step-by-step · Teacher demos first, students follow</div>
+    <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem;">
+      <div class="step-row">
+        <div class="step-n">1</div>
+        <div class="step-body"><div class="step-t">Import a photo</div><div class="step-s">File → Import → select any .jpg or .png photo. Choose "Link" vs "Embed" — explain difference: Linked = smaller SVG file but needs the original. Embedded = self-contained. For Cambridge tasks: always embed.</div><div class="step-cmd">File → Import → Embed</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">2</div>
+        <div class="step-body"><div class="step-t">Crop using a clipping mask (Inkscape's crop method)</div><div class="step-s">Draw a rectangle over the area you want to keep → Select All → Object → Clip → Set. The image is now "cropped" to the rectangle shape. This is the Cambridge "crop" skill — practiced in Inkscape.</div><div class="step-cmd">Draw rect → Select All → Object → Clip → Set</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">3</div>
+        <div class="step-body"><div class="step-t">Reflect the image</div><div class="step-s">Select the (cropped) image → Object → Flip Horizontal. Take a screenshot showing the result. Cambridge: "reflect horizontally" = flip horizontal. Check the text in the image is still readable if relevant.</div><div class="step-cmd">Object → Flip Horizontal</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">4</div>
+        <div class="step-body"><div class="step-t">Resize to exact dimensions</div><div class="step-s">Click image → in toolbar: W = 400px, click the lock icon to maintain aspect ratio, press Enter. Confirm actual size using Object → Transform → check W/H values match.</div><div class="step-cmd">Toolbar W/H fields + lock icon</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">5</div>
+        <div class="step-body"><div class="step-t">Group two objects</div><div class="step-s">Draw a text label using the Text tool. Select both the image and the text → Object → Group (Ctrl+G). Now they move as one unit. Object → Ungroup (Ctrl+Shift+G) to separate.</div><div class="step-cmd">Select both → Object → Group (Ctrl+G)</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-n">6</div>
+        <div class="step-body"><div class="step-t">Export final result</div><div class="step-s">File → Export PNG Image → Drawing → set resolution 150dpi → Export As → name: <code>banner_[yourname].png</code> → Export. This filename is what a web page's &lt;img src=""&gt; would reference — wrong name = broken link = lost mark.</div><div class="step-cmd">File → Export PNG → name correctly → Export</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ G8 PERIOD 3 ══════════ -->
+<div id="g8-p3" class="view">
+  <div class="view-h1">G8 · Period 3 · Guided Creative Task</div>
+  <div class="view-sub">45 min · Students work independently · All Cambridge Unit 12 skills in one task</div>
+
+  <div class="sh">Task Brief — School Notice Board Banner</div>
+  <div class="ibox"><p>Students create a school event banner using Inkscape. This is open-ended (they choose the event) but has a precise technical specification — exactly how Cambridge exam tasks work. Every requirement below is a separate checkable mark point.</p></div>
+
+  <div class="task">
+    <div class="task-head">Create a school event banner to this exact specification <span class="task-time">35 min</span></div>
+    <div class="task-q"><div class="tqn">1</div><div><div class="task-qt">Canvas: 1920px wide × 600px tall. Background rectangle filled with any colour you choose.</div></div></div>
+    <div class="task-q"><div class="tqn">2</div><div><div class="task-qt">Import a photo (any suitable image). Crop it so only the central subject is visible. Resize to 500px wide, maintaining aspect ratio. Place in the right half of the banner.</div></div></div>
+    <div class="task-q"><div class="tqn">3</div><div><div class="task-qt">Reflect the photo horizontally so it faces inward toward the text.</div><div class="task-hint">Object → Flip Horizontal. Check that any text in the image is still legible.</div></div></div>
+    <div class="task-q"><div class="tqn">4</div><div><div class="task-qt">Add a text heading on the left side using the Text tool. Font size: at least 80px. Colour: contrasts clearly with the background.</div></div></div>
+    <div class="task-q"><div class="tqn">5</div><div><div class="task-qt">Add a second text line below with event details (date, location). Group this second text with a rectangle shape behind it. Send the rectangle to the back (Object → Lower to Bottom).</div></div></div>
+    <div class="task-q"><div class="tqn">6</div><div><div class="task-qt">Save the Inkscape file as <code>banner_[yourname].svg</code>. Then export as PNG named <code>banner_[yourname].png</code> at 150dpi to your ICT folder.</div><div class="task-hint">Two files required: the editable SVG and the final PNG. Cambridge often requires a specific format — wrong format = zero for that mark.</div></div></div>
+    <div class="task-q"><div class="tqn">7</div><div><div class="task-qt">Take a screenshot of your Inkscape file showing the Layers panel open. Place this screenshot plus your exported PNG in your Evidence Document. Add candidate details to the Evidence Document header.</div></div></div>
+  </div>
+
+  <div class="sh"><span class="unit-tag ut-eal">Reflect · 8 min</span>Exit questions — notebook</div>
+  <div class="task">
+    <div class="task-head">Write answers in your notebook — connect to Unit 12 theory</div>
+    <div class="task-q"><div class="tqn">A</div><div><div class="task-qt">Your banner is 1920×600px. If you increase the canvas to 3840×1200px, will the SVG file size change significantly? Explain why.</div><div class="task-hint">Think: SVG = mathematical paths. Does changing the size change the number of paths?</div></div></div>
+    <div class="task-q"><div class="tqn">B</div><div><div class="task-qt">You saved your banner as both SVG and PNG. Which format would a web developer embed in a web page using an &lt;img&gt; tag? Which format is better for printing at very large size? Give one reason each.</div></div></div>
+  </div>
+
+  <div class="ans-box" style="margin-top:.5rem;">
+    <div class="ans-label">✓ Model Answers</div>
+    A: The SVG file size will NOT change significantly — SVG stores mathematical descriptions of paths, not pixel data. Doubling the canvas size only changes the viewport, not the number of path definitions. [The PNG size would double because it stores pixel data.]<br><br>
+    B: PNG for web embedding — universally supported by browsers [1]. SVG for large printing — scales to any size without losing quality / no pixelation [1].
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  document.querySelector('.main').scrollTop=0;
+}
+</script>
+</body>
+</html>

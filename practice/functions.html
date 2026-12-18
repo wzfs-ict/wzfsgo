@@ -189,8 +189,12 @@
     // C — conditional & logic
     ["cond", "SUMIF", "조건부 합계", X, "=SUMIF(range, criteria, sum_range)", "Adds the values in sum_range where range matches the criteria.", "=SUMIF(C2:C11,\"EB\",I2:I11)", "The order matters: test range, criteria, then range to add."],
     ["cond", "AVERAGEIF", "조건부 평균", X, "=AVERAGEIF(range, criteria, average_range)", "Average of the values that match.", "=AVERAGEIF(E2:E11,\"Y\",D2:D11)", ""],
+    ["cond", "IFS", "다중 조건 IFS", X, "=IFS(test1, val1, test2, val2, …)", "Cleaner alternative to nested IF when testing three or more conditions in order.", "=IFS(D3<2,\"Short\",D3<5,\"Half day\",D3>=5,\"Full day\")", "Make sure the last test catches all remaining cases or it returns #N/A."],
     ["cond", "COUNTIFS", "다중 조건 개수", X, "=COUNTIFS(range1, crit1, range2, crit2)", "Counts rows that match <strong>all</strong> the conditions.", "=COUNTIFS(C2:C11,\"EB\",E2:E11,\"Y\")", ""],
-    ["cond", "SUMIFS", "다중 조건 합계", X, "=SUMIFS(sum_range, range1, crit1, range2, crit2)", "Adds values that match all conditions. Note: the sum range comes <strong>first</strong>.", "=SUMIFS(I2:I11,C2:C11,\"MB\",E2:E11,\"N\")", ""],
+    ["cond", "SUMIFS", "다중 조건 합계", X, "=SUMIFS(sum_range, range1, crit1, range2, crit2)", "Adds values that match all conditions. Note: the sum range comes <strong>first</strong>.", "=SUMIFS(I2:I11,C2:C11,\"MB\",E2:E11,\"N\")", "Unlike SUMIF, sum_range is the FIRST argument."],
+    ["cond", "AVERAGEIFS", "다중 조건 평균", X, "=AVERAGEIFS(avg_range, range1, crit1, range2, crit2)", "Averages values matching all conditions. Like SUMIFS, the range to average comes <strong>first</strong>.", "=AVERAGEIFS(D2:D11,C2:C11,\"CB\",E2:E11,\"Y\")", ""],
+    ["cond", "LEFT / RIGHT", "왼쪽 · 오른쪽 문자 추출", X, "=LEFT(text, n)   =RIGHT(text, n)", "Extracts the first or last <code>n</code> characters from a text code.", "=LEFT(A2,1)", "Often nested inside VLOOKUP or IF to inspect a prefix/suffix code."],
+    ["cond", "MID", "중간 문자 추출", X, "=MID(text, start, n)", "Extracts <code>n</code> characters starting at position <code>start</code>.", "=MID(A2,2,3)", "Position 1 is the first character of the text."],
     ["cond", "AND", "그리고", X, "=AND(test1, test2)", "TRUE only if every test is true. Usually inside IF.", "=IF(AND(E2=\"Y\",D2>2),\"Bonus\",\"\")", ""],
     ["cond", "OR", "또는", X, "=OR(test1, test2)", "TRUE if at least one test is true.", "=IF(OR(C3=\"EB\",D3>5),\"Check\",\"OK\")", ""],
     ["cond", "NOT", "부정", X, "=NOT(test)", "Reverses TRUE and FALSE.", "=NOT(E2=\"Y\")", ""],

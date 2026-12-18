@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 1 Exam Techniques — Study Guide</title>
+<meta name="description" content="Cambridge IGCSE ICT 0417 Paper 1 Theory Exam Techniques by Mr Glen Joshua, WZFS — connectives, avoiding zero-mark words, keyword-to-mark mapping and model answers.">
+<link rel="stylesheet" href="../practice/practice.css">
+<link rel="stylesheet" href="study-guides.css">
+<style>
+  .conn-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .conn-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .conn-card h3 { margin-top: 0; font-size: 1rem; }
+  .conn-words { font-family: var(--mono); font-size: .85rem; color: var(--navy); line-height: 1.7; margin-top: 6px; }
+  .kw-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+  .kw-item { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); font-weight: 700; font-size: .82rem; padding: 2px 9px; border-radius: 6px; }
+  .hl-conn { font-weight: 700; color: var(--bad); }
+  .hl-kw { font-weight: 700; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="index.html">← All study guides</a>
+    <div class="eyebrow" style="margin-top:10px">C A M B R I D G E &nbsp; I G C S E &nbsp; I C T &nbsp; 0 4 1 7 &nbsp; · &nbsp; P A P E R &nbsp; 1 &nbsp; T H E O R Y</div>
+    <h1>Paper 1 Exam Techniques</h1>
+    <div class="ko">이론 시험 답안 작성 전략 — 연결어 · 핵심어 · 만점 구조</div>
+    <div class="meta">
+      <span class="chip">Connectives &amp; Structure</span>
+      <span class="chip">Zero-Mark Traps</span>
+      <span class="chip">Keyword-to-Mark Mapping</span>
+      <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#s1">1 Connectives</a>
+    <a href="#s2">2 Four Zero-Mark Words</a>
+    <a href="#s3">3 Worked Scenarios</a>
+    <a href="#s4">4 Keyword Mapping</a>
+    <span class="sep"></span>
+    <a class="prac" href="#p-blanks">✎ Recall</a>
+    <a class="prac" href="#p-exam">✎ Exam Practice</a>
+    <a href="#s6">Glossary</a>
+    <a href="#s7">Checklist</a>
+    <a class="prac" href="#" onclick="window.print();return false">🖨 Print</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="block" id="use">
+  <div class="sec-head"><span class="num">•</span><h2>How Paper 1 marks are actually won</h2><span class="ko">1번 시험지 채점 원리</span></div>
+  <p class="lead">Students rarely lose Paper 1 marks because they know nothing — they lose marks because their sentences are too vague or miss the technical keyword on the mark scheme. Two habits fix this: <strong>signposting every point with a connective</strong> and <strong>mapping one technical keyword to every available mark</strong>.</p>
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+  <div class="callout gold" style="margin-top:12px"><strong>Remember the 0417 brand-name rule</strong>
+    Never name commercial brands in Paper 1 theory answers. Write <em>spreadsheet software</em>, <em>database software</em>, <em>word processing software</em> or <em>operating system</em> instead.</div>
+</section>
+
+<!-- ======================================================= 1. CONNECTIVES -->
+<section class="block" id="s1">
+  <div class="sec-head"><span class="num">1</span><h2>Using connectives to structure your answer</h2><span class="ko">연결어로 답안 구조 잡기</span></div>
+  <p>Write in clear short paragraphs or numbered sentences and use connectives to signpost the examiner through each separate marking point.</p>
+
+  <div class="conn-grid">
+    <div class="conn-card">
+      <h3>Time connectives <span class="ko-line">순서</span></h3>
+      <p style="margin:0;font-size:.9rem;color:var(--muted)">Show the logical order of steps in a process (Describe questions).</p>
+      <div class="conn-words">first · to begin with · next · then · after · secondly · thirdly · finally · to conclude</div>
+    </div>
+    <div class="conn-card">
+      <h3>Opposing connectives <span class="ko-line">대조 · 반대</span></h3>
+      <p style="margin:0;font-size:.9rem;color:var(--muted)">Introduce the opposite side or compare two technologies (Compare &amp; Discuss).</p>
+      <div class="conn-words">however · whereas · although · on the other hand · in contrast · alternatively · yet · nevertheless</div>
+    </div>
+    <div class="conn-card">
+      <h3>Adding connectives <span class="ko-line">추가</span></h3>
+      <p style="margin:0;font-size:.9rem;color:var(--muted)">Attach a second or third distinct marking point.</p>
+      <div class="conn-words">also · in addition · furthermore · moreover · similarly · likewise · a further point is</div>
+    </div>
+    <div class="conn-card">
+      <h3>Result connectives <span class="ko-line">원인 · 결과</span></h3>
+      <p style="margin:0;font-size:.9rem;color:var(--muted)">Turn a bare fact into a credited explanation (Explain &amp; Justify).</p>
+      <div class="conn-words">because · therefore · consequently · as a result · so · since · which means that</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 2. BANNED VAGUE WORDS -->
+<section class="block" id="s2">
+  <div class="sec-head"><span class="num">2</span><h2>The four zero-mark words</h2><span class="ko">설명 없이 쓰면 0점인 4가지 단어</span></div>
+  <div class="tk-ban">⚠ Danger words on their own: “It’s fast” · “It’s cheap” · “It’s easy” · “It’s convenient”</div>
+  <p>Saying something is <em>fast</em>, <em>cheap</em>, <em>easy</em> or <em>convenient</em> without a connective and a reason scores <strong>zero</strong>. Always follow the adjective with <span class="hl-conn">because</span>, <span class="hl-conn">therefore</span> or <span class="hl-conn">consequently</span> and tie it to the scenario.</p>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Weak answer (0 marks)</th><th>Upgraded answer with connective (Full marks)</th></tr></thead>
+    <tbody>
+      <tr><td>“Online shopping is faster.”</td><td>Online shopping is faster <span class="hl-conn">because</span> customers save time travelling to shops and queuing up at the tills.</td></tr>
+      <tr><td>“Online shopping is more convenient.”</td><td>Online shopping is more convenient <span class="hl-conn">because</span> you can shop 24/7, <span class="hl-conn">consequently</span> allowing purchases outside traditional opening hours. <span class="hl-conn">On the other hand</span>, shoppers may waste time browsing because of the huge variety of stores.</td></tr>
+      <tr><td>“A laser printer is better than an inkjet.”</td><td>Laser and inkjet printers both produce high-quality output; <span class="hl-conn">however</span>, a laser printer is used for high-volume printing <span class="hl-conn">because</span> it prints faster per page with a lower cost per sheet.</td></tr>
+      <tr><td>“Dot matrix printers are bad.”</td><td>Dot matrix printers can operate in hot, dusty environments and print multi-part stationery; <span class="hl-conn">however</span>, they produce far more noise <span class="hl-conn">in contrast</span> to laser and inkjet printers.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ======================================================= 3. WORKED SCENARIOS -->
+<section class="block" id="s3">
+  <div class="sec-head"><span class="num">3</span><h2>Worked connective examples</h2><span class="ko">연결어 적용 모범 사례</span></div>
+
+  <div class="model">
+    <div class="label">Scenario A — Supermarkets operating online shopping (Discuss)</div>
+    <p><strong>Advantage:</strong> Costs are reduced for the supermarket <span class="hl-conn">because</span> fewer retail outlets are required; <span class="hl-conn">therefore</span>, less expenditure goes on rent and utilities <span class="m">[2]</span>. <span class="hl-conn">However</span>, the supermarket must invest in delivery vans, drivers and a secure website <span class="m">[1]</span>.</p>
+  </div>
+
+  <div class="model">
+    <div class="label">Scenario B — Hospital intensive care computer monitoring vs nurses (Advantages)</div>
+    <p>Computers can monitor patients continuously 24/7 <span class="m">[1]</span> and <span class="hl-conn">also</span> readings are taken more frequently and accurately than by hand <span class="m">[1]</span>. <span class="hl-conn">As a result</span>, nurses are freed to carry out other patient-care tasks <span class="m">[1]</span>.</p>
+  </div>
+
+  <div class="model">
+    <div class="label">Scenario C — Contactless smart cards vs Chip and PIN cards (Discuss)</div>
+    <p>Contactless systems reduce the time taken by retailers to deal with each customer; <span class="hl-conn">therefore</span>, queues are shorter <span class="hl-conn">because</span> transactions are processed without typing a PIN <span class="m">[2]</span>. <span class="hl-conn">However</span>, customers are restricted by a maximum transaction limit, <span class="hl-conn">whereas</span> chip and PIN allows higher-value purchases with stronger security <span class="m">[2]</span>.</p>
+  </div>
+</section>
+
+<!-- ======================================================= 4. KEYWORD MAPPING -->
+<section class="block" id="s4">
+  <div class="sec-head"><span class="num">4</span><h2>Keyword-to-mark mapping (4 &amp; 5 mark processes)</h2><span class="ko">핵심어-배점 매핑 훈련</span></div>
+  <p class="lead">Before writing a 4- or 5-mark “Describe how…” answer, count the marks and list that many technical keywords in order. Tap <strong>Reveal next mark</strong> on each model below to see how every keyword earns a distinct mark.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Model 1 — How an expert system diagnoses illnesses <span class="m">[4]</span></h3>
+    <div class="kw-strip">
+      <span class="kw-item">1. User Interface</span>
+      <span class="kw-item">2. Inference Engine</span>
+      <span class="kw-item">3. Knowledge Base</span>
+      <span class="kw-item">4. Rules Base</span>
+    </div>
+    <div class="tk-plan" id="plan-es-use">
+      <div class="tk-pt"><span class="m">[1]</span> The doctor/user interacts with the <span class="hl-kw">user interface</span> to enter the patient’s symptoms.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> The <span class="hl-kw">inference engine</span> acts like a search engine to process the entered symptoms.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> It searches and compares the symptoms against facts stored in the <span class="hl-kw">knowledge base</span>.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> It applies the <span class="hl-kw">rules base</span> to reach a match and outputs probable diagnoses (and further questions) via the user interface.</div>
+    </div>
+    <button type="button" class="btn small primary tk-next noprint" data-target="plan-es-use">Reveal next mark</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Model 2 — How an expert system is created (mineral prospecting) <span class="m">[5]</span></h3>
+    <div class="kw-strip">
+      <span class="kw-item">1. Knowledge Base</span>
+      <span class="kw-item">2. Rules Base</span>
+      <span class="kw-item">3. User Interface</span>
+      <span class="kw-item">4. Inference Engine</span>
+      <span class="kw-item">5. Testing</span>
+    </div>
+    <div class="tk-plan" id="plan-es-make">
+      <div class="tk-pt"><span class="m">[1]</span> Data and facts are collected from geology experts to build the <span class="hl-kw">knowledge base</span>.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> The <span class="hl-kw">rules base</span> is created based on the facts in the knowledge base (IF… THEN logic).</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> The <span class="hl-kw">user interface</span> screen is designed so geologists can enter observations and view outputs.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> The <span class="hl-kw">inference engine</span> is designed to link the user interface to the knowledge base and rules base.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> Finally, the complete expert system is <span class="hl-kw">tested</span> using known geological scenarios before release.</div>
+    </div>
+    <button type="button" class="btn small primary tk-next noprint" data-target="plan-es-make">Reveal next mark</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Model 3 — Microprocessor-controlled central heating at 19°C <span class="m">[5]</span></h3>
+    <div class="kw-strip">
+      <span class="kw-item">1. Sensor (+ ADC)</span>
+      <span class="kw-item">2. Microprocessor</span>
+      <span class="kw-item">3. Preset value</span>
+      <span class="kw-item">4. Higher / Lower</span>
+      <span class="kw-item">5. Repeat (loop)</span>
+    </div>
+    <div class="tk-plan" id="plan-heat">
+      <div class="tk-pt"><span class="m">[1]</span> A temperature <span class="hl-kw">sensor</span> continuously measures the room temperature (and an <span class="hl-kw">ADC</span> converts the analogue signal to digital).</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> The <span class="hl-kw">microprocessor</span> receives the digital temperature readings from the sensor.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> It compares the measured temperature against the <span class="hl-kw">preset value</span> of 19°C.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> If the temperature is <span class="hl-kw">lower</span> than 19°C, it sends a signal to switch the heater on; if it is <span class="hl-kw">higher</span> than 19°C, it switches the heater off.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> The entire process <span class="hl-kw">repeats</span> continuously in a loop to keep the office at a constant 19°C.</div>
+    </div>
+    <button type="button" class="btn small primary tk-next noprint" data-target="plan-heat">Reveal next mark</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Model 4 — Sensor logging a cooling liquid in chemistry <span class="m">[5]</span></h3>
+    <div class="kw-strip">
+      <span class="kw-item">1. Sensor</span>
+      <span class="kw-item">2. ADC (Analogue→Digital)</span>
+      <span class="kw-item">3. Spreadsheet software</span>
+      <span class="kw-item">4. Graphs automatically</span>
+      <span class="kw-item">5. Plotted against Time</span>
+    </div>
+    <div class="tk-plan" id="plan-cool">
+      <div class="tk-pt"><span class="m">[1]</span> A temperature <span class="hl-kw">sensor</span> measures the liquid’s temperature and feeds readings into the computer.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> An <span class="hl-kw">ADC</span> converts the analogue sensor readings into <span class="hl-kw">digital</span> data the computer can process.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> The readings are recorded automatically into <span class="hl-kw">spreadsheet software</span>.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> <span class="hl-kw">Graphs</span> are generated automatically by the software from the stored readings.</div>
+      <div class="tk-pt" hidden><span class="m">[1]</span> Temperature is plotted against <span class="hl-kw">time</span> so the student can analyse the cooling rate and compare with earlier experiments.</div>
+    </div>
+    <button type="button" class="btn small primary tk-next noprint" data-target="plan-cool">Reveal next mark</button>
+  </div>
+</section>
+
+<!-- ======================================================= RECALL BLANKS -->
+<section class="block" id="p-blanks">
+  <div class="sec-head"><span class="num">P1</span><h2>Quick recall — connectives &amp; keywords</h2><span class="ko">빠른 복습</span></div>
+  <div id="blanks"></div>
+</section>
+
+<!-- ======================================================= EXAM PRACTICE -->
+<section class="block" id="p-exam">
+  <div class="sec-head"><span class="num">P2</span><h2>Write &amp; self-mark practice</h2><span class="ko">서술형 자가 채점 연습</span></div>
+  <p class="lead">Practise writing full connective-linked answers without using vague words or brand names, then check your work against the mark scheme.</p>
+  <div id="exam"></div>
+</section>
+
+<!-- ======================================================= GLOSSARY -->
+<section class="block" id="s6">
+  <div class="sec-head"><span class="num">5</span><h2>Exam writing &amp; process glossary</h2><span class="ko">핵심 용어집</span></div>
+  <input type="search" class="gfilter noprint" placeholder="Search the glossary… (English or 한국어)" aria-label="Search the glossary">
+  <div class="tbl-wrap gloss"><table>
+    <thead><tr><th>English term</th><th>한국어</th><th>How it earns marks</th></tr></thead>
+    <tbody>
+      <tr><th>Connective</th><td>연결어</td><td>Linking word (whereas, because, therefore, however) that connects a point to its reason or contrast.</td></tr>
+      <tr><th>Command word</th><td>명령어</td><td>Verb telling you how to answer: State, Describe, Explain, Compare, Discuss, Evaluate.</td></tr>
+      <tr><th>User interface</th><td>사용자 인터페이스</td><td>Part of an expert system where the user enters data/questions and reads the output.</td></tr>
+      <tr><th>Inference engine</th><td>추론 엔진</td><td>Searches the knowledge base and applies the rules base to find a match.</td></tr>
+      <tr><th>Knowledge base</th><td>지식 베이스</td><td>Database of facts collected from human experts.</td></tr>
+      <tr><th>Rules base</th><td>규칙 베이스</td><td>Set of IF–THEN logical rules used by the inference engine.</td></tr>
+      <tr><th>Sensor</th><td>센서</td><td>Input device that measures a physical quantity (e.g. temperature, light, pressure) as analogue data.</td></tr>
+      <tr><th>ADC (Analogue to Digital Converter)</th><td>아날로그-디지털 변환기</td><td>Converts continuous analogue sensor data into digital binary data for a microprocessor.</td></tr>
+      <tr><th>Preset value</th><td>사전 설정값</td><td>Target value stored in a control system (e.g. 19°C) that sensor readings are compared against.</td></tr>
+      <tr><th>Continuous loop</th><td>연속 반복</td><td>Control systems repeat sensing → comparing → acting endlessly to maintain the target state.</td></tr>
+      <tr><th>Generic term</th><td>일반 용어</td><td>Software/device category (e.g. “spreadsheet software”) used instead of commercial brand names.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ======================================================= CHECKLIST -->
+<section class="block" id="s7">
+  <div class="sec-head"><span class="num">✓</span><h2>Before you hand in Paper 1</h2><span class="ko">제출 전 확인</span></div>
+  <div class="card">
+    <ul class="checklist" data-key="et-check">
+      <li>I counted the marks [4] and wrote at least that many separate, clear points</li>
+      <li>I never left “fast”, “cheap”, “easy” or “convenient” without a connective (because / therefore) explaining why</li>
+      <li>Every Compare sentence mentions BOTH items using “whereas” or “in contrast”</li>
+      <li>Every Discuss answer gives BOTH advantages AND disadvantages (using “however” / “on the other hand”)</li>
+      <li>Every 4–5 mark process question names the exact syllabus keywords (e.g. sensor, ADC, microprocessor, preset, repeat)</li>
+      <li>I removed all commercial brand names and used generic ICT terms</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Paper 1 Exam Techniques Study Guide · Cambridge IGCSE ICT 0417 (2026–2028) · Mr Glen Joshua · WZFS</footer>
+
+<script>
+window.PRACTICE = {
+  id: "sg-exam-techniques",
+  blanks: [
+    { t: "Connectives", s: "To introduce an opposite side in a Discuss question, use an opposing connective such as {{however|whereas|on the other hand|in contrast}}." },
+    { t: "Connectives", s: "To link a point to its consequence in an Explain question, use a result connective such as {{because|therefore|consequently|so|as a result}}." },
+    { t: "Zero-mark trap", s: "Writing only 'it is fast' scores 0 unless you explain why using a {{connective|reason}}." },
+    { t: "Expert systems", s: "The four core parts of an expert system are the user interface, {{inference engine}}, {{knowledge base}} and rules base." },
+    { t: "Expert systems", s: "Before a newly created expert system is used live, it must undergo {{testing}}." },
+    { t: "Control systems", s: "In a microprocessor central heating system, the measured temperature is compared against a {{preset|pre-set}} value and the process {{repeats|loops}} continuously." },
+    { t: "Data logging", s: "Sensor readings are analogue, so an {{ADC}} converts them to {{digital}} data before recording in spreadsheet software." }
+  ],
+  exam: [
+    { n: "1", cmd: "Discuss", q: "A supermarket chain has expanded into online shopping. Discuss the advantages and disadvantages of this development <strong>to the supermarket</strong>.", m: 4,
+      pts: ["Advantage: lower overhead costs because fewer physical retail outlets are needed (less rent/utilities)", "Advantage: reaches a wider geographical customer base 24/7, increasing sales", "Disadvantage: extra costs for delivery vehicles, fuel, drivers and website maintenance/security", "Disadvantage: risk of lost customer trust if deliveries are late or the website suffers downtime"],
+      max: "max 3 from one side — must cover both sides",
+      trap: "Writing about advantages to CUSTOMERS instead of the SUPERMARKET loses marks. Saying 'it is cheaper' without 'because fewer shops/less rent' scores 0.",
+      model: "<p>One advantage is that operating costs can be reduced <strong>because</strong> fewer physical shops are needed, <strong>therefore</strong> spending less on rent and utilities <span class='m'>[1]</span>. <strong>In addition</strong>, the supermarket can reach customers 24/7 over a wider area, increasing sales <span class='m'>[1]</span>. <strong>However</strong>, it faces new costs for delivery vans, drivers and warehouse logistics <span class='m'>[1]</span>. <strong>Furthermore</strong>, it must spend money maintaining a secure online ordering system to protect customer data <span class='m'>[1]</span>.</p>" },
+    { n: "2", cmd: "Describe", q: "Doctors use an expert system to help diagnose illnesses. Describe how an expert system diagnoses a patient’s illness.", m: 4,
+      pts: ["User enters symptoms via the user interface", "Inference engine searches/processes the input", "Compares symptoms with facts in the knowledge base", "Uses the rules base to find a match and outputs probable diagnoses via the user interface"],
+      trap: "Leaving out the exact names of the four components (user interface, inference engine, knowledge base, rules base) caps your score." },
+    { n: "3", cmd: "Describe", q: "An office uses a microprocessor-controlled heating system to keep the room at 19°C. Describe how the system maintains this temperature.", m: 5,
+      pts: ["Temperature sensor measures the room temperature", "ADC converts the analogue temperature signal to digital data", "Microprocessor receives the reading and compares it to the preset value (19°C)", "If lower than 19°C it signals the heater ON; if higher than 19°C it signals the heater OFF", "The process repeats continuously in a loop"],
+      trap: "Forgetting to state BOTH conditions (lower → ON and higher → OFF) or forgetting that the loop repeats continuously loses easy marks." },
+    { n: "4", cmd: "Describe", q: "A student measures how quickly hot water cools using a sensor connected to a computer. Describe how the computer processes the data so the student can analyse the results.", m: 5,
+      pts: ["Temperature sensor feeds analogue temperature readings into the computer", "ADC converts analogue readings into digital data", "Readings are recorded automatically into spreadsheet software", "Graphs are produced automatically by the software", "Temperature is plotted against time to show the cooling rate / compare with previous trials"],
+      trap: "Writing a brand name such as 'Excel' instead of 'spreadsheet software' scores 0 for that point." }
+  ]
+};
+</script>
+<script src="../practice/practice.js"></script>
+<script src="study-guides.js"></script>
+</body>
+</html>

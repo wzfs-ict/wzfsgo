@@ -9,16 +9,17 @@
   var hire = {
     A1: "Hire ID", B1: "Customer", C1: "Bike Code", D1: "Hours", E1: "Member", F1: "Rate", G1: "Cost",
     H1: "Discount", I1: "Total", J1: "Hire Type", L1: "Member discount", L2: 0.1,
-    A13: "Members", A14: "E-Bike takings", A15: "Average total", A16: "Hires over 3 h", A17: "Avg total (members)"
+    A13: "Members", A14: "E-Bike takings", A15: "Average total", A16: "Hires over 3 h", A17: "Avg total (members)",
+    A18: "E-Bike member hires", A19: "MB non-member takings", A20: "Avg hrs (CB members)"
   };
   rows.forEach(function (r, i) { ["A", "B", "C", "D", "E"].forEach(function (c, j) { hire[c + (i + 2)] = r[j]; }); });
 
   window.CYCLE_HIRE = {
     sheets: {
       Hire: {
-        cells: hire, cols: 12, rows: 17,
+        cells: hire, cols: 12, rows: 20,
         fmt: { F: "cur", G: "cur", H: "cur", I: "cur" },
-        cellFmt: { L2: "pct", A13: "h", A14: "h", A15: "h", A16: "h", A17: "h", C14: "cur", C15: "cur", C17: "cur" }
+        cellFmt: { L2: "pct", A13: "h", A14: "h", A15: "h", A16: "h", A17: "h", A18: "h", A19: "h", A20: "h", C14: "cur", C15: "cur", C17: "cur", C19: "cur" }
       },
       Rates: {
         cells: { A1: "Code", B1: "Bike Type", C1: "Rate per hour", A2: "CB", B2: "City Bike", C2: 15, A3: "EB", B3: "E-Bike", C3: 35, A4: "MB", B4: "Mountain Bike", C4: 25, A5: "TB", B5: "Tandem", C5: 30 },
@@ -47,8 +48,9 @@
       answer: "=G2-H2" },
     { id: "type", fill: "J2:J11", title: "Hire Type (column J)", marks: 4,
       prompt: "In <code>J2</code> display <em>Short</em> if Hours is less than 2, <em>Half day</em> if less than 5, otherwise <em>Full day</em>.",
-      hint: "A nested IF: =IF(D2<2,\"Short\",IF(…)). Three results need two IFs.",
-      answer: "=IF(D2<2,\"Short\",IF(D2<5,\"Half day\",\"Full day\"))" },
+      hint: "A nested IF: =IF(D2<2,\"Short\",IF(…)) or =IFS(D2<2,\"Short\",D2<5,\"Half day\",D2>=5,\"Full day\").",
+      answer: "=IF(D2<2,\"Short\",IF(D2<5,\"Half day\",\"Full day\"))",
+      alt: ["=IFS(D2<2,\"Short\",D2<5,\"Half day\",D2>=5,\"Full day\")"] },
     { id: "members", fill: "C13", title: "Count the members", marks: 2,
       prompt: "In <code>C13</code> count how many hires were by members.",
       hint: "COUNTIF(range, criteria) — the criteria is \"Y\" in speech marks.",
@@ -68,6 +70,18 @@
     { id: "avgmem", fill: "C17", title: "Average total for members", marks: 3,
       prompt: "In <code>C17</code> calculate the average Total for members only.",
       hint: "AVERAGEIF(range to test, criteria, range to average).",
-      answer: "=AVERAGEIF(E2:E11,\"Y\",I2:I11)" }
+      answer: "=AVERAGEIF(E2:E11,\"Y\",I2:I11)" },
+    { id: "ebmem", fill: "C18", title: "Extra drill — COUNTIFS", marks: 3,
+      prompt: "In <code>C18</code> count how many hires were <strong>E-Bikes (EB)</strong> AND by <strong>members (Y)</strong>.",
+      hint: "COUNTIFS(range1, crit1, range2, crit2).",
+      answer: "=COUNTIFS(C2:C11,\"EB\",E2:E11,\"Y\")" },
+    { id: "mbnon", fill: "C19", title: "Extra drill — SUMIFS", marks: 3,
+      prompt: "In <code>C19</code> add up the Total (column I) for <strong>Mountain Bikes (MB)</strong> hired by <strong>non-members (N)</strong>.",
+      hint: "SUMIFS puts the sum_range FIRST: =SUMIFS(I2:I11, C2:C11, \"MB\", E2:E11, \"N\").",
+      answer: "=SUMIFS(I2:I11,C2:C11,\"MB\",E2:E11,\"N\")" },
+    { id: "cbavg", fill: "C20", title: "Extra drill — AVERAGEIFS", marks: 3,
+      prompt: "In <code>C20</code> find the average Hours (column D) for <strong>City Bikes (CB)</strong> hired by <strong>members (Y)</strong>.",
+      hint: "AVERAGEIFS puts the average_range FIRST: =AVERAGEIFS(D2:D11, …).",
+      answer: "=AVERAGEIFS(D2:D11,C2:C11,\"CB\",E2:E11,\"Y\")" }
   ];
 })();

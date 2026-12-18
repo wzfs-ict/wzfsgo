@@ -354,7 +354,11 @@
       }
       if (i < 0) return nf !== undefined && nf !== null ? single(nf) : E("#N/A");
       return rv[i];
-    }
+    },
+    LEFT: function (a) { var s = text(single(a[0])), n = a[1] === undefined || a[1] === null ? 1 : num(single(a[1])); if (isErr(n) || n < 0) return E("#VALUE!"); return s.slice(0, Math.floor(n)); },
+    RIGHT: function (a) { var s = text(single(a[0])), n = a[1] === undefined || a[1] === null ? 1 : num(single(a[1])); if (isErr(n) || n < 0) return E("#VALUE!"); return n === 0 ? "" : s.slice(-Math.floor(n)); },
+    MID: function (a) { var s = text(single(a[0])), st = num(single(a[1])), n = num(single(a[2])); if (isErr(st) || isErr(n) || st < 1 || n < 0) return E("#VALUE!"); return s.substr(Math.floor(st) - 1, Math.floor(n)); },
+    LEN: function (a) { return text(single(a[0])).length; }
   };
   FN.IF = function (args, book, sheet, stack) {
     if (args.length < 2) return E("#N/A");
@@ -364,6 +368,16 @@
     return args[2] && args[2].t !== "missing" ? evalNode(args[2], book, sheet, stack) : false;
   };
   FN.IF.lazy = true;
+  FN.IFS = function (args, book, sheet, stack) {
+    if (args.length < 2 || args.length % 2 !== 0) return E("#VALUE!");
+    for (var i = 0; i < args.length; i += 2) {
+      var c = truthy(single(evalNode(args[i], book, sheet, stack)));
+      if (isErr(c)) return c;
+      if (c) return evalNode(args[i + 1], book, sheet, stack);
+    }
+    return E("#N/A");
+  };
+  FN.IFS.lazy = true;
 
   /* ---------- formatting ---------- */
   function fmtVal(v, f) {

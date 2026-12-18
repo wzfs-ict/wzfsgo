@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 2 &amp; Paper 3 Printable Revision Checklists</title>
+<meta name="description" content="Cambridge IGCSE ICT 0417 (2026–2028) Paper 2 and Paper 3 practical revision checklists with English and Korean views, formula cheat sheet, HTML5 video syntax and zero-tolerance print protocols.">
+<link rel="stylesheet" href="../practice/practice.css">
+<link rel="stylesheet" href="study-guides.css">
+<style>
+  .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 14px; }
+  .bi-ko { display: block; color: var(--muted); font-size: .9rem; margin-top: 2px; }
+  .lang-en .bi-ko { display: none; }
+  .lang-ko .bi-en { display: none; }
+  .lang-ko .bi-ko { color: var(--text); font-size: 1rem; margin-top: 0; }
+  .paper-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .formula-mini code { display: inline-block; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="index.html">← All study guides</a>
+    <div class="eyebrow" style="margin-top:10px">C A M B R I D G E &nbsp; I G C S E &nbsp; I C T &nbsp; 0 4 1 7 &nbsp; · &nbsp; P R A C T I C A L &nbsp; E X A M S</div>
+    <h1>Paper 2 &amp; Paper 3 Revision Checklists</h1>
+    <div class="ko">실기 시험 (Paper 2 · Paper 3) 종합 복습 체크리스트</div>
+    <div class="meta">
+      <span class="chip">Syllabus 2026–2028</span>
+      <span class="chip">Paper 2 (EN / 한국어)</span>
+      <span class="chip">Paper 3 Formula &amp; Print Protocols</span>
+      <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#p2">Paper 2 (17–19)</a>
+    <a href="#p3-formulas">Paper 3 Formulas</a>
+    <a href="#p3-print">Zero-Tolerance Print</a>
+    <a href="#p3-web">Paper 3 Web &amp; HTML5</a>
+    <a href="#sanity">Final Check</a>
+    <span class="sep"></span>
+    <a class="prac" href="../practice/databases.html">✎ Databases lab</a>
+    <a class="prac" href="../practice/paper3.html">✎ Paper 3 lab</a>
+    <a class="prac" href="#" onclick="window.print();return false">🖨 Print</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="block" id="overview">
+  <div class="sec-head"><span class="num">•</span><h2>Interactive &amp; printable practical checklists</h2><span class="ko">실기 체크리스트 사용법</span></div>
+  <p class="lead">Tick off every skill as you complete past papers. Your ticks are saved automatically in this browser, and pressing <strong>Print</strong> produces a clean revision sheet without navigation bars.</p>
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+
+  <div class="callout warn" style="margin-top:12px"><strong>The Golden Rule of Papers 2 and 3</strong>
+    Your <strong>Name, Centre Number and Candidate Number</strong> must be typed electronically on every single document, report, label, spreadsheet printout, HTML evidence page and CSS file (<code>/* Name, Centre, Cand No */</code>) <em>before</em> printing. Handwriting them afterwards scores <strong>0</strong>. Mail merge is <strong>not</strong> in the 2026–2028 syllabus.</div>
+</section>
+
+<!-- ======================================================= PAPER 2 CHECKLIST -->
+<section class="block" id="p2">
+  <div class="sec-head"><span class="num">P2</span><h2>Paper 2 Practical Checklist — Document Production, Databases &amp; Presentations</h2><span class="ko">Paper 2 종합 실기 체크리스트</span></div>
+
+  <div class="lang-bar noprint" role="group" aria-label="Paper 2 checklist language">
+    <strong style="font-size:.9rem">Display language:</strong>
+    <button type="button" class="chip-btn on" data-lang="both">English + 한국어</button>
+    <button type="button" class="chip-btn" data-lang="en">English only</button>
+    <button type="button" class="chip-btn" data-lang="ko">한국어만 보기</button>
+  </div>
+
+  <div id="p2-host" class="lang-both">
+    <div class="card">
+      <h3 style="margin-top:0">1. Initial Setup &amp; Evidence Collection <span class="ko-line">초기 설정 및 증거 수집</span></h3>
+      <ul class="checklist" data-key="p2-setup">
+        <li><span class="bi-en"><strong>File Conversion:</strong> Open a raw <code>.rtf</code> document and immediately save it in the word processor’s native format (e.g. <code>.docx</code>) to preserve formatting.</span><span class="bi-ko"><strong>파일 변환:</strong> 원본 RTF 문서를 열어 서식이 유지되도록 즉시 표준 워드 프로세싱 문서(예: .docx)로 저장할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Evidence Document:</strong> Place Name, Centre Number and Candidate Number in the header or footer so they appear on every page.</span><span class="bi-ko"><strong>증거 문서:</strong> 식별 정보(이름, 센터 번호, 수험 번호)가 모든 페이지에 나타나도록 머리글/바닥글에 배치할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Screenshot Evidence:</strong> Take clear, readable screenshots of hidden elements (style definitions, database relationships, form designs, folder Details view) without cropping out key information.</span><span class="bi-ko"><strong>스크린샷 증거:</strong> 스타일 정의, 데이터베이스 관계, 폼 디자인 등 숨겨진 요소를 잘리지 않고 선명하게 캡처할 수 있습니다.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">2. Document Production (Sections 13, 14, 15 &amp; 17) <span class="ko-line">문서 작성</span></h3>
+      <ul class="checklist" data-key="p2-doc">
+        <li><span class="bi-en"><strong>Managing Styles (14):</strong> Create and modify paragraph styles to an exact brief (e.g. sans-serif, 14pt, centre-aligned, 12pt space after) with exact style names.</span><span class="bi-ko"><strong>스타일 관리:</strong> 요구 사항에 따라 단락 스타일(예: 산세리프, 14pt, 가운데 정렬, 단락 뒤 간격 12pt)을 정확히 생성·수정할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Applying Formatting (14):</strong> Consistently apply created styles to titles, subheadings and body text throughout a multi-page document.</span><span class="bi-ko"><strong>서식 적용:</strong> 생성한 스타일을 여러 페이지 문서 전체의 제목, 부제목, 본문에 일관되게 적용할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Page Layout &amp; Tables (13 &amp; 17):</strong> Change page orientation, adjust margins, format selected sections into columns with exact spacing, and edit tables (merge, alignment, shading, borders).</span><span class="bi-ko"><strong>페이지 레이아웃:</strong> 페이지 방향, 여백, 지정된 간격의 다단(단 나누기) 및 표 서식을 정확히 설정할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Quality Control (15):</strong> Spot and fix widows and orphans, run spell/grammar checks, and prevent lists or tables from splitting awkwardly across pages.</span><span class="bi-ko"><strong>품질 관리:</strong> 과부/고아 줄(widows and orphans)을 수정하고, 목록이나 표가 페이지를 넘어 분할되지 않도록 설정할 수 있습니다.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">3. Data Manipulation — Databases (Section 18) <span class="ko-line">데이터 조작 (데이터베이스)</span></h3>
+      <ul class="checklist" data-key="p2-db">
+        <li><span class="bi-en"><strong>Importing Data:</strong> Import <code>.csv</code> files with correct date order (DMY), exact data types (Short Text, Boolean/Logical, Decimal/Double, Currency) and set the Primary Key.</span><span class="bi-ko"><strong>데이터 가져오기:</strong> CSV 파일을 가져오고 올바른 데이터 유형(짧은 텍스트, 논리/부울, 통화 등)을 할당하며 기본 키(Primary Key)를 설정할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Creating Relationships:</strong> Establish a one-to-many relationship between two tables using a common key field and screenshot the full window.</span><span class="bi-ko"><strong>관계 생성:</strong> 공통 필드를 사용하여 두 테이블 간 일대다(one-to-many) 관계를 설정할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Designing Forms:</strong> Build a clean data entry form with all fields and add a drop-down list (combo box) for fixed-choice fields (e.g. Category).</span><span class="bi-ko"><strong>폼 디자인:</strong> 사용자 친화적인 데이터 입력 폼을 만들고 ‘Category’ 같은 필드에 드롭다운 메뉴를 추가할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Building Queries:</strong> Extract records using complex search criteria (e.g. <code>Weight &gt; 50</code> AND <code>Type = "Electric"</code>), NOT, OR and wildcards (<code>*</code>, <code>?</code>).</span><span class="bi-ko"><strong>쿼리 작성:</strong> 복합 검색 조건(예: 무게가 50 초과이고 유형이 ‘Electric’)을 사용해 특정 레코드를 추출할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Calculated Fields:</strong> Create a run-time calculation inside a query (e.g. <code>New_Price: [Cost]*1.2</code>) and format its display.</span><span class="bi-ko"><strong>계산 필드:</strong> 쿼리 내에서 런타임 계산 필드(예: Cost에 1.2를 곱한 New_Price)를 생성할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Generating Reports:</strong> Create a tabular report from a query, sort on multiple fields (e.g. Category asc, Price desc), and fit all fields onto a single page wide with no truncation.</span><span class="bi-ko"><strong>보고서 생성:</strong> 쿼리에서 표 형식 보고서를 만들고 다중 정렬하며 모든 필드가 한 페이지 너비에 맞도록 설정할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Summary Statistics:</strong> Add <code>=SUM()</code>, <code>=AVG()</code>, <code>=COUNT()</code>, <code>=MAX()</code> or <code>=MIN()</code> in the <strong>Report Footer</strong> with a clear label beside it.</span><span class="bi-ko"><strong>요약 통계:</strong> 보고서 바닥글(Report Footer)에 적절한 레이블과 함께 합계, 평균, 개수 수식을 추가할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Producing Labels &amp; Printing:</strong> Filter data with a query, generate labels to exact dimensions/layout, and print/export to PDF with candidate details clearly visible.</span><span class="bi-ko"><strong>레이블 제작 및 인쇄:</strong> 쿼리로 필터링한 데이터로 지정된 크기의 레이블을 제작하고 수험자 정보가 보이게 인쇄(PDF/종이)할 수 있습니다.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">4. Data Presentation — Presentations &amp; Charts (Sections 16 &amp; 19) <span class="ko-line">데이터 프레젠테이션</span></h3>
+      <ul class="checklist" data-key="p2-pres">
+        <li><span class="bi-en"><strong>Importing to Slides:</strong> Import an <code>.rtf</code> outline file directly into presentation software to generate slides automatically.</span><span class="bi-ko"><strong>슬라이드로 가져오기:</strong> RTF 파일을 프레젠테이션 소프트웨어로 직접 가져와 슬라이드를 자동 생성할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Master Slide Operations:</strong> Edit the primary Master Slide (top slide in Master View) to place an automated slide number, shape/line and candidate details cleanly without overlapping text.</span><span class="bi-ko"><strong>마스터 슬라이드 작업:</strong> 기본 마스터 슬라이드에 자동 슬라이드 번호, 가로줄, 수험자 정보를 겹치지 않게 배치할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Formatting Slide Content:</strong> Format bulleted lists, demote bullets to a second level, and adjust titles/alignment as specified.</span><span class="bi-ko"><strong>슬라이드 서식 지정:</strong> 글머리 기호 서식, 하위 수준으로 내리기(demote), 제목 정렬 등을 지시대로 변경할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Charts and Graphs (16):</strong> Create the right chart (bar/column, pie with percentage sector labels, or line graph), add accurate titles/axes/legend, and place neatly on the target slide.</span><span class="bi-ko"><strong>차트 및 그래프:</strong> 원시 데이터로 적절한 차트(예: 백분율 원형 차트)를 만들고 레이블을 표시해 지정된 슬라이드에 배치할 수 있습니다.</span></li>
+        <li><span class="bi-en"><strong>Print Configurations:</strong> Print handouts (e.g. 2 or 3 slides per page), presenter notes pages, or a single specified slide full-page.</span><span class="bi-ko"><strong>인쇄 설정:</strong> 한 페이지당 2개 슬라이드 유인물 또는 특정 슬라이드 전체 화면 등 지정된 형식으로 출력할 수 있습니다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= PAPER 3 FORMULAS -->
+<section class="block" id="p3-formulas">
+  <div class="sec-head"><span class="num">P3-A</span><h2>Paper 3 Checklist — Setup &amp; Spreadsheets (Section 20)</h2><span class="ko">Paper 3 준비 및 스프레드시트 수식</span></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">1. Essential Setup &amp; Evidence</h3>
+    <ul class="checklist" data-key="p3-setup">
+      <li><strong>Evidence Document:</strong> Created and saved with Name, Centre Number and Candidate Number in the header/footer so it prints on every page.</li>
+      <li><strong>File Management:</strong> All source files (<code>.csv</code>, <code>.jpg</code>, <code>.mp4</code>, <code>.css</code>, <code>.txt</code>) saved cleanly inside one working folder; spreadsheet saved in native workbook format immediately.</li>
+      <li><strong>Screenshot Clarity:</strong> Every screenshot is crisp and readable at normal print size — never squashed or cropped.</li>
+    </ul>
+  </div>
+
+  <div class="card formula-mini">
+    <h3 style="margin-top:0">2. Spreadsheets Formula Cheat Sheet (20.1–20.2)</h3>
+    <ul class="checklist" data-key="p3-ss">
+      <li><strong>VLOOKUP:</strong> <code>=VLOOKUP(lookup_value, table_array, col_index_num, FALSE)</code> — lock <code>table_array</code> with <code>$A$2:$D$100</code> or a named range; use <code>FALSE</code>/<code>0</code> for exact match, <code>TRUE</code>/<code>1</code> for approximate match.</li>
+      <li><strong>XLOOKUP:</strong> <code>=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])</code> — no column counting; works left or right; exact match by default.</li>
+      <li><strong>IF &amp; Nested IF:</strong> <code>=IF(B2&gt;80,"A",IF(B2&gt;60,"B","C"))</code> — order boundary tests carefully and close every bracket.</li>
+      <li><strong>IFS (Alternative to Nested IF):</strong> <code>=IFS(B2&gt;80,"A", B2&gt;60,"B", B2&gt;0,"C")</code> — cleaner when checking 3+ outcomes.</li>
+      <li><strong>COUNTIFS:</strong> <code>=COUNTIFS(A2:A10,"&gt;50", B2:B10,"Yes")</code> — counts rows matching ALL criteria.</li>
+      <li><strong>SUMIFS:</strong> <code>=SUMIFS(sum_range, criteria_range1, criteria1, …)</code> — <strong>CRITICAL:</strong> the range to add up (<code>sum_range</code>) comes <em>FIRST</em>.</li>
+      <li><strong>AVERAGEIFS:</strong> <code>=AVERAGEIFS(average_range, criteria_range1, criteria1, …)</code> — same order as <code>SUMIFS</code> (range to average comes first).</li>
+      <li><strong>Absolute Referencing &amp; Formatting:</strong> Lock fixed rates and lookup tables with <code>$</code> before replicating; format currency symbols (e.g. ¥, $, £) to exact decimal places and dates to <code>dd/mm/yyyy</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================= PAPER 3 ZERO-TOLERANCE PRINT -->
+<section class="block" id="p3-print">
+  <div class="sec-head"><span class="num">P3-B</span><h2>Paper 3 Zero-Tolerance Zone — Before You Print (20.3)</h2><span class="ko">인쇄 전 필수 점검 (감점 방지)</span></div>
+  <div class="callout warn"><strong>Read twice before clicking Print!</strong> The examiner can only mark what is physically visible on your printout. Truncated formulas (<code>=VLOOK...</code>), narrow numbers (<code>#####</code>) or missing candidate details lose marks immediately.</div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Spreadsheet Printout 1: FORMULA VIEW</h3>
+      <ul class="checklist" data-key="p3-print-f">
+        <li><strong>Show Formulas:</strong> Pressed <kbd>Ctrl</kbd> + <kbd>`</kbd> (or <em>Formulas → Show Formulas</em>).</li>
+        <li><strong>Autofit ALL columns:</strong> Double-clicked every column divider in formula view so every formula is 100% visible with zero cut-off.</li>
+        <li><strong>Gridlines ON:</strong> Checked <em>Gridlines</em> under Page Setup / Print settings.</li>
+        <li><strong>Row &amp; Column Headings ON:</strong> Checked <em>Row and column headings</em> so A, B, C and 1, 2, 3 print.</li>
+        <li><strong>Orientation:</strong> Set to <strong>Landscape</strong> (or as specified) and candidate details appear in header/footer.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Spreadsheet Printout 2: VALUES VIEW</h3>
+      <ul class="checklist" data-key="p3-print-v">
+        <li><strong>Hide Formulas:</strong> Toggled <kbd>Ctrl</kbd> + <kbd>`</kbd> back OFF so normal values show.</li>
+        <li><strong>Autofit AGAIN:</strong> Resized columns so no values display as <code>#####</code> and no labels are truncated.</li>
+        <li><strong>Formatting Verified:</strong> Checked currency symbols, decimal places, percentages and dates.</li>
+        <li><strong>Headings OFF:</strong> Turned OFF Row &amp; Column headings unless specifically asked to keep them.</li>
+        <li><strong>Fit to Page:</strong> Set to fit on a <strong>single page wide</strong> (Page Layout → Width: 1 page) with candidate details visible.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= PAPER 3 WEB -->
+<section class="block" id="p3-web">
+  <div class="sec-head"><span class="num">P3-C</span><h2>Paper 3 Checklist — Website Authoring &amp; HTML5 (Section 21)</h2><span class="ko">웹사이트 제작 및 HTML5 필수 코드</span></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Critical HTML5 tags to memorise</h3>
+    <pre><code>&lt;video width="100%" controls autoplay&gt;
+  &lt;source src="your_video_file.mp4" type="video/mp4"&gt;
+  Your browser does not support this video.
+&lt;/video&gt;
+
+&lt;img src="your_image_file.jpg" alt="A brief description of the image" width="300"&gt;</code></pre>
+    <ul class="points">
+      <li><code>controls</code> — displays play, pause and volume buttons (include unless told otherwise).</li>
+      <li><code>autoplay</code> — starts automatically on page load · <code>loop</code> — replays automatically · <code>muted</code> — mutes audio by default.</li>
+    </ul>
+    <div class="callout tip" style="margin-bottom:0"><strong>Classroom web-editor workflow tip</strong>
+      Older WYSIWYG editors (such as Expression Web 4) do not have menu buttons for modern HTML5 tags like <code>&lt;video&gt;</code> and may show an empty grey box in Design View. Always type the code in <strong>Split / Code View</strong>, save, and test it in a modern browser (Chrome or Edge).</div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">HTML &amp; CSS checks</h3>
+      <ul class="checklist" data-key="p3-web-code">
+        <li><strong>Head &amp; Meta tags:</strong> Typed between <code>&lt;head&gt;</code> and <code>&lt;/head&gt;</code> — <code>&lt;meta charset="UTF-8"&gt;</code>, <code>author</code>, <code>description</code>, <code>keywords</code>, <code>viewport</code>.</li>
+        <li><strong>Tables:</strong> Percentage width (e.g. <code>85%</code>) and merged cells using <code>colspan</code> / <code>rowspan</code>.</li>
+        <li><strong>Images &amp; Alt Text:</strong> Descriptive <code>alt="..."</code> attribute on EVERY <code>&lt;img&gt;</code> tag; change ONLY width OR height to preserve aspect ratio.</li>
+        <li><strong>Hyperlinks &amp; Targets:</strong> Relative paths for local pages, <code>mailto:</code> for email links (with subject if asked), <code>target="_blank"</code> for new browser window.</li>
+        <li><strong>CSS Attachment &amp; Priority:</strong> Stylesheet linked in <code>&lt;head&gt;</code>; the stylesheet attached <strong>last</strong> overrides earlier ones; inline overrides both; classes applied with <code>class="name"</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Web Authoring Printouts</h3>
+      <ul class="checklist" data-key="p3-web-print">
+        <li><strong>Browser Preview Screenshot:</strong> Opened in Chrome/Edge with the <strong>address bar</strong> and the <strong>entire web page</strong> clearly visible.</li>
+        <li><strong>HTML Code Printout:</strong> Pasted into the Evidence Document (or printed cleanly) at a readable font size with zero lines clipped.</li>
+        <li><strong>CSS Printout:</strong> Complete <code>.css</code> code shown with candidate details included as a CSS comment: <code>/* Name, Centre, Cand No */</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= FINAL SANITY CHECK -->
+<section class="block" id="sanity">
+  <div class="sec-head"><span class="num">✓</span><h2>Final exam-day sanity check</h2><span class="ko">최종 확인</span></div>
+  <div class="card">
+    <ul class="checklist" data-key="final-sanity">
+      <li>Are my Name, Centre Number and Candidate Number typed electronically on <strong>every single page</strong> I am submitting?</li>
+      <li>Have I checked every printout visually — remembering that the examiner only marks what is physically readable on the page?</li>
+      <li>Have I saved all required files with the <strong>exact filenames and formats</strong> specified in the question paper?</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Paper 2 &amp; Paper 3 Practical Revision Checklists · Cambridge IGCSE ICT 0417 (2026–2028) · Mr Glen Joshua · WZFS</footer>
+
+<script>window.PRACTICE = { id: "sg-practical-checklists" };</script>
+<script src="../practice/practice.js"></script>
+<script>
+(function () {
+  var host = document.getElementById("p2-host");
+  var btns = document.querySelectorAll(".lang-bar .chip-btn");
+  var key = "wzfs-sg:p2-lang";
+  function apply(lang) {
+    host.className = "lang-" + lang;
+    btns.forEach(function (b) { b.classList.toggle("on", b.dataset.lang === lang); });
+    try { localStorage.setItem(key, lang); } catch (e) { /* ignore */ }
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.lang); }); });
+  try { var saved = localStorage.getItem(key); if (saved) apply(saved); } catch (e) { /* ignore */ }
+})();
+</script>
+</body>
+</html>

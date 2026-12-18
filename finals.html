@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fall 2026 Final Exams — Study &amp; Revision Hub | Mr. Joshua's ICT</title>
+<meta name="description" content="Fall 2026 ICT Final Exam timetable, study guides, practice labs and interactive revision checklists for Grade 8, Grade 9 and Grade 10 at WZFS.">
+<link rel="stylesheet" href="practice/practice.css">
+<link rel="stylesheet" href="study-guides/study-guides.css">
+<style>
+  .grade-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; }
+  .grade-picker .btn { font-weight: 700; }
+  .grade-picker .btn.active { background: #1F3864; color: #fff; border-color: #1F3864; }
+  .exam-strip { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 14px 0; }
+  .exam-slot { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
+  .exam-slot .when { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: var(--accent); }
+  .exam-slot h3 { margin: 0; font-size: 1.05rem; }
+  .exam-slot .dur { font-size: .88rem; color: var(--muted); }
+  .exam-slot .cd { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--gold); }
+  .link-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 12px 0; }
+  .link-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 15px; transition: border-color .15s, transform .15s;
+  }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .link-card .kicker { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+  .link-card strong { display: block; color: var(--navy); font-size: .98rem; margin: 2px 0 4px; }
+  .link-card span { display: block; font-size: .86rem; color: var(--muted); line-height: 1.45; }
+  .grade-section[hidden] { display: none; }
+  .split-exams { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 12px 0; }
+  .step-tag { font-family: var(--mono); font-size: .76rem; font-weight: 700; color: var(--navy); background: var(--surface-2); padding: 2px 7px; border-radius: 5px; margin-right: 6px; }
+  @media print {
+    .grade-picker { display: none !important; }
+    .link-card { border: 1px solid #999; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="index.html">← Back to Mr. Joshua's ICT</a>
+    <div class="eyebrow" style="margin-top:10px">F A L L &nbsp; 2 0 2 6 &nbsp; · &nbsp; F I N A L &nbsp; E X A M S &nbsp; · &nbsp; W Z F S</div>
+    <h1>Final Exams — Study &amp; Revision Hub</h1>
+    <div class="ko">가을 학기 기말고사 학습 및 복습 허브 (8학년 · 9학년 · 10학년)</div>
+    <div class="meta">
+      <span class="chip">Grade 9: Thu 31 Dec · 8:15 am</span>
+      <span class="chip">Grade 8: Mon 4 Jan · 8:15 am</span>
+      <span class="chip">Grade 10: Mon 4 Jan (Theory 8:15 am · Practical Afternoon)</span>
+      <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#schedule">Timetable</a>
+    <a href="#g9">Grade 9 (31 Dec)</a>
+    <a href="#g8">Grade 8 (4 Jan)</a>
+    <a href="#g10">Grade 10 (4 Jan · 2 Exams)</a>
+    <a href="#rules">Exam Rules</a>
+    <span class="sep"></span>
+    <a class="prac" href="study-guides/index.html">📘 All Study Guides</a>
+    <a class="prac" href="practice/index.html">✎ All Practice Labs</a>
+    <a class="prac" href="#" onclick="window.print();return false">🖨 Print my plan</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= TIMETABLE & GRADE PICKER -->
+<section class="block" id="schedule">
+  <div class="sec-head"><span class="num">00</span><h2>Final exam timetable — choose your class</h2><span class="ko">기말고사 일정 · 학년 선택</span></div>
+  <p class="lead">Select your grade below to focus only on <strong>your exam dates, exact topics, practice links and revision checklist</strong>. Your checklist ticks are saved automatically in this browser.</p>
+
+  <div class="grade-picker noprint" role="group" aria-label="Filter by grade">
+    <button type="button" class="btn active" data-grade="all">Show all grades</button>
+    <button type="button" class="btn" data-grade="g9">Grade 9 · Thu 31 Dec</button>
+    <button type="button" class="btn" data-grade="g8">Grade 8 · Mon 4 Jan</button>
+    <button type="button" class="btn" data-grade="g10">Grade 10 · Mon 4 Jan (2 Exams)</button>
+  </div>
+
+  <div class="exam-strip">
+    <div class="exam-slot">
+      <div class="when">THU 31 DEC 2026 · 8:15 AM (PERIOD 1)</div>
+      <h3>Grade 9 ICT Final</h3>
+      <div class="dur"><strong>1 hr 30 min</strong> · Document Production Practical + Theory Questions</div>
+      <div class="cd" data-exam-date="2026-12-31T08:15:00"></div>
+    </div>
+    <div class="exam-slot">
+      <div class="when">MON 4 JAN 2027 · 8:15 AM (PERIOD 1)</div>
+      <h3>Grade 8 ICT Final</h3>
+      <div class="dur">Vector Graphics (Inkscape) · Theory &amp; Practical</div>
+      <div class="cd" data-exam-date="2027-01-04T08:15:00"></div>
+    </div>
+    <div class="exam-slot">
+      <div class="when">MON 4 JAN 2027 · 8:15 AM (PERIOD 1)</div>
+      <h3>Grade 10 — Exam 1: Theory</h3>
+      <div class="dur">Paper 1 Written Theory · Units 1–3 + Practical Theory</div>
+      <div class="cd" data-exam-date="2027-01-04T08:15:00"></div>
+    </div>
+    <div class="exam-slot">
+      <div class="when">MON 4 JAN 2027 · AFTERNOON (AFTER LUNCH)</div>
+      <h3>Grade 10 — Exam 2: Practical</h3>
+      <div class="dur"><strong>2 hrs 15 min</strong> · Full Practical Assessment on Computer</div>
+      <div class="cd" data-exam-date="2027-01-04T13:30:00"></div>
+    </div>
+  </div>
+
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+</section>
+
+<!-- ======================================================= GRADE 9 -->
+<section class="block grade-section" id="g9" data-grade-panel="g9">
+  <div class="sec-head"><span class="num">G9</span><h2>Grade 9 Final Exam — Thursday, 31 December · 8:15 am</h2><span class="ko">9학년 기말고사 · 12월 31일 (목) 오전 8:15</span></div>
+
+  <div class="callout gold">
+    <strong>Exam format: 1 hour 30 minutes · Document Production Practical &amp; Theory Questions</strong>
+    You will complete a practical Document Production task on the computer (using Cambridge 0417 Units 11–17 skills) plus short theory questions testing your understanding of those units. Remember: save <code>.rtf</code> files in native format immediately and put your <strong>Name, Centre Number &amp; Candidate Number</strong> in the header/footer before printing.
+  </div>
+
+  <h3>Your 3-step revision pathway <span class="ko-line">3단계 복습 순서</span></h3>
+  <div class="link-grid">
+    <a class="link-card" href="study-guides/units11-17.html">
+      <div class="kicker">Step 1 · Core Study Guide</div>
+      <strong>📘 Units 11–17 Mastery Study Guide</strong>
+      <span>Complete 2026–2028 syllabus guide covering File Management, Images, Layout (tables &amp; headers), Styles, Proofing, Charts &amp; Document Production.</span>
+    </a>
+    <a class="link-card" href="study-guides/units13-16.html">
+      <div class="kicker">Step 1b · Model Answers</div>
+      <strong>📐 Units 13–16 Layout, Styles, Proofing &amp; Charts</strong>
+      <span>Command words, model theory answers, zero-mark traps (widows vs orphans, validation vs verification) and 60-term EN/한국어 glossary.</span>
+    </a>
+    <a class="link-card" href="practice/grade9.html">
+      <div class="kicker">Step 2 · Interactive Practice</div>
+      <strong>✎ Grade 9 Practice — Units 11–13</strong>
+      <span>Multiple-choice quiz, file-size &amp; aspect-ratio calculations, 16 Cambridge-style written questions with mark schemes and flashcards.</span>
+    </a>
+    <a class="link-card" href="study-guides/unit12.html">
+      <div class="kicker">Step 2b · Images Theory</div>
+      <strong>🖼️ Unit 12 — Images Study Guide</strong>
+      <span>Aspect ratio, resolution, colour depth, crop vs resize, rotate vs reflect and text wrapping.</span>
+    </a>
+    <a class="link-card" href="study-guides/checklists.html#p2">
+      <div class="kicker">Step 3 · Practical Checklist</div>
+      <strong>✓ Document Production Checklist (EN / 한국어)</strong>
+      <span>Tick off styles, margins, columns, headers/footers, automated fields and screenshot evidence rules — switchable to Korean.</span>
+    </a>
+    <a class="link-card" href="study-guides/exam-techniques.html">
+      <div class="kicker">Step 3b · Theory Writing</div>
+      <strong>✍ Paper 1 Exam Techniques</strong>
+      <span>Use connectives (<em>whereas, because, therefore</em>) and avoid zero-mark words (“fast/cheap/easy”) in your theory answers.</span>
+    </a>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Grade 9 Final Exam Revision Checklist <span class="ko-line">9학년 시험 전 확인</span></h3>
+    <ul class="checklist" data-key="finals-g9">
+      <li><span class="step-tag">Unit 11</span> Save <code>.rtf</code> source files immediately in native format (<code>.docx</code>), know all 11 generic formats (<code>css, csv, gif, htm, jpg, pdf, png, rtf, txt, zip, rar</code>), and capture Details-view folder screenshots.</li>
+      <li><span class="step-tag">Unit 12</span> Insert, crop, rotate, reflect, adjust brightness/contrast, and resize images while <strong>maintaining aspect ratio</strong>.</li>
+      <li><span class="step-tag">Unit 13</span> Wrap text (Square / Tight / Top &amp; Bottom), format tables (merge, alignment, shading, borders) and add <strong>automated headers/footers</strong> (page number, date, file path + Name/Centre/Cand No).</li>
+      <li><span class="step-tag">Unit 14</span> Create and apply named Serif / Sans-Serif paragraph styles with exact font size, alignment, line spacing and space before/after.</li>
+      <li><span class="step-tag">Unit 15</span> Proofread carefully, explain <strong>validation vs verification</strong>, fix <strong>widows and orphans</strong>, and prevent split tables/lists.</li>
+      <li><span class="step-tag">Unit 16–17</span> Set page size (A4), orientation, margins, multi-column sections with exact column spacing, page/column/section breaks, and label charts cleanly without including Total rows.</li>
+      <li><span class="step-tag">Theory</span> Practise writing 1 clear sentence per mark with zero commercial brand names.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================= GRADE 8 -->
+<section class="block grade-section" id="g8" data-grade-panel="g8">
+  <div class="sec-head"><span class="num">G8</span><h2>Grade 8 Final Exam — Monday, 4 January · 8:15 am (Period 1)</h2><span class="ko">8학년 기말고사 · 1월 4일 (월) 1교시 오전 8:15</span></div>
+
+  <div class="callout tip">
+    <strong>Exam focus: Vector Graphics in Inkscape (IGCSE Unit 12 Foundation)</strong>
+    Your exam tests both <strong>Theory</strong> (Vector vs Bitmap, SVG/XML code attributes, Inkscape tool word bank &amp; written comparisons) and <strong>Practical Inkscape skills</strong> (shapes, Align &amp; Distribute, Union &amp; Difference, Nodes &amp; Bezier curves, Logo tracing and Text on a Path).
+  </div>
+
+  <h3>Your 3-step revision pathway <span class="ko-line">3단계 복습 순서</span></h3>
+  <div class="link-grid">
+    <a class="link-card" href="practice/grade8.html">
+      <div class="kicker">Step 1 · Full Study &amp; Practice Guide</div>
+      <strong>📕 Grade 8 Vector Graphics Guide</strong>
+      <span>Complete notes, 60+ interactive MCQs, SVG/XML live code sandbox, fill-in-the-blanks, shortcuts and EN/한국어 flashcards.</span>
+    </a>
+    <a class="link-card" href="practice/grade8-tasks.html">
+      <div class="kicker">Step 2 · Hands-On Drills</div>
+      <strong>🛠 Weekly Inkscape Practice Tasks</strong>
+      <span>Step-by-step Weeks 1–7 Inkscape missions (Align, Union/Difference, Bezier, Text on Path) with exit tickets.</span>
+    </a>
+    <a class="link-card" href="practice/grade8-mock.html">
+      <div class="kicker">Step 3 · Timed Rehearsal</div>
+      <strong>⏱ Grade 8 Timed Mock Test (Theory + Practical)</strong>
+      <span>Real exam format with Section A Theory and Section B Practical — two versions with instant grading at the end.</span>
+    </a>
+    <a class="link-card" href="study-guides/unit12.html">
+      <div class="kicker">Bonus · IGCSE Bridge</div>
+      <strong>🖼️ Unit 12 Images Study Guide</strong>
+      <span>Extra revision on aspect ratio, bitmap resolution, file size reduction and image terminology.</span>
+    </a>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Grade 8 Final Exam Revision Checklist <span class="ko-line">8학년 시험 전 확인</span></h3>
+    <ul class="checklist" data-key="finals-g8">
+      <li><span class="step-tag">Theory</span> Compare <strong>Bitmap (pixels)</strong> and <strong>Vector (maths/objects)</strong> using “whereas” — explain pixelation vs infinite sharpness.</li>
+      <li><span class="step-tag">SVG Code</span> Read and complete SVG/XML tags and attributes (<code>&lt;rect&gt;</code>, <code>&lt;circle&gt;</code>, <code>cx</code>, <code>cy</code>, <code>r</code>, <code>width</code>, <code>height</code>, <code>fill</code>, <code>stroke</code>).</li>
+      <li><span class="step-tag">Layout</span> Explain and perform <strong>Align</strong> (line up edges/centres) vs <strong>Distribute</strong> (equal gaps) and <strong>Group</strong> (<kbd>Ctrl</kbd>+<kbd>G</kbd>).</li>
+      <li><span class="step-tag">Paths</span> Use <strong>Union</strong> (melts shapes together) and <strong>Difference</strong> (top shape cuts out of the bottom shape).</li>
+      <li><span class="step-tag">Curves</span> Convert shapes using <strong>Object to Path</strong>, edit corner vs smooth nodes, and draw with the <strong>Bezier pen tool</strong>.</li>
+      <li><span class="step-tag">Text &amp; Export</span> Fade and lock a reference image for tracing, apply <strong>Text → Put on Path</strong> (select both text and path), and export cleanly as <code>.png</code> / save <code>.svg</code>.</li>
+      <li><span class="step-tag">Mock</span> Complete at least one full timed run in the <a href="practice/grade8-mock.html">Grade 8 Mock Test</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================= GRADE 10 -->
+<section class="block grade-section" id="g10" data-grade-panel="g10">
+  <div class="sec-head"><span class="num">G10</span><h2>Grade 10 Final Exams (2 Exams) — Monday, 4 January</h2><span class="ko">10학년 기말고사 (2개 시험) · 1월 4일 (월)</span></div>
+
+  <div class="split-exams">
+    <div class="callout tip" style="margin:0">
+      <strong>Exam 1 — ICT Theory (Paper 1) · 8:15 am (Period 1)</strong>
+      Written theory examination covering <strong>Units 1–3</strong> (Computer Systems, Input/Output Devices, Storage) plus theory questions on practical units (Sections 11–19). Use connectives, map 1 keyword per mark, and never write brand names.
+    </div>
+    <div class="callout warn" style="margin:0">
+      <strong>Exam 2 — ICT Practical · Afternoon (after lunch) · 2 hours 15 minutes</strong>
+      Full Cambridge 0417 practical paper duration on the computer (Document Production, Databases, Presentations &amp; practical foundation skills 11–16; plus Spreadsheet/Web reference if needed). Mail merge is <strong>not</strong> in the 2026–2028 syllabus.
+    </div>
+  </div>
+
+  <h3>Exam 1: Theory revision links (8:15 am) <span class="ko-line">오전 이론 시험 자료</span></h3>
+  <div class="link-grid">
+    <a class="link-card" href="practice/grade10.html">
+      <div class="kicker">Primary Hub · Units 1–3</div>
+      <strong>✎ Grade 10 Study &amp; Practice Guide</strong>
+      <span>Complete notes for Units 1–3, EAL Answer Toolkit, MCQs, 32 Cambridge-style written questions with mark schemes and flashcards.</span>
+    </a>
+    <a class="link-card" href="study-guides/exam-techniques.html">
+      <div class="kicker">Exam Technique · Must Read</div>
+      <strong>✍ Paper 1 Exam Techniques</strong>
+      <span>Time/Opposing/Adding/Result connectives, 4 banned zero-mark words and interactive keyword-to-mark mapping drills.</span>
+    </a>
+    <a class="link-card" href="study-guides/unit1.html">
+      <div class="kicker">Unit 1 Pack</div>
+      <strong>💻 Unit 1 — Computer Systems</strong>
+      <span>RAM vs ROM, Hardware vs Software, ADC/DAC, CLI/GUI/Dialogue/Gesture, Desktop vs Laptop, AI &amp; 33-term glossary.</span>
+    </a>
+    <a class="link-card" href="study-guides/unit2.html">
+      <div class="kicker">Unit 2 Pack</div>
+      <strong>⌨️ Unit 2 — Input &amp; Output Devices</strong>
+      <span>Scenario device-matching table, advantages/disadvantages of every input, direct data entry and output device + 41-term glossary.</span>
+    </a>
+  </div>
+
+  <h3>Exam 2: Practical revision links (Afternoon · 2 hrs 15 min) <span class="ko-line">오후 실기 시험 자료 (2시간 15분)</span></h3>
+  <div class="link-grid">
+    <a class="link-card" href="study-guides/checklists.html">
+      <div class="kicker">Essential Checklist · EN / 한국어</div>
+      <strong>✓ Paper 2 &amp; Paper 3 Printable Checklists</strong>
+      <span>Step-by-step checklists for Document Production, Databases, Presentations, Evidence Document and Zero-Tolerance Printing rules.</span>
+    </a>
+    <a class="link-card" href="practice/databases.html">
+      <div class="kicker">Unit 18 · Databases Lab</div>
+      <strong>🗄 Paper 2 Databases — Study &amp; Practice</strong>
+      <span>CSV import (DMY/Double/PK), 1-to-many relationships, forms, live Query &amp; Calculated Field Lab, reports &amp; summary stats.</span>
+    </a>
+    <a class="link-card" href="practice/grade10.html#p-prac">
+      <div class="kicker">Units 17 &amp; 19 · Mock Tasks</div>
+      <strong>📄 Document Production, Charts &amp; Presentations Mock</strong>
+      <span>Hands-on Paper 2 mock tasks, house styles, master slides, bullet demotion, chart selection and marking lessons.</span>
+    </a>
+    <a class="link-card" href="study-guides/units11-17.html">
+      <div class="kicker">Foundation 11–17</div>
+      <strong>📘 Units 11–17 Mastery Study Guide</strong>
+      <span>Quick self-check across File Management, Images, Layout, Styles, Proofing, Graphs &amp; Charts and Document Production.</span>
+    </a>
+    <a class="link-card" href="practice/paper3.html">
+      <div class="kicker">Paper 3 Reference</div>
+      <strong>📊 Paper 3 — Spreadsheets &amp; Web Lab</strong>
+      <span>Live Formula Lab (VLOOKUP/XLOOKUP, Nested IF, COUNTIFS/SUMIFS/AVERAGEIFS), test data tables and Web Lab.</span>
+    </a>
+    <a class="link-card" href="practice/functions.html">
+      <div class="kicker">Formula Lookup</div>
+      <strong>ƒ Spreadsheet Functions Glossary</strong>
+      <span>Try every Section 20 function live on an interactive spreadsheet.</span>
+    </a>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Grade 10 Dual-Exam Revision Checklist <span class="ko-line">10학년 시험 전 확인</span></h3>
+    <ul class="checklist" data-key="finals-g10">
+      <li><span class="step-tag">Theory 1</span> Practise <strong>NAME · SAY · TIE</strong> and connectives (<em>whereas, because, however, therefore</em>) — zero brand names and zero bare “fast/cheap/easy” answers.</li>
+      <li><span class="step-tag">Theory 2</span> Master Units 1–3 high-frequency comparisons: RAM vs ROM, Internal Memory vs Backing Storage, CLI vs GUI, OMR vs OCR vs RFID, Laser vs Inkjet vs Dot Matrix, HDD vs SSD vs Optical.</li>
+      <li><span class="step-tag">Theory 3</span> Revise written theory for practical units: generic file formats, lossy vs lossless, corporate house style, validation vs verification, flat-file vs relational databases.</li>
+      <li><span class="step-tag">Practical 1</span> Evidence Document set up first with <strong>Name, Centre Number &amp; Candidate Number</strong> in the header/footer; all screenshots crisp and uncropped.</li>
+      <li><span class="step-tag">Practical 2</span> Document Production (17) + Styles (14) + Layout (13): exact style names, margins, columns, breaks, automated fields, no widows/orphans or split tables.</li>
+      <li><span class="step-tag">Practical 3</span> Databases (18): DMY CSV import, Primary/Foreign keys, 1-to-many relationship, Form with drop-down, Queries (AND/OR/NOT/wildcards), run-time calculated field, fitted tabular Report + <code>=SUM/AVG/COUNT</code> in Report Footer.</li>
+      <li><span class="step-tag">Practical 4</span> Presentations (19) &amp; Charts (16): import RTF outline, edit primary Master Slide, demote bullets, label charts cleanly, print handouts/single slide with candidate details.</li>
+      <li><span class="step-tag">Timing</span> Pace the 2 hr 15 min practical carefully — tick off every numbered step and check every printout visually before handing in.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================= EXAM DAY ESSENTIALS -->
+<section class="block" id="rules">
+  <div class="sec-head"><span class="num">★</span><h2>Exam-day golden rules (all grades)</h2><span class="ko">시험 당일 필수 수칙</span></div>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">For Theory Exams</h3>
+      <ul class="points">
+        <li><strong>Marks = Points:</strong> A <code>[4]</code> mark question needs 4 separate, clear points.</li>
+        <li><strong>Compare = Both sides:</strong> Always include <em>whereas</em> or <em>in contrast</em>.</li>
+        <li><strong>No brand names:</strong> Write <em>word processing software</em>, <em>database software</em>, <em>spreadsheet software</em> or <em>operating system</em>.</li>
+        <li><strong>Explain “fast / cheap / easy”:</strong> Never leave vague adjectives without <em>because / therefore</em>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">For Practical Exams</h3>
+      <ul class="points">
+        <li><strong>Type your details electronically</strong> (Name, Centre Number, Candidate Number) on every document, report, slide master and Evidence Document <em>before</em> printing.</li>
+        <li><strong>Save native formats immediately:</strong> Convert <code>.rtf</code> / <code>.csv</code> as soon as you open them.</li>
+        <li><strong>Check before printing:</strong> Zero cut-off text, zero <code>####</code>, zero split tables, readable screenshots.</li>
+        <li><strong>Read every instruction as a checklist:</strong> Tick each numbered step off on the question paper as you complete it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Fall 2026 Final Exams Hub · Mr. Joshua's ICT · Weihai Zhongshi Foreign School · Checklist progress is saved in this browser.</footer>
+
+<script>window.PRACTICE = { id: "fall-2026-finals" };</script>
+<script src="practice/practice.js"></script>
+<script>
+(function () {
+  var btns = document.querySelectorAll(".grade-picker .btn");
+  var panels = document.querySelectorAll(".grade-section");
+  var KEY = "wzfs-finals:grade";
+
+  function selectGrade(grade, skipSave) {
+    btns.forEach(function (b) { b.classList.toggle("active", b.dataset.grade === grade); });
+    panels.forEach(function (p) {
+      p.hidden = grade !== "all" && p.dataset.gradePanel !== grade;
+    });
+    if (!skipSave) {
+      try { localStorage.setItem(KEY, grade); } catch (e) { /* ignore */ }
+    }
+  }
+
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { selectGrade(b.dataset.grade); });
+  });
+
+  // Respect URL hash (#g8, #g9, #g10) first, otherwise restore saved selection
+  var hash = (location.hash || "").replace("#", "");
+  if (hash === "g8" || hash === "g9" || hash === "g10") {
+    selectGrade(hash, true);
+  } else {
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved === "g8" || saved === "g9" || saved === "g10" || saved === "all") selectGrade(saved, true);
+    } catch (e) { /* ignore */ }
+  }
+
+  // Live countdown relative to local browser clock
+  var now = new Date();
+  document.querySelectorAll("[data-exam-date]").forEach(function (el) {
+    var target = new Date(el.getAttribute("data-exam-date"));
+    var diffMs = target.getTime() - now.getTime();
+    var days = Math.ceil(diffMs / 86400000);
+    if (diffMs < -10800000) {
+      el.textContent = "Exam completed";
+    } else if (days <= 0) {
+      el.textContent = "Exam day — good luck!";
+    } else if (days === 1) {
+      el.textContent = "Tomorrow!";
+    } else {
+      el.textContent = days + " days to go";
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -43,12 +43,14 @@
     <a href="#ss">Spreadsheets</a>
     <a href="#ss-func">Functions</a>
     <a href="#ss-data">Sort · Search · Print</a>
+    <a href="#ss-testing">Test tables</a>
     <a href="#web">Website Authoring</a>
     <a href="#css">CSS</a>
     <span class="sep"></span>
     <a class="prac" href="#p-blanks">✎ Recall</a>
     <a class="prac" href="#case">✎ Formula lab</a>
     <a class="prac" href="functions.html">ƒ Glossary</a>
+    <a class="prac" href="../study-guides/checklists.html#p3-formulas">✓ P3 Checklist</a>
     <a class="prac" href="#p-exam">✎ Exam questions</a>
     <a class="prac" href="#p-web">✎ Web lab</a>
     <a class="prac" href="#p-mock">✎ Mock paper</a>
@@ -160,14 +162,18 @@
       <tr><th>COUNTIF</th><td><code>=COUNTIF(range, criteria)</code></td><td><code>=COUNTIF(E2:E11,"Y")</code></td><td>How many cells match</td></tr>
       <tr><th>COUNTIFS</th><td><code>=COUNTIFS(r1,c1, r2,c2)</code></td><td><code>=COUNTIFS(C2:C11,"EB",E2:E11,"Y")</code></td><td>Count matching ALL criteria</td></tr>
       <tr><th>SUMIF</th><td><code>=SUMIF(range, criteria, sum_range)</code></td><td><code>=SUMIF(C2:C11,"EB",I2:I11)</code></td><td>Total of matching rows</td></tr>
+      <tr><th>SUMIFS</th><td><code>=SUMIFS(sum_range, r1,c1, r2,c2)</code></td><td><code>=SUMIFS(I2:I11,C2:C11,"MB",E2:E11,"N")</code></td><td>Total matching ALL criteria (<code>sum_range</code> comes <strong>first</strong>!)</td></tr>
       <tr><th>AVERAGEIF</th><td><code>=AVERAGEIF(range, criteria, avg_range)</code></td><td><code>=AVERAGEIF(E2:E11,"Y",D2:D11)</code></td><td>Mean of matching rows</td></tr>
+      <tr><th>AVERAGEIFS</th><td><code>=AVERAGEIFS(avg_range, r1,c1, r2,c2)</code></td><td><code>=AVERAGEIFS(D2:D11,C2:C11,"CB",E2:E11,"Y")</code></td><td>Mean matching ALL criteria (<code>avg_range</code> comes <strong>first</strong>!)</td></tr>
       <tr><th>IF</th><td><code>=IF(test, if_true, if_false)</code></td><td><code>=IF(D2&gt;=4,"Long","Short")</code></td><td>One of two results</td></tr>
+      <tr><th>IFS</th><td><code>=IFS(t1,v1, t2,v2, …)</code></td><td><code>=IFS(D2&lt;2,"Short",D2&lt;5,"Half day",D2&gt;=5,"Full day")</code></td><td>Cleaner multi-branch alternative to Nested IF</td></tr>
       <tr><th>IF + AND / OR</th><td><code>=IF(AND(t1,t2), …)</code></td><td><code>=IF(AND(E2="Y",D2&gt;3),"Bonus","")</code></td><td>Tests two conditions</td></tr>
       <tr><th>VLOOKUP</th><td><code>=VLOOKUP(value, table, col, FALSE)</code></td><td><code>=VLOOKUP(C2,$N$2:$P$5,3,FALSE)</code></td><td>Looks <strong>down</strong> the first column of a table</td></tr>
       <tr><th>HLOOKUP</th><td><code>=HLOOKUP(value, table, row, FALSE)</code></td><td><code>=HLOOKUP(C2,$B$14:$E$16,3,FALSE)</code></td><td>Looks <strong>across</strong> the first row</td></tr>
       <tr><th>XLOOKUP</th><td><code>=XLOOKUP(value, look_range, return_range)</code></td><td><code>=XLOOKUP(C2,$N$2:$N$5,$P$2:$P$5)</code></td><td>Looks up in any direction</td></tr>
-      <tr><th>ROUND</th><td><code>=ROUND(value, digits)</code></td><td><code>=ROUND(AVERAGE(I2:I11),2)</code></td><td>Rounded to 2 decimal places</td></tr>
-      <tr><th>INT</th><td><code>=INT(value)</code></td><td><code>=INT(D2/2)</code></td><td>Whole-number part only</td></tr>
+      <tr><th>ROUND / UP / DOWN</th><td><code>=ROUND(val, dp)</code> · <code>ROUNDUP</code> · <code>ROUNDDOWN</code></td><td><code>=ROUND(AVERAGE(I2:I11),2)</code></td><td>Rounds nearest / up / down to given decimal places</td></tr>
+      <tr><th>INT</th><td><code>=INT(value)</code></td><td><code>=INT(D2/2)</code></td><td>Whole-number part only (rounds down)</td></tr>
+      <tr><th>LEFT / RIGHT / MID</th><td><code>=LEFT(cell,n)</code> · <code>=MID(cell,start,n)</code></td><td><code>=LEFT(A2,1)</code> · <code>=MID(A2,2,3)</code></td><td>Extracts characters from a code or text string</td></tr>
     </tbody>
   </table></div>
 
@@ -255,6 +261,71 @@
   </div>
 </section>
 
+<!-- ======================================================= TEST TABLES & VALIDATION DRILL -->
+<section class="block" id="ss-testing">
+  <div class="sec-head"><span class="num">04b</span><h2>Test data tables, validation &amp; conditional formatting (20.1–20.3)</h2><span class="ko">테스트 데이터 표 · 유효성 검사 · 조건부 서식</span></div>
+  <p class="lead">Spreadsheets are tested systematically before release using a <strong>test table</strong> covering <strong>Normal</strong> (typical valid), <strong>Extreme</strong> (boundary valid) and <strong>Abnormal</strong> (invalid/rejected) inputs. Practise classifying each test value below.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Interactive Test Table Drill — Validation Rule: <code>Hours must be a whole number from 1 to 12</code></h3>
+    <div class="tbl-wrap"><table id="test-table-drill">
+      <thead>
+        <tr><th>Test value</th><th>Type of test data</th><th>Expected result</th><th>Feedback</th></tr>
+      </thead>
+      <tbody>
+        <tr data-type="Normal" data-res="Accepted">
+          <td><code>5</code></td>
+          <td><select aria-label="Test type for 5"><option value="">Choose…</option><option>Normal</option><option>Extreme</option><option>Abnormal</option></select></td>
+          <td><select aria-label="Expected result for 5"><option value="">Choose…</option><option>Accepted</option><option>Rejected</option></select></td>
+          <td class="tt-fb"></td>
+        </tr>
+        <tr data-type="Extreme" data-res="Accepted">
+          <td><code>1</code></td>
+          <td><select aria-label="Test type for 1"><option value="">Choose…</option><option>Normal</option><option>Extreme</option><option>Abnormal</option></select></td>
+          <td><select aria-label="Expected result for 1"><option value="">Choose…</option><option>Accepted</option><option>Rejected</option></select></td>
+          <td class="tt-fb"></td>
+        </tr>
+        <tr data-type="Extreme" data-res="Accepted">
+          <td><code>12</code></td>
+          <td><select aria-label="Test type for 12"><option value="">Choose…</option><option>Normal</option><option>Extreme</option><option>Abnormal</option></select></td>
+          <td><select aria-label="Expected result for 12"><option value="">Choose…</option><option>Accepted</option><option>Rejected</option></select></td>
+          <td class="tt-fb"></td>
+        </tr>
+        <tr data-type="Abnormal" data-res="Rejected">
+          <td><code>0</code></td>
+          <td><select aria-label="Test type for 0"><option value="">Choose…</option><option>Normal</option><option>Extreme</option><option>Abnormal</option></select></td>
+          <td><select aria-label="Expected result for 0"><option value="">Choose…</option><option>Accepted</option><option>Rejected</option></select></td>
+          <td class="tt-fb"></td>
+        </tr>
+        <tr data-type="Abnormal" data-res="Rejected">
+          <td><code>13</code></td>
+          <td><select aria-label="Test type for 13"><option value="">Choose…</option><option>Normal</option><option>Extreme</option><option>Abnormal</option></select></td>
+          <td><select aria-label="Expected result for 13"><option value="">Choose…</option><option>Accepted</option><option>Rejected</option></select></td>
+          <td class="tt-fb"></td>
+        </tr>
+        <tr data-type="Abnormal" data-res="Rejected">
+          <td><code>"six"</code></td>
+          <td><select aria-label="Test type for six"><option value="">Choose…</option><option>Normal</option><option>Extreme</option><option>Abnormal</option></select></td>
+          <td><select aria-label="Expected result for six"><option value="">Choose…</option><option>Accepted</option><option>Rejected</option></select></td>
+          <td class="tt-fb"></td>
+        </tr>
+      </tbody>
+    </table></div>
+    <div class="toolbar noprint" style="margin-bottom:0">
+      <button type="button" class="btn primary small" id="tt-check">Check test table</button>
+      <button type="button" class="btn small" id="tt-reset">↺ Reset</button>
+      <span class="score" id="tt-score"></span>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="callout tip"><strong>Syllabus 20.1–20.3 check (not 20.4!)</strong>
+      Older revision decks split Spreadsheets into 20.1–20.4. Under the <strong>2026–2028</strong> 0417 syllabus, there are <strong>three</strong> subsections: <strong>20.1</strong> Create a data model · <strong>20.2</strong> Manipulate data (sort &amp; search) · <strong>20.3</strong> Present data (formatting, conditional formatting, display &amp; printing).</div>
+    <div class="callout gold"><strong>Conditional Formatting &amp; Validation Evidence</strong>
+      When a paper asks for conditional formatting (e.g. highlight Totals &gt; ¥100 in red) or data validation (e.g. whole number 1–12 with custom error alert), always take a clear screenshot of the <strong>Rules Manager / Validation dialog</strong> showing the exact cell range and rule for your Evidence Document.</div>
+  </div>
+</section>
+
 <!-- ======================================================= WEB -->
 <section class="block" id="web">
   <div class="sec-head"><span class="num">05</span><h2>Website Authoring — HTML</h2><span class="ko">웹사이트 제작 — HTML</span></div>
@@ -310,10 +381,12 @@
       <tr><th>Link to another local page</th><td><code>&lt;a href="contact.html"&gt;Contact&lt;/a&gt;</code> (relative path)</td></tr>
       <tr><th>Table</th><td><code>&lt;table&gt;&lt;tr&gt;&lt;th&gt;Head&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Data&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></td></tr>
       <tr><th>Merge cells</th><td><code>&lt;td colspan="2"&gt;</code> (across) · <code>&lt;td rowspan="2"&gt;</code> (down)</td></tr>
-      <tr><th>Video / audio</th><td><code>&lt;video src="ride.mp4" controls&gt;&lt;/video&gt;</code> · <code>&lt;audio src="bell.mp3" controls&gt;&lt;/audio&gt;</code></td></tr>
+      <tr><th>Video / audio</th><td><code>&lt;video width="100%" controls&gt;&lt;source src="ride.mp4" type="video/mp4"&gt;Fallback text&lt;/video&gt;</code> · <code>&lt;audio src="bell.mp3" controls&gt;&lt;/audio&gt;</code></td></tr>
       <tr><th>Apply a class / id</th><td><code>&lt;p class="note"&gt;</code> · <code>&lt;div id="footer"&gt;</code></td></tr>
     </tbody>
   </table></div>
+  <div class="callout tip"><strong>HTML5 <code>&lt;video&gt;</code> attributes &amp; preview tip</strong>
+    Key attributes: <code>controls</code> (play/pause/volume), <code>autoplay</code>, <code>loop</code>, <code>muted</code>, plus fallback text inside the tag for unsupported browsers. Older editors may show a grey box in Design View — always save and test in Chrome or Edge.</div>
   <div class="callout warn"><strong>Relative vs absolute file paths</strong>
     Use <strong>relative</strong> paths (<code>images/bike.jpg</code>, <code>cycle.css</code>). An <strong>absolute</strong> path like <code>C:\Users\Kim\Desktop\bike.jpg</code> only works on your computer — once the site is uploaded to a web server, the file cannot be found and the image/stylesheet breaks.</div>
 </section>
@@ -341,6 +414,7 @@ ul     { list-style-type: square; }</code></pre>
         <li>Always end a font list with a <span class="mark">generic family</span> (<code>serif</code>, <code>sans-serif</code>, <code>monospace</code>) — used if the named fonts are not installed.</li>
         <li>Sizes need units: <code>14px</code>, <code>1.2em</code>, <code>80%</code>. <code>14</code> alone is wrong.</li>
         <li>An external <code>.css</code> file contains <strong>no HTML</strong> — no <code>&lt;style&gt;</code> tags.</li>
+        <li>Always place your candidate details as a CSS comment at the top or bottom of your <code>.css</code> file: <code>/* Name, Centre, Cand No */</code>.</li>
       </ul>
     </div>
     <div class="card">
@@ -579,8 +653,12 @@ window.PRACTICE = {
     { t: "CSS", code: true, s: "{{.}}note { font-style: italic; }   /* a class */" },
     { t: "CSS", code: true, s: "{{#}}footer { font-size: 10px; }   /* an id */" },
     { t: "CSS", code: true, s: "h1 { font-family: Arial, Helvetica, {{sans-serif}}; }", h: "Generic font family as a fallback." },
+    { t: "Functions", code: true, s: "Total of I2:I11 for MB non-members (SUMIFS puts sum range first): =SUMIFS({{I2:I11}},C2:C11,\"MB\",E2:E11,\"N\")", h: "Unlike SUMIF, SUMIFS places sum_range FIRST." },
+    { t: "Functions", code: true, s: "Extract the first 2 characters from code A2: ={{LEFT}}(A2,{{2}})" },
     { t: "CSS", code: true, s: "body { {{background-color}}: #F0F8FF; }" },
-    { t: "CSS", code: true, s: "table { border-{{collapse}}: collapse; }" }
+    { t: "CSS", code: true, s: "table { border-{{collapse}}: collapse; }" },
+    { t: "CSS", code: true, s: "Candidate comment inside an external stylesheet: {{/*}} Name, CN001, 0042 {{*/}}" },
+    { t: "HTML5", code: true, s: "<video width=\"100%\" {{controls}}><source src=\"clip.mp4\" type=\"video/mp4\">Not supported</video>", h: "Shows play, pause and volume controls." }
   ],
 
   exam: [
@@ -624,7 +702,14 @@ window.PRACTICE = {
     { n: "12", cmd: "Explain", q: "A web page has an external stylesheet that sets <code>p { color: blue; }</code> and a paragraph written as <code>&lt;p style=\"color: red\"&gt;</code>. State what colour the paragraph will be and explain why.", m: 2,
       pts: ["Red", "Inline styles take priority over (override) external stylesheets / the cascade"] },
     { n: "13", cmd: "Describe", q: "Describe the purpose of the content layer, the presentation layer and the behaviour layer of a web page.", m: 3,
-      pts: ["Content layer: HTML — the structure/content of the page (text, images, tables)", "Presentation layer: CSS — how the page looks / formatting / layout", "Behaviour layer: scripts — interactivity / responding to user actions"] }
+      pts: ["Content layer: HTML — the structure/content of the page (text, images, tables)", "Presentation layer: CSS — how the page looks / formatting / layout", "Behaviour layer: scripts — interactivity / responding to user actions"] },
+    { n: "14", cmd: "Formula", q: "Refer to the <a href='#case'>case study</a>. Write a single formula to calculate: (a) the total takings (column I) for Mountain Bikes (<code>MB</code>) hired by non-members (<code>N</code>); (b) the number of E-Bike (<code>EB</code>) hires by members (<code>Y</code>).", m: 6,
+      pts: ["(a) Uses SUMIFS", "(a) sum_range I2:I11 placed FIRST", "(a) criteria pairs C2:C11,\"MB\" and E2:E11,\"N\"", "(b) Uses COUNTIFS", "(b) C2:C11,\"EB\"", "(b) E2:E11,\"Y\""],
+      trap: "Putting I2:I11 at the END of SUMIFS (like SUMIF) causes a #VALUE! error.",
+      model: "<pre><code>(a) =SUMIFS(I2:I11,C2:C11,\"MB\",E2:E11,\"N\")\n(b) =COUNTIFS(C2:C11,\"EB\",E2:E11,\"Y\")</code></pre>" },
+    { n: "15", cmd: "Code", q: "Write the HTML5 code to embed a video named <code>tour.mp4</code> at <code>100%</code> width with playback controls, plus a fallback message if the browser cannot play it. Also write the CSS comment needed at the top of <code>cycle.css</code> showing your candidate details.", m: 5,
+      pts: ["&lt;video width=\"100%\" controls&gt; … &lt;/video&gt;", "&lt;source src=\"tour.mp4\" type=\"video/mp4\"&gt;", "Fallback text placed inside the video element", "Valid CSS comment syntax /* … */", "Includes Name, Centre Number and Candidate Number"],
+      model: "<pre><code>&lt;video width=\"100%\" controls&gt;\n  &lt;source src=\"tour.mp4\" type=\"video/mp4\"&gt;\n  Your browser does not support this video.\n&lt;/video&gt;\n\n/* Candidate Name, Centre No, Candidate No */</code></pre>" }
   ],
 
   cards: [
@@ -672,6 +757,43 @@ window.PRACTICE = {
 <script src="cyclehire-data.js"></script>
 <script>
 SheetLab.create(document.getElementById("lab"), Object.assign({ id: "cyclehire-p3", tasks: window.CYCLE_HIRE_TASKS }, window.CYCLE_HIRE));
+
+/* Interactive Test Data Table Drill */
+(function () {
+  var tbl = document.getElementById("test-table-drill");
+  var btnCheck = document.getElementById("tt-check");
+  var btnReset = document.getElementById("tt-reset");
+  var scoreEl = document.getElementById("tt-score");
+  if (!tbl || !btnCheck) return;
+  var rows = tbl.querySelectorAll("tbody tr");
+  btnCheck.addEventListener("click", function () {
+    var right = 0;
+    rows.forEach(function (tr) {
+      var sels = tr.querySelectorAll("select");
+      var fb = tr.querySelector(".tt-fb");
+      var okType = sels[0].value === tr.dataset.type;
+      var okRes = sels[1].value === tr.dataset.res;
+      if (okType && okRes) {
+        right++;
+        fb.textContent = "✓ Correct";
+        fb.style.color = "var(--good)";
+        fb.style.fontWeight = "700";
+      } else {
+        fb.textContent = "✗ Expected: " + tr.dataset.type + " · " + tr.dataset.res;
+        fb.style.color = "var(--bad)";
+        fb.style.fontWeight = "600";
+      }
+    });
+    scoreEl.textContent = right + " / " + rows.length + " rows correct";
+  });
+  btnReset.addEventListener("click", function () {
+    rows.forEach(function (tr) {
+      tr.querySelectorAll("select").forEach(function (s) { s.value = ""; });
+      tr.querySelector(".tt-fb").textContent = "";
+    });
+    scoreEl.textContent = "";
+  });
+})();
 </script>
 </body>
 </html>

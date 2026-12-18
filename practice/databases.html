@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 2 Databases (Unit 18) — Study &amp; Practice Guide</title>
+<meta name="description" content="Cambridge IGCSE ICT 0417 (2026–2028) Section 18 Databases study and exam practice: relational tables, CSV import, forms, queries, calculated fields, reports, labels, interactive query lab and mark schemes.">
+<link rel="stylesheet" href="practice.css">
+<style>
+  .db-sim { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .db-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .db-controls select, .db-controls input {
+    font: inherit; font-size: .9rem; padding: 6px 10px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--surface-2); color: var(--text);
+  }
+  .db-controls input { font-family: var(--mono); min-width: 150px; }
+  .db-tbl tr.hit td { background: var(--good-soft); font-weight: 600; }
+  .db-tbl tr.miss td { opacity: .45; }
+  .db-badge { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: var(--navy); }
+  .er-box { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); align-items: center; }
+  .er-table { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .er-table .er-head { background: #1F3864; color: #fff; padding: 7px 12px; font-weight: 700; font-family: var(--mono); font-size: .88rem; }
+  .er-table ul { list-style: none; margin: 0; padding: 6px 12px; font-family: var(--mono); font-size: .84rem; }
+  .er-table li { padding: 3px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; }
+  .er-table li:last-child { border-bottom: none; }
+  .pk { color: var(--gold); font-weight: 700; }
+  .fk { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="../IGCSE_ICT.html">← IGCSE ICT hub</a>
+    <div class="eyebrow" style="margin-top:10px">P A P E R &nbsp; 2 &nbsp; · &nbsp; U N I T &nbsp; 1 8 &nbsp; · &nbsp; D A T A B A S E S</div>
+    <h1>Databases — Study &amp; Practice Guide</h1>
+    <div class="ko">데이터베이스 (18단원) — 학습 및 실기 대비 연습</div>
+    <div class="meta">
+      <span class="chip">Cambridge IGCSE ICT 0417 (2026–2028)</span>
+      <span class="chip">18.1 Structure · 18.2 Manipulate · 18.3 Present</span>
+      <span class="chip">Paper 1 Theory + Paper 2 Practical</span>
+      <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#start">Start</a>
+    <a href="#s18-1">18.1 Structure</a>
+    <a href="#forms">Forms</a>
+    <a href="#s18-2">18.2 Queries</a>
+    <a href="#s18-3">18.3 Reports &amp; Labels</a>
+    <span class="sep"></span>
+    <a class="prac" href="#p-lab">▶ Query lab</a>
+    <a class="prac" href="#p-mcq">✎ MCQ</a>
+    <a class="prac" href="#p-blanks">✎ Recall</a>
+    <a class="prac" href="#p-exam">✎ Exam Qs</a>
+    <a class="prac" href="#p-cards">✎ Key terms</a>
+    <a class="prac" href="#" onclick="window.print();return false">🖨 Print</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= START -->
+<section class="block" id="start">
+  <div class="sec-head"><span class="num">18</span><h2>What Section 18 tests</h2><span class="ko">18단원 평가 개요</span></div>
+  <p class="lead">Databases are examined practically in <strong>Paper 2</strong> and through written theory questions in <strong>Paper 1</strong>. Almost every Paper 2 exam follows the same sequence: import CSV tables with exact data types, create a one-to-many relationship, build a data entry form, write queries (with criteria and a run-time calculated field), and print a fitted report with summary statistics.</p>
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+
+  <div class="tbl-wrap" style="margin-top:12px"><table>
+    <thead><tr><th>Syllabus section</th><th>What you must be able to do (2026–2028)</th></tr></thead>
+    <tbody>
+      <tr><th>18.1 Create a database structure</th><td>Compare flat-file and relational databases · choose appropriate data types and subtypes · import CSV files and set primary/foreign keys · create a one-to-many relationship · create and format a user-friendly data entry form (including drop-down lists and radio buttons).</td></tr>
+      <tr><th>18.2 Manipulate data</th><td>Search and select records using single/multiple criteria (<code>AND</code>, <code>OR</code>, <code>NOT</code>, comparison operators, wildcards) · sort on one or more fields · perform run-time calculations inside a query.</td></tr>
+      <tr><th>18.3 Present data</th><td>Produce tabular reports and labels from a query · set report titles, page orientation, sorting and single-page width with no truncation · add summary calculations (<code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>MAX</code>, <code>MIN</code>) in the Report Footer · export reports and place candidate details in every printout.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn"><strong>Golden rules for Paper 2 Databases</strong>
+    1) Never use brand names in Paper 1 written answers — write <em>database software</em> or <em>relational database</em>. 2) Always check the <strong>date order (DMY vs MDY)</strong> and <strong>decimal/currency types</strong> <em>during</em> CSV import. 3) Type your <strong>Name, Centre Number and Candidate Number</strong> in the header or footer of every report and label before printing.</div>
+</section>
+
+<!-- ======================================================= 18.1 STRUCTURE -->
+<section class="block" id="s18-1">
+  <div class="sec-head"><span class="num">18.1</span><h2>Create a database structure</h2><span class="ko">데이터베이스 구조 생성</span></div>
+
+  <h3>Flat-file vs relational databases <span class="ko-line">단일 파일 vs 관계형 데이터베이스</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Point of comparison</th><th>Flat-file database 단일 파일</th><th>Relational database 관계형</th></tr></thead>
+    <tbody>
+      <tr><th>Structure</th><td>All data stored in <span class="mark">one single table</span></td><td>Data split across <span class="mark">two or more linked tables</span></td></tr>
+      <tr><th>Data redundancy</th><td>High — details are repeated in many rows</td><td><span class="mark">Reduced redundancy</span> — each item is stored once</td></tr>
+      <tr><th>Data integrity / updates</th><td>Updating one repeated value risks mistakes and inconsistency</td><td>Change once in one table and every linked record updates cleanly</td></tr>
+      <tr><th>Storage &amp; speed</th><td>Larger file size because of duplicated text</td><td>Smaller storage footprint and faster searching</td></tr>
+      <tr><th>Keys</th><td>May have a primary key only</td><td>Linked by a <span class="mark">primary key</span> in one table and a <span class="mark">foreign key</span> in the other</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Primary key, foreign key &amp; one-to-many relationships</h3>
+  <div class="card">
+    <div class="er-box">
+      <div class="er-table">
+        <div class="er-head">tblSuppliers (One side — 1)</div>
+        <ul>
+          <li><span>Supplier_Code</span><span class="pk">PK (Unique)</span></li>
+          <li><span>Supplier_Name</span><span>Short Text</span></li>
+          <li><span>Country</span><span>Short Text</span></li>
+          <li><span>Lead_Days</span><span>Integer</span></li>
+        </ul>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:var(--mono);font-size:1.15rem;font-weight:700;color:var(--navy)">1 ──────── ∞</div>
+        <p style="margin:6px 0 0;font-size:.9rem;color:var(--muted)"><strong>One</strong> supplier can supply <strong>many</strong> bikes.<br>Linked on <code>Supplier_Code</code>.</p>
+      </div>
+      <div class="er-table">
+        <div class="er-head">tblBikes (Many side — ∞)</div>
+        <ul>
+          <li><span>Bike_ID</span><span class="pk">PK (Unique)</span></li>
+          <li><span>Model</span><span>Short Text</span></li>
+          <li><span>Supplier_Code</span><span class="fk">FK (Matches PK)</span></li>
+          <li><span>Cost_Price</span><span>Currency (2 dp)</span></li>
+          <li><span>Electric</span><span>Boolean (Yes/No)</span></li>
+        </ul>
+      </div>
+    </div>
+    <ul class="points" style="margin-top:12px">
+      <li><span class="kw">Primary key</span> 기본 키 — a field that <span class="mark">uniquely identifies every record</span> in a table. It must never contain duplicate values or be left blank.</li>
+      <li><span class="kw">Foreign key</span> 외래 키 — a field in the “many” table that links to the primary key of the “one” table. Both linked fields must use the <span class="mark">same data type</span>.</li>
+      <li><span class="kw">Referential integrity</span> 참조 무결성 — stops users entering a foreign key value that does not exist in the primary table, and prevents orphaned records.</li>
+    </ul>
+  </div>
+
+  <h3>Data types &amp; CSV import checklist <span class="ko-line">데이터 유형 및 CSV 가져오기</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Data type</th><th>Subtypes / Display</th><th>Use it for…</th><th>Common trap</th></tr></thead>
+    <tbody>
+      <tr><th>Alphanumeric / Short Text</th><td>Letters, digits, symbols</td><td>Names, codes (<code>EB04</code>), <strong>telephone numbers</strong>, postcodes</td><td>Phone numbers &amp; IDs with leading zeros (<code>01234</code>) MUST be Text, not Number!</td></tr>
+      <tr><th>Numeric</th><td>Integer · Decimal (Double) · Currency · Percentage</td><td>Quantities, weights, prices, discount rates</td><td>Choosing <em>Integer</em> for prices or weights wipes out the decimal places — use <strong>Double</strong> or <strong>Currency</strong>.</td></tr>
+      <tr><th>Date / Time</th><td><code>dd/mm/yyyy</code>, Long Date, Short Time</td><td>Date of birth, hire date, expiry date</td><td>Check the CSV file first: set <strong>DMY</strong> (Day-Month-Year) in Import Advanced settings so dates do not fail!</td></tr>
+      <tr><th>Boolean / Logical</th><td>Yes/No · True/False · On/Off (Checkbox)</td><td>Fields with only two states (e.g. <code>Electric</code>, <code>In_Stock</code>)</td><td>In queries, type <code>Yes</code> or <code>No</code> (or <code>True</code>/<code>False</code>) <strong>without</strong> speech marks.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid two">
+    <div class="callout tip"><strong>CSV import workflow steps</strong>
+      1) Inspect the raw <code>.csv</code> file in a text editor first to spot date order and decimal numbers. 2) Tick <em>First Row Contains Field Names</em>. 3) Click <em>Advanced</em> to set Date Order (DMY) and every field’s exact data type (Double/Currency/Boolean). 4) Choose your own Primary Key (or No Primary Key if instructed). 5) Open Design View afterwards to set Currency symbols, decimal places and display formats. 6) If asked to <strong>append</strong> records, ensure field names match the destination table exactly.</div>
+    <div class="callout gold"><strong>Evidence screenshots for 18.1</strong>
+      Always take full, uncropped screenshots showing: (a) <strong>Table Design View</strong> with all field names, data types, primary key icon and field format properties clearly visible; (b) the <strong>Relationships window</strong> expanded so every field name and the <code>1 — ∞</code> join line are completely readable.</div>
+  </div>
+</section>
+
+<!-- ======================================================= FORMS -->
+<section class="block" id="forms">
+  <div class="sec-head"><span class="num">18.1b</span><h2>Data entry forms</h2><span class="ko">데이터 입력 폼</span></div>
+  <p class="lead">A well-designed data entry form lets a clerk enter records quickly and accurately without seeing the raw table.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Good form design features</h3>
+      <ul class="points">
+        <li>Clear, descriptive <span class="mark">form title</span> in the Form Header.</li>
+        <li>Friendly field labels (e.g. <code>Cost Price (¥)</code> instead of <code>Cost_Price</code>).</li>
+        <li>Field boxes sized appropriately for the data — no clipped text, aligned neatly with sensible <span class="mark">white space</span>.</li>
+        <li><span class="mark">Drop-down lists</span> (combo boxes / Lookup Wizard) or <span class="mark">radio buttons</span> for fields with fixed choices (e.g. Category), reducing spelling errors.</li>
+        <li>Navigation buttons (Next / Previous / New Record / Save) so users never overwrite existing data.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Adding a drop-down menu &amp; entering a record</h3>
+      <ol class="steps">
+        <li>In Design View, replace the text box with a <strong>Combo Box</strong> (or use Lookup Wizard on the field) and enter the exact allowed list (or link to the lookup table).</li>
+        <li>Set <em>Limit to List = Yes</em> if only listed options are valid.</li>
+        <li>Switch to Form View, click <strong>New Record</strong>, type the new record carefully (check spelling and capitalisation!), and save.</li>
+        <li>Take a screenshot of the completed form showing the newly added record for your Evidence Document.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 18.2 QUERIES -->
+<section class="block" id="s18-2">
+  <div class="sec-head"><span class="num">18.2</span><h2>Manipulate data — Queries &amp; Calculated fields</h2><span class="ko">쿼리 검색 및 계산 필드</span></div>
+
+  <h3>Query criteria cheat sheet <span class="ko-line">쿼리 검색 조건표</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>You need to find…</th><th>Criteria syntax</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><th>Exact match (text)</th><td><code>"Text"</code> or <code>Text</code></td><td><code>"Electric"</code></td></tr>
+      <tr><th>Exclude a value (NOT)</th><td><code>Not "Text"</code> or <code>&lt;&gt; "Text"</code></td><td><code>Not "Cancelled"</code> · <code>&lt;&gt; "City"</code></td></tr>
+      <tr><th>Numbers / Dates comparison</th><td><code>&gt;</code> · <code>&lt;</code> · <code>&gt;=</code> · <code>&lt;=</code> · <code>Between … And …</code></td><td><code>&gt;50</code> · <code>&gt;=100 And &lt;=500</code> · <code>&gt;=#01/01/2026#</code></td></tr>
+      <tr><th>AND (both true)</th><td>Same <strong>Criteria</strong> row across columns (or <code>And</code> in one cell)</td><td>Weight: <code>&gt;50</code> <em>and</em> Type: <code>"Electric"</code></td></tr>
+      <tr><th>OR (either true)</th><td>Separate <strong>or:</strong> row (or <code>"A" Or "B"</code> in one cell)</td><td><code>"EB" Or "MB"</code></td></tr>
+      <tr><th>Starts with / Ends with / Contains</th><td>Wildcard <code>*</code> (any characters) · <code>?</code> (one character)</td><td><code>Like "E*"</code> · <code>Like "*bike*"</code> · <code>Like "B??"</code></td></tr>
+      <tr><th>Boolean (Yes/No)</th><td><code>Yes</code> / <code>No</code> (no quotes)</td><td><code>Yes</code></td></tr>
+      <tr><th>Blank / Not blank</th><td><code>Is Null</code> / <code>Is Not Null</code></td><td><code>Is Not Null</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Run-time calculated fields <span class="ko-line">런타임 계산 필드</span></h3>
+  <div class="card">
+    <p>A <strong>calculated field</strong> computes a new value for every record <em>at run time</em> inside a query — it is not stored permanently in the table, so it stays accurate whenever base values change.</p>
+    <pre><code>New_Price: [Cost_Price] * 1.2
+Total_Value: [Stock] * [Unit_Price]
+Discount_Amount: [Price] * 0.15</code></pre>
+    <ul class="points">
+      <li>Type the <span class="mark">new field name</span>, followed by a <span class="mark">colon <code>:</code></span>, then the calculation.</li>
+      <li>Wrap existing field names in <span class="mark">square brackets <code>[ ]</code></span> spelled <strong>exactly</strong> as in the table (including spaces or underscores).</li>
+      <li>Tick the <strong>Show</strong> box if the field must appear in the report, and open <strong>Property Sheet → Format</strong> (e.g. Currency, 2 decimal places) so numbers display cleanly.</li>
+    </ul>
+  </div>
+  <div class="callout warn"><strong>Common query traps</strong>
+    1) Putting OR criteria on the same row as AND criteria without repeating the AND condition on the second row — always repeat the shared condition on every OR row! 2) Misspelling a field name inside <code>[ ]</code> causes a pop-up <em>Enter Parameter Value</em> box when you run the query.</div>
+</section>
+
+<!-- ======================================================= 18.3 REPORTS & LABELS -->
+<section class="block" id="s18-3">
+  <div class="sec-head"><span class="num">18.3</span><h2>Present data — Reports, Summary stats &amp; Labels</h2><span class="ko">보고서 · 요약 통계 · 레이블</span></div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Tabular report workflow</h3>
+      <ol class="steps">
+        <li><strong>Always build the report from your Query</strong> (never the raw table) so only the filtered records and calculated fields appear.</li>
+        <li>Select only the exact fields requested, in the exact left-to-right order stated.</li>
+        <li>Set <strong>sorting</strong> inside the Report Wizard or <em>Group &amp; Sort</em> pane (e.g. Category Ascending, then Price Descending). Do not rely on query sorting alone — reports can ignore it.</li>
+        <li>Choose <strong>Tabular</strong> layout and the requested <strong>orientation</strong> (Portrait or Landscape). Tick <em>Adjust field width so all fields fit on a page</em>.</li>
+        <li>In <strong>Layout View</strong>, resize labels and data columns so <strong>zero text or numbers are cut off</strong> and no <code>####</code> appears.</li>
+        <li>Put the exact <strong>Report Title</strong> in the <em>Report Header</em>, and your <strong>Name, Centre Number &amp; Candidate Number</strong> in the <em>Page Header or Page Footer</em>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Summary statistics &amp; Labels</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Summary needed</th><th>Control expression (in Report Footer)</th></tr></thead>
+        <tbody>
+          <tr><th>Total / Sum</th><td><code>=SUM([Cost_Price])</code></td></tr>
+          <tr><th>Average / Mean</th><td><code>=AVG([Cost_Price])</code></td></tr>
+          <tr><th>Number of records</th><td><code>=COUNT([Bike_ID])</code></td></tr>
+          <tr><th>Highest / Lowest</th><td><code>=MAX([Cost_Price])</code> · <code>=MIN([Cost_Price])</code></td></tr>
+        </tbody>
+      </table></div>
+      <ul class="points" style="margin-top:8px">
+        <li>Summary controls go in the <span class="mark">Report Footer</span> (prints once at the end), <strong>not</strong> the Page Footer.</li>
+        <li>Always place a clear <strong>label</strong> directly to the left of each summary box (e.g. <code>Total Value:</code>) and format it (e.g. Currency, 2 dp).</li>
+        <li><strong>Labels</strong>: select your filtered query, run the Label Wizard, pick the specified dimensions/columns across, arrange fields line by line, and place your candidate details in the header/footer.</li>
+        <li><strong>Exporting</strong>: save/export to <code>.pdf</code>, <code>.rtf</code> or <code>.csv</code> when instructed, and verify the output visually before printing.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= LIVE QUERY LAB -->
+<section class="block" id="p-lab">
+  <div class="sec-head"><span class="num">P1</span><h2>Interactive Query &amp; Calculated Field Lab</h2><span class="ko">쿼리 조건 실습</span></div>
+  <p class="lead">Try Paper 2 search conditions and wildcards live on a 10-record bike stock table. Green rows match your query; faded rows are filtered out.</p>
+
+  <div class="db-sim">
+    <div class="db-controls">
+      <label for="q-preset"><strong>Preset Paper 2 query:</strong></label>
+      <select id="q-preset">
+        <option value="all">Show all records (no criteria)</option>
+        <option value="elec50">Type = "Electric" AND Weight &gt; 18</option>
+        <option value="or_cat">Type = "Mountain" OR Type = "Tandem"</option>
+        <option value="not_city">NOT Type = "City" AND In_Stock = Yes</option>
+        <option value="wild_e">Code Like "EB*" (wildcard starts with EB)</option>
+        <option value="wild_pro">Model Like "*Pro*" (wildcard contains Pro)</option>
+        <option value="between">Cost Between 400 And 900</option>
+      </select>
+      <label for="q-calc" style="margin-left:auto"><input type="checkbox" id="q-calc"> Show calculated field <code>New_Price: [Cost]*1.2</code></label>
+    </div>
+    <div class="db-controls">
+      <span class="db-badge" id="q-expr">Criteria: (none)</span>
+      <span style="margin-left:auto;font-size:.9rem;color:var(--muted)" id="q-summary"></span>
+    </div>
+    <div class="tbl-wrap"><table class="db-tbl" id="db-table">
+      <thead>
+        <tr><th>Code</th><th>Model</th><th>Type</th><th>Weight (kg)</th><th>In_Stock</th><th>Cost (¥)</th><th class="calc-col" style="display:none">New_Price (¥)</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="callout tip" id="q-stats" style="margin-bottom:0"></div>
+  </div>
+</section>
+
+<!-- ======================================================= MCQ -->
+<section class="block" id="p-mcq">
+  <div class="sec-head"><span class="num">P2</span><h2>Multiple choice practice</h2><span class="ko">객관식 연습</span></div>
+  <div id="quiz"></div>
+</section>
+
+<!-- ======================================================= BLANKS -->
+<section class="block" id="p-blanks">
+  <div class="sec-head"><span class="num">P3</span><h2>Quick recall — query syntax &amp; database rules</h2><span class="ko">빠른 복습</span></div>
+  <p class="lead">Type the exact operator, keyword, data type or expression. Press <kbd>Enter</kbd> or click <em>Check all answers</em>.</p>
+  <div id="blanks"></div>
+</section>
+
+<!-- ======================================================= EXAM QUESTIONS -->
+<section class="block" id="p-exam">
+  <div class="sec-head"><span class="num">P4</span><h2>Cambridge-style exam questions</h2><span class="ko">케임브리지 형식 문제</span></div>
+  <p class="lead">Write your answer in generic exam terminology (no brand names!), then reveal the mark scheme and tick each point you earned.</p>
+  <div id="exam"></div>
+</section>
+
+<!-- ======================================================= CARDS -->
+<section class="block" id="p-cards">
+  <div class="sec-head"><span class="num">P5</span><h2>Key terms — flashcards &amp; glossary</h2><span class="ko">핵심 용어</span></div>
+  <div id="cards"></div>
+  <h3>Full glossary</h3>
+  <div id="glossary"></div>
+</section>
+
+<!-- ======================================================= CHECKLIST -->
+<section class="block" id="final">
+  <div class="sec-head"><span class="num">✓</span><h2>Before Paper 2 — Databases readiness</h2><span class="ko">시험 전 자가 점검</span></div>
+  <div class="card">
+    <ul class="checklist" data-key="db-ready">
+      <li>I can explain the difference between a flat-file and a relational database using “whereas”</li>
+      <li>I can import a CSV file, set DMY date order, assign exact data types (including Text for phone numbers and Double/Currency for decimals) and set a Primary Key</li>
+      <li>I can create a one-to-many relationship between a Primary Key and a Foreign Key and take a clear screenshot</li>
+      <li>I can design a clear data entry form with a drop-down menu (combo box) and add a new record accurately</li>
+      <li>I can build a query using AND, OR, NOT, comparison operators (&gt;, &lt;, &gt;=, &lt;=, &lt;&gt;), Between and wildcards (* and ?)</li>
+      <li>I can write a run-time calculated field using <code>FieldName: [FieldA]*1.2</code> and format the output</li>
+      <li>I can build a tabular report from a query, sort on two fields, fit it to one page wide with no truncated text, and add a Report Title</li>
+      <li>I can add <code>=SUM()</code>, <code>=AVG()</code>, <code>=COUNT()</code>, <code>=MAX()</code> or <code>=MIN()</code> in the Report Footer with a label</li>
+      <li>I can generate labels from a query and ensure my Name, Centre Number and Candidate Number appear on every printout</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Unit 18 Databases Study &amp; Practice Guide · Cambridge IGCSE ICT 0417 (2026–2028) · Mr Glen Joshua · WZFS · Progress is saved in this browser.</footer>
+
+<script>
+window.PRACTICE = {
+  id: "igcse-databases-u18",
+  quiz: [
+    { t: "18.1 Structure", q: "Which statement is an advantage of a <strong>relational database</strong> over a flat-file database?", o: ["All data is kept in a single large table", "Reduced data redundancy because repeating data is stored once in a linked table", "Primary keys are no longer needed", "It cannot be searched using queries"], a: 1, e: "Splitting repeating details into linked tables reduces redundancy and makes updates consistent." },
+    { t: "18.1 Structure", q: "Which data type should be used for a customer's <strong>telephone number</strong> such as <code>0531 555 0192</code>?", o: ["Integer", "Currency", "Alphanumeric / Short Text", "Boolean"], a: 2, e: "Numeric types strip leading zeros and reject spaces or + symbols; phone numbers are never used in maths, so use Text." },
+    { t: "18.1 Structure", q: "What is the role of a <strong>primary key</strong> in a database table?", o: ["To encrypt the database with a password", "To uniquely identify every record in the table", "To calculate totals at the end of a report", "To sort text fields alphabetically"], a: 1, e: "A primary key holds a unique value for each record and cannot be blank." },
+    { t: "18.1 Structure", q: "In a one-to-many relationship between <code>tblSuppliers</code> (one) and <code>tblBikes</code> (many), where does the <strong>foreign key</strong> sit?", o: ["In tblSuppliers", "In tblBikes", "In a report footer", "In the evidence document"], a: 1, e: "The foreign key sits on the 'many' side and links back to the primary key on the 'one' side." },
+    { t: "18.1 Structure", q: "Why should dates in a CSV file be checked for <strong>DMY vs MDY</strong> before importing?", o: ["To reduce the file size", "So dates like 25/04/2026 are not rejected as import errors when the software expects month first", "So dates are stored as text", "Because dates cannot be sorted"], a: 1, e: "If the import order is set to MDY, day values above 12 cause date import errors." },
+    { t: "18.1 Structure", q: "A field stores weights such as <code>14.75</code> kg. Which numeric subtype must be chosen on import?", o: ["Integer", "Boolean", "Decimal / Double", "Date/Time"], a: 2, e: "Integer rounds or truncates decimal places; Decimal/Double keeps fractional values." },
+    { t: "18.1 Structure", q: "Why add a <strong>drop-down list</strong> (combo box) to a data entry form?", o: ["To make the database file larger", "To restrict choices to valid values and reduce typing/spelling errors", "To replace the primary key", "To calculate the average automatically"], a: 1, e: "Picking from a fixed list speeds up data entry and prevents spelling inconsistencies." },
+    { t: "18.2 Queries", q: "In a query design grid, placing two criteria on the <strong>same Criteria row</strong> creates which logical search?", o: ["OR", "AND", "NOT", "SORT"], a: 1, e: "Criteria on the same row must BOTH be true (AND). Separate rows mean OR." },
+    { t: "18.2 Queries", q: "Which criterion extracts every bike model whose code <strong>starts with EB</strong>?", o: ["Like \"EB?\"", "Like \"EB*\"", "Like \"*EB\"", "= \"EB\""], a: 1, e: "The * wildcard matches zero or more characters after EB. ? matches only one character." },
+    { t: "18.2 Queries", q: "Which criterion extracts items where the <code>Type</code> is <strong>not</strong> City?", o: ["<> \"City\"", "= \"City\"", "Like \"City*\"", "Is Null"], a: 0, e: "<> \"City\" (or Not \"City\") excludes all City records." },
+    { t: "18.2 Queries", q: "Which syntax correctly creates a run-time calculated field adding 20% to <code>Cost</code>?", o: ["New_Price = Cost * 1.2", "New_Price: [Cost] * 1.2", "=[Cost] * 1.2 : New_Price", "SUM([Cost] * 1.2)"], a: 1, e: "Query calculated fields use NewFieldName: [ExistingField] * expression." },
+    { t: "18.2 Queries", q: "When you run a query, a pop-up asks <em>Enter Parameter Value: [Cost_Prce]</em>. What caused this?", o: ["The table has too many rows", "The field name inside square brackets was misspelt", "The primary key is missing", "The report is in landscape mode"], a: 1, e: "If a bracketed name does not match a real field name, database software thinks it is a user parameter." },
+    { t: "18.2 Queries", q: "How should criteria be written for a <strong>Boolean (Yes/No)</strong> field named <code>In_Stock</code> to show only stocked items?", o: ["Yes (without quotes)", "\"Y\"", "In_Stock > 0", "Like \"Yes*\""], a: 0, e: "Boolean fields take Yes/No or True/False without speech marks." },
+    { t: "18.3 Reports", q: "Why should a Paper 2 report normally be created from a <strong>query</strong> rather than directly from a table?", o: ["Tables cannot be printed", "The query applies the required search criteria and contains any calculated fields", "Reports from tables cannot have headers", "Queries automatically set landscape orientation"], a: 1, e: "Queries filter records and generate calculated fields before the report lays them out." },
+    { t: "18.3 Reports", q: "Where must <code>=SUM([Cost])</code> be placed so the grand total prints <strong>once at the end</strong> of the report?", o: ["Page Header", "Detail section", "Page Footer", "Report Footer"], a: 3, e: "Report Footer appears once at the end of the whole report; Page Footer repeats on every page." },
+    { t: "18.3 Reports", q: "Which expression counts the number of records displayed in a report?", o: ["=SUM([Bike_ID])", "=COUNT([Bike_ID])", "=TOTAL([Bike_ID])", "=AVERAGE([Bike_ID])"], a: 1, e: "COUNT counts records; SUM adds numerical values." },
+    { t: "18.3 Reports", q: "A report prints across two pages wide and one column shows <code>####</code>. What must you fix before submitting?", o: ["Delete the column", "Switch orientation/adjust column widths so every field fits on a single page wide with no truncation", "Convert the field to Boolean", "Add a second primary key"], a: 1, e: "Examiners penalise truncated labels, #### values and reports spilling across multiple pages wide." },
+    { t: "18.3 Reports", q: "In a database report, which function finds the mean price in the Report Footer?", o: ["=AVERAGE([Cost])", "=AVG([Cost])", "=MEAN([Cost])", "=MID([Cost])"], a: 1, e: "Database report expressions use =AVG([Field]) (whereas spreadsheet software uses AVERAGE)." }
+  ],
+
+  blanks: [
+    { t: "18.1 Keys", s: "A {{primary key}} uniquely identifies every record in a table; a {{foreign key}} links a record in the 'many' table to it." },
+    { t: "18.1 Types", s: "Telephone numbers and product codes with leading zeros should use the {{alphanumeric|short text|text}} data type." },
+    { t: "18.1 Types", s: "A field storing only Yes or No uses the {{boolean|logical|yes/no}} data type." },
+    { t: "18.1 Import", s: "Before importing a CSV file with dates like 28/09/2026, set the import date order to {{DMY}}." },
+    { t: "18.1 Forms", s: "Adding a {{drop-down list|dropdown list|combo box|drop-down menu}} to a form prevents spelling errors by letting users pick from valid options." },
+    { t: "18.2 Criteria", code: true, s: "Show weights strictly greater than 50: {{>50}}" },
+    { t: "18.2 Criteria", code: true, s: "Exclude all records where Type is City: {{<> \"City\"|Not \"City\"|<>\"City\"}}" },
+    { t: "18.2 Wildcards", code: true, s: "Find models whose name contains the word Pro: Like {{\"*Pro*\"}}", h: "* matches any number of characters before and after Pro." },
+    { t: "18.2 Wildcards", code: true, s: "Find 3-character codes starting with B: Like {{\"B??\"}}", h: "Each ? stands for exactly one character." },
+    { t: "18.2 Calculated", code: true, s: "Create a calculated field New_Price that adds 20% to Cost: New_Price: {{[Cost]*1.2|[Cost] * 1.2}}" },
+    { t: "18.3 Report stats", code: true, s: "Grand total of the Cost field in the Report Footer: ={{SUM}}([Cost])" },
+    { t: "18.3 Report stats", code: true, s: "Average of the Cost field in the Report Footer: ={{AVG}}([Cost])", h: "Database reports use AVG, not AVERAGE." },
+    { t: "18.3 Report stats", code: true, s: "Count the number of records in the Report Footer: ={{COUNT}}([Bike_ID])" },
+    { t: "18.3 Layout", s: "Summary calculations belong in the {{Report Footer}}, whereas the main heading belongs in the {{Report Header}}." }
+  ],
+
+  exam: [
+    { n: "1", cmd: "Explain", q: "A cycle shop currently stores all supplier and bicycle details in a single flat-file table. Explain <strong>three</strong> advantages of converting this into a relational database.", m: 3,
+      pts: ["Reduces data redundancy because each supplier's details are stored only once", "Improves data integrity/consistency because updating a supplier's address only needs to be done in one place", "Saves storage space as repeated text is replaced by a short foreign key", "Faster searching and easier to expand with new tables"],
+      max: "any three",
+      trap: "Writing 'it is faster' or 'it is easier' without explaining WHY scores 0.",
+      model: "<p>A relational database reduces data redundancy because each supplier's details are stored once in the suppliers table rather than repeated for every bicycle <span class='m'>[1]</span>. This improves data integrity because if a supplier changes address it only needs to be edited once, preventing inconsistent records <span class='m'>[1]</span>. It also saves storage space because only a short foreign key is stored in the bicycles table <span class='m'>[1]</span>.</p>" },
+    { n: "2", cmd: "Identify", q: "State the most appropriate data type for each field in a customer database and give a reason for (a): (a) <code>Phone_Number</code> (e.g. 05318801234); (b) <code>Member</code> (Yes/No); (c) <code>Join_Date</code> (14/09/2026); (d) <code>Balance</code> (¥45.50).", m: 5,
+      pts: ["(a) Alphanumeric / Text", "(a) Reason: starts with a leading zero that a numeric field would remove (or contains spaces/no calculations performed on it)", "(b) Boolean / Logical", "(c) Date/Time", "(d) Numeric — Currency (or Decimal)"],
+      trap: "Answering 'Number' or 'Integer' for Phone_Number scores 0." },
+    { n: "3", cmd: "Describe", q: "Describe the difference between a <strong>primary key</strong> and a <strong>foreign key</strong> in a relational database.", m: 2,
+      pts: ["A primary key uniquely identifies every record in its own table (no duplicates/blanks)", "Whereas a foreign key is a field in a second table that links to the primary key of the first table to form a relationship"],
+      trap: "Describing only one key without comparing both misses the comparison mark." },
+    { n: "4", cmd: "Explain", q: "Explain <strong>two</strong> reasons why a database designer includes a drop-down list and clear field labels on a data entry form.", m: 4,
+      pts: ["Drop-down list restricts entry to valid choices", "So spelling/typing errors are reduced (and data entry is quicker)", "Clear field labels explain exactly what data to enter (including units/format)", "So clerks enter the right data into the right box first time"],
+      model: "<p>A drop-down list restricts the user to valid pre-set options <span class='m'>[1]</span>, which reduces typing and spelling errors during data entry <span class='m'>[1]</span>. Clear field labels explain what information and format is expected <span class='m'>[1]</span>, so staff enter accurate data without confusion <span class='m'>[1]</span>.</p>" },
+    { n: "5", cmd: "Write", q: "Write the query criteria needed to extract all records where <code>Weight</code> is greater than 18 AND <code>Type</code> is Electric, and write a run-time calculated field called <code>Retail_Price</code> that multiplies <code>Cost</code> by 1.25.", m: 4,
+      pts: ["Weight criteria: >18", "Type criteria: \"Electric\" on the same Criteria row (AND)", "Calculated field syntax: Retail_Price: [Cost]*1.25", "Square brackets around [Cost] and colon after field name"],
+      trap: "Writing Retail_Price = Cost * 1.25 (missing colon and brackets) loses syntax marks." },
+    { n: "6", cmd: "Describe", q: "A student created a report from a query, but when printed the average cost appeared at the bottom of <strong>every page</strong> and two columns spilled onto a second page wide. Explain what went wrong and how to fix both problems.", m: 4,
+      pts: ["The average formula (=AVG([Cost])) was placed in the Page Footer instead of the Report Footer", "Fix: move the summary control and its label into the Report Footer so it prints once at the end", "The columns/report width exceeded the printable page width (or wrong orientation was used)", "Fix: switch to Landscape (if allowed) and adjust column/label widths in Layout View so all fields fit cleanly on a single page wide with no truncation"] }
+  ],
+
+  cards: [
+    { en: "Flat-file database", ko: "단일 파일 데이터베이스", d: "A database that stores all data in one single table." },
+    { en: "Relational database", ko: "관계형 데이터베이스", d: "A database storing data across two or more linked tables to reduce redundancy." },
+    { en: "Table", ko: "테이블", d: "A collection of related records organised in rows and columns." },
+    { en: "Record", ko: "레코드", d: "One complete row in a table representing one person, item or event." },
+    { en: "Field", ko: "필드", d: "One column in a table holding a single category of data (e.g. Price)." },
+    { en: "Primary key", ko: "기본 키", d: "A field that uniquely identifies each record in a table; never duplicated or blank." },
+    { en: "Foreign key", ko: "외래 키", d: "A field in one table that matches the primary key of another table to link them." },
+    { en: "One-to-many relationship", ko: "일대다 관계", d: "One record in Table A can link to many records in Table B." },
+    { en: "Referential integrity", ko: "참조 무결성", d: "Rule ensuring every foreign key matches an existing primary key in the linked table." },
+    { en: "Data redundancy", ko: "데이터 중복", d: "Unnecessary repetition of the same data across multiple records." },
+    { en: "Alphanumeric / Short Text", ko: "문자열 / 짧은 텍스트", d: "Data type for letters, symbols, codes and phone numbers." },
+    { en: "Boolean / Logical", ko: "부울 / 논리형", d: "Data type storing only two values: Yes/No or True/False." },
+    { en: "CSV import", ko: "CSV 가져오기", d: "Loading comma-separated table data into a database with assigned field types." },
+    { en: "Append", ko: "추가 (덧붙이기)", d: "Add new records from an external file onto the end of an existing table." },
+    { en: "Data entry form", ko: "데이터 입력 폼", d: "A user-friendly screen layout for entering, viewing or editing records one at a time." },
+    { en: "Drop-down list (Combo box)", ko: "드롭다운 목록", d: "A form control letting the user select from fixed options to reduce input errors." },
+    { en: "Query", ko: "쿼리 (질의)", d: "A search that extracts only records matching specific criteria." },
+    { en: "Criteria", ko: "검색 조건", d: "Rules used in a query to filter records, e.g. >50 or \"Electric\"." },
+    { en: "Wildcard (* and ?)", ko: "와일드카드", d: "* matches any characters; ? matches a single character (e.g. Like \"EB*\")." },
+    { en: "Calculated field", ko: "계산 필드", d: "A run-time query calculation such as New_Price: [Cost]*1.2." },
+    { en: "Report", ko: "보고서", d: "Formatted, printable summary of query results arranged neatly on screen or paper." },
+    { en: "Report Footer", ko: "보고서 바닥글", d: "Section appearing once at the very end of a report — used for =SUM(), =AVG(), =COUNT()." },
+    { en: "Labels", ko: "레이블", d: "Formatted output arranged in rows/columns of cards or address stickers from a query." },
+    { en: "Truncation", ko: "데이터 잘림", d: "Cut-off text or #### caused by a control or column being too narrow." }
+  ]
+};
+</script>
+<script src="practice.js"></script>
+<script>
+/* Live Query Criteria Simulator */
+(function () {
+  var DATA = [
+    { code: "EB01", model: "Volt Pro 500", type: "Electric", weight: 22.5, stock: true, cost: 1150 },
+    { code: "EB02", model: "CitySpark Lite", type: "Electric", weight: 16.8, stock: true, cost: 880 },
+    { code: "EB03", model: "HillClimb E-Max", type: "Electric", weight: 24.0, stock: false, cost: 1420 },
+    { code: "MB01", model: "Ridge Pro X", type: "Mountain", weight: 13.4, stock: true, cost: 640 },
+    { code: "MB02", model: "TrailBlazer 29", type: "Mountain", weight: 14.2, stock: true, cost: 520 },
+    { code: "CB01", model: "Harbour Classic", type: "City", weight: 12.1, stock: true, cost: 340 },
+    { code: "CB02", model: "Commuter Pro", type: "City", weight: 11.8, stock: false, cost: 460 },
+    { code: "TB01", model: "Coastline Duo", type: "Tandem", weight: 19.5, stock: true, cost: 890 },
+    { code: "TB02", model: "Touring Twin", type: "Tandem", weight: 20.4, stock: false, cost: 960 },
+    { code: "EB04", model: "CargoVolt Heavy", type: "Electric", weight: 28.0, stock: true, cost: 1680 }
+  ];
+  var PRESETS = {
+    all:      { expr: "(none — all 10 records returned)", fn: function () { return true; } },
+    elec50:   { expr: 'Type: "Electric"  AND  Weight: >18', fn: function (r) { return r.type === "Electric" && r.weight > 18; } },
+    or_cat:   { expr: 'Type: "Mountain"  OR  Type: "Tandem"', fn: function (r) { return r.type === "Mountain" || r.type === "Tandem"; } },
+    not_city: { expr: 'Type: <> "City"  AND  In_Stock: Yes', fn: function (r) { return r.type !== "City" && r.stock; } },
+    wild_e:   { expr: 'Code: Like "EB*"', fn: function (r) { return /^EB/i.test(r.code); } },
+    wild_pro: { expr: 'Model: Like "*Pro*"', fn: function (r) { return /pro/i.test(r.model); } },
+    between:  { expr: 'Cost: Between 400 And 900', fn: function (r) { return r.cost >= 400 && r.cost <= 900; } }
+  };
+
+  var sel = document.getElementById("q-preset");
+  var calcCb = document.getElementById("q-calc");
+  var exprEl = document.getElementById("q-expr");
+  var sumEl = document.getElementById("q-summary");
+  var statsEl = document.getElementById("q-stats");
+  var tbody = document.querySelector("#db-table tbody");
+  var calcTh = document.querySelector("#db-table th.calc-col");
+
+  function render() {
+    var p = PRESETS[sel.value] || PRESETS.all;
+    var showCalc = calcCb.checked;
+    calcTh.style.display = showCalc ? "" : "none";
+    exprEl.textContent = "Criteria: " + p.expr;
+    var hits = [];
+    tbody.innerHTML = DATA.map(function (r) {
+      var ok = p.fn(r);
+      if (ok) hits.push(r);
+      var np = (r.cost * 1.2).toFixed(2);
+      return '<tr class="' + (ok ? "hit" : "miss") + '">' +
+        "<td><code>" + r.code + "</code></td>" +
+        "<td>" + r.model + "</td>" +
+        "<td>" + r.type + "</td>" +
+        "<td>" + r.weight.toFixed(1) + "</td>" +
+        "<td>" + (r.stock ? "Yes" : "No") + "</td>" +
+        "<td>¥" + r.cost.toFixed(2) + "</td>" +
+        (showCalc ? "<td>¥" + np + "</td>" : "") +
+        "</tr>";
+    }).join("");
+    var total = hits.reduce(function (s, r) { return s + r.cost; }, 0);
+    var avg = hits.length ? total / hits.length : 0;
+    sumEl.textContent = hits.length + " of " + DATA.length + " records selected";
+    statsEl.innerHTML = "<strong>Report Footer preview (matching records only):</strong> " +
+      "<code>=COUNT([Code])</code> → <strong>" + hits.length + "</strong> · " +
+      "<code>=SUM([Cost])</code> → <strong>¥" + total.toFixed(2) + "</strong> · " +
+      "<code>=AVG([Cost])</code> → <strong>¥" + avg.toFixed(2) + "</strong>" +
+      (showCalc ? " · <code>=SUM([New_Price])</code> → <strong>¥" + (total * 1.2).toFixed(2) + "</strong>" : "");
+  }
+  sel.addEventListener("change", render);
+  calcCb.addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>
