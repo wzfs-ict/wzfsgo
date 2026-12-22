@@ -1,0 +1,7 @@
+public/
+server.js
+package.json
+bun.lock
+node_modules/
+CLAUDE.md
+.aistudio/

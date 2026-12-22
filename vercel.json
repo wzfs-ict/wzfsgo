@@ -1,4 +1,7 @@
 {
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
   "redirects": [
     { "source": "/revision_portal.html", "destination": "/archive/spring-2026/revision_portal.html", "permanent": false },
     { "source": "/StudyGuide_G3.html", "destination": "/archive/spring-2026/StudyGuide_G3.html", "permanent": false },

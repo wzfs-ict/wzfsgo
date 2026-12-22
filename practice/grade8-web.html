@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 Final Exam — HTML, CSS &amp; JavaScript | Mr. Joshua's ICT</title>
+<meta name="description" content="Grade 8 Fall 2026 ICT Final Exam study and practice guide covering HTML, CSS and JavaScript (70% of the exam), with live code sandboxes, MCQs, code drills and EN/한국어 flashcards.">
+<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="../study-guides/study-guides.css">
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="../finals.html#g8">← Back to Fall 2026 Final Exams Hub</a>
+    <div class="eyebrow" style="margin-top:10px">G R A D E &nbsp; 8 &nbsp; I C T &nbsp; · &nbsp; F A L L &nbsp; 2 0 2 6 &nbsp; F I N A L &nbsp; E X A M</div>
+    <h1>HTML, CSS &amp; JavaScript — Study &amp; Practice Guide</h1>
+    <div class="ko">8학년 기말고사 핵심 범위 · HTML · CSS · JavaScript (시험의 70%)</div>
+    <div class="meta">
+      <span class="chip">Exam: Mon 4 Jan · 8:15 am (Period 1)</span>
+      <span class="chip">70% HTML, CSS &amp; JS</span>
+      <span class="chip">30% Vector Graphics (Inkscape)</span>
+      <span class="chip">Mr Glen Joshua · WZFS</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#overview">Exam Split</a>
+    <a href="#html">HTML</a>
+    <a href="#css">CSS</a>
+    <a href="#js">JavaScript</a>
+    <a href="#lab">Live Lab</a>
+    <a href="#s-quiz">Quiz (20)</a>
+    <a href="#s-blanks">Code Blanks</a>
+    <a href="#s-exam">Exam Qs</a>
+    <a href="#s-cards">Flashcards</a>
+    <a href="#s-check">Checklist</a>
+    <span class="sep"></span>
+    <a class="prac" href="grade8.html">📕 30% Inkscape Guide</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= 01 OVERVIEW -->
+<section class="block" id="overview">
+  <div class="sec-head"><span class="num">01</span><h2>How your Grade 8 Final Exam is structured</h2><span class="ko">시험 구성 및 3개 웹 계층</span></div>
+  <div class="callout gold">
+    <strong>70% HTML, CSS &amp; JavaScript · 30% Vector Graphics (Inkscape)</strong>
+    Most of your Grade 8 ICT Final Exam on <strong>Monday, 4 January (8:15 am, Period 1)</strong> tests building, reading and fixing web pages using <strong>HTML, CSS and JavaScript</strong>. Revise this guide thoroughly first, then review the <a href="grade8.html">Vector Graphics (Inkscape) Guide</a> for the remaining 30%.
+  </div>
+
+  <div class="grid three">
+    <div class="card">
+      <h3 style="margin-top:0">1. HTML — Structure</h3>
+      <p><strong>HyperText Markup Language</strong> creates the <em>content and structure</em> of a web page: headings, paragraphs, images, links, lists, tables and buttons.</p>
+      <p><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">2. CSS — Presentation</h3>
+      <p><strong>Cascading Style Sheets</strong> control the <em>appearance and layout</em>: colours, fonts, text alignment, sizes, borders, spacing and backgrounds.</p>
+      <p><code>h1 { color: navy; }</code></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">3. JavaScript — Behaviour</h3>
+      <p><strong>JavaScript (JS)</strong> adds <em>interactivity and logic</em>: responding to button clicks, changing text or styles dynamically, and making decisions with <code>if / else</code>.</p>
+      <p><code>btn.onclick = ...</code></p>
+    </div>
+  </div>
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+</section>
+
+<!-- ======================================================= 02 HTML -->
+<section class="block" id="html">
+  <div class="sec-head"><span class="num">02</span><h2>HTML — Structure &amp; Essential Tags</h2><span class="ko">HTML 기본 구조와 필수 태그</span></div>
+  <p class="lead">Every valid HTML5 page starts with <code>&lt;!DOCTYPE html&gt;</code> and splits into a <code>&lt;head&gt;</code> (page info, title, CSS link — not shown in the main page) and a <code>&lt;body&gt;</code> (everything visible to the user).</p>
+
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My Web Page&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id="main-title"&gt;Welcome to Grade 8 ICT&lt;/h1&gt;
+  &lt;p class="intro"&gt;HTML builds the structure.&lt;/p&gt;
+  &lt;img src="logo.png" alt="School crest" width="120"&gt;
+  &lt;a href="https://example.com" target="_blank"&gt;Visit link&lt;/a&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tag</th><th>Purpose</th><th>Key Attributes / Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;h1&gt;</code> … <code>&lt;h6&gt;</code></td><td>Headings (<code>&lt;h1&gt;</code> largest/most important, <code>&lt;h6&gt;</code> smallest)</td><td><code>&lt;h2&gt;About Me&lt;/h2&gt;</code></td></tr>
+        <tr><td><code>&lt;p&gt;</code> / <code>&lt;br&gt;</code></td><td>Paragraph block / single line break (<code>&lt;br&gt;</code> has no closing tag)</td><td><code>&lt;p&gt;Line 1&lt;br&gt;Line 2&lt;/p&gt;</code></td></tr>
+        <tr><td><code>&lt;a&gt;</code></td><td>Hyperlink (anchor) to another page, URL, email or <code>#id</code></td><td><code>&lt;a href="page2.html"&gt;Next&lt;/a&gt;</code></td></tr>
+        <tr><td><code>&lt;img&gt;</code></td><td>Embeds an image (self-closing — no <code>&lt;/img&gt;</code>)</td><td><code>&lt;img src="cat.png" alt="Orange cat"&gt;</code></td></tr>
+        <tr><td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> / <code>&lt;li&gt;</code></td><td>Unordered (bulleted) list / Ordered (numbered) list / List item</td><td><code>&lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+        <tr><td><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td><td>Table, table row, header cell (bold/centred), data cell</td><td><code>&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;td&gt;Minji&lt;/td&gt;&lt;/tr&gt;</code></td></tr>
+        <tr><td><code>&lt;div&gt;</code> / <code>&lt;span&gt;</code></td><td>Block container (<code>div</code>) / inline container (<code>span</code>) for styling</td><td><code>&lt;div class="card"&gt;…&lt;/div&gt;</code></td></tr>
+        <tr><td><code>&lt;button&gt;</code> / <code>&lt;input&gt;</code></td><td>Clickable button / user text or number input field</td><td><code>&lt;input id="nameBox" type="text"&gt;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <strong>3 Common HTML Exam Traps</strong>
+    1. Forgetting the closing slash: write <code>&lt;/p&gt;</code>, not <code>&lt;p&gt;</code> again.<br>
+    2. Mixing up <code>href</code> and <code>src</code>: links (<code>&lt;a&gt;</code>, <code>&lt;link&gt;</code>) use <strong><code>href</code></strong>; images and scripts (<code>&lt;img&gt;</code>, <code>&lt;script&gt;</code>) use <strong><code>src</code></strong>.<br>
+    3. Forgetting <strong><code>alt</code></strong> on images: <code>alt</code> text is read by screen readers and displays if the image fails to load.
+  </div>
+</section>
+
+<!-- ======================================================= 03 CSS -->
+<section class="block" id="css">
+  <div class="sec-head"><span class="num">03</span><h2>CSS — Selectors, Properties &amp; Box Model</h2><span class="ko">CSS 선택자 · 속성 · 박스 모델</span></div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Three ways to apply CSS</h3>
+      <ul class="points">
+        <li><strong>External (Best practice):</strong> <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> in <code>&lt;head&gt;</code> — styles multiple pages consistently from one file.</li>
+        <li><strong>Internal:</strong> <code>&lt;style&gt; ... &lt;/style&gt;</code> inside <code>&lt;head&gt;</code> — styles one single page.</li>
+        <li><strong>Inline (Highest priority):</strong> <code>&lt;p style="color:red;"&gt;</code> — overrides internal and external rules for that one element.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Three essential CSS selectors</h3>
+      <ul class="points">
+        <li><strong>Element selector:</strong> <code>p { ... }</code> — styles <em>every</em> <code>&lt;p&gt;</code> tag.</li>
+        <li><strong>Class selector (<code>.</code>):</strong> <code>.card { ... }</code> — reusable on <em>many</em> elements with <code>class="card"</code>.</li>
+        <li><strong>ID selector (<code>#</code>):</strong> <code>#hero { ... }</code> — targets <em>one unique</em> element with <code>id="hero"</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>CSS Property</th><th>What it controls</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>color</code></td><td>Text colour (note US spelling: <code>color</code>, NOT <code>colour</code>)</td><td><code>color: #1F3864;</code></td></tr>
+        <tr><td><code>background-color</code></td><td>Background fill behind an element</td><td><code>background-color: #f1f5f9;</code></td></tr>
+        <tr><td><code>font-family</code> / <code>font-size</code></td><td>Font typeface (with fallback) and text size</td><td><code>font-family: Arial, sans-serif; font-size: 18px;</code></td></tr>
+        <tr><td><code>text-align</code> / <code>font-weight</code></td><td>Horizontal alignment (<code>left</code>, <code>center</code>, <code>right</code>) and boldness</td><td><code>text-align: center; font-weight: bold;</code></td></tr>
+        <tr><td><code>padding</code></td><td>Space <strong>inside</strong> the border (between text and border)</td><td><code>padding: 16px;</code></td></tr>
+        <tr><td><code>border</code> / <code>border-radius</code></td><td>Outline width, style, colour and rounded corners</td><td><code>border: 2px solid navy; border-radius: 8px;</code></td></tr>
+        <tr><td><code>margin</code></td><td>Space <strong>outside</strong> the border (gap between elements)</td><td><code>margin: 12px auto;</code></td></tr>
+        <tr><td><code>width</code> / <code>height</code></td><td>Box dimensions in pixels (<code>px</code>) or percentages (<code>%</code>)</td><td><code>width: 80%;</code></td></tr>
+        <tr><td><code>display: flex;</code></td><td>Places child elements neatly in a row with <code>gap</code></td><td><code>display: flex; gap: 12px;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <strong>CSS Punctuation Rule</strong>
+    Every CSS declaration needs a <strong>colon (<code>:</code>)</strong> between property and value, and a <strong>semicolon (<code>;</code>)</strong> at the end. Wrap each block in curly braces <code>{ ... }</code>. Missing a semicolon or brace breaks the rules below it!
+  </div>
+</section>
+
+<!-- ======================================================= 04 JAVASCRIPT -->
+<section class="block" id="js">
+  <div class="sec-head"><span class="num">04</span><h2>JavaScript — Variables, DOM, Events &amp; Logic</h2><span class="ko">JavaScript 변수 · DOM 조작 · 이벤트 · 조건문</span></div>
+  <p class="lead">JavaScript runs in the browser inside <code>&lt;script&gt; ... &lt;/script&gt;</code> tags (usually placed at the bottom of <code>&lt;body&gt;</code> so the HTML elements already exist before JS tries to find them).</p>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">1. Variables &amp; Data Types</h3>
+      <pre><code>let score = 0;         // Number (can change)
+const name = "Minji";  // String (stays fixed)
+let passed = true;     // Boolean (true/false)
+
+score = score + 10;    // Update variable</code></pre>
+      <p style="font-size:.88rem;color:var(--muted)">Use <code>let</code> when a value will change (like a counter), and <code>const</code> when it stays constant.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">2. Finding &amp; Changing HTML (DOM)</h3>
+      <pre><code>const title = document.getElementById("msg");
+title.textContent = "Great job!";
+title.style.color = "green";
+title.style.backgroundColor = "#dcfce7";</code></pre>
+      <p style="font-size:.88rem;color:var(--muted)">Notice camelCase in JS styles: CSS <code>background-color</code> becomes JS <code>style.backgroundColor</code>.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">3. Functions &amp; Click Events</h3>
+      <pre><code>&lt;button onclick="sayHi()"&gt;Click me&lt;/button&gt;
+
+&lt;script&gt;
+function sayHi() {
+  document.getElementById("out").textContent = "Hello!";
+}
+&lt;/script&gt;</code></pre>
+      <p style="font-size:.88rem;color:var(--muted)">You can also attach events in JS: <code>btn.addEventListener("click", sayHi);</code></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">4. Decisions (<code>if / else</code>) &amp; Loops</h3>
+      <pre><code>if (score &gt;= 50) {
+  result = "Pass";
+} else {
+  result = "Try again";
+}
+
+for (let i = 1; i &lt;= 5; i++) {
+  console.log(i);
+}</code></pre>
+      <p style="font-size:.88rem;color:var(--muted)">Use <code>===</code> to compare equality (never single <code>=</code>, which assigns a value!).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 05 LIVE LAB -->
+<section class="block" id="lab">
+  <div class="sec-head"><span class="num">05</span><h2>Live HTML + CSS + JS Code Lab</h2><span class="ko">실시간 코드 실습실</span></div>
+  <p class="lead">Edit the code on the left and test the live web page on the right. Your edits save automatically, and you can reset anytime.</p>
+
+  <h3>Lab 1 — Interactive Greeting Card (HTML + CSS + JS Click Counter)</h3>
+  <div class="callout tip">
+    <strong>Try these 4 exam-style challenges in Lab 1:</strong>
+    1. Change the <code>.card</code> border colour from <code>#1F3864</code> to <code>#0e7c86</code> and round the corners to <code>16px</code>.<br>
+    2. Add a bulleted list (<code>&lt;ul&gt;</code>) with 2 of your favourite subjects inside the card.<br>
+    3. Make the button change the heading text to <code>"Ready for the ICT Final!"</code>.<br>
+    4. Add an <code>if</code> statement so when <code>clicks &gt;= 5</code>, the status turns green and says <code>"5+ clicks unlocked!"</code>.
+  </div>
+  <div class="sandbox-host" data-kind="htmljs" data-src="sb-g8-card"></div>
+  <script type="text/plain" id="sb-g8-card"><!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f6fa; padding: 16px; }
+  .card {
+    background: white;
+    border: 2px solid #1F3864;
+    border-radius: 10px;
+    padding: 18px;
+    max-width: 340px;
+    text-align: center;
+  }
+  h2 { color: #1F3864; margin-top: 0; }
+  button {
+    background: #1F3864;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2 id="heading">Grade 8 Web Lab</h2>
+    <p id="status">Clicks so far: 0</p>
+    <button onclick="addClick()">Click Me!</button>
+  </div>
+
+  <script>
+    let clicks = 0;
+    function addClick() {
+      clicks = clicks + 1;
+      const box = document.getElementById("status");
+      box.textContent = "Clicks so far: " + clicks;
+    }
+  </script>
+</body>
+</html></script>
+
+  <h3 style="margin-top:26px">Lab 2 — Score Checker (Reading an <code>&lt;input&gt;</code> + <code>if / else</code>)</h3>
+  <div class="callout tip">
+    <strong>Try these 2 challenges in Lab 2:</strong>
+    1. Add an <code>else if (mark &gt;= 80)</code> branch that prints <code>"Distinction!"</code> in purple.<br>
+    2. Change the background of <code>#feedback</code> to light green on Pass and light red on Try again.
+  </div>
+  <div class="sandbox-host" data-kind="htmljs" data-src="sb-g8-score"></div>
+  <script type="text/plain" id="sb-g8-score"><!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: Arial, sans-serif; padding: 16px; }
+  input { padding: 8px; width: 100px; font-size: 16px; }
+  button { padding: 8px 14px; font-size: 15px; background: #0e7c86; color: white; border: none; border-radius: 5px; }
+  #feedback { margin-top: 12px; padding: 10px; font-weight: bold; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <h3>Enter a score (0–100):</h3>
+  <input id="scoreInput" type="number" value="75">
+  <button onclick="checkScore()">Check</button>
+  <p id="feedback">Press Check to see the result.</p>
+
+  <script>
+    function checkScore() {
+      const mark = Number(document.getElementById("scoreInput").value);
+      const out = document.getElementById("feedback");
+      if (mark >= 50) {
+        out.textContent = "Pass — well done!";
+        out.style.color = "green";
+      } else {
+        out.textContent = "Try again — keep revising!";
+        out.style.color = "crimson";
+      }
+    }
+  </script>
+</body>
+</html></script>
+</section>
+
+<!-- ======================================================= 06 QUIZ -->
+<section class="block" id="s-quiz">
+  <div class="sec-head"><span class="num">06</span><h2>Multiple-choice quiz (20 questions)</h2><span class="ko">객관식 연습 문제</span></div>
+  <div id="quiz"></div>
+</section>
+
+<!-- ======================================================= 07 BLANKS -->
+<section class="block" id="s-blanks">
+  <div class="sec-head"><span class="num">07</span><h2>Fill in the code blanks (14 drills)</h2><span class="ko">코드 빈칸 채우기</span></div>
+  <div id="blanks"></div>
+</section>
+
+<!-- ======================================================= 08 EXAM QS -->
+<section class="block" id="s-exam">
+  <div class="sec-head"><span class="num">08</span><h2>Exam-style written &amp; debugging questions</h2><span class="ko">서술형 · 오류 찾기 연습</span></div>
+  <p class="lead">Type your answer first, then open the mark scheme to check every marking point.</p>
+  <div id="exam"></div>
+</section>
+
+<!-- ======================================================= 09 FLASHCARDS -->
+<section class="block" id="s-cards">
+  <div class="sec-head"><span class="num">09</span><h2>Flashcards &amp; EN / 한국어 Glossary</h2><span class="ko">핵심 용어 카드</span></div>
+  <div id="cards"></div>
+  <h3 style="margin-top:24px">Full Glossary Table</h3>
+  <div id="glossary"></div>
+</section>
+
+<!-- ======================================================= 10 CHECKLIST -->
+<section class="block" id="s-check">
+  <div class="sec-head"><span class="num">10</span><h2>HTML, CSS &amp; JS Pre-Exam Checklist</h2><span class="ko">시험 전 최종 체크리스트</span></div>
+  <div class="card">
+    <ul class="checklist" data-key="g8-web-final">
+      <li>Write a valid HTML5 skeleton (<code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;body&gt;</code>) from memory.</li>
+      <li>Use <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;img src alt&gt;</code>, <code>&lt;ul&gt;/&lt;ol&gt;/&lt;li&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;div&gt;</code> and <code>&lt;button&gt;</code> accurately.</li>
+      <li>Link an external stylesheet in <code>&lt;head&gt;</code> using <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>.</li>
+      <li>Select elements by tag (<code>p</code>), class (<code>.box</code>) and unique ID (<code>#title</code>), and know the difference between <code>padding</code> and <code>margin</code>.</li>
+      <li>Declare variables with <code>let</code> and <code>const</code> and explain string, number and boolean data types.</li>
+      <li>Update text and styles on a page using <code>document.getElementById("...").textContent</code> and <code>.style</code>.</li>
+      <li>Write a <code>function</code> triggered by a button click (<code>onclick</code> or <code>addEventListener</code>) with an <code>if / else</code> check.</li>
+      <li>Spot missing closing tags, wrong attributes (<code>href</code> vs <code>src</code>), missing semicolons and <code>=</code> vs <code>===</code> bugs.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Grade 8 ICT Final Exam — HTML, CSS &amp; JavaScript · Mr Glen Joshua · WZFS</footer>
+
+<script>
+window.PRACTICE = {
+  id: "grade8-web-final-2026",
+  quiz: [
+    { t:"HTML", q:"Which HTML tag holds the title shown on the browser tab and links to external CSS files?", o:["&lt;body&gt;","&lt;head&gt;","&lt;header&gt;","&lt;footer&gt;"], a:1, e:"<code>&lt;head&gt;</code> stores metadata, <code>&lt;title&gt;</code>, and <code>&lt;link&gt;</code> tags. Visible page content goes inside <code>&lt;body&gt;</code>." },
+    { t:"HTML", q:"Which line correctly inserts an image with alternative text?", o:["&lt;img href='dog.png' alt='Brown dog'&gt;","&lt;image src='dog.png' text='Brown dog'&gt;","&lt;img src='dog.png' alt='Brown dog'&gt;","&lt;img src='dog.png'&gt;&lt;/img&gt;"], a:2, e:"Images use <code>&lt;img&gt;</code> (self-closing), <code>src</code> for the file path, and <code>alt</code> for alternative text." },
+    { t:"HTML", q:"Which tag creates a clickable hyperlink to another page?", o:["&lt;link href='about.html'&gt;About&lt;/link&gt;","&lt;a href='about.html'&gt;About&lt;/a&gt;","&lt;url src='about.html'&gt;About&lt;/url&gt;","&lt;a src='about.html'&gt;About&lt;/a&gt;"], a:1, e:"Hyperlinks use the anchor tag <code>&lt;a&gt;</code> with the <code>href</code> attribute." },
+    { t:"HTML", q:"Which tag creates a numbered list?", o:["&lt;ul&gt;","&lt;ol&gt;","&lt;dl&gt;","&lt;li&gt;"], a:1, e:"<code>&lt;ol&gt;</code> = ordered (numbered) list; <code>&lt;ul&gt;</code> = unordered (bulleted) list; <code>&lt;li&gt;</code> = each item inside either list." },
+    { t:"HTML", q:"What is the difference between <code>id</code> and <code>class</code> in HTML?", o:["<code>id</code> can be used on many elements, <code>class</code> only once","<code>id</code> must be unique to one element; <code>class</code> can be reused on many elements","<code>id</code> is only for CSS; <code>class</code> is only for JavaScript","There is no difference"], a:1, e:"Each <code>id</code> must appear only once on a page (great for <code>getElementById</code>), whereas a <code>class</code> can be shared by many elements." },
+    { t:"HTML", q:"Which pair of tags correctly defines a table row and a table header cell?", o:["&lt;tr&gt; and &lt;th&gt;","&lt;row&gt; and &lt;head&gt;","&lt;td&gt; and &lt;th&gt;","&lt;table&gt; and &lt;tr&gt;"], a:0, e:"<code>&lt;tr&gt;</code> creates a table row, <code>&lt;th&gt;</code> creates a header cell, and <code>&lt;td&gt;</code> creates a standard data cell." },
+    { t:"CSS", q:"Which CSS selector targets all elements with <code>class='highlight'</code>?", o:["#highlight",".highlight","highlight","*highlight"], a:1, e:"A dot (<code>.</code>) selects a class. A hash (<code>#</code>) selects an ID." },
+    { t:"CSS", q:"Which CSS selector targets the single element with <code>id='banner'</code>?", o:[".banner","banner","#banner","@banner"], a:2, e:"The hash symbol <code>#</code> targets an element's unique <code>id</code>." },
+    { t:"CSS", q:"In the CSS Box Model, which property adds space <strong>inside</strong> the border around the text?", o:["margin","padding","border-spacing","outline"], a:1, e:"<strong>Padding</strong> is inside the border; <strong>margin</strong> is outside the border." },
+    { t:"CSS", q:"Which CSS rule sets text colour to white and background colour to dark blue?", o:["text-color: white; bg: navy;","colour: white; background: navy;","color: white; background-color: navy;","font-color: white; fill: navy;"], a:2, e:"CSS always uses US spelling: <code>color</code> and <code>background-color</code>." },
+    { t:"CSS", q:"If an element has an external stylesheet setting <code>color: blue;</code> AND an inline style <code>style='color: red;'</code>, what colour will the text be?", o:["Blue","Red","Purple","Black"], a:1, e:"Inline CSS has higher priority in the cascade than internal and external stylesheets." },
+    { t:"CSS", q:"Why is an external stylesheet (<code>style.css</code>) usually preferred over inline styles?", o:["It makes the file bigger","One file can style many HTML pages consistently and is faster to update","Browsers ignore inline styles","External CSS does not need selectors"], a:1, e:"Changing one rule in an external <code>.css</code> file updates every linked web page automatically." },
+    { t:"JavaScript", q:"Which layer of a web page does JavaScript belong to?", o:["Content layer","Presentation layer","Behaviour layer","Storage layer"], a:2, e:"HTML = Content/Structure, CSS = Presentation/Styling, JavaScript = Behaviour/Interactivity." },
+    { t:"JavaScript", q:"Which keyword declares a variable whose value <strong>can</strong> be changed later (like a game score)?", o:["const","let","fixed","tag"], a:1, e:"Use <code>let</code> for values that change and <code>const</code> for constants that should not be reassigned." },
+    { t:"JavaScript", q:"What does <code>document.getElementById('score').textContent = '10';</code> do?", o:["Deletes the element with id 'score'","Changes the visible text inside the element with id 'score' to 10","Changes the CSS colour of 'score'","Creates a new HTML file called score"], a:1, e:"<code>getElementById</code> finds the element, and <code>.textContent</code> updates the text inside it." },
+    { t:"JavaScript", q:"Which operator checks whether <code>x</code> is equal to <code>10</code> in an <code>if</code> statement?", o:["if (x = 10)","if (x === 10)","if (x := 10)","if (x equals 10)"], a:1, e:"<code>===</code> checks strict equality (value and type). A single <code>=</code> assigns a value instead of comparing!" },
+    { t:"JavaScript", q:"How do you change an element's CSS <code>background-color</code> in JavaScript?", o:["el.style.background-color = 'yellow';","el.css.background = 'yellow';","el.style.backgroundColor = 'yellow';","el.backgroundColor('yellow');"], a:2, e:"Hyphenated CSS properties use camelCase in JavaScript: <code>backgroundColor</code>, <code>fontSize</code>, <code>textAlign</code>." },
+    { t:"JavaScript", q:"What will <code>for (let i = 1; i &lt;= 3; i++)</code> repeat?", o:["1 time","2 times","3 times (i = 1, 2, 3)","4 times (i = 0, 1, 2, 3)"], a:2, e:"It starts at 1, stops when <code>i &gt; 3</code>, and increases by 1 each time — running for 1, 2 and 3." },
+    { t:"Debugging", q:"A student wrote <code>p { color: blue font-size: 16px; }</code> and the font size did not work. What is missing?", o:["A comma after blue","A semicolon (;) after blue","Quotes around blue","A closing &lt;/p&gt; tag"], a:1, e:"Every CSS property declaration must end with a semicolon <code>;</code> before the next property." },
+    { t:"Debugging", q:"A student placed <code>&lt;script&gt;document.getElementById('msg').textContent='Hi';&lt;/script&gt;</code> inside <code>&lt;head&gt;</code> and got a <code>null</code> error. Why?", o:["JavaScript cannot change text","The browser ran the script before &lt;body&gt; created the #msg element","textContent must be uppercase","getElementById needs a # symbol"], a:1, e:"HTML loads top-to-bottom. Placing <code>&lt;script&gt;</code> at the bottom of <code>&lt;body&gt;</code> ensures the element exists first. Also note: never put <code>#</code> inside <code>getElementById('msg')</code>!" }
+  ],
+  blanks: [
+    { t:"HTML", s:"Every modern HTML5 document begins with {{<!DOCTYPE html>}} on line 1.", code:true, h:"Declaration at the very top of an HTML file" },
+    { t:"HTML", s:"Link an external stylesheet in the head: &lt;link rel=\"{{stylesheet}}\" {{href}}=\"style.css\"&gt;", code:true, h:"Relationship name and path attribute" },
+    { t:"HTML", s:"Display an image with fallback text: &lt;img {{src}}=\"logo.png\" {{alt}}=\"School logo\"&gt;", code:true, h:"Source and alternative text attributes" },
+    { t:"HTML", s:"Create a link that opens in a new tab: &lt;a {{href}}=\"https://wzfs.org\" {{target}}=\"_blank\"&gt;School&lt;/a&gt;", code:true, h:"Link destination and window attribute" },
+    { t:"HTML", s:"Inside a &lt;ul&gt; or &lt;ol&gt;, each item is wrapped in {{<li>}} ... {{</li>}} tags.", code:true, h:"List item tag" },
+    { t:"CSS", s:"Select all elements with class=\"card\" in CSS: {{.card}} { padding: 12px; }", code:true, h:"Class selector starts with a dot" },
+    { t:"CSS", s:"Select the unique element with id=\"footer\" in CSS: {{#footer}} { text-align: center; }", code:true, h:"ID selector starts with #" },
+    { t:"CSS", s:"Space inside an element's border is {{padding}}, while space outside its border is {{margin}}.", code:false, h:"Two CSS Box Model properties" },
+    { t:"CSS", s:"To set text colour to navy and make it bold: {{color}}: navy; {{font-weight}}: bold;", code:true, h:"US spelling for colour" },
+    { t:"JavaScript", s:"Declare a changeable counter starting at 0: {{let}} count = 0;", code:true, h:"Modern JS variable keyword" },
+    { t:"JavaScript", s:"Select an HTML element by its ID 'title': document.{{getElementById}}(\"title\")", code:true, h:"Watch the capital letters (camelCase)!" },
+    { t:"JavaScript", s:"Change the text inside element box: box.{{textContent|innerHTML}} = \"Done!\";", code:true, h:"Property that sets an element's text" },
+    { t:"JavaScript", s:"Run a function named startGame when a button is clicked: &lt;button {{onclick}}=\"startGame()\"&gt;Start&lt;/button&gt;", code:true, h:"HTML click event attribute" },
+    { t:"JavaScript", s:"Check if score is greater than or equal to 50: if (score {{>=}} 50) { ... }", code:true, h:"Comparison operator" }
+  ],
+  exam: [
+    {
+      n:"Q1", cmd:"Describe", m:3,
+      q:"Describe the role of <strong>HTML</strong>, <strong>CSS</strong> and <strong>JavaScript</strong> in building an interactive web page.",
+      pts:[
+        "<strong>HTML</strong> provides the content and structure of the page (e.g. headings, paragraphs, images, buttons).",
+        "<strong>CSS</strong> controls the presentation/styling and layout (e.g. colours, fonts, margins, borders).",
+        "<strong>JavaScript</strong> provides the behaviour/interactivity (e.g. responding to clicks, validating input, updating page content dynamically)."
+      ],
+      trap:"Saying 'HTML makes it pretty' or mixing up presentation (CSS) and behaviour (JS).",
+      model:"HTML creates the structure and content of the web page such as headings, text and buttons. CSS controls the presentation and styling, including colours, fonts and layout. JavaScript adds behaviour and interactivity, allowing the page to respond to user actions such as button clicks."
+    },
+    {
+      n:"Q2", cmd:"Compare", m:2,
+      q:"Compare using an <strong>id</strong> selector with using a <strong>class</strong> selector in CSS.",
+      pts:[
+        "An <code>id</code> (<code>#name</code>) must be unique and used for only <strong>one</strong> element on a page, <em>whereas</em> a <code>class</code> (<code>.name</code>) can be reused on <strong>multiple</strong> elements.",
+        "Correct selector symbols stated: <code>#</code> for ID and <code>.</code> for class (or ID has higher CSS specificity than class)."
+      ],
+      trap:"Describing only one side without comparing both using 'whereas'.",
+      model:"An id selector uses # and identifies one unique element on a page, whereas a class selector uses a dot (.) and can be applied to multiple elements that share the same style."
+    },
+    {
+      n:"Q3", cmd:"Explain", m:2,
+      q:"Explain <strong>two</strong> reasons why web developers include an <code>alt</code> attribute on every <code>&lt;img&gt;</code> tag.",
+      pts:[
+        "It displays descriptive text on screen if the image file fails to load or the connection is slow.",
+        "It improves accessibility because screen readers read the <code>alt</code> text aloud to visually impaired users."
+      ],
+      trap:"Writing 'it makes the image load faster' (incorrect!).",
+      model:"First, if the image file cannot be found or fails to load, the browser displays the alt text so the user still understands what should be there. Second, screen readers read the alt text aloud, making the page accessible for visually impaired users."
+    },
+    {
+      n:"Q4", cmd:"Spot the bugs", m:4,
+      q:"A Grade 8 student wrote the HTML and CSS below, but it has <strong>4 errors</strong>. Identify each error and write the correction.<br><pre><code>&lt;img href=\"hero.png\" alt=\"Banner\"&gt;\n&lt;style&gt;\n  .box {\n    colour: white\n    background-color: navy;\n  }\n&lt;/style&gt;\n&lt;div id=\"box\"&gt;Welcome&lt;/div&gt;</code></pre>",
+      pts:[
+        "Error 1: <code>href</code> on <code>&lt;img&gt;</code> should be <code>src=\"hero.png\"</code>.",
+        "Error 2: <code>colour</code> must use US spelling: <code>color</code>.",
+        "Error 3: Missing semicolon (<code>;</code>) after <code>white</code>.",
+        "Error 4: Selector mismatch — CSS uses <code>.box</code> (class) while HTML uses <code>id=\"box\"</code> (fix HTML to <code>class=\"box\"</code> or CSS to <code>#box</code>)."
+      ],
+      trap:"Only spotting 1 or 2 bugs — always check tags, attributes, spelling, semicolons AND selector matching!",
+      model:"1) Change href to src in the img tag. 2) Change 'colour' to 'color'. 3) Add a semicolon after 'white;'. 4) Change id='box' to class='box' (or change .box to #box) so the CSS selector matches the HTML element."
+    },
+    {
+      n:"Q5", cmd:"Write code", m:4,
+      q:"Write the HTML button and JavaScript function so that clicking a button with text <em>Dark Mode</em> changes the page's <code>&lt;body&gt;</code> background colour to <code>#0f172a</code> and text colour to <code>white</code>.",
+      pts:[
+        "Valid button with click trigger: <code>&lt;button onclick=\"darkMode()\"&gt;Dark Mode&lt;/button&gt;</code> (or <code>addEventListener</code>).",
+        "Valid function definition inside <code>&lt;script&gt;</code>: <code>function darkMode() { ... }</code>.",
+        "Sets background colour using camelCase: <code>document.body.style.backgroundColor = \"#0f172a\";</code>.",
+        "Sets text colour: <code>document.body.style.color = \"white\";</code>."
+      ],
+      trap:"Writing <code>style.background-color</code> with a hyphen (JavaScript thinks the hyphen is subtraction!).",
+      model:"<code>&lt;button onclick=\"darkMode()\"&gt;Dark Mode&lt;/button&gt;<br>&lt;script&gt;<br>function darkMode() {<br>&nbsp;&nbsp;document.body.style.backgroundColor = \"#0f172a\";<br>&nbsp;&nbsp;document.body.style.color = \"white\";<br>}<br>&lt;/script&gt;</code>"
+    },
+    {
+      n:"Q6", cmd:"Trace code", m:3,
+      q:"Look at the JavaScript snippet below. What text will appear inside <code>#grade</code> when <code>score</code> is <code>45</code>, and why? Also spot <strong>one bug</strong> if the student had written <code>if (score = 50)</code> instead.<br><pre><code>let score = 45;\nif (score &gt;= 50) {\n  document.getElementById(\"grade\").textContent = \"Pass\";\n} else {\n  document.getElementById(\"grade\").textContent = \"Revise\";\n}</code></pre>",
+      pts:[
+        "Output is <strong>\"Revise\"</strong>.",
+        "Reason: <code>45 &gt;= 50</code> evaluates to <code>false</code>, so the <code>else</code> branch runs.",
+        "Bug explanation: A single <code>=</code> assigns 50 to <code>score</code> instead of comparing; equality comparison must use <code>===</code> (or <code>==</code>)."
+      ],
+      trap:"Saying 'Nothing happens' when an <code>else</code> block is present.",
+      model:"The text 'Revise' will appear inside #grade because 45 is not greater than or equal to 50 (the condition is false), so the else block runs. Writing if (score = 50) is a bug because a single = assigns 50 to score instead of comparing it — it should be ===."
+    }
+  ],
+  cards: [
+    { en:"HTML", ko:"하이퍼텍스트 마크업 언어", d:"HyperText Markup Language — defines the content and structure of a web page." },
+    { en:"CSS", ko:"종속형 시트", d:"Cascading Style Sheets — controls colours, fonts, layout and visual presentation." },
+    { en:"JavaScript (JS)", ko:"자바스크립트", d:"Scripting language in the behaviour layer that makes web pages interactive." },
+    { en:"Tag & Element", ko:"태그와 요소", d:"Opening tag, content and closing tag together, e.g. <code>&lt;p&gt;Hi&lt;/p&gt;</code>." },
+    { en:"Attribute", ko:"속성", d:"Extra information inside an opening tag, e.g. <code>href=\"...\"</code> or <code>alt=\"...\"</code>." },
+    { en:"&lt;head&gt; vs &lt;body&gt;", ko:"헤드 vs 바디", d:"<code>&lt;head&gt;</code> holds title, meta and CSS links; <code>&lt;body&gt;</code> holds visible page content." },
+    { en:"href attribute", ko:"링크 주소 속성", d:"Specifies the destination URL or file path for <code>&lt;a&gt;</code> links and <code>&lt;link&gt;</code> stylesheets." },
+    { en:"src attribute", ko:"소스 경로 속성", d:"Specifies the file path for embedded media like <code>&lt;img&gt;</code> and external <code>&lt;script&gt;</code>." },
+    { en:"alt attribute", ko:"대체 텍스트", d:"Text shown if an image fails to load and read aloud by screen readers." },
+    { en:"Class selector (.name)", ko:"클래스 선택자", d:"CSS selector starting with a dot; reusable on many HTML elements." },
+    { en:"ID selector (#name)", ko:"아이디 선택자", d:"CSS selector starting with #; must be unique to one HTML element." },
+    { en:"External stylesheet", ko:"외부 스타일시트", d:"Separate <code>.css</code> file linked via <code>&lt;link rel='stylesheet' href='...'&gt;</code> to style multiple pages consistently." },
+    { en:"Inline style", ko:"인라인 스타일", d:"CSS written directly inside an HTML tag's <code>style=\"...\"</code> attribute (highest priority)." },
+    { en:"Padding", ko:"안쪽 여백 (패딩)", d:"Space <strong>inside</strong> an element's border, between the content and the border." },
+    { en:"Margin", ko:"바깥 여백 (마진)", d:"Space <strong>outside</strong> an element's border, separating it from neighbouring elements." },
+    { en:"Flexbox (display: flex)", ko:"플렉스박스", d:"CSS layout mode that arranges child items neatly in a row or column." },
+    { en:"Variable (let / const)", ko:"변수 (let / const)", d:"Named container storing data in JS. Use <code>let</code> if it changes; <code>const</code> if it stays fixed." },
+    { en:"Data types", ko:"자료형", d:"Common JS types: String (<code>\"text\"</code>), Number (<code>42</code>), Boolean (<code>true</code>/<code>false</code>)." },
+    { en:"DOM", ko:"문서 객체 모델", d:"Document Object Model — lets JavaScript find and update HTML elements and styles." },
+    { en:"getElementById()", ko:"ID로 요소 찾기", d:"<code>document.getElementById(\"id\")</code> selects one HTML element by its ID (no # sign)." },
+    { en:"textContent", ko:"텍스트 내용", d:"JS property used to read or change the plain text inside an HTML element." },
+    { en:"Function", ko:"함수", d:"Reusable named block of JS code (<code>function run() { ... }</code>) that runs when called." },
+    { en:"Event (onclick)", ko:"이벤트 (클릭)", d:"User action such as clicking a button that triggers a JavaScript function." },
+    { en:"=== vs =", ko:"비교 vs 대입 연산자", d:"<code>===</code> compares whether two values are equal; <code>=</code> assigns a value to a variable." }
+  ]
+};
+</script>
+<script src="practice.js"></script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 10 Practical Final — Unit 21 Website Authoring | Mr. Joshua's ICT</title>
+<meta name="description" content="Cambridge IGCSE ICT 0417 (2026–2028) Unit 21 Website Authoring practical exam guide (1 hr 30 min) — HTML content layer, CSS presentation layer, live code labs, MCQs, code drills and evidence checklist.">
+<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="../study-guides/study-guides.css">
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="../finals.html#g10">← Back to Fall 2026 Final Exams Hub</a>
+    <div class="eyebrow" style="margin-top:10px">C A M B R I D G E &nbsp; 0 4 1 7 &nbsp; (2 0 2 6 – 2 8) &nbsp; · &nbsp; G R A D E &nbsp; 1 0 &nbsp; P R A C T I C A L &nbsp; F I N A L</div>
+    <h1>Unit 21 — Website Authoring (HTML &amp; CSS)</h1>
+    <div class="ko">10학년 기말고사 실기 (1시간 30분) — Unit 21 웹사이트 제작 전용 가이드</div>
+    <div class="meta">
+      <span class="chip">Mon 4 Jan · Afternoon (After Lunch)</span>
+      <span class="chip">Duration: 1 hr 30 min</span>
+      <span class="chip">Topic: Unit 21 ONLY (21.1 – 21.3)</span>
+      <span class="chip">Mr Glen Joshua · WZFS</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#layers">21.1 Layers</a>
+    <a href="#html">21.2 HTML</a>
+    <a href="#css">21.3 CSS</a>
+    <a href="#evidence">Evidence Rules</a>
+    <a href="#lab">Live Web Lab</a>
+    <a href="#s-quiz">Quiz (18)</a>
+    <a href="#s-blanks">Code Blanks</a>
+    <a href="#s-exam">Exam Qs</a>
+    <a href="#s-cards">Flashcards</a>
+    <a href="#s-check">Checklist</a>
+    <span class="sep"></span>
+    <a class="prac" href="../study-guides/grade10-theory.html">📘 Morning Theory Guide</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= 21.1 LAYERS -->
+<section class="block" id="layers">
+  <div class="sec-head"><span class="num">21.1</span><h2>The Three Web Development Layers</h2><span class="ko">웹 개발 3계층</span></div>
+
+  <div class="callout gold">
+    <strong>Your Grade 10 Practical Final (Mon 4 Jan · Afternoon · 1 hr 30 min) tests Unit 21 Website Authoring ONLY.</strong>
+    No spreadsheets, no databases and no mail merge. Focus 100% on writing clean HTML, creating/editing external CSS stylesheets, checking relative paths, and producing complete Evidence Document screenshots and source code.
+  </div>
+
+  <div class="grid three">
+    <div class="card">
+      <h3 style="margin-top:0">1. Content Layer (HTML)</h3>
+      <p>Used to enter the <strong>content</strong> and create the <strong>structure</strong> of a web page (text, headings, tables, images, audio, video, hyperlinks, metatags).</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">2. Presentation Layer (CSS)</h3>
+      <p>Used to <strong>display and format</strong> elements within a web page (colours, fonts, backgrounds, borders, padding, alignment, table layout).</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">3. Behaviour Layer (Scripting)</h3>
+      <p>Uses a scripting language (e.g. JavaScript) to control interactive elements. <em>Note:</em> Cambridge 0417 Paper 3 does not require you to write scripts, only to know this layer's role.</p>
+    </div>
+  </div>
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+</section>
+
+<!-- ======================================================= 21.2 HTML -->
+<section class="block" id="html">
+  <div class="sec-head"><span class="num">21.2</span><h2>HTML in the Content Layer — Every Exam Skill</h2><span class="ko">HTML 필수 요소 및 문법</span></div>
+
+  <h3>1. The <code>&lt;head&gt;</code> Section (Title, Metatags, Stylesheet Hierarchy &amp; Base Target)</h3>
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="description" content="Official wildlife conservation page"&gt;
+  &lt;meta name="keywords" content="wildlife, conservation, marine, reef"&gt;
+  &lt;meta name="author" content="Candidate Name"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Coral Reef Conservation&lt;/title&gt;
+  &lt;base target="_blank"&gt;
+  &lt;!-- Hierarchy: second stylesheet overrides the first if rules clash --&gt;
+  &lt;link rel="stylesheet" type="text/css" href="main.css"&gt;
+  &lt;link rel="stylesheet" type="text/css" href="override.css"&gt;
+&lt;/head&gt;</code></pre>
+
+  <div class="callout warn">
+    <strong>ZERO-MARK TRAP — Absolute File Paths!</strong>
+    NEVER allow paths like <code>href="C:\Users\Student\Desktop\style.css"</code> or <code>src="file:///D:/exam/logo.jpg"</code>. Always use <strong>relative file paths</strong> (e.g. <code>href="style.css"</code> or <code>src="images/logo.jpg"</code>). Absolute paths point to one specific hard drive/folder and break as soon as the website is uploaded to a web server or opened on the examiner's computer!
+  </div>
+
+  <h3>2. Tables, Merging Cells (<code>colspan</code> / <code>rowspan</code>), Media, Bookmarks &amp; Hyperlinks</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Skill</th><th>Exact HTML Syntax</th><th>Exam Tip</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Merge cells across columns</strong></td><td><code>&lt;td colspan="3"&gt;Banner&lt;/td&gt;</code></td><td>Remove the extra <code>&lt;td&gt;</code> cells in that same row so total columns stay equal.</td></tr>
+        <tr><td><strong>Merge cells down rows</strong></td><td><code>&lt;td rowspan="2"&gt;Photo&lt;/td&gt;</code></td><td>Remove 1 <code>&lt;td&gt;</code> from the row directly below it!</td></tr>
+        <tr><td><strong>Image with alt &amp; aspect ratio</strong></td><td><code>&lt;img src="reef.jpg" alt="Coral reef" style="width:100%"&gt;</code></td><td>Set <strong>only</strong> width OR height (never distort both) to preserve aspect ratio.</td></tr>
+        <tr><td><strong>HTML5 Video (2026–28)</strong></td><td><code>&lt;video width="480" controls&gt;&lt;source src="clip.mp4" type="video/mp4"&gt;Your browser does not support video.&lt;/video&gt;</code></td><td>Add <code>autoplay muted</code> if asked for autoplay; omit <code>controls</code> if asked to hide controls; always include fallback error text!</td></tr>
+        <tr><td><strong>HTML5 Audio</strong></td><td><code>&lt;audio controls&gt;&lt;source src="sound.mp3" type="audio/mpeg"&gt;Browser does not support audio.&lt;/audio&gt;</code></td><td>Use <code>type="audio/mpeg"</code> for MP3 or <code>audio/ogg</code> for OGG.</td></tr>
+        <tr><td><strong>Bookmark (Anchor) + Link</strong></td><td>Target: <code>&lt;h1 id="top"&gt;Title&lt;/h1&gt;</code><br>Link: <code>&lt;a href="#top"&gt;Back to top&lt;/a&gt;</code></td><td><code>id</code> has NO <code>#</code>; the link <code>href</code> DOES have <code>#</code>.</td></tr>
+        <tr><td><strong>External URL &amp; Named Window</strong></td><td><code>&lt;a href="https://example.org" target="_external"&gt;Visit&lt;/a&gt;</code></td><td>Use exact target window name given in the question (e.g. <code>_blank</code>, <code>_self</code>, or <code>_news</code>).</td></tr>
+        <tr><td><strong>Email Hyperlink</strong></td><td><code>&lt;a href="mailto:info@school.org?subject=ICT%20Query"&gt;Email us&lt;/a&gt;</code></td><td>Always start with <code>mailto:</code> (never <code>https://</code>).</td></tr>
+        <tr><td><strong>Clickable Image Link</strong></td><td><code>&lt;a href="page2.htm"&gt;&lt;img src="btn.png" alt="Next page"&gt;&lt;/a&gt;</code></td><td>Wrap the <code>&lt;img&gt;</code> completely inside <code>&lt;a&gt; ... &lt;/a&gt;</code>.</td></tr>
+        <tr><td><strong>Text &amp; List Tags</strong></td><td><code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;div class="box"&gt;</code>, <code>&lt;ul&gt;&lt;li&gt;</code>, <code>&lt;ol&gt;&lt;li&gt;</code></td><td>Never invent fake tags; use the exact heading level specified.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ======================================================= 21.3 CSS -->
+<section class="block" id="css">
+  <div class="sec-head"><span class="num">21.3</span><h2>CSS in the Presentation Layer — Syntax, Tables &amp; Cascade</h2><span class="ko">CSS 스타일시트 · 표 서식 · 우선순위</span></div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Cambridge Exam CSS Template</h3>
+      <pre><code>/* Name: Minji Kim  Centre: CN123  Cand: 0042 */
+body {
+  background-color: #f4f7fb;
+  background-image: url("bg.png");
+  font-family: Arial, Helvetica, sans-serif;
+}
+h1, h2 {
+  color: #003366;
+  text-align: center;
+  font-weight: bold;
+}
+.highlight {
+  font-style: italic;
+  color: #b42318;
+}
+table {
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  border-collapse: collapse;
+  border: 2px solid #1F3864;
+}
+th, td {
+  border: 1px solid #64748b;
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+}</code></pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">High-Mark CSS Rules to Remember</h3>
+      <ul class="points">
+        <li><strong>Candidate Comment:</strong> Always put <code>/* Name, Centre Number, Candidate Number */</code> at the very top of your <code>.css</code> file.</li>
+        <li><strong>RGB Hex Colours:</strong> Format is <code>#RRGGBB</code>! Example: Pure red = <code>#ff0000</code>, Pure green = <code>#00ff00</code>, Pure blue = <code>#0000ff</code>, Black = <code>#000000</code>, White = <code>#ffffff</code>. Read colour order carefully (exams sometimes give Blue, Green, Red out of order!).</li>
+        <li><strong>Font Family Fallbacks:</strong> Multi-word font names need quotes, generic fallback last without quotes: <code>font-family: "Times New Roman", Times, serif;</code>.</li>
+        <li><strong>Centre a Table:</strong> Set <code>margin-left: auto; margin-right: auto;</code> on <code>table</code> (NOT <code>text-align: center;</code>!).</li>
+        <li><strong>Collapsed vs Separate Borders:</strong> <code>border-collapse: collapse;</code> merges double cell borders into clean single lines. To hide gridlines: <code>border: none;</code> or <code>border: 0;</code>.</li>
+        <li><strong>Style vs Class:</strong> A <strong>style</strong> (e.g. <code>h1 { ... }</code>) applies automatically to every matching HTML tag; a <strong>class</strong> (e.g. <code>.accent { ... }</code>) is applied selectively with <code>class="accent"</code>.</li>
+        <li><strong>Cascade Priority (Lowest → Highest):</strong> 1st external stylesheet → 2nd external stylesheet (attached below) → internal <code>&lt;style&gt;</code> → inline <code>style="..."</code> (wins!).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= EVIDENCE RULES -->
+<section class="block" id="evidence">
+  <div class="sec-head"><span class="num">★</span><h2>Unit 21 Evidence Document &amp; 90-Minute Strategy</h2><span class="ko">증거 문서(Evidence) 작성 및 시간 배분</span></div>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">What Examiners Mark in Unit 21</h3>
+      <ul class="points">
+        <li><strong>Browser View Screenshot:</strong> Open your saved <code>.htm</code> page in a web browser. Ensure the <strong>address bar</strong> and the <strong>entire page</strong> (zoom out slightly if needed) are clearly visible with no cut-off images or broken paths.</li>
+        <li><strong>HTML Source Code:</strong> Copy the full HTML markup text cleanly into your Evidence Document (make sure every <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;video&gt;</code> and <code>&lt;a&gt;</code> tag is readable).</li>
+        <li><strong>CSS Stylesheet Evidence:</strong> Paste the CSS text or take a clear screenshot showing your <strong>candidate comment</strong> and every rule with exact hex codes, units (<code>px</code>/<code>pt</code>/<code>%</code>) and semicolons.</li>
+        <li><strong>Folder Screenshot (Unit 11):</strong> Details view showing file names, extensions (<code>.htm</code>, <code>.css</code>, <code>.jpg</code>) and file sizes.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">90-Minute Pacing Plan (1 hr 30 min)</h3>
+      <ul class="points">
+        <li><strong>0–10 min:</strong> Create Evidence Document with Name, Centre &amp; Candidate Number in header/footer; inspect source folder &amp; read all instructions.</li>
+        <li><strong>10–45 min:</strong> Build HTML structure — <code>&lt;head&gt;</code> metatags, <code>&lt;title&gt;</code>, relative stylesheet link(s), table layout (<code>colspan</code>/<code>rowspan</code>), text, images with <code>alt</code>, video/audio, bookmarks &amp; hyperlinks.</li>
+        <li><strong>45–75 min:</strong> Create/edit external <code>.css</code> stylesheet — candidate comment first, hex colours, fonts, backgrounds, table borders/padding/centring, classes. Test in browser after every change!</li>
+        <li><strong>75–90 min:</strong> Capture browser screenshot, paste HTML &amp; CSS into Evidence Document, verify ZERO <code>C:\</code> absolute paths, verify candidate details on every page, and print/submit.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= LIVE WEB LAB -->
+<section class="block" id="lab">
+  <div class="sec-head"><span class="num">04</span><h2>Live Cambridge Unit 21 HTML &amp; CSS Lab</h2><span class="ko">실시간 HTML · CSS 시험 연습실</span></div>
+  <p class="lead">Practise Cambridge Paper 3 table layouts, <code>colspan</code>/<code>rowspan</code>, hex colours, borders, padding and CSS cascade live right here.</p>
+
+  <h3>Lab 1 — Cambridge Exam Table Layout (<code>colspan</code>, <code>rowspan</code>, <code>border-collapse</code>, Centred Table)</h3>
+  <div class="callout tip">
+    <strong>Practise these 4 exam instructions in Lab 1:</strong>
+    1. Change the table border colour to <code>#0e7c86</code> and width to <code>90%</code>.<br>
+    2. Centre the table horizontally using <code>margin-left: auto; margin-right: auto;</code>.<br>
+    3. Give the top banner cell (<code>colspan="2"</code>) a dark navy background <code>#1F3864</code> and white text.<br>
+    4. Add a class <code>.note</code> with <code>font-style: italic; color: #b42318;</code> and apply it to the bottom footer cell.
+  </div>
+  <div class="sandbox-host" data-kind="html" data-src="sb-u21-table"></div>
+  <script type="text/plain" id="sb-u21-table"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Marine Park</title>
+<style>
+  /* Candidate: Sample Student  CN001  0001 */
+  body { font-family: Arial, Helvetica, sans-serif; background-color: #f8fafc; padding: 14px; }
+  table {
+    width: 85%;
+    border-collapse: collapse;
+    border: 2px solid #1F3864;
+    background-color: #ffffff;
+  }
+  th, td {
+    border: 1px solid #94a3b8;
+    padding: 10px;
+    vertical-align: top;
+  }
+  h1 { margin: 0; font-size: 20px; text-align: center; }
+</style>
+</head>
+<body>
+  <table id="top">
+    <tr>
+      <th colspan="2"><h1>Weihai Marine Sanctuary</h1></th>
+    </tr>
+    <tr>
+      <td rowspan="2" style="width:35%; background-color:#e0f2fe;">
+        <strong>Quick Links</strong>
+        <ul>
+          <li><a href="#info">Conservation</a></li>
+          <li><a href="mailto:marine@example.org">Email Team</a></li>
+        </ul>
+      </td>
+      <td id="info">
+        <h3>Protect Our Coastline</h3>
+        <p>Use relative file paths for all local web pages, images and stylesheets.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><a href="#top">Return to top of page ↑</a></td>
+    </tr>
+    <tr>
+      <td colspan="2" style="text-align:center;">Web page edited by Candidate Name, CN001, 0001</td>
+    </tr>
+  </table>
+</body>
+</html></script>
+
+  <h3 style="margin-top:24px">Lab 2 — CSS Cascade &amp; Colour Hex Code Drill</h3>
+  <div class="callout tip">
+    <strong>Test the cascade:</strong> Change the second <code>&lt;style&gt;</code> block (simulating a second attached stylesheet) and observe how it overrides the first block, while the inline <code>style="..."</code> on paragraph 3 still wins!
+  </div>
+  <div class="sandbox-host" data-kind="html" data-src="sb-u21-cascade"></div>
+  <script type="text/plain" id="sb-u21-cascade"><!DOCTYPE html>
+<html>
+<head>
+<style>
+  /* Stylesheet 1 (attached first) */
+  p { color: #0000ff; font-family: Georgia, serif; }
+  .promo { background-color: #fef3c7; padding: 8px; }
+</style>
+<style>
+  /* Stylesheet 2 (attached second — overrides Stylesheet 1!) */
+  p { color: #006600; }
+</style>
+</head>
+<body>
+  <p>1. Styled by Stylesheet 2 (green overrides blue!)</p>
+  <p class="promo">2. Styled by Stylesheet 2 + .promo class background.</p>
+  <p class="promo" style="color: #cc0000;">3. Inline style (#cc0000 red) beats both external stylesheets!</p>
+</body>
+</html></script>
+</section>
+
+<!-- ======================================================= QUIZ -->
+<section class="block" id="s-quiz">
+  <div class="sec-head"><span class="num">05</span><h2>Unit 21 Multiple-choice quiz (18 questions)</h2><span class="ko">Unit 21 객관식 연습</span></div>
+  <div id="quiz"></div>
+</section>
+
+<!-- ======================================================= BLANKS -->
+<section class="block" id="s-blanks">
+  <div class="sec-head"><span class="num">06</span><h2>HTML &amp; CSS code blanks (12 drills)</h2><span class="ko">HTML · CSS 문법 빈칸 채우기</span></div>
+  <div id="blanks"></div>
+</section>
+
+<!-- ======================================================= EXAM QS -->
+<section class="block" id="s-exam">
+  <div class="sec-head"><span class="num">07</span><h2>Cambridge 0417 Unit 21 exam questions (6 questions)</h2><span class="ko">Unit 21 기출 스타일 서술형</span></div>
+  <div id="exam"></div>
+</section>
+
+<!-- ======================================================= FLASHCARDS -->
+<section class="block" id="s-cards">
+  <div class="sec-head"><span class="num">08</span><h2>Unit 21 Flashcards &amp; EN / 한국어 Glossary</h2><span class="ko">웹 제작 핵심 용어 카드</span></div>
+  <div id="cards"></div>
+  <h3 style="margin-top:24px">Full Glossary Table</h3>
+  <div id="glossary"></div>
+</section>
+
+<!-- ======================================================= CHECKLIST -->
+<section class="block" id="s-check">
+  <div class="sec-head"><span class="num">09</span><h2>Unit 21 Practical Exam Final Checklist</h2><span class="ko">실기 시험 전 최종 체크리스트</span></div>
+  <div class="card">
+    <ul class="checklist" data-key="g10-u21-practical">
+      <li><code>&lt;head&gt;</code> includes <code>&lt;title&gt;</code>, all requested <code>&lt;meta&gt;</code> tags (<code>charset</code>, <code>description</code>, <code>keywords</code>, <code>author</code>, <code>viewport</code>) and external CSS links in the exact required order.</li>
+      <li>ZERO absolute file paths anywhere in HTML or CSS (no <code>C:\</code>, <code>D:\</code> or <code>file:///</code>).</li>
+      <li>HTML table uses accurate <code>colspan</code> / <code>rowspan</code>, exact sizes (<code>px</code> or <code>%</code>), and table is centred with <code>margin-left: auto; margin-right: auto;</code> if specified.</li>
+      <li>Every <code>&lt;img&gt;</code> has descriptive <code>alt</code> text and maintains its aspect ratio.</li>
+      <li>HTML5 <code>&lt;video&gt;</code> / <code>&lt;audio&gt;</code> uses <code>&lt;source src="..." type="..."&gt;</code>, correct <code>controls</code>/<code>autoplay</code> attributes, and a browser fallback message.</li>
+      <li>Bookmarks use <code>id="name"</code> and links use <code>href="#name"</code>; email links use <code>mailto:</code>; target windows match the exact name specified.</li>
+      <li>External <code>.css</code> file begins with a comment containing <code>/* Name, Centre Number, Candidate Number */</code> and uses exact <code>#RRGGBB</code> hex codes.</li>
+      <li>Evidence Document shows candidate details in header/footer, full browser screenshot (with address bar), readable HTML markup and complete CSS stylesheet.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Grade 10 ICT Practical Final — Unit 21 Website Authoring (1 hr 30 min) · Cambridge 0417 (2026–2028) · Mr Glen Joshua · WZFS</footer>
+
+<script>
+window.PRACTICE = {
+  id: "grade10-unit21-practical-2026",
+  quiz: [
+    { t:"21.1 Layers", q:"Which web development layer is responsible for formatting colours, fonts, borders and table alignment?", o:["Content layer","Presentation layer","Behaviour layer","Network layer"], a:1, e:"CSS sits in the <strong>presentation layer</strong>. HTML is the content layer; scripting (JS) is the behaviour layer." },
+    { t:"21.2 HTML", q:"Which <code>&lt;meta&gt;</code> tag makes a web page scale cleanly to display properly on mobile phones, tablets and desktops?", o:["&lt;meta name='author' content='...'&gt;","&lt;meta charset='UTF-8'&gt;","&lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;","&lt;meta name='keywords' content='...'&gt;"], a:2, e:"The <code>viewport</code> metatag controls scaling so the web page displays properly on all screen sizes." },
+    { t:"21.2 HTML", q:"Why must candidates NEVER use an absolute file path like <code>C:\\Users\\Exam\\pic.jpg</code> for a locally saved image?", o:["Browsers do not support JPG files","The link breaks when the web page is uploaded to a server or opened on another computer with a different folder structure","Absolute paths double the image file size","HTML5 forbids backslashes in comments"], a:1, e:"Relative paths locate files relative to the HTML page's folder, so the site still works after moving or uploading it." },
+    { t:"21.2 HTML", q:"Two external stylesheets are attached in <code>&lt;head&gt;</code>: first <code>base.css</code> (sets <code>h1</code> blue), then <code>custom.css</code> (sets <code>h1</code> green). What colour is <code>h1</code>?", o:["Blue","Green","Black","Red"], a:1, e:"In the CSS cascade, an external stylesheet attached <strong>lower</strong> in <code>&lt;head&gt;</code> overrides conflicting rules in an earlier one." },
+    { t:"21.2 HTML", q:"Which HTML code creates a cell that spans across <strong>3 columns</strong>?", o:["&lt;td rowspan='3'&gt;","&lt;td colspan='3'&gt;","&lt;tr span='3'&gt;","&lt;td merge='3'&gt;"], a:1, e:"<code>colspan</code> merges cells horizontally across columns; <code>rowspan</code> merges cells vertically down rows." },
+    { t:"21.2 HTML", q:"Which HTML pair correctly creates a same-page bookmark and links to it?", o:["&lt;div id='#top'&gt; and &lt;a href='top'&gt;","&lt;div id='top'&gt; and &lt;a href='#top'&gt;","&lt;div bookmark='top'&gt; and &lt;a href='top'&gt;","&lt;a id='top'&gt; and &lt;a src='#top'&gt;"], a:1, e:"Define the bookmark with <code>id='top'</code> (no <code>#</code>) and link to it with <code>href='#top'</code> (with <code>#</code>)." },
+    { t:"21.2 HTML", q:"Which hyperlink opens an email client addressed to <code>info@reef.org</code> with the subject <code>Tour</code>?", o:["&lt;a href='email:info@reef.org'&gt;","&lt;a href='https://info@reef.org'&gt;","&lt;a href='mailto:info@reef.org?subject=Tour'&gt;","&lt;mail to='info@reef.org'&gt;"], a:2, e:"Email links use the <code>mailto:</code> protocol, with optional <code>?subject=...</code>." },
+    { t:"21.2 HTML", q:"Which HTML5 tag embeds an MP4 video with play/pause controls and a fallback error message?", o:["&lt;movie src='v.mp4' controls&gt;","&lt;video controls&gt;&lt;source src='v.mp4' type='video/mp4'&gt;Not supported.&lt;/video&gt;","&lt;img src='v.mp4' type='video'&gt;","&lt;vid href='v.mp4'&gt;&lt;/vid&gt;"], a:1, e:"HTML5 uses <code>&lt;video controls&gt;</code> containing <code>&lt;source src='...' type='video/mp4'&gt;</code> and fallback text before <code>&lt;/video&gt;</code>." },
+    { t:"21.2 HTML", q:"How do you make a hyperlink open in a new window specifically named <code>_gallery</code>?", o:["target='_blank'","window='_gallery'","target='_gallery'","open='_gallery'"], a:2, e:"Set <code>target=\"_gallery\"</code> inside the <code>&lt;a&gt;</code> tag (or inside <code>&lt;base target=\"_gallery\"&gt;</code> in <code>&lt;head&gt;</code> for all links)." },
+    { t:"21.2 HTML", q:"What does <code>&lt;meta name='keywords' content='ict, exam, web'&gt;</code> provide?", o:["The text on the browser tab","Keywords used by search engines to index the page","The CSS font family","The author's candidate number"], a:1, e:"The <code>keywords</code> metatag supplies topic keywords to search engines." },
+    { t:"21.3 CSS", q:"What is the correct syntax for adding your Name, Centre Number and Candidate Number as a comment in an external <code>.css</code> file?", o:["&lt;!-- Name CN123 0001 --&gt;","// Name CN123 0001","/* Name CN123 0001 */","# Name CN123 0001"], a:2, e:"CSS comments ALWAYS use <code>/* ... */</code>. Using HTML <code>&lt;!-- --&gt;</code> inside a CSS file breaks rules!" },
+    { t:"21.3 CSS", q:"A Cambridge question asks for a colour with <strong>Blue 80, Red 20, Green 40</strong> (in hex). What is the correct <code>#RRGGBB</code> code?", o:["#802040","#204080","#402080","#804020"], a:1, e:"ALWAYS reorder into <strong>Red–Green–Blue (RRGGBB)</strong>: Red=20, Green=40, Blue=80 → <code>#204080</code>!" },
+    { t:"21.3 CSS", q:"Which CSS rules correctly centre a <code>&lt;table&gt;</code> horizontally on the page?", o:["text-align: center;","align: middle;","margin-left: auto; margin-right: auto;","vertical-align: center;"], a:2, e:"Tables are block-level elements centred with <code>margin-left: auto; margin-right: auto;</code>." },
+    { t:"21.3 CSS", q:"Which CSS property removes the double gap between adjacent table borders so they appear as single crisp lines?", o:["border-style: single;","border-collapse: collapse;","padding: 0;","gridlines: none;"], a:1, e:"<code>border-collapse: collapse;</code> merges adjacent table and cell borders into single borders." },
+    { t:"21.3 CSS", q:"Which font-family declaration correctly specifies Arial first, then Helvetica, and falls back to the browser's default sans-serif font?", o:["font-family: sans-serif, Helvetica, Arial;","font-family: Arial, Helvetica, sans-serif;","font: 'Arial' / 'Helvetica' / 'sans-serif';","font-face: Arial, Helvetica, sans-serif;"], a:1, e:"List preferred fonts first and the generic family (<code>sans-serif</code> or <code>serif</code>, unquoted) last." },
+    { t:"21.3 CSS", q:"What is the difference between a CSS <strong>style</strong> (e.g. <code>h2 { }</code>) and a CSS <strong>class</strong> (e.g. <code>.accent { }</code>)?", o:["A class applies to every tag automatically","A style applies to every instance of that HTML tag, whereas a class starts with a dot (.) and applies only to elements given that class attribute","A style can only change colours","A class can only be used once per page"], a:1, e:"Tag styles format every matching tag automatically; classes (<code>.name</code>) format any selected elements carrying <code>class=\"name\"</code>." },
+    { t:"21.3 CSS", q:"Which has the <strong>highest</strong> priority in the CSS cascade?", o:["The first attached external stylesheet","The second attached external stylesheet","An inline style attribute on the HTML element","The browser's default stylesheet"], a:2, e:"Inline <code>style=\"...\"</code> overrides internal and attached external stylesheets." },
+    { t:"21.3 CSS", q:"Which CSS property sets a background image called <code>pattern.png</code> stored in the same folder?", o:["background-src: 'pattern.png';","background-image: url('pattern.png');","bg-image: pattern.png;","image-background: href('pattern.png');"], a:1, e:"Always wrap the relative file path inside <code>url(...)</code> on <code>background-image</code>." }
+  ],
+  blanks: [
+    { t:"21.2 Metatag", s:"Set UTF-8 character encoding: &lt;meta {{charset}}=\"UTF-8\"&gt;", code:true, h:"Character set attribute" },
+    { t:"21.2 Metatag", s:"Set the page author metatag: &lt;meta name=\"{{author}}\" {{content}}=\"Minji Kim\"&gt;", code:true, h:"Name and value attributes" },
+    { t:"21.2 CSS Link", s:"Attach an external stylesheet with a relative path: &lt;link rel=\"{{stylesheet}}\" {{href}}=\"style.css\"&gt;", code:true, h:"Link relation and path attribute" },
+    { t:"21.2 Table", s:"Merge a cell across 2 columns and 3 rows: &lt;td {{colspan}}=\"2\" {{rowspan}}=\"3\"&gt;Cell&lt;/td&gt;", code:true, h:"Column span and row span attributes" },
+    { t:"21.2 Video", s:"Embed an MP4 video with playback controls: &lt;video {{controls}}&gt;&lt;source {{src}}=\"intro.mp4\" type=\"video/mp4\"&gt;Not supported&lt;/video&gt;", code:true, h:"Show controls attribute and source file path" },
+    { t:"21.2 Bookmark", s:"Create a bookmark named 'footer': &lt;div {{id}}=\"footer\"&gt; and link to it: &lt;a href=\"{{#footer}}\"&gt;Jump&lt;/a&gt;", code:true, h:"Bookmark attribute and hash link" },
+    { t:"21.2 Email", s:"Create an email link: &lt;a href=\"{{mailto:}}help@school.org\"&gt;Contact&lt;/a&gt;", code:true, h:"Email hyperlink prefix" },
+    { t:"21.3 Comment", s:"Write a valid CSS comment: {{/*}} Name CN123 0001 {{*/}}", code:true, h:"Opening and closing CSS comment symbols" },
+    { t:"21.3 Borders", s:"Collapse double table borders into single lines: {{border-collapse}}: {{collapse}};", code:true, h:"Table border collapse property and value" },
+    { t:"21.3 Centre", s:"Centre a table horizontally: {{margin-left}}: auto; {{margin-right}}: auto;", code:true, h:"Left and right auto margins" },
+    { t:"21.3 Class", s:"Define a CSS class called highlight with italic text: {{.highlight}} { {{font-style}}: italic; }", code:true, h:"Dot class selector and italic property" },
+    { t:"21.3 Hex RGB", s:"Hex code for Red=00, Green=80, Blue=ff is {{#0080ff}}.", code:true, h:"#RRGGBB format" }
+  ],
+  exam: [
+    {
+      n:"Q1 (21.1)", cmd:"Describe", m:3,
+      q:"Describe the purpose of each of the <strong>three web development layers</strong>.",
+      pts:[
+        "<strong>Content layer (HTML):</strong> Enters the page content (text, images, tables, links) and defines its structure.",
+        "<strong>Presentation layer (CSS):</strong> Controls the visual display and formatting (colours, fonts, borders, alignment, backgrounds).",
+        "<strong>Behaviour layer (Scripting):</strong> Uses a scripting language to control interactive behaviour of elements on the page."
+      ],
+      trap:"Mixing up presentation (CSS) and content (HTML).",
+      model:"The content layer uses HTML to enter the content and create the structure of the web page. The presentation layer uses CSS to format and control how elements are displayed. The behaviour layer uses a scripting language to control interactive elements within the web page."
+    },
+    {
+      n:"Q2 (21.2)", cmd:"Explain", m:3,
+      q:"Explain why a web developer must use <strong>relative file paths</strong> rather than <strong>absolute file paths</strong> for attached stylesheets and locally stored images.",
+      pts:[
+        "An <strong>absolute file path</strong> includes the full local drive/folder path (e.g. <code>C:\\Users\\...</code>) tied to one specific computer.",
+        "When the website folder is uploaded to a web server or opened on another computer, that exact drive/folder structure will not exist, so <strong>links and images will break</strong>.",
+        "A <strong>relative file path</strong> locates files relative to the current HTML page's folder, so all images, pages and stylesheets continue to work wherever the folder is moved."
+      ],
+      trap:"Writing only 'relative paths are shorter' without explaining what breaks when files move!",
+      model:"An absolute file path points to a specific drive and folder on the developer's local computer, whereas a relative file path points to the file relative to the HTML page's folder. If absolute paths are used, images and stylesheets will break when the website is uploaded to a web server or opened on another computer because that local drive path does not exist there."
+    },
+    {
+      n:"Q3 (21.2)", cmd:"Explain", m:4,
+      q:"Explain the function of <strong>four</strong> different <code>&lt;meta&gt;</code> tags placed in the <code>&lt;head&gt;</code> section of a web page.",
+      pts:[
+        "<code>charset</code>: Defines the character encoding set (e.g. UTF-8) so all symbols and languages render accurately.",
+        "<code>viewport</code>: Sets page width and scaling so the web page displays properly on all devices (mobiles, tablets, desktops).",
+        "<code>description</code>: Provides a short summary of the page's content displayed in search engine results.",
+        "<code>keywords</code> (lists search terms for search engines) OR <code>author</code> (identifies the creator of the web page)."
+      ],
+      trap:"Saying metatags appear as visible headings on the web page — they sit inside <code>&lt;head&gt;</code> and are NOT displayed in the page body.",
+      model:"The charset metatag defines the character encoding (such as UTF-8) so text renders accurately. The viewport metatag ensures the page scales cleanly on all screen sizes. The description metatag summarises the page for search engine results, and the author metatag records who created the web page."
+    },
+    {
+      n:"Q4 (21.3)", cmd:"Explain", m:3,
+      q:"A web page attaches <code>style1.css</code> first and <code>style2.css</code> second, and one paragraph also has an inline style <code>style=\"color: red;\"</code>. Explain how the <strong>CSS hierarchy (cascade)</strong> determines the final appearance of that paragraph.",
+      pts:[
+        "If rules conflict between the two attached external stylesheets, <strong><code>style2.css</code> overrides <code>style1.css</code></strong> because it is attached lower/later in <code>&lt;head&gt;</code>.",
+        "Non-conflicting rules from both stylesheets still combine (cascade).",
+        "The <strong>inline style</strong> (<code>color: red;</code>) has the highest priority in the hierarchy, so it overrides both attached stylesheets for that paragraph's colour."
+      ],
+      trap:"Saying the first stylesheet wins — in CSS, the LAST attached stylesheet wins, and inline styles beat attached stylesheets!",
+      model:"Because style2.css is attached after style1.css, any conflicting rules in style2.css override style1.css while non-conflicting styles still apply. However, an inline style attribute has the highest priority in the cascade, so color: red overrides both attached external stylesheets for that specific paragraph."
+    },
+    {
+      n:"Q5 (21.2)", cmd:"Write code", m:4,
+      q:"Write valid HTML5 code to embed a video file named <code>campus.mp4</code> with a width of <code>640</code> pixels, visible playback controls, and a fallback message if the browser does not support the video tag.",
+      pts:[
+        "Opening <code>&lt;video width=\"640\" controls&gt;</code> and closing <code>&lt;/video&gt;</code>.",
+        "<code>&lt;source src=\"campus.mp4\" type=\"video/mp4\"&gt;</code> using a relative file path.",
+        "Exact MIME type <code>type=\"video/mp4\"</code>.",
+        "Clear fallback text inside <code>&lt;video&gt;...&lt;/video&gt;</code> (e.g. <em>Your browser does not support this video type.</em>)."
+      ],
+      trap:"Forgetting the fallback text or using <code>&lt;img&gt;</code> instead of <code>&lt;video&gt;</code>.",
+      model:"<code>&lt;video width=\"640\" controls&gt;<br>&nbsp;&nbsp;&lt;source src=\"campus.mp4\" type=\"video/mp4\"&gt;<br>&nbsp;&nbsp;Your browser does not support the video element.<br>&lt;/video&gt;</code>"
+    },
+    {
+      n:"Q6 (21.3)", cmd:"Write code", m:4,
+      q:"Write external CSS rules to: (a) add a candidate comment, (b) set <code>table</code> width to <code>80%</code>, centred horizontally with collapsed <code>2px</code> solid <code>#1F3864</code> borders, and (c) set <code>td</code> cell padding to <code>8px</code> and top vertical alignment.",
+      pts:[
+        "Valid CSS comment: <code>/* Name, Centre Number, Candidate Number */</code>.",
+        "<code>table</code> has <code>width: 80%;</code> and <code>margin-left: auto; margin-right: auto;</code>.",
+        "<code>table</code> has <code>border-collapse: collapse;</code> and <code>border: 2px solid #1F3864;</code>.",
+        "<code>td</code> has <code>padding: 8px;</code> and <code>vertical-align: top;</code>."
+      ],
+      trap:"Using <code>text-align: center;</code> to centre the table box instead of <code>margin-left: auto; margin-right: auto;</code>.",
+      model:"<code>/* Name, Centre Number, Candidate Number */<br>table { width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; border: 2px solid #1F3864; }<br>td { padding: 8px; vertical-align: top; }</code>"
+    }
+  ],
+  cards: [
+    { en:"Content layer", ko:"콘텐츠 계층 (HTML)", d:"HTML layer defining the content and structure of a web page." },
+    { en:"Presentation layer", ko:"표현 계층 (CSS)", d:"CSS layer defining colours, fonts, borders and visual layout." },
+    { en:"Behaviour layer", ko:"동작 계층 (스크립팅)", d:"Scripting layer (e.g. JS) controlling interactive behaviour of elements." },
+    { en:"Relative file path", ko:"상대 경로", d:"Path relative to the current HTML folder (e.g. <code>style.css</code>) — required so links don't break when moved." },
+    { en:"Absolute file path", ko:"절대 경로", d:"Full local drive path (<code>C:\\...</code>) or full URL — NEVER use for local website files!" },
+    { en:"&lt;meta charset='UTF-8'&gt;", ko:"문자 인코딩 메타태그", d:"Defines character encoding so all letters and symbols display accurately." },
+    { en:"&lt;meta name='viewport'&gt;", ko:"뷰포트 메타태그", d:"Makes the web page scale properly on mobile, tablet and desktop screens." },
+    { en:"&lt;base target='...'&gt;", ko:"기본 타겟 창", d:"Placed in <code>&lt;head&gt;</code> to set the default target window for all hyperlinks on the page." },
+    { en:"colspan", ko:"열 병합", d:"HTML table attribute merging a cell horizontally across multiple columns." },
+    { en:"rowspan", ko:"행 병합", d:"HTML table attribute merging a cell vertically down multiple rows." },
+    { en:"Bookmark (id)", ko:"북마크 (책갈피)", d:"Named anchor point inside a page created with <code>id=\"top\"</code> and linked via <code>href=\"#top\"</code>." },
+    { en:"mailto: link", ko:"이메일 하이퍼링크", d:"Hyperlink opening the user's email client, e.g. <code>href=\"mailto:info@school.org\"</code>." },
+    { en:"target='_blank'", ko:"새 창 열기", d:"Opens a hyperlink in a new browser tab/window (or use a specific named window like <code>_news</code>)." },
+    { en:"&lt;video controls&gt;", ko:"HTML5 비디오 태그", d:"Embeds video with <code>&lt;source src='...' type='video/mp4'&gt;</code> and fallback error text." },
+    { en:"alt attribute", ko:"대체 텍스트", d:"Text shown if an image fails to load and read by screen readers." },
+    { en:"CSS comment /* */", ko:"CSS 주석", d:"<code>/* Name, Centre, Candidate */</code> — mandatory at the top of exam stylesheets." },
+    { en:"Hex colour #RRGGBB", ko:"16진수 색상 코드", d:"6-digit colour code in strict Red–Green–Blue order (check exam order carefully!)." },
+    { en:"border-collapse: collapse", ko:"테두리 병합", d:"Merges double table/cell borders into crisp single gridlines." },
+    { en:"margin-left/right: auto", ko:"표 가운데 정렬", d:"Centres a <code>&lt;table&gt;</code> horizontally within the browser window." },
+    { en:"padding", ko:"셀 안쪽 여백", d:"Space between cell text/content and its border." },
+    { en:"vertical-align", ko:"수직 정렬", d:"Sets vertical alignment inside table cells: <code>top</code>, <code>middle</code> or <code>bottom</code>." },
+    { en:"Style vs Class", ko:"스타일 vs 클래스", d:"Tag style (<code>h1</code>) formats all matching tags; class (<code>.name</code>) formats chosen elements with <code>class=\"name\"</code>." },
+    { en:"CSS Cascade Hierarchy", ko:"CSS 적용 우선순위", d:"1st external CSS &lt; 2nd external CSS (below) &lt; internal <code>&lt;style&gt;</code> &lt; inline <code>style=\"\"</code>." },
+    { en:"background-image: url()", ko:"배경 이미지", d:"Applies a background image using a relative path inside <code>url(\"bg.png\")</code>." }
+  ]
+};
+</script>
+<script src="practice.js"></script>
+</body>
+</html>

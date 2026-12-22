@@ -354,13 +354,13 @@
       var key = "sb-" + (host.dataset.src || idx);
       var wrap = el("div", "sandbox");
       var left = el("div"); var right = el("div");
-      left.appendChild(el("div", "lbl", kind === "svg" ? "Your SVG code — edit me" : "Your HTML / CSS — edit me"));
+      left.appendChild(el("div", "lbl", kind === "svg" ? "Your SVG code — edit me" : (kind === "htmljs" ? "Your HTML / CSS / JS — edit me" : "Your HTML / CSS — edit me")));
       right.appendChild(el("div", "lbl", "Live result"));
       var ta = document.createElement("textarea");
       ta.spellcheck = false;
       ta.value = load(key, start);
       var fr = document.createElement("iframe");
-      fr.setAttribute("sandbox", "");
+      fr.setAttribute("sandbox", kind === "htmljs" ? "allow-scripts" : "");
       fr.setAttribute("title", "Live preview");
       left.appendChild(ta); right.appendChild(fr);
       wrap.appendChild(left); wrap.appendChild(right);
