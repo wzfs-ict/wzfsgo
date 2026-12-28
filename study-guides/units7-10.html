@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Units 7, 8, 9 &amp; 10 — SLC, Safety &amp; Security, Audience &amp; Communication | Mr. Joshua's ICT</title>
+<meta name="description" content="Cambridge IGCSE ICT 0417 (2026–2028) complete study and interactive practice pack for Unit 7 Systems Life Cycle, Unit 8 Safety &amp; Security (8.1–8.3), Unit 9 Audience, and Unit 10 Communication.">
+<link rel="stylesheet" href="../practice/practice.css">
+<link rel="stylesheet" href="study-guides.css">
+<style>
+  .lab-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin: 14px 0; }
+  .val-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 12px; }
+  .val-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .val-card strong { color: var(--navy); font-size: .92rem; }
+  .val-card .rule { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+  .val-card select, .val-card input { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: .88rem; }
+  .val-fb { font-size: .84rem; min-height: 1.2em; line-height: 1.45; }
+  .val-fb.ok { color: #059669; font-weight: 600; }
+  .val-fb.bad { color: #dc2626; font-weight: 600; }
+  .lab-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .lab-score { font-family: var(--mono); font-size: .9rem; font-weight: 700; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="index.html">← All study guides</a>
+    <div class="eyebrow" style="margin-top:10px">C A M B R I D G E &nbsp; 0 4 1 7 &nbsp; (2 0 2 6 – 2 8) &nbsp; · &nbsp; P A P E R &nbsp; 1 &nbsp; T H E O R Y</div>
+    <h1>Units 7, 8, 9 &amp; 10 — SLC, Security, Audience &amp; Communication</h1>
+    <div class="ko">단원 7 시스템 수명 주기 · 단원 8 안전과 보안 · 단원 9 대상 독자 · 단원 10 커뮤니케이션</div>
+    <div class="meta">
+      <span class="chip">Grade 9 Fall: Units 9 &amp; 10</span>
+      <span class="chip">Grade 10 Full AY: Units 7, 8 (8.1–8.3) &amp; 10</span>
+      <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#u7">Unit 7 SLC</a>
+    <a href="#u8">Unit 8 Safety &amp; Security</a>
+    <a href="#u9">Unit 9 Audience</a>
+    <a href="#u10">Unit 10 Communication</a>
+    <a href="#lab">Validation &amp; SLC Lab</a>
+    <a href="#s-quiz">Quiz (20)</a>
+    <a href="#s-blanks">Recall Blanks</a>
+    <a href="#s-exam">Exam Qs (6)</a>
+    <a href="#s-cards">Flashcards</a>
+    <span class="sep"></span>
+    <a class="prac" href="units3-5.html">← Units 3–5</a>
+    <a class="prac" href="units19-20.html">Next: Units 19–20 →</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= UNIT 7 -->
+<section class="block" id="u7">
+  <div class="sec-head"><span class="num">07</span><h2>Unit 7 — The Systems Life Cycle (7.1 – 7.6)</h2><span class="ko">단원 7 · 시스템 수명 주기 (분석·설계·개발·구현·문서화·평가)</span></div>
+  <p class="lead">Taught in <strong>Grade 10 Spring Semester (Weeks 4–5)</strong> and examined in Cambridge Paper 1. Memorise all six stages in order: <strong>Analysis → Design → Development &amp; Testing → Implementation → Documentation → Evaluation</strong>.</p>
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+
+  <h3>7.1 Analysis — Comparing the 4 Research Methods</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Research Method</th><th>How It Works</th><th>Key Advantages</th><th>Key Disadvantages</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Observation</strong></td><td>Analyst watches staff using the current system.</td><td>Sees what <em>really</em> happens (reliable, unbiased data); inexpensive.</td><td>People behave differently when watched (Hawthorne effect); takes time.</td></tr>
+        <tr><td><strong>Interviews</strong></td><td>One-to-one spoken questions with staff/managers.</td><td>Can ask follow-up questions; detailed answers; can read body language.</td><td>Very time-consuming; expensive for large groups; interviewee is not anonymous.</td></tr>
+        <tr><td><strong>Questionnaires</strong></td><td>Printed or online forms sent to many users.</td><td>Fast and cheap to gather data from many people; anonymous → honest replies.</td><td>Low return rate; cannot clarify misunderstood questions; people may rush answers.</td></tr>
+        <tr><td><strong>Examining Existing Documents</strong></td><td>Analyst reads current forms, invoices, reports and manuals.</td><td>Shows exact input/output data types, field lengths and volumes accurately.</td><td>Time-consuming; does not show informal workarounds or user frustration.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>7.2 Design &amp; 7.3 Development &amp; Testing</h3>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Validation Rules (7.2)</h3>
+      <ul class="points">
+        <li><strong>Range check:</strong> Number/date lies between a min and max (e.g. <code>0 &lt;= Mark &lt;= 100</code>).</li>
+        <li><strong>Character / Type check:</strong> Data contains only allowed character types (e.g. digits only for age, letters only for name).</li>
+        <li><strong>Length check:</strong> Exact or min/max number of characters (e.g. 8-character password).</li>
+        <li><strong>Format / Picture check:</strong> Matches a fixed pattern (e.g. <code>LL99 9LL</code> or <code>DD/MM/YYYY</code>).</li>
+        <li><strong>Presence check:</strong> Field cannot be left blank/empty.</li>
+        <li><strong>Check digit:</strong> Final calculated digit (e.g. on a barcode/ISBN) detecting transposed or mis-typed digits.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Test Data Categories (7.3)</h3>
+      <p>For a valid percentage rule <code>0 &lt;= score &lt;= 100</code>:</p>
+      <ul class="points">
+        <li><strong>Normal data:</strong> Valid data comfortably inside the acceptable range (e.g. <code>55</code>) — should be <em>accepted</em>.</li>
+        <li><strong>Abnormal (erroneous) data:</strong> Invalid data outside range or wrong data type (e.g. <code>-5</code>, <code>120</code>, <code>"sixty"</code>) — should be <em>rejected</em>.</li>
+        <li><strong>Extreme data:</strong> Valid values right on the upper/lower limits (e.g. <code>0</code> and <code>100</code>) — should be <em>accepted</em>.</li>
+        <li><strong>Live data:</strong> Real data already processed by the old system, tested in the new system so outputs can be compared!</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>7.4 Implementation — Comparing the 4 Changeover Methods</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>How It Works</th><th>Advantages</th><th>Disadvantages &amp; Best Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Direct Changeover</strong></td><td>Old system stops completely; new system starts immediately.</td><td>Cheapest; immediate benefits; no duplicate data entry.</td><td>Disastrous if new system fails (no backup!). <em>Best for:</em> small non-critical shop.</td></tr>
+        <tr><td><strong>Parallel Running</strong></td><td>Old and new systems run side by side together for a period.</td><td>Safest — full fallback if new system fails; outputs can be cross-checked.</td><td>Most expensive (double staff/entry work); time-consuming. <em>Best for:</em> banks, hospitals.</td></tr>
+        <tr><td><strong>Pilot Running</strong></td><td>New system runs in one branch/department first; rolled out after success.</td><td>Errors contained to one branch; pilot staff can train other branches; cheaper than parallel.</td><td>Slower full rollout; pilot branch has no instant fallback if it fails. <em>Best for:</em> supermarket chains.</td></tr>
+        <tr><td><strong>Phased Implementation</strong></td><td>New system introduced module by module (e.g. payroll first, then stock).</td><td>Failures affect only one module; gradual staff training; lower immediate risk.</td><td>Takes longer to finish; old and new modules must stay compatible. <em>Best for:</em> large multi-department companies.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>7.5 Documentation &amp; 7.6 Evaluation</h3>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Technical vs User Documentation (7.5)</h3>
+      <ul class="points">
+        <li><strong>Technical Documentation</strong> (for programmers/analysts maintaining the system): program listing/code, flowcharts/algorithms, file structures, validation rules, hardware/software requirements, known bugs, test plan.</li>
+        <li><strong>User Documentation</strong> (for everyday end-users): how to load/run/install, step-by-step input/output examples, screenshots, troubleshooting guide, FAQ, glossary of terms, error messages.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Evaluation (7.6)</h3>
+      <ul class="points">
+        <li>Compare the finished solution against the original <strong>requirements specification</strong>.</li>
+        <li>Assess <strong>efficiency</strong> (faster, fewer errors?), <strong>ease of use</strong> (intuitive interface?), and <strong>appropriateness</strong> for the target users.</li>
+        <li>Gather user feedback (interviews/questionnaires) and identify improvements/upgrades needed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= UNIT 8 -->
+<section class="block" id="u8">
+  <div class="sec-head"><span class="num">08</span><h2>Unit 8 — Safety and Security (8.1 – 8.3 Full Coverage)</h2><span class="ko">단원 8 · 물리적 안전 · 온라인 안전 · 데이터 보안</span></div>
+
+  <div class="callout gold">
+    <strong>Grade 10 Fall Final Exam Scope Note:</strong>
+    For the <strong>Monday 4 Jan Grade 10 Fall Theory Final</strong>, revise <strong>8.1 Physical Safety</strong> and <strong>8.2 eSafety &amp; Data Protection</strong>. Section <strong>8.3 Security of Data</strong> below covers the complete Spring Cambridge Paper 1 syllabus!
+  </div>
+
+  <h3>8.1 Physical Safety &amp; 8.2 eSafety / Data Protection (Fall Final Scope)</h3>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">8.1 Physical Safety Hazards</h3>
+      <ul class="points">
+        <li><strong>Electrocution:</strong> Liquids near PCs, frayed cables → no food/drink in lab, inspect insulation, use RCCB circuit breakers.</li>
+        <li><strong>Fire:</strong> Overloaded sockets, blocked cooling vents → never daisy-chain adapters, keep vents clear, keep a <strong>CO₂ extinguisher</strong> (never water!) ready.</li>
+        <li><strong>Tripping:</strong> Trailing cables across walkways → cable ducts/covers, tuck cables under desks, use wireless devices.</li>
+        <li><strong>Falling equipment:</strong> Heavy monitors/printers on desk edges → sturdy wide desks, push equipment back from edges.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">8.2 eSafety &amp; Data Protection Principles</h3>
+      <ul class="points">
+        <li><strong>Personal/Sensitive data:</strong> Full name, address, DOB, photo in school uniform (reveals school!), medical/bank data.</li>
+        <li><strong>Data Protection principles:</strong> Fair &amp; lawful processing; used only for stated purpose; adequate &amp; relevant; accurate &amp; up to date; kept no longer than necessary; kept secure; not sent abroad without protection.</li>
+        <li><strong>Minimising online danger:</strong> Never open unknown email attachments; use strict social-media privacy settings; block &amp; report abuse; never meet online strangers; never share real name/bank details in online games.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>8.3 Security of Data — Threats &amp; Protection (Full Cambridge 0417 Syllabus)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Threat</th><th>How It Works</th><th>Prevention / Protection</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hacking</strong></td><td>Gaining unauthorised access to a computer or network to steal, alter or delete data.</td><td>Strong passwords, biometrics/2FA, firewalls, encryption.</td></tr>
+        <tr><td><strong>Phishing</strong></td><td>Fraudulent <strong>emails</strong> pretending to be a trusted organisation with a link to a fake site to steal credentials.</td><td>Check sender domain, hover over links, spam/phishing filters, check HTTPS/padlock.</td></tr>
+        <tr><td><strong>Pharming</strong></td><td>Malicious code on a PC or DNS server that <strong>automatically redirects</strong> users to a fake site even when typing the real URL.</td><td>Up-to-date anti-malware, check URL &amp; SSL digital certificate carefully.</td></tr>
+        <tr><td><strong>Smishing / Vishing</strong></td><td><strong>Smishing:</strong> fraudulent SMS text messages. <strong>Vishing:</strong> fraudulent phone/voice calls impersonating banks or officials.</td><td>Never tap SMS links; hang up and call the official number on your card; never share PINs/OTPs.</td></tr>
+        <tr><td><strong>Malware (Viruses, Worms, Trojans, Spyware, Ransomware)</strong></td><td><strong>Virus:</strong> attaches to host file &amp; replicates. <strong>Spyware/Keylogger:</strong> secretly logs keystrokes/passwords. <strong>Ransomware:</strong> encrypts files and demands payment.</td><td>Updated anti-malware/anti-spyware, regular offline backups, avoid suspicious downloads/USBs.</td></tr>
+        <tr><td><strong>Card Fraud (Shoulder surfing, Card cloning)</strong></td><td>Watching PIN entry or skimming magnetic stripe/card details.</td><td>Shield PIN keypad, use Chip &amp; PIN or encrypted contactless/NFC, monitor bank statements.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Core Protection Technologies (8.3)</h3>
+    <ul class="points">
+      <li><strong>Encryption:</strong> Scrambles plain text into unreadable ciphertext using a key so intercepted data cannot be understood without the decryption key.</li>
+      <li><strong>SSL / TLS &amp; Digital Certificates:</strong> Authenticates a website's identity (issued by a Certificate Authority) and creates an encrypted <code>HTTPS</code> session (padlock icon).</li>
+      <li><strong>Firewall:</strong> Hardware or software barrier inspecting incoming and outgoing network traffic against security rules to block unauthorised access.</li>
+      <li><strong>Two-Factor Authentication (2FA):</strong> Requires two independent proofs of identity (e.g. something you know — password — plus something you have/are — OTP token or fingerprint).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================= UNIT 9 -->
+<section class="block" id="u9">
+  <div class="sec-head"><span class="num">09</span><h2>Unit 9 — Audience (9.1 – 9.2)</h2><span class="ko">단원 9 · 대상 독자 및 소프트웨어 저작권</span></div>
+  <p class="lead">Taught in <strong>Grade 9 Fall Semester (Week 11)</strong> alongside Unit 14 Corporate House Style, and tested in Cambridge Paper 1.</p>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">9.1 Audience Appreciation</h3>
+      <p>Before designing a document, presentation or website, analyse the audience's:</p>
+      <ul class="points">
+        <li><strong>Age group:</strong> Young children need large sans-serif fonts, bright colours, simple words, animations/pictures; adult professionals need formal layout, concise text and restrained house colours.</li>
+        <li><strong>Experience / ICT skill:</strong> Beginners need clear icons, step-by-step help and simple navigation; experts expect shortcuts and technical precision.</li>
+        <li><strong>Special / accessibility needs:</strong> Visually impaired users benefit from high contrast, larger text, descriptive <code>alt</code> text for screen readers and audio narration.</li>
+        <li><strong>Income &amp; expectations:</strong> Match tone, vocabulary and visual style to what the audience expects.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">9.2 Copyright &amp; Software Protection</h3>
+      <ul class="points">
+        <li><strong>Software copyright:</strong> Legal protection making it illegal to copy, share, distribute or modify software without permission/licence.</li>
+        <li><strong>How producers prevent illegal copying:</strong>
+          <ul>
+            <li><strong>Product key / Serial number:</strong> Unique code required during installation.</li>
+            <li><strong>Online product activation:</strong> Ties the licence key to the user's hardware/account over the internet.</li>
+            <li><strong>EULA (End-User Licence Agreement):</strong> Legal contract accepted before installing.</li>
+            <li><strong>Hardware dongle:</strong> Physical USB key that must be plugged in for the software to run.</li>
+            <li><strong>Holograms / Encryption / Copy-protected media:</strong> Prevents unauthorised duplication.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= UNIT 10 -->
+<section class="block" id="u10">
+  <div class="sec-head"><span class="num">10</span><h2>Unit 10 — Communication (10.1 – 10.2)</h2><span class="ko">단원 10 · 이메일 및 효과적인 인터넷 활용</span></div>
+  <p class="lead">Taught in <strong>Grade 9 Fall (Weeks 13–14)</strong> and tested in the <strong>Grade 10 Fall Theory Final</strong> and Cambridge Paper 1.</p>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">10.1 Communication Using Email</h3>
+      <ul class="points">
+        <li><strong>CC (Carbon Copy):</strong> Sends a copy to extra recipients; <em>all recipients can see</em> everyone's email address.</li>
+        <li><strong>BCC (Blind Carbon Copy):</strong> Sends a copy while <em>hiding</em> email addresses from each other — protects privacy when emailing parents or customers!</li>
+        <li><strong>Email Groups:</strong> Saved mailing list allowing one message to reach an entire team/class quickly without missing anyone.</li>
+        <li><strong>Netiquette &amp; Constraints:</strong> Polite tone, clear subject line, avoid ALL CAPS (reads like shouting), check attachment size limits, follow copyright/data protection &amp; employer email policies.</li>
+        <li><strong>Spam:</strong> Unsolicited bulk junk email — clogs inboxes, wastes bandwidth/time, spreads phishing/malware. Prevent with spam filters, never replying/clicking dodgy links, and hiding your email online.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">10.2 Effective Use of the Internet</h3>
+      <ul class="points">
+        <li><strong>Internet vs WWW:</strong> The <strong>internet</strong> is the global network of connected computers/routers; the <strong>World Wide Web (WWW)</strong> is the collection of web pages accessed over the internet.</li>
+        <li><strong>Web tools:</strong> <strong>Blog</strong> (personal journal written by owner), <strong>Forum</strong> (discussion threads where members post/reply), <strong>Wiki</strong> (collaborative pages edited by multiple users), <strong>Social networking</strong>.</li>
+        <li><strong>URL anatomy:</strong> <code>https://www.school.org/ict/notes.htm</code> = protocol + domain/host + folder path + filename.</li>
+        <li><strong>Protocols:</strong> <strong>HTTP</strong> (unencrypted web transfer), <strong>HTTPS</strong> (encrypted with SSL/TLS), <strong>FTP</strong> (File Transfer Protocol).</li>
+        <li><strong>Evaluating web info:</strong> Check whether information is <strong>up to date</strong>, <strong>reliable</strong> (trusted author / <code>.edu</code> / <code>.gov</code>), <strong>biased</strong> (ads/one-sided) and <strong>valid</strong> (cross-checked).</li>
+        <li><strong>Controlling risks:</strong> <strong>Parental controls</strong>, <strong>school/educational filters</strong>, and <strong>ISP filtering</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= INTERACTIVE LAB -->
+<section class="block" id="lab">
+  <div class="sec-head"><span class="num">11</span><h2>Interactive Validation Rule &amp; Changeover Lab</h2><span class="ko">유효성 검사 &amp; 시스템 전환 실습</span></div>
+  <p class="lead">Test your mastery of Unit 7.2 validation checks, Unit 7.3 test data, and Unit 7.4 implementation changeover methods with instant feedback.</p>
+  <div class="lab-box">
+    <div class="val-grid" id="u710-lab"></div>
+    <div class="lab-actions">
+      <button type="button" class="btn primary" id="u710-check">Check Lab Answers</button>
+      <button type="button" class="btn" id="u710-reset">Reset Lab</button>
+      <span class="lab-score" id="u710-score">0 / 6 verified</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= QUIZ -->
+<section class="block" id="s-quiz">
+  <div class="sec-head"><span class="num">12</span><h2>Units 7–10 Multiple-Choice Quiz (20 questions)</h2><span class="ko">객관식 연습</span></div>
+  <div id="quiz"></div>
+</section>
+
+<!-- ======================================================= BLANKS -->
+<section class="block" id="s-blanks">
+  <div class="sec-head"><span class="num">13</span><h2>Key-Term Recall Blanks (14 drills)</h2><span class="ko">핵심 용어 빈칸 채우기</span></div>
+  <div id="blanks"></div>
+</section>
+
+<!-- ======================================================= EXAM QS -->
+<section class="block" id="s-exam">
+  <div class="sec-head"><span class="num">14</span><h2>Cambridge 0417 Structured Exam Questions (6 questions)</h2><span class="ko">기출 스타일 서술형 문제</span></div>
+  <div id="exam"></div>
+</section>
+
+<!-- ======================================================= FLASHCARDS -->
+<section class="block" id="s-cards">
+  <div class="sec-head"><span class="num">15</span><h2>Units 7–10 Flashcards &amp; EN / 한국어 Glossary</h2><span class="ko">핵심 용어 카드</span></div>
+  <div id="cards"></div>
+  <h3 style="margin-top:24px">Full Units 7–10 Glossary Table</h3>
+  <div id="glossary"></div>
+</section>
+
+</main>
+
+<footer class="foot">Units 7, 8, 9 &amp; 10 Study &amp; Practice Pack · Cambridge IGCSE ICT 0417 (2026–2028) · Mr Glen Joshua · WZFS</footer>
+
+<script>
+window.PRACTICE = {
+  id: "sg-units7-10-2026",
+  quiz: [
+    { t:"7.1 Analysis", q:"Which research method allows an analyst to ask follow-up questions and observe body language, though it is time-consuming for large groups?", o:["Questionnaire","Interview","Examining existing documents","Direct changeover"], a:1, e:"<strong>Interviews</strong> allow follow-up questions and detailed responses, though they take longer than questionnaires." },
+    { t:"7.1 Analysis", q:"What is a major disadvantage of using <strong>observation</strong> to research a current system?", o:["It is impossible to see what staff do","Staff may behave differently when they know they are being watched","It cannot be done in an office","It deletes existing documents"], a:1, e:"Being watched changes worker behaviour (the Hawthorne effect), which can distort findings." },
+    { t:"7.2 Validation", q:"A student ID must follow the exact pattern <code>WZ-2026</code> (two letters, hyphen, four digits). Which validation check enforces this?", o:["Range check","Format (picture) check","Presence check","Check digit"], a:1, e:"A <strong>format check</strong> verifies that input matches a predefined character pattern." },
+    { t:"7.2 Validation", q:"Which validation check ensures a required form field such as 'Email Address' is NOT left blank?", o:["Length check","Range check","Presence check","Type check"], a:2, e:"A <strong>presence check</strong> confirms that data has been entered into a mandatory field." },
+    { t:"7.3 Testing", q:"A system accepts exam marks from <code>0</code> to <code>100</code> inclusive. What type of test data are <code>0</code> and <code>100</code>?", o:["Abnormal data","Extreme data","Live data","Invalid data"], a:1, e:"<strong>Extreme data</strong> tests the valid upper and lower boundary limits (0 and 100)." },
+    { t:"7.3 Testing", q:"Testing the new system using real records already processed by the old system so outputs can be compared uses:", o:["Live data","Abnormal data","Dummy data","Encrypted data"], a:0, e:"<strong>Live data</strong> is real operational data whose known outputs are compared against the new system." },
+    { t:"7.4 Changeover", q:"A hospital is replacing its patient records system and cannot risk losing access if the new software fails. Which changeover method is safest?", o:["Direct changeover","Parallel running","No testing","Deleting the old server"], a:1, e:"<strong>Parallel running</strong> keeps the old system running alongside the new one as a full safety fallback." },
+    { t:"7.4 Changeover", q:"A supermarket chain tests a new checkout system in ONE store first before rolling it out nationwide. Which changeover method is this?", o:["Pilot running","Direct changeover","Parallel running","Phased implementation"], a:0, e:"<strong>Pilot running</strong> introduces the complete new system in one branch/department first." },
+    { t:"7.5 Docs", q:"Which item belongs in <strong>Technical Documentation</strong> rather than User Documentation?", o:["How to log in and print a receipt","Program code listings, algorithms and file structures","Frequently Asked Questions (FAQ)","Simple troubleshooting steps for customers"], a:1, e:"Program listings, algorithms and file structures help programmers maintain the system → <strong>Technical Documentation</strong>." },
+    { t:"8.1 Safety", q:"Which type of fire extinguisher should be kept in a computer room in case an overloaded socket catches fire?", o:["Water extinguisher","Foam extinguisher","CO₂ fire extinguisher","Sand bucket only"], a:2, e:"Water conducts electricity! Always use a <strong>CO₂ fire extinguisher</strong> for electrical fires." },
+    { t:"8.2 eSafety", q:"Why is posting a photo of a student wearing a school uniform online considered a personal data / eSafety risk?", o:["Uniform photos use too much bandwidth","It reveals the student's school name and location to strangers","Social media sites forbid uniforms","It breaks copyright law"], a:1, e:"A school uniform logo reveals where the student goes to school every day." },
+    { t:"8.3 Security", q:"What is the exact difference between <strong>phishing</strong> and <strong>pharming</strong>?", o:["Phishing uses emails to trick users into clicking a fake link, whereas pharming uses malicious code to redirect users automatically even if they type the real URL","Pharming only uses phone calls","Phishing only affects firewalls","They are identical"], a:0, e:"<strong>Phishing</strong> = deceptive email link; <strong>Pharming</strong> = malicious redirect code on the computer or DNS server." },
+    { t:"8.3 Security", q:"Fraudulent phone calls pretending to be a bank asking for your PIN or one-time code are called:", o:["Smishing","Vishing","Pharming","Hacking"], a:1, e:"<strong>Vishing</strong> = Voice phishing over phone calls/voicemail. (Smishing = SMS text phishing.)" },
+    { t:"8.3 Security", q:"What does <strong>encryption</strong> do to sensitive data transmitted across a network?", o:["Prevents hackers from ever intercepting packets","Scrambles data into unreadable ciphertext so it cannot be understood without the decryption key","Deletes viruses automatically","Compresses files into .zip"], a:1, e:"Encryption does not stop interception, but makes intercepted data unreadable without the key." },
+    { t:"8.3 Security", q:"What is the purpose of a <strong>firewall</strong>?", o:["To extinguish electrical fires","To inspect incoming and outgoing network traffic and block unauthorised access","To spell-check emails","To speed up optical drives"], a:1, e:"A <strong>firewall</strong> monitors and filters network traffic against security rules." },
+    { t:"9.1 Audience", q:"When designing a website for visually impaired users, which combination of features is most appropriate?", o:["Tiny light-grey text on a white background","High-contrast colours, resizable large sans-serif fonts and descriptive alt text on every image","Flashing neon text with no alt text","Dense 8pt paragraphs"], a:1, e:"High contrast, large clear fonts and descriptive <code>alt</code> text support screen readers and low-vision users." },
+    { t:"9.2 Copyright", q:"Which method prevents illegal copying by requiring a physical USB security device to be plugged in while the software runs?", o:["Product key","Hardware dongle","Hologram sticker","Presence check"], a:1, e:"A <strong>dongle</strong> is a hardware key that must remain connected to run protected software." },
+    { t:"10.1 Email", q:"A teacher emails 120 parents and wants to protect everyone's privacy so parents cannot see each other's email addresses. Which field must be used?", o:["To","CC","BCC","Subject"], a:2, e:"<strong>BCC (Blind Carbon Copy)</strong> hides recipient email addresses from all other recipients." },
+    { t:"10.2 Internet", q:"What is the difference between the <strong>Internet</strong> and the <strong>World Wide Web (WWW)</strong>?", o:["They are the exact same thing","The internet is the global network of connected computers/routers, whereas the WWW is the collection of web pages accessed over the internet","The WWW is older than the internet","The internet only uses HTTPS"], a:1, e:"The <strong>internet</strong> is the physical infrastructure; the <strong>WWW</strong> is one service (web pages) running on it." },
+    { t:"10.2 Internet", q:"Which protocol encrypts web traffic using SSL/TLS so online payments and logins stay private?", o:["HTTP","HTTPS","FTP","SMTP"], a:1, e:"<strong>HTTPS</strong> adds SSL/TLS encryption to standard HTTP web page transfers." }
+  ],
+  blanks: [
+    { t:"7.1 Analysis", s:"Sending written questions to 500 staff anonymously uses a {{questionnaire}}.", h:"Survey form" },
+    { t:"7.2 Validation", s:"Checking that an age entered is between 11 and 18 uses a {{range}} check.", h:"Min to max check" },
+    { t:"7.2 Validation", s:"A final calculated digit on a barcode that catches typing errors is a {{check digit}}.", h:"Two words" },
+    { t:"7.3 Testing", s:"For valid marks 0–100, entering <code>-5</code> is {{abnormal}} data, while <code>100</code> is {{extreme}} data.", h:"Invalid vs boundary valid" },
+    { t:"7.4 Changeover", s:"Introducing a new system one module/department at a time is {{phased}} implementation.", h:"Module by module" },
+    { t:"7.4 Changeover", s:"Running the old and new systems together side by side is {{parallel}} running.", h:"Both at once" },
+    { t:"7.5 Docs", s:"Program code listings and file structures belong in {{technical}} documentation.", h:"For programmers/analysts" },
+    { t:"8.1 Safety", s:"Always keep a {{CO2}} fire extinguisher in an ICT lab — never use water on electrical fires.", h:"Carbon dioxide formula" },
+    { t:"8.3 Security", s:"Fraudulent SMS texts are {{smishing}}, whereas fraudulent voice calls are {{vishing}}.", h:"SMS vs Voice phishing" },
+    { t:"8.3 Security", s:"A {{digital certificate}} confirms a website's identity during an HTTPS/SSL connection.", h:"Two words" },
+    { t:"9.2 Copyright", s:"Illegal copying or distribution of software without permission breaches software {{copyright}}.", h:"Legal right of creator" },
+    { t:"10.1 Email", s:"Use {{BCC}} instead of CC to keep recipients' email addresses private.", h:"3-letter abbreviation" },
+    { t:"10.2 Web", s:"A collaborative website that multiple users can edit directly is called a {{wiki}}.", h:"4-letter web tool" },
+    { t:"10.2 Protocol", s:"Uploading and downloading files between a client and server uses {{FTP}}.", h:"File Transfer Protocol acronym" }
+  ],
+  exam: [
+    {
+      n:"Q1 (Unit 7.4 · AO3)", cmd:"Explain", m:4,
+      q:"A national bank is installing a new customer accounts system. Explain why <strong>parallel running</strong> is more suitable than <strong>direct changeover</strong> for the bank.",
+      pts:[
+        "In <strong>parallel running</strong>, both the old and new systems operate simultaneously so if the new system fails, the bank still has the working old system as a fallback.",
+        "Outputs from the new system can be compared against the old system to confirm financial calculations are 100% accurate.",
+        "In <strong>direct changeover</strong>, the old system is switched off immediately, so any bug or crash would halt banking services and risk losing customer transactions.",
+        "Although parallel running costs more (duplicate staff effort), preventing catastrophic financial downtime is essential for a bank."
+      ],
+      trap:"Only describing parallel running without contrasting it with direct changeover.",
+      model:"Parallel running keeps the old banking system operating alongside the new one, so if the new software fails the bank has an immediate backup and can cross-check financial outputs for accuracy. Direct changeover stops the old system immediately, which would cause catastrophic disruption and lost customer data if any bug appeared. Therefore, despite higher staff costs, parallel running is much safer for a bank."
+    },
+    {
+      n:"Q2 (Unit 7.3 · AO1)", cmd:"Describe", m:3,
+      q:"A school system accepts student ages from <code>11</code> to <code>16</code> inclusive. Give <strong>one example</strong> each of <strong>normal</strong>, <strong>abnormal</strong> and <strong>extreme</strong> test data and state the expected outcome for each.",
+      pts:[
+        "<strong>Normal data:</strong> e.g. <code>14</code> — inside the valid range → <em>Accepted</em>.",
+        "<strong>Abnormal data:</strong> e.g. <code>25</code> (or <code>-2</code> or <code>'fourteen'</code>) — outside range/wrong type → <em>Rejected with error message</em>.",
+        "<strong>Extreme data:</strong> <code>11</code> or <code>16</code> — valid boundary value → <em>Accepted</em>."
+      ],
+      trap:"Writing 10 or 17 for extreme data! In Cambridge 0417, extreme data is the VALID limit (11 or 16); 10 and 17 are abnormal.",
+      model:"Normal data: 14 (accepted because it lies well inside 11–16). Abnormal data: 25 (rejected because it is outside the valid range). Extreme data: 11 or 16 (accepted because it sits exactly on the valid boundary)."
+    },
+    {
+      n:"Q3 (Unit 8.1 vs 8.2 · AO1)", cmd:"Describe", m:4,
+      q:"Describe <strong>two physical safety hazards</strong> in an ICT room and <strong>two ways</strong> students can stay safe online (eSafety).",
+      pts:[
+        "<em>Physical safety 1:</em> Trailing cables causing tripping — prevent with cable covers/ducts.",
+        "<em>Physical safety 2:</em> Overloaded sockets causing fire (or drinks causing electrocution) — prevent by avoiding daisy-chained adapters / keeping liquids out.",
+        "<em>eSafety 1:</em> Never share personal details (address, phone number, uniform photo) publicly on social media or in online games.",
+        "<em>eSafety 2:</em> Never open attachments/links from unknown senders and know how to block/report suspicious users."
+      ],
+      trap:"Writing RSI or eye strain for physical safety — those are Unit 5.2 health problems!",
+      model:"Two physical safety hazards are trailing cables (prevented using cable ducts) and overloaded power sockets causing fire (prevented by not daisy-chaining adapters). Two eSafety practices are keeping personal details and school-uniform photos private online, and never opening emails or attachments from unknown senders."
+    },
+    {
+      n:"Q4 (Unit 8.3 · AO3)", cmd:"Compare", m:4,
+      q:"Compare <strong>phishing</strong> and <strong>pharming</strong>, and give one method to help prevent each.",
+      pts:[
+        "<strong>Phishing</strong> involves sending fraudulent emails pretending to be a real organisation with a link to a fake site, <em>whereas</em> <strong>pharming</strong> installs malicious code on a user's computer or DNS server.",
+        "Phishing relies on the user clicking a deceptive link, <em>whereas</em> pharming redirects the user automatically to a fake website even when they type the genuine URL.",
+        "<em>Prevent phishing:</em> Check sender addresses, never click suspicious links, use spam/phishing filters.",
+        "<em>Prevent pharming:</em> Keep anti-malware updated and check the URL/HTTPS digital certificate carefully."
+      ],
+      trap:"Mixing up pharming with vishing or smishing.",
+      model:"Phishing sends fraudulent emails containing links to fake websites to steal personal details, whereas pharming uses malicious code installed on a PC or DNS server to redirect users automatically even if they type the correct URL. Phishing can be reduced using spam filters and checking links carefully, whereas pharming is reduced with updated anti-malware and checking HTTPS digital certificates."
+    },
+    {
+      n:"Q5 (Unit 9.2 · AO1)", cmd:"Describe", m:3,
+      q:"Describe <strong>three methods</strong> software companies use to protect their software from illegal copying (piracy).",
+      pts:[
+        "<strong>Product key / Serial number:</strong> User must enter a unique licence code before installation completes.",
+        "<strong>Online activation:</strong> Software contacts the producer's server over the internet to verify the licence is not used on too many devices.",
+        "<strong>Hardware dongle</strong> (USB key required to run the program) OR <strong>EULA / encryption / holograms</strong>."
+      ],
+      trap:"Writing 'use a strong password on your laptop' — that protects your laptop, not software copyright.",
+      model:"Software companies require a unique product key during installation, enforce online activation so one licence cannot be installed on unlimited computers, and may supply a physical hardware dongle that must be plugged in before the program will run."
+    },
+    {
+      n:"Q6 (Unit 10.2 · AO1/AO3)", cmd:"Explain", m:4,
+      q:"Explain <strong>four reasons</strong> why information found on the internet may not be reliable.",
+      pts:[
+        "Anyone can publish a web page or edit a wiki without expert peer review, so facts may be inaccurate.",
+        "Web pages may be <strong>out of date</strong> if the author never updates old statistics or articles.",
+        "Content may be <strong>biased</strong> or written to advertise a product rather than give balanced facts.",
+        "Websites may be deliberately fake/hoaxes or contain unverified rumours, so information must be cross-checked against trusted sources."
+      ],
+      trap:"Writing only 'the internet has fake news' — give four distinct criteria (unpoliced, outdated, biased, unverified).",
+      model:"Information on the internet may be unreliable because the web is not policed and anyone can publish unchecked claims. Pages can also be out of date if not maintained, biased to promote a company or opinion, or deliberately misleading, so users must check the author, date and cross-check with trusted sources."
+    }
+  ],
+  cards: [
+    { en:"Analysis (7.1)", ko:"분석 단계", d:"Researching the current system using observation, interviews, questionnaires and existing documents." },
+    { en:"Validation", ko:"유효성 검사", d:"Automated computer check that entered data is sensible/reasonable (range, length, type, format, presence, check digit)." },
+    { en:"Check digit", ko:"검사 숫자", d:"Extra calculated digit (e.g. on barcodes/ISBNs) that detects mis-typed or transposed numbers." },
+    { en:"Normal / Abnormal / Extreme data", ko:"정상 / 비정상 / 경계 데이터", d:"Valid mid-range data, invalid data, and valid boundary-limit test values." },
+    { en:"Live data", ko:"실제 운영 데이터", d:"Real data with known results from the old system used to test the new system." },
+    { en:"Direct changeover", ko:"직접 전환", d:"Old system stops and new system starts immediately (cheapest, highest risk)." },
+    { en:"Parallel running", ko:"병행 운영", d:"Old and new systems run together (safest, most expensive — banks/hospitals)." },
+    { en:"Pilot running", ko:"파일럿 운영", d:"New system tested in one branch/department first before full rollout." },
+    { en:"Phased implementation", ko:"단계적 구현", d:"New system introduced one module at a time." },
+    { en:"Technical documentation", ko:"기술 문서", d:"For developers/analysts: code listings, algorithms, file structures, validation rules." },
+    { en:"User documentation", ko:"사용자 설명서", d:"For end-users: how to run/use the system, screenshots, FAQs, troubleshooting." },
+    { en:"Evaluation (7.6)", ko:"평가 단계", d:"Judging the finished system's efficiency, ease of use and match against requirements." },
+    { en:"CO₂ fire extinguisher", ko:"이산화탄소 소화기", d:"Safe extinguisher for electrical ICT fires (never use water!)." },
+    { en:"eSafety", ko:"온라인 안전", d:"Protecting personal data and staying safe on the internet, email, social media and games." },
+    { en:"Data Protection principles", ko:"개인정보 보호 원칙", d:"Personal data must be fair, lawful, accurate, relevant, secure and not kept longer than needed." },
+    { en:"Hacking", ko:"해킹", d:"Gaining unauthorised access to a computer system or network." },
+    { en:"Phishing", ko:"피싱", d:"Fraudulent emails mimicking trusted institutions with links to fake sites." },
+    { en:"Pharming", ko:"파밍", d:"Malicious code redirecting users to a fake site even when typing the genuine URL." },
+    { en:"Smishing / Vishing", ko:"스미싱 / 비싱", d:"Fraudulent SMS text messages (smishing) or fraudulent phone calls (vishing)." },
+    { en:"Encryption", ko:"암호화", d:"Scrambling data into unreadable ciphertext requiring a key to decrypt." },
+    { en:"SSL / TLS & Digital certificate", ko:"SSL/TLS 및 디지털 인증서", d:"Verifies website identity and encrypts HTTPS browser sessions." },
+    { en:"Firewall", ko:"방화벽", d:"Inspects incoming/outgoing network traffic to block unauthorised access." },
+    { en:"Two-factor authentication (2FA)", ko:"2단계 인증", d:"Requires two independent proofs of identity (e.g. password + OTP/biometric)." },
+    { en:"Audience appreciation (9.1)", ko:"대상 독자 분석", d:"Adapting design, language, fonts and accessibility to the user's age, skills and needs." },
+    { en:"Software copyright & Dongle", ko:"저작권 및 하드웨어 동글", d:"Legal protection against piracy enforced via product keys, activation, EULA and USB dongles." },
+    { en:"CC vs BCC", ko:"참조 vs 숨은 참조", d:"CC shows everyone's email address; BCC hides recipients' email addresses to protect privacy." },
+    { en:"Netiquette & Spam", ko:"네티켓 및 스팸", d:"Polite online behaviour vs unsolicited bulk junk email." },
+    { en:"HTTP / HTTPS / FTP", ko:"웹 및 파일 전송 프로토콜", d:"Unencrypted web, encrypted SSL/TLS web, and File Transfer Protocol." }
+  ]
+};
+</script>
+<script src="../practice/practice.js"></script>
+<script>
+(function () {
+  var items = [
+    {
+      title: "1. Student Exam Score Field (0 to 100)",
+      rule: "Rule: Must be a number from 0 to 100. Which validation check?",
+      opts: ["Select answer...", "Range check", "Presence check", "Format check", "Check digit"],
+      ans: 1,
+      ok: "Correct! Range check ensures numeric/date values fall between a min and max.",
+      bad: "Checking min (0) to max (100) is a Range check."
+    },
+    {
+      title: "2. Mandatory 'Parent Email' Box",
+      rule: "Rule: User must NOT submit the form with this box empty.",
+      opts: ["Select answer...", "Length check", "Presence check", "Range check", "Format check"],
+      ans: 2,
+      ok: "Correct! Presence check stops a required field from being left blank.",
+      bad: "Ensuring a field is not empty is a Presence check."
+    },
+    {
+      title: "3. Product Barcode Final Digit",
+      rule: "Rule: Automatically catches transposed digits like 49 instead of 94.",
+      opts: ["Select answer...", "Presence check", "Length check", "Check digit", "Type check"],
+      ans: 3,
+      ok: "Correct! A check digit recalculates the final digit to spot mis-typed or swapped numbers.",
+      bad: "Barcodes and ISBNs use a Check digit to detect transposed/mis-typed digits."
+    },
+    {
+      title: "4. Test Data for Age Rule (11 to 16 inclusive)",
+      rule: "What category is the input value 16?",
+      opts: ["Select answer...", "Normal data", "Abnormal data", "Extreme data", "Live data"],
+      ans: 3,
+      ok: "Correct! 16 sits right on the valid upper boundary -> Extreme data (accepted).",
+      bad: "11 and 16 are valid boundary limits, so they are Extreme data."
+    },
+    {
+      title: "5. Hospital Patient Record Rollout",
+      rule: "Zero downtime allowed; outputs must be cross-checked before retiring old system.",
+      opts: ["Select answer...", "Direct changeover", "Parallel running", "Pilot running", "No changeover"],
+      ans: 2,
+      ok: "Correct! Parallel running is safest because the old system remains live as backup.",
+      bad: "Safety-critical organisations (hospitals, banks) use Parallel running."
+    },
+    {
+      title: "6. Retail Chain Testing in 1 Branch First",
+      rule: "New till software trialled in Weihai store before 50 other stores.",
+      opts: ["Select answer...", "Direct changeover", "Parallel running", "Pilot running", "Phased implementation"],
+      ans: 3,
+      ok: "Correct! Testing the full system in one branch first is Pilot running.",
+      bad: "One branch/department first = Pilot running (one module at a time = Phased)."
+    }
+  ];
+
+  var host = document.getElementById("u710-lab");
+  items.forEach(function (it, idx) {
+    var card = document.createElement("div");
+    card.className = "val-card";
+    card.innerHTML = '<strong>' + it.title + '</strong><div class="rule">' + it.rule + '</div>';
+    var sel = document.createElement("select");
+    sel.id = "u710-sel-" + idx;
+    it.opts.forEach(function (o, oi) {
+      var opt = document.createElement("option");
+      opt.value = String(oi);
+      opt.textContent = o;
+      sel.appendChild(opt);
+    });
+    var fb = document.createElement("div");
+    fb.className = "val-fb";
+    fb.id = "u710-fb-" + idx;
+    card.appendChild(sel);
+    card.appendChild(fb);
+    host.appendChild(card);
+  });
+
+  document.getElementById("u710-check").addEventListener("click", function () {
+    var score = 0;
+    items.forEach(function (it, idx) {
+      var val = Number(document.getElementById("u710-sel-" + idx).value);
+      var fb = document.getElementById("u710-fb-" + idx);
+      if (val === it.ans) {
+        score++;
+        fb.className = "val-fb ok";
+        fb.textContent = "Correct: " + it.ok;
+      } else {
+        fb.className = "val-fb bad";
+        fb.textContent = "Not quite: " + it.bad;
+      }
+    });
+    document.getElementById("u710-score").textContent = score + " / " + items.length + " verified";
+  });
+
+  document.getElementById("u710-reset").addEventListener("click", function () {
+    items.forEach(function (_, idx) {
+      document.getElementById("u710-sel-" + idx).value = "0";
+      var fb = document.getElementById("u710-fb-" + idx);
+      fb.className = "val-fb";
+      fb.textContent = "";
+    });
+    document.getElementById("u710-score").textContent = "0 / " + items.length + " verified";
+  });
+})();
+</script>
+</body>
+</html>

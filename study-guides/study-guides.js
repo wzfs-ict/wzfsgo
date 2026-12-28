@@ -13,7 +13,7 @@
         tr.querySelectorAll("input").forEach(function (r) { r.checked = r.value === v; });
         if (v) c[v]++;
       });
-      if (sum) sum.textContent = "😀 Got it: " + c.got + " · 🙂 Nearly: " + c.nearly + " · 📖 Revise: " + c.revise + " · Not ticked: " + (rows.length - c.got - c.nearly - c.revise);
+      if (sum) sum.textContent = "Got it: " + c.got + " · Nearly: " + c.nearly + " · Revise: " + c.revise + " · Not ticked: " + (rows.length - c.got - c.nearly - c.revise);
     }
     t.addEventListener("change", function (e) {
       var tr = e.target.closest("tr"); if (!tr) return;

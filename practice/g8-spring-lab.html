@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 Spring — Spreadsheets &amp; Python Programming Lab | Mr. Joshua's ICT</title>
+<meta name="description" content="Grade 8 ICT Spring Semester study and interactive practice pack: Spreadsheets (data models, formulas, functions, charts) and Python programming basics (variables, input, if/elif/else, loops, testing).">
+<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="../study-guides/study-guides.css">
+<style>
+  .trace-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin: 14px 0; }
+  .trace-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 12px; }
+  .trace-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .trace-card pre { margin: 0; font-size: .82rem; padding: 10px; }
+  .trace-card label { font-weight: 700; font-size: .88rem; color: var(--navy); }
+  .trace-card input { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: .88rem; }
+  .trace-fb { font-size: .84rem; min-height: 1.2em; line-height: 1.45; }
+  .trace-fb.ok { color: #059669; font-weight: 600; }
+  .trace-fb.bad { color: #dc2626; font-weight: 600; }
+  .lab-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .lab-score { font-family: var(--mono); font-size: .9rem; font-weight: 700; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="../middle.html">← Back to Grade 8 Middle School ICT</a>
+    <div class="eyebrow" style="margin-top:10px">G R A D E &nbsp; 8 &nbsp; I C T &nbsp; · &nbsp; S P R I N G &nbsp; S E M E S T E R &nbsp; (A Y &nbsp; 2 0 2 6 – 2 7)</div>
+    <h1>Spreadsheets &amp; Python Programming Basics</h1>
+    <div class="ko">8학년 2학기 — 스프레드시트 모델링 &amp; 파이썬 기초 프로그래밍</div>
+    <div class="meta">
+      <span class="chip">Spring Unit A: Spreadsheets (Bridge to IGCSE Unit 20)</span>
+      <span class="chip">Spring Unit B: Python &amp; Testing</span>
+      <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#sheets">Spreadsheets</a>
+    <a href="#python">Python Basics</a>
+    <a href="#testing">Testing &amp; 2027 Files</a>
+    <a href="#trace-lab">Python Trace Lab</a>
+    <a href="#s-quiz">Quiz (16)</a>
+    <a href="#s-blanks">Code Blanks</a>
+    <a href="#s-exam">Exam Qs (5)</a>
+    <a href="#s-cards">Flashcards</a>
+    <span class="sep"></span>
+    <a class="prac" href="../finals.html#g8">Fall Finals (Web + Inkscape)</a>
+    <a class="prac" href="g8-practical-ao-lab.html">G8 AO Sort</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= SPREADSHEETS -->
+<section class="block" id="sheets">
+  <div class="sec-head"><span class="num">01</span><h2>Spring Unit A — Spreadsheets &amp; Data Modelling</h2><span class="ko">스프레드시트 수식 · 함수 · 차트</span></div>
+  <p class="lead">Grade 8 Spring builds the exact habits you need for IGCSE Unit 20 Spreadsheets: clean cell references, locked absolute references (<code>$</code>), built-in functions, honest charts, and saving in native <code>.xlsx</code> format.</p>
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+
+  <div class="grid two" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-top:0">Core Formulas &amp; Functions</h3>
+      <ul class="points">
+        <li>Every formula starts with <code>=</code> and follows BIDMAS (use brackets: <code>=(B2+C2)*D2</code>).</li>
+        <li><strong>Operators:</strong> <code>+</code> add, <code>-</code> subtract, <code>*</code> multiply, <code>/</code> divide.</li>
+        <li><strong>Essential Functions:</strong> <code>=SUM(B2:B10)</code>, <code>=AVERAGE(B2:B10)</code>, <code>=MAX(B2:B10)</code>, <code>=MIN(B2:B10)</code>, <code>=COUNT(B2:B10)</code>.</li>
+        <li><strong>Decisions &amp; Conditional Counting:</strong> <code>=IF(B2&gt;=50,"Pass","Retry")</code> and <code>=COUNTIF(C2:C20,"Yes")</code>.</li>
+        <li><strong>Absolute Reference:</strong> Lock fixed values with <code>$</code> (e.g. <code>=B2*$F$1</code>) so filling down never breaks!</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Charts, Formatting &amp; 2027 Saving</h3>
+      <ul class="points">
+        <li><strong>Bar / Column chart:</strong> Compare discrete categories (e.g. sales by club).</li>
+        <li><strong>Line graph:</strong> Show continuous trends over time (e.g. temperature per month).</li>
+        <li><strong>Pie chart:</strong> Show parts/percentages of a single whole (must total 100%).</li>
+        <li><strong>Always label charts:</strong> Clear title, X/Y axis titles, legend (if 2+ series) and honest scale starting at 0.</li>
+        <li><strong>No printing (2027 rule):</strong> Save models as <code>.xlsx</code> and export Formulae View (<code>Ctrl + `</code>, gridlines &amp; headings ON) and Values View (no <code>#####</code>) as separate <code>.pdf</code> files.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= PYTHON -->
+<section class="block" id="python">
+  <div class="sec-head"><span class="num">02</span><h2>Spring Unit B — Python Programming Basics</h2><span class="ko">파이썬 기초 문법 (변수 · 입력 · 조건문 · 반복문)</span></div>
+  <p class="lead">Python extends the programming logic you started in JavaScript (variables, <code>if / else</code>, events) into clean text-based scripts saved as <code>.py</code> files.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Concept</th><th>Exact Python Syntax</th><th>Key Rule / Common Trap</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Variables &amp; Output</strong></td>
+          <td><code>name = "Mina"</code><br><code>score = 88</code><br><code>print("Hi", name)</code></td>
+          <td>Variable names have no spaces (use <code>student_score</code>) and cannot start with a digit.</td>
+        </tr>
+        <tr>
+          <td><strong>Data Types &amp; Casting</strong></td>
+          <td><code>str</code> (text), <code>int</code> (whole number), <code>float</code> (decimal), <code>bool</code> (<code>True</code>/<code>False</code>)<br><code>age = int(input("Age: "))</code></td>
+          <td><code>input()</code> ALWAYS returns a <strong>string (<code>str</code>)</strong>! Wrap it in <code>int(...)</code> or <code>float(...)</code> before doing maths!</td>
+        </tr>
+        <tr>
+          <td><strong>Selection (<code>if / elif / else</code>)</strong></td>
+          <td><pre style="margin:0"><code>if score &gt;= 80:
+    print("Gold")
+elif score &gt;= 50:
+    print("Pass")
+else:
+    print("Try again")</code></pre></td>
+          <td>Always put a <strong>colon <code>:</code></strong> at the end of <code>if</code>/<code>elif</code>/<code>else</code> and indent 4 spaces! Use <code>==</code> to compare (NOT <code>=</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Count-Controlled Loop (<code>for</code>)</strong></td>
+          <td><pre style="margin:0"><code>for i in range(1, 6):
+    print(i)</code></pre></td>
+          <td><code>range(1, 6)</code> prints <code>1, 2, 3, 4, 5</code> — it stops <strong>one before</strong> the end number!</td>
+        </tr>
+        <tr>
+          <td><strong>Condition-Controlled Loop (<code>while</code>)</strong></td>
+          <td><pre style="margin:0"><code>tries = 3
+while tries &gt; 0:
+    print(tries)
+    tries = tries - 1</code></pre></td>
+          <td>Always update the loop variable inside the loop or you create an <strong>infinite loop</strong>!</td>
+        </tr>
+        <tr>
+          <td><strong>Functions (<code>def</code>)</strong></td>
+          <td><pre style="margin:0"><code>def greet(user):
+    return "Hello " + user</code></pre></td>
+          <td>Define reusable blocks with <code>def</code> and call them by name: <code>print(greet("Minji"))</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ======================================================= TESTING & 2027 FILES -->
+<section class="block" id="testing">
+  <div class="sec-head"><span class="num">03</span><h2>Testing Tables &amp; 2027 Paperless File Rules</h2><span class="ko">테스트 표 작성 및 디지털 파일 저장 규칙</span></div>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Writing a Proper Test Table</h3>
+      <p>Every spreadsheet model or Python script must be tested with three types of data:</p>
+      <ul class="points">
+        <li><strong>Normal data:</strong> Everyday valid input inside the range (e.g. score <code>72</code> → expected <code>Pass</code>).</li>
+        <li><strong>Boundary / Extreme data:</strong> Exact edge limits (e.g. <code>0</code>, <code>50</code>, <code>100</code>).</li>
+        <li><strong>Abnormal / Invalid data:</strong> Out-of-range or wrong type (e.g. <code>-10</code>, <code>150</code>, <code>"abc"</code> → expected error or rejection).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">2027 Digital File Naming Rules (Grade 8)</h3>
+      <ul class="points">
+        <li><strong>Spreadsheets:</strong> Save native workbook as <code>Club_Budget.xlsx</code> (never <code>.csv</code>!) and PDF exports as <code>Club_Budget_Formulae.pdf</code> &amp; <code>Club_Budget_Values.pdf</code>.</li>
+        <li><strong>Python scripts:</strong> Always save with <code>.py</code> extension (e.g. <code>quiz_game.py</code> — never <code>quiz_game.py.txt</code>!).</li>
+        <li><strong>Evidence Document:</strong> Include your Name &amp; Class in the header, crisp code screenshots, test table results, and save as <code>.docx</code> / <code>.pdf</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= PYTHON TRACE LAB -->
+<section class="block" id="trace-lab">
+  <div class="sec-head"><span class="num">04</span><h2>Interactive Python Code-Trace &amp; Formula Predictor</h2><span class="ko">파이썬 출력 및 스프레드시트 결과 예측 실습</span></div>
+  <p class="lead">Predict the exact output of each Python snippet or spreadsheet formula — just like a Grade 8 test!</p>
+  <div class="trace-box">
+    <div class="trace-grid" id="g8-traces"></div>
+    <div class="lab-actions">
+      <button type="button" class="btn primary" id="g8-t-check">Check Predictions</button>
+      <button type="button" class="btn" id="g8-t-reset">Reset</button>
+      <span class="lab-score" id="g8-t-score">0 / 6 correct</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= QUIZ -->
+<section class="block" id="s-quiz">
+  <div class="sec-head"><span class="num">05</span><h2>Grade 8 Spring Quiz (16 questions)</h2><span class="ko">객관식 연습</span></div>
+  <div id="quiz"></div>
+</section>
+
+<!-- ======================================================= BLANKS -->
+<section class="block" id="s-blanks">
+  <div class="sec-head"><span class="num">06</span><h2>Spreadsheet &amp; Python Code Blanks (12 drills)</h2><span class="ko">수식 · 파이썬 빈칸 채우기</span></div>
+  <div id="blanks"></div>
+</section>
+
+<!-- ======================================================= EXAM QS -->
+<section class="block" id="s-exam">
+  <div class="sec-head"><span class="num">07</span><h2>Structured &amp; Debugging Questions (5 questions)</h2><span class="ko">서술형 및 디버깅 문제</span></div>
+  <div id="exam"></div>
+</section>
+
+<!-- ======================================================= FLASHCARDS -->
+<section class="block" id="s-cards">
+  <div class="sec-head"><span class="num">08</span><h2>Grade 8 Spring Flashcards &amp; EN / 한국어 Glossary</h2><span class="ko">핵심 용어 카드</span></div>
+  <div id="cards"></div>
+  <h3 style="margin-top:24px">Full Glossary Table</h3>
+  <div id="glossary"></div>
+</section>
+
+</main>
+
+<footer class="foot">Grade 8 Spring — Spreadsheets &amp; Python Lab · Mr Glen Joshua · WZFS</footer>
+
+<script>
+window.PRACTICE = {
+  id: "g8-spring-sheets-python-2027",
+  quiz: [
+    { t:"Spreadsheets", q:"Which symbol MUST every spreadsheet formula or function begin with?", o:["#","=","@","$"], a:1, e:"Every formula or function starts with an equals sign <code>=</code>." },
+    { t:"Spreadsheets", q:"Why do we write <code>$F$1</code> in <code>=B2*$F$1</code>?", o:["To add a dollar sign visually","To lock cell F1 (absolute reference) so it does not change when copied down","To divide by 1","To convert text to lowercase"], a:1, e:"Absolute references keep fixed values locked during replication." },
+    { t:"Spreadsheets", q:"Which chart type is BEST for showing how monthly average temperature changes across 12 months?", o:["Pie chart","Line graph","Scatter only","Text box"], a:1, e:"A <strong>line graph</strong> shows continuous change/trends over time." },
+    { t:"Spreadsheets", q:"Which chart type is BEST for showing the percentage share of each house out of 100% total points?", o:["Pie chart","Line graph","Histogram","Timeline"], a:0, e:"A <strong>pie chart</strong> displays parts of a single whole (percentages)." },
+    { t:"Spreadsheets", q:"Which formula displays <code>\"Win\"</code> if cell <code>C2</code> is greater than 10, and <code>\"Try\"</code> otherwise?", o:["=IF(C2>10, \"Win\", \"Try\")","=IF C2>10 THEN Win","=SUM(C2>10,\"Win\")","=COUNT(C2,\"Win\")"], a:0, e:"Syntax: <code>=IF(logical_test, value_if_true, value_if_false)</code>." },
+    { t:"Spreadsheets", q:"What does <code>#####</code> inside a spreadsheet cell mean?", o:["Syntax error in formula","Column is too narrow to display the formatted number","Cell is locked","File is corrupted"], a:1, e:"Widen / autofit the column so the full number displays clearly." },
+    { t:"Spreadsheets", q:"What happens if you save a formatted spreadsheet with formulas as <code>.csv</code> instead of <code>.xlsx</code>?", o:["Nothing changes","Formulas, formatting and charts are lost because CSV stores plain text only","It becomes encrypted","It prints automatically"], a:1, e:"Always save spreadsheets in native <code>.xlsx</code> format." },
+    { t:"Python", q:"What data type does Python's <code>input(\"Enter age: \")</code> ALWAYS return?", o:["int","float","str (string)","bool"], a:2, e:"<code>input()</code> always returns a <code>str</code> — convert with <code>int()</code> or <code>float()</code> before arithmetic!" },
+    { t:"Python", q:"Which Python variable name is VALID?", o:["2nd_score","student score","student_score","if"], a:2, e:"Variable names cannot start with a digit, contain spaces, or be reserved keywords like <code>if</code>." },
+    { t:"Python", q:"Which operator checks whether two values are EQUAL inside a Python <code>if</code> statement?", o:["=","==","!=","=>"], a:1, e:"<code>=</code> assigns a value; <code>==</code> compares two values for equality." },
+    { t:"Python", q:"What numbers does <code>for n in range(1, 5): print(n)</code> output?", o:["1, 2, 3, 4, 5","1, 2, 3, 4","0, 1, 2, 3, 4","2, 3, 4, 5"], a:1, e:"<code>range(start, stop)</code> stops ONE before <code>stop</code>, so it outputs 1, 2, 3, 4." },
+    { t:"Python", q:"What happens if a <code>while</code> loop's condition never becomes <code>False</code>?", o:["Python skips it","It creates an infinite loop that never stops","It runs exactly 10 times","It converts into a for loop"], a:1, e:"Always update the counter/condition inside a <code>while</code> loop so it terminates!" },
+    { t:"Python", q:"Which Python data type stores <code>True</code> or <code>False</code>?", o:["int","str","bool","float"], a:2, e:"<code>bool</code> (Boolean) stores logical <code>True</code> or <code>False</code>." },
+    { t:"Python", q:"What is missing from this Python line: <code>if score >= 50</code>?", o:["A semicolon ;","A colon : at the end of the line","Curly braces {}","Quotes around 50"], a:1, e:"Python blocks (<code>if</code>, <code>elif</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>def</code>) MUST end with a colon <code>:</code> and be indented." },
+    { t:"Testing", q:"For a quiz score allowed between 0 and 20, which value is <strong>abnormal</strong> test data?", o:["0","12","20","-3"], a:3, e:"<code>-3</code> is outside the valid 0–20 range, so it is <strong>abnormal</strong> (should be rejected)." },
+    { t:"2027 Files", q:"What is the correct file extension for a saved Python script?", o:[".py",".py.txt",".docx",".xlsx"], a:0, e:"Python source files always end with <code>.py</code>." }
+  ],
+  blanks: [
+    { t:"Spreadsheet", s:"Add cells B2 to B12: ={{SUM}}(B2:B12)", code:true, h:"3-letter addition function" },
+    { t:"Spreadsheet", s:"Find the highest value in C2:C20: ={{MAX}}(C2:C20)", code:true, h:"Maximum function" },
+    { t:"Spreadsheet", s:"Count how many cells in A2:A20 equal \"Pass\": ={{COUNTIF}}(A2:A20,\"Pass\")", code:true, h:"Conditional count" },
+    { t:"Spreadsheet", s:"Lock cell D1 as an absolute reference: {{$D$1}}", code:true, h:"Dollar signs" },
+    { t:"Python", s:"Display text on screen in Python: {{print}}(\"Hello WZFS\")", code:true, h:"Output function" },
+    { t:"Python", s:"Read a whole number from the user: age = {{int}}({{input}}(\"Age: \"))", code:true, h:"Integer cast + user input" },
+    { t:"Python", s:"Check a second condition after if: {{elif}} score >= 50:", code:true, h:"4-letter Python keyword" },
+    { t:"Python", s:"Compare x and 10 for equality: if x {{==}} 10:", code:true, h:"Double equals" },
+    { t:"Python", s:"Loop 5 times (0 to 4): for i in {{range}}(5):", code:true, h:"5-letter loop helper" },
+    { t:"Python", s:"Repeat while lives remain above 0: {{while}} lives > 0:", code:true, h:"Condition-controlled loop" },
+    { t:"Python", s:"Define a function named double: {{def}} double(n):", code:true, h:"3-letter keyword" },
+    { t:"Files", s:"Save a spreadsheet workbook as {{.xlsx}} and a Python script as {{.py}}.", code:true, h:"Two extensions" }
+  ],
+  exam: [
+    {
+      n:"Q1 (Spreadsheets · AO1)", cmd:"Explain", m:3,
+      q:"Explain why a student uses <code>=B2*$G$1</code> instead of <code>=B2*G1</code> when calculating VAT for 20 products.",
+      pts:[
+        "<code>$G$1</code> is an <strong>absolute cell reference</strong> that stays locked to cell G1 when replicated down.",
+        "Without <code>$</code>, filling down changes <code>G1</code> to <code>G2</code>, <code>G3</code>, <code>G4</code> (empty or wrong cells), producing wrong VAT totals.",
+        "<code>B2</code> stays relative so each row multiplies its own product price."
+      ],
+      trap:"Saying '$ means dollars/currency' — in formulas, $ locks the cell reference!",
+      model:"$G$1 is an absolute reference that stays fixed on the VAT rate cell when copied down 20 rows, whereas B2 remains relative so each row uses its own price. Without the $ symbols, G1 would shift to G2 and G3, causing incorrect calculations."
+    },
+    {
+      n:"Q2 (Python · Debug)", cmd:"Identify & Fix", m:3,
+      q:"Find and fix <strong>three errors</strong> in this Python code:<br><code>age = input(\"Age: \")<br>if age = 14<br>print(\"Grade 8\")</code>",
+      pts:[
+        "Convert input to an integer: <code>age = int(input(\"Age: \"))</code>.",
+        "Use <code>==</code> instead of <code>=</code> and add a colon <code>:</code> → <code>if age == 14:</code>.",
+        "Indent the <code>print(\"Grade 8\")</code> line by 4 spaces inside the <code>if</code> block."
+      ],
+      trap:"Spotting only one bug — always check data types, comparison operator, colon and indentation!",
+      model:"<code>age = int(input(\"Age: \"))<br>if age == 14:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Grade 8\")</code>"
+    },
+    {
+      n:"Q3 (Python · AO1)", cmd:"Compare", m:2,
+      q:"Compare a <strong><code>for</code> loop</strong> and a <strong><code>while</code> loop</strong> in Python.",
+      pts:[
+        "A <strong><code>for</code> loop</strong> is count-controlled and repeats a known, fixed number of times (e.g. <code>range(10)</code>).",
+        "A <strong><code>while</code> loop</strong> is condition-controlled and keeps repeating while a Boolean condition remains <code>True</code> (when the exact repeat count is unknown in advance)."
+      ],
+      trap:"Only describing one loop without 'whereas'.",
+      model:"A for loop repeats a known, fixed number of times, whereas a while loop repeats for as long as a condition remains True (useful when you do not know in advance how many attempts a user will need)."
+    },
+    {
+      n:"Q4 (Testing · AO1)", cmd:"Complete", m:3,
+      q:"A Python program accepts club ticket quantities from <code>1</code> to <code>10</code>. Give one example each of <strong>Normal</strong>, <strong>Boundary</strong> and <strong>Abnormal</strong> test data.",
+      pts:[
+        "<strong>Normal:</strong> e.g. <code>5</code> (valid, accepted).",
+        "<strong>Boundary / Extreme:</strong> <code>1</code> or <code>10</code> (valid edge limit, accepted).",
+        "<strong>Abnormal:</strong> e.g. <code>0</code>, <code>15</code>, or <code>\"two\"</code> (invalid, rejected)."
+      ],
+      trap:"Using 0 or 11 as valid boundary data — 1 and 10 are the valid boundaries!",
+      model:"Normal: 5 (accepted). Boundary: 1 or 10 (accepted). Abnormal: 0 or 15 (rejected with an error message)."
+    },
+    {
+      n:"Q5 (Charts · AO3)", cmd:"Justify", m:2,
+      q:"A student records school electricity usage every month from January to December. Which chart type should they choose and why?",
+      pts:[
+        "Choose a <strong>line graph</strong>.",
+        "Because it clearly shows continuous changes and trends over time across the 12 months."
+      ],
+      trap:"Choosing a pie chart for trends over time.",
+      model:"They should choose a line graph because electricity usage is measured over continuous time (12 months), making upward and downward trends easy to spot."
+    }
+  ],
+  cards: [
+    { en:"Spreadsheet model", ko:"스프레드시트 모델", d:"Interactive table using formulas so changing inputs recalculates outputs automatically." },
+    { en:"Absolute reference ($)", ko:"절대 참조", d:"Locks a cell coordinate (e.g. $F$1) when replicating formulas." },
+    { en:"Relative reference", ko:"상대 참조", d:"Adjusts automatically (B2 → B3 → B4) when filled down." },
+    { en:"SUM / AVERAGE / MAX / MIN", ko:"합계 / 평균 / 최대 / 최소", d:"Core spreadsheet summary functions across a range of cells." },
+    { en:"IF function", ko:"IF 조건 함수", d:"=IF(test, true_result, false_result) chooses an output based on a condition." },
+    { en:"COUNTIF", ko:"조건부 개수 세기", d:"Counts cells in a range that match a specific criterion." },
+    { en:"Line / Bar / Pie chart", ko:"꺾은선 / 막대 / 원형 차트", d:"Line = trend over time; Bar = compare categories; Pie = parts of a whole." },
+    { en:"Variable", ko:"변수", d:"Named memory box storing a value that can change while a program runs." },
+    { en:"String (str)", ko:"문자열", d:"Text data enclosed in quotes (e.g. \"Weihai\"); returned by input()." },
+    { en:"Integer (int)", ko:"정수", d:"Whole number without decimals (e.g. 14, -3, 0)." },
+    { en:"Float (float)", ko:"실수 (소수)", d:"Number with a decimal point (e.g. 3.14, 9.5)." },
+    { en:"Boolean (bool)", ko:"불리언 (참/거짓)", d:"Logical True or False value used in conditions." },
+    { en:"Type casting", ko:"자료형 변환", d:"Converting between types, e.g. int(\"15\") turns string \"15\" into integer 15." },
+    { en:"Selection (if/elif/else)", ko:"선택 구조 (조건문)", d:"Runs different indented code blocks depending on a condition." },
+    { en:"for loop", ko:"for 반복문", d:"Count-controlled loop repeating a fixed number of times using range()." },
+    { en:"while loop", ko:"while 반복문", d:"Condition-controlled loop repeating while a condition remains True." },
+    { en:"Indentation", ko:"들여쓰기", d:"4 leading spaces defining which lines belong inside an if, loop or function in Python." },
+    { en:"Syntax error", ko:"구문 오류", d:"Broken language grammar (e.g. missing colon : or typo) preventing the script from running." },
+    { en:"Logic error", ko:"논리 오류", d:"Program runs without crashing but produces the wrong answer (e.g. > instead of >=)." },
+    { en:"Test table", ko:"테스트 표", d:"Structured table checking Normal, Boundary and Abnormal inputs against expected outputs." }
+  ]
+};
+</script>
+<script src="practice.js"></script>
+<script>
+(function () {
+  var traces = [
+    {
+      code: 'x = 4\ny = 3\nprint(x * y + 2)',
+      q: "What number is printed?",
+      ans: "14",
+      ok: "Correct! 4 * 3 = 12, then + 2 = 14 (BIDMAS).",
+      bad: "Check BIDMAS: 4 * 3 = 12, then 12 + 2 = 14."
+    },
+    {
+      code: 'score = 65\nif score >= 80:\n    print("A")\nelif score >= 50:\n    print("Pass")\nelse:\n    print("Retry")',
+      q: "What exact word is printed?",
+      ans: "Pass",
+      ok: "Correct! 65 >= 80 is False, 65 >= 50 is True -> prints Pass.",
+      bad: "65 is not >= 80, so Python checks elif score >= 50 (True) -> Pass."
+    },
+    {
+      code: 'total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)',
+      q: "What final total is printed?",
+      ans: "6",
+      ok: "Correct! range(1, 4) gives 1, 2, 3 -> 1 + 2 + 3 = 6.",
+      bad: "Remember range(1, 4) stops before 4: 1 + 2 + 3 = 6."
+    },
+    {
+      code: 'a = "5"\nb = "2"\nprint(a + b)',
+      q: "Careful! Both are strings. What is printed?",
+      ans: "52",
+      ok: "Great catch! Joining two strings concatenates them -> \"52\" (not 7!).",
+      bad: "Because \"5\" and \"2\" are strings (str), + joins them together -> 52!"
+    },
+    {
+      code: 'Spreadsheet cell B2 = 80, C2 = 60\nFormula: =AVERAGE(B2:C2)',
+      q: "What value is shown in Values View?",
+      ans: "70",
+      ok: "Correct! (80 + 60) / 2 = 70.",
+      bad: "AVERAGE(80, 60) = (80 + 60) / 2 = 70."
+    },
+    {
+      code: 'Spreadsheet cell A2 = 45\nFormula: =IF(A2>=50, "Pass", "Resit")',
+      q: "What text is shown in Values View?",
+      ans: "Resit",
+      ok: "Correct! 45 >= 50 is False, so IF returns \"Resit\".",
+      bad: "45 >= 50 is False, so the second result is returned: Resit."
+    }
+  ];
+
+  var host = document.getElementById("g8-traces");
+  traces.forEach(function (tr, idx) {
+    var card = document.createElement("div");
+    card.className = "trace-card";
+    card.innerHTML = '<pre><code>' + tr.code.replace(/</g, "&lt;") + '</code></pre><label for="tr-' + idx + '">' + tr.q + '</label>';
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = "tr-" + idx;
+    inp.placeholder = "Type exact output...";
+    inp.autocomplete = "off";
+    var fb = document.createElement("div");
+    fb.className = "trace-fb";
+    fb.id = "tr-fb-" + idx;
+    card.appendChild(inp);
+    card.appendChild(fb);
+    host.appendChild(card);
+  });
+
+  document.getElementById("g8-t-check").addEventListener("click", function () {
+    var score = 0;
+    traces.forEach(function (tr, idx) {
+      var val = document.getElementById("tr-" + idx).value.trim().replace(/^["']|["']$/g, "");
+      var fb = document.getElementById("tr-fb-" + idx);
+      if (val.toLowerCase() === tr.ans.toLowerCase()) {
+        score++;
+        fb.className = "trace-fb ok";
+        fb.textContent = "Correct: " + tr.ok;
+      } else {
+        fb.className = "trace-fb bad";
+        fb.textContent = "Not quite: " + tr.bad;
+      }
+    });
+    document.getElementById("g8-t-score").textContent = score + " / " + traces.length + " correct";
+  });
+
+  document.getElementById("g8-t-reset").addEventListener("click", function () {
+    traces.forEach(function (_, idx) {
+      document.getElementById("tr-" + idx).value = "";
+      var fb = document.getElementById("tr-fb-" + idx);
+      fb.className = "trace-fb";
+      fb.textContent = "";
+    });
+    document.getElementById("g8-t-score").textContent = "0 / " + traces.length + " correct";
+  });
+})();
+</script>
+</body>
+</html>

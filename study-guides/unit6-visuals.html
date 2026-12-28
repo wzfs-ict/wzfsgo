@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6 ICT Applications — Visual Diagrams &amp; AO Card Sort | Mr. Joshua's ICT</title>
+<meta name="description" content="Student-safe Cambridge IGCSE ICT 0417 Unit 6 visual diagram pack covering Media Streaming, Control Loops, Online Booking, Expert Systems, Retail POS, Recognition Systems (OMR/OCR/RFID) and Satellite Systems (GPS/GIS), with interactive AO1/AO3 card sort.">
+<style>
+:root {
+  --navy: #1F3864; --navy-2: #2c4b80;
+  --accent: #0e7c86; --accent-soft: #e0f4f5;
+  --gold: #b7791f; --gold-soft: #fdf3e1;
+  --good: #1e7d4f; --good-soft: #e3f5ec;
+  --bad: #b42318; --bad-soft: #fdecea;
+  --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef2f8;
+  --border: #d5dce8; --text: #1b2433; --muted: #5a6577;
+  --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 2px 8px rgba(16,24,40,.05);
+  --font: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "Consolas", "Menlo", monospace;
+}
+:root[data-theme="dark"] {
+  --navy: #9db8ea; --navy-2: #c4d5f5;
+  --accent: #4fc3cc; --accent-soft: #11313a;
+  --gold: #f0b85a; --gold-soft: #33280f;
+  --good: #5fd39a; --good-soft: #10301f;
+  --bad: #ff8a80; --bad-soft: #3a1512;
+  --bg: #0e131c; --surface: #161d2a; --surface-2: #1d2636;
+  --border: #2b3649; --text: #e5eaf2; --muted: #9aa6b8; --shadow: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15.5px; line-height: 1.6; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { color: var(--navy); font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+.topnav { display: flex; align-items: center; gap: 18px; overflow-x: auto; }
+.topnav a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 500; white-space: nowrap; flex-shrink: 0; padding: 4px 0; border-bottom: 2px solid transparent; }
+.topnav a:hover { color: var(--navy); border-bottom-color: var(--accent); }
+.top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: .88rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0; text-decoration: none;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: #1F3864; color: #fff; border-color: #1F3864; }
+.btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+.theme-toggle { width: 36px; height: 36px; padding: 0; }
+
+.hero { background: #1F3864; color: #fff; padding: 34px 20px 28px; }
+.hero-inner { max-width: 1200px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .84rem; color: rgba(255,255,255,.84); margin-bottom: 10px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.6vw, 2.45rem); line-height: 1.18; text-wrap: balance; font-weight: 700; }
+.hero p.sub { margin: 0; max-width: 74ch; color: rgba(255,255,255,.9); font-size: 1rem; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+section.panel { margin-bottom: 40px; }
+.sec-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.sec-header h2 { margin: 0; font-size: 1.35rem; color: var(--navy); font-weight: 700; }
+.sec-header .ko { font-size: .9rem; color: var(--muted); }
+
+.diagram-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); }
+@media (max-width: 560px) { .diagram-grid { grid-template-columns: 1fr; } }
+.d-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.d-card h3 { margin: 0; font-size: 1.06rem; color: var(--navy); }
+.d-card .d-meta { font-size: .82rem; color: var(--muted); }
+.svg-wrap {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; overflow-x: auto;
+}
+.svg-wrap svg { display: block; width: 100%; height: auto; max-width: 540px; margin: 0 auto; }
+.d-points { margin: 0; padding-left: 18px; font-size: .9rem; }
+.d-points li { margin-bottom: 5px; }
+
+/* Interactive Unit 6 System Sort */
+.ao-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.ao-deck { display: flex; flex-wrap: wrap; gap: 10px; min-height: 82px; padding: 16px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); margin-bottom: 18px; }
+.sort-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; cursor: grab; max-width: 340px; flex: 1 1 240px; user-select: none;
+}
+.sort-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sort-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+.sort-card.correct { border-color: var(--good); background: var(--good-soft); }
+.sort-card.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.sort-card .card-q { font-weight: 600; font-size: .91rem; }
+.sort-card .card-cmd { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.sort-card .card-fb { font-size: .8rem; margin-top: 6px; font-weight: 600; }
+.sort-card.correct .card-fb { color: var(--good); }
+.sort-card.wrong .card-fb { color: var(--bad); }
+.quick-move { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.quick-move button { padding: 3px 7px; font-size: .73rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.quick-move button:hover { border-color: var(--accent); color: var(--accent); }
+.ao-zones { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.ao-zone { background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius); padding: 14px; min-height: 190px; display: flex; flex-direction: column; gap: 10px; }
+.ao-zone.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.ao-zone-head { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.ao-zone-head h3 { margin: 0; font-size: .96rem; color: var(--navy); }
+.ao-zone-head p { margin: 3px 0 0; font-size: .8rem; color: var(--muted); }
+.ao-zone-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ao-summary { margin-top: 14px; font-weight: 600; font-size: .94rem; min-height: 24px; }
+
+.footer { border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; font-size: .86rem; color: var(--muted); }
+@media print { .topbar, .ao-controls { display: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../grade10.html">Grade 10 Hub &middot; Mr. Joshua's ICT</a>
+    <nav class="topnav" aria-label="Unit 6 sections">
+      <a href="#diagrams">7 Visual Diagrams</a>
+      <a href="#sort">System &amp; AO Sort</a>
+      <a href="grade10-theory.html">G10 Theory Hub</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="btn theme-toggle" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+      <a class="btn primary" href="grade10-theory.html">Back to Theory Guide</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span>Grade 10 ICT Theory Final</span>
+      <span aria-hidden="true">·</span>
+      <span>Unit 6: ICT Applications (6.1–6.11)</span>
+      <span aria-hidden="true">·</span>
+      <span>Mon 4 Jan · 8:15 am</span>
+      <span aria-hidden="true">·</span>
+      <span>0417 Syllabus (2026–2028)</span>
+    </div>
+    <h1>Unit 6 ICT Applications — Visual Diagram Pack</h1>
+    <p class="sub">Clean offline SVG architecture diagrams for the highest-mark Unit 6 Paper 1 topics — Streaming, Control Loops, Online Booking Locks, Expert Systems, Retail POS, Recognition Systems (OMR/OCR/RFID — note MICR is excluded) and Satellite Systems (GPS/GIS) — plus an interactive drag-and-drop sort.</p>
+  </div>
+</section>
+
+<main>
+
+<section class="panel" id="diagrams">
+  <div class="sec-header">
+    <h2>01. Unit 6 Core Visual Diagrams (6.1 – 6.11)</h2>
+    <span class="ko">Unit 6 핵심 시스템 구조도 7선 · 시험 키워드 중심</span>
+  </div>
+
+  <div class="diagram-grid">
+    <!-- 6.1 Streaming & Buffer -->
+    <article class="d-card">
+      <div>
+        <h3>6.1 Media Streaming &amp; Buffer</h3>
+        <div class="d-meta">Communication · Smooth playback over variable bandwidth</div>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Media streaming server to buffer to playback diagram">
+          <rect x="8" y="34" width="110" height="62" rx="8" fill="#1F3864"/>
+          <text x="63" y="61" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">Media Server</text>
+          <text x="63" y="78" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="10">Sends packets</text>
+          <line x1="118" y1="65" x2="176" y2="65" stroke="#0e7c86" stroke-width="3"/>
+          <polygon points="176,59 188,65 176,71" fill="#0e7c86"/>
+          <rect x="190" y="28" width="145" height="74" rx="8" fill="#e0f4f5" stroke="#0e7c86" stroke-width="2"/>
+          <text x="262" y="48" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">RAM Buffer Queue</text>
+          <rect x="206" y="58" width="22" height="24" rx="3" fill="#0e7c86"/>
+          <rect x="234" y="58" width="22" height="24" rx="3" fill="#0e7c86"/>
+          <rect x="262" y="58" width="22" height="24" rx="3" fill="#0e7c86"/>
+          <rect x="290" y="58" width="22" height="24" rx="3" fill="#94a3b8"/>
+          <line x1="335" y1="65" x2="390" y2="65" stroke="#1e7d4f" stroke-width="3"/>
+          <polygon points="390,59 402,65 390,71" fill="#1e7d4f"/>
+          <rect x="404" y="34" width="108" height="62" rx="8" fill="#1e7d4f"/>
+          <text x="458" y="61" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">User Screen</text>
+          <text x="458" y="78" text-anchor="middle" fill="#e3f5ec" font-family="Segoe UI,sans-serif" font-size="10">Smooth playback</text>
+        </svg>
+      </div>
+      <ul class="d-points">
+        <li>A <strong>buffer</strong> temporarily stores incoming audio/video packets in RAM ahead of playback.</li>
+        <li>Prevents stuttering during brief network drops; user does not need to download the whole file first.</li>
+      </ul>
+    </article>
+
+    <!-- 6.3 Control Loop -->
+    <article class="d-card">
+      <div>
+        <h3>6.3 Computer-Controlled Feedback Loop</h3>
+        <div class="d-meta">Control Systems · Greenhouse, central heating &amp; robotics</div>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sensor ADC Microprocessor DAC Actuator feedback loop">
+          <rect x="10" y="24" width="84" height="54" rx="8" fill="#0e7c86"/>
+          <text x="52" y="48" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">Sensor</text>
+          <text x="52" y="64" text-anchor="middle" fill="#e0f4f5" font-family="Segoe UI,sans-serif" font-size="9">Analogue</text>
+          <line x1="94" y1="51" x2="112" y2="51" stroke="#1F3864" stroke-width="2.5"/>
+          <rect x="114" y="24" width="66" height="54" rx="8" fill="#fdf3e1" stroke="#b7791f" stroke-width="2"/>
+          <text x="147" y="55" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">ADC</text>
+          <line x1="180" y1="51" x2="198" y2="51" stroke="#1F3864" stroke-width="2.5"/>
+          <rect x="200" y="18" width="124" height="66" rx="8" fill="#1F3864"/>
+          <text x="262" y="45" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">Microprocessor</text>
+          <text x="262" y="62" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="9">Compares vs preset</text>
+          <line x1="324" y1="51" x2="342" y2="51" stroke="#1F3864" stroke-width="2.5"/>
+          <rect x="344" y="24" width="66" height="54" rx="8" fill="#fdf3e1" stroke="#b7791f" stroke-width="2"/>
+          <text x="377" y="55" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">DAC</text>
+          <line x1="410" y1="51" x2="428" y2="51" stroke="#1F3864" stroke-width="2.5"/>
+          <rect x="430" y="24" width="82" height="54" rx="8" fill="#1e7d4f"/>
+          <text x="471" y="48" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">Actuator</text>
+          <text x="471" y="64" text-anchor="middle" fill="#e3f5ec" font-family="Segoe UI,sans-serif" font-size="9">Heater / Valve</text>
+          <path d="M471 78 L471 116 L52 116 L52 84" fill="none" stroke="#5a6577" stroke-width="2" stroke-dasharray="5,4"/>
+          <polygon points="47,86 52,78 57,86" fill="#5a6577"/>
+          <text x="262" y="110" text-anchor="middle" fill="#5a6577" font-family="Segoe UI,sans-serif" font-size="10" font-weight="600">Continuous Feedback Loop (Environment updated → Sensor re-reads)</text>
+        </svg>
+      </div>
+      <ul class="d-points">
+        <li><strong>ADC</strong> converts analogue sensor readings into digital signals for the microprocessor.</li>
+        <li>Microprocessor compares reading to a <strong>pre-set value</strong>; sends signal via <strong>DAC</strong> to an <strong>actuator</strong> (motor, heater, valve).</li>
+      </ul>
+    </article>
+
+    <!-- 6.5 Online Booking Lock -->
+    <article class="d-card">
+      <div>
+        <h3>6.5 Online Booking System — Preventing Double-Booking</h3>
+        <div class="d-meta">Real-Time Database Transaction Locking</div>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seat status Available to Held to Booked real time database lock">
+          <rect x="14" y="34" width="136" height="60" rx="8" fill="#e3f5ec" stroke="#1e7d4f" stroke-width="2"/>
+          <text x="82" y="59" text-anchor="middle" fill="#1e7d4f" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">1. AVAILABLE</text>
+          <text x="82" y="77" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="10">Seat A12 open</text>
+          <line x1="150" y1="64" x2="184" y2="64" stroke="#1F3864" stroke-width="2.5"/>
+          <polygon points="184,58 194,64 184,70" fill="#1F3864"/>
+          <rect x="196" y="28" width="144" height="72" rx="8" fill="#fdf3e1" stroke="#b7791f" stroke-width="2"/>
+          <text x="268" y="54" text-anchor="middle" fill="#b7791f" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">2. HELD (LOCKED)</text>
+          <text x="268" y="72" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="10">Hidden from others</text>
+          <text x="268" y="86" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9">Timer: 10 mins to pay</text>
+          <line x1="340" y1="64" x2="374" y2="64" stroke="#1F3864" stroke-width="2.5"/>
+          <polygon points="374,58 384,64 374,70" fill="#1F3864"/>
+          <rect x="386" y="34" width="122" height="60" rx="8" fill="#1F3864"/>
+          <text x="447" y="59" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">3. BOOKED</text>
+          <text x="447" y="77" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="10">E-ticket emailed</text>
+        </svg>
+      </div>
+      <ul class="d-points">
+        <li>Real-time database updates immediately lock a selected seat so two customers can never buy the same seat.</li>
+        <li>If payment times out or fails, the lock releases automatically and returns to <strong>AVAILABLE</strong>.</li>
+      </ul>
+    </article>
+
+    <!-- 6.8 Expert Systems -->
+    <article class="d-card">
+      <div>
+        <h3>6.8 Expert System — All 5 Cambridge Components</h3>
+        <div class="d-meta">Medical diagnosis, car fault finding, mineral prospecting</div>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Expert system 5 components architecture">
+          <rect x="12" y="48" width="114" height="58" rx="8" fill="#0e7c86"/>
+          <text x="69" y="73" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">1. User Interface</text>
+          <text x="69" y="89" text-anchor="middle" fill="#e0f4f5" font-family="Segoe UI,sans-serif" font-size="9">Yes/No Questions</text>
+          <line x1="126" y1="77" x2="176" y2="77" stroke="#1F3864" stroke-width="2.5"/>
+          <rect x="178" y="44" width="144" height="66" rx="8" fill="#1F3864"/>
+          <text x="250" y="70" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">2. Inference Engine</text>
+          <text x="250" y="86" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="9">Matches facts + rules</text>
+          <line x1="322" y1="62" x2="366" y2="38" stroke="#1F3864" stroke-width="2"/>
+          <line x1="322" y1="92" x2="366" y2="116" stroke="#1F3864" stroke-width="2"/>
+          <rect x="368" y="14" width="140" height="48" rx="8" fill="#eef2f8" stroke="#1F3864" stroke-width="2"/>
+          <text x="438" y="36" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">3. Knowledge Base</text>
+          <text x="438" y="51" text-anchor="middle" fill="#5a6577" font-family="Segoe UI,sans-serif" font-size="9">Database of facts</text>
+          <rect x="368" y="92" width="140" height="48" rx="8" fill="#eef2f8" stroke="#1F3864" stroke-width="2"/>
+          <text x="438" y="114" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">4. Rules Base</text>
+          <text x="438" y="129" text-anchor="middle" fill="#5a6577" font-family="Segoe UI,sans-serif" font-size="9">IF ... THEN rules</text>
+          <line x1="250" y1="110" x2="250" y2="128" stroke="#1e7d4f" stroke-width="2"/>
+          <rect x="148" y="128" width="204" height="24" rx="6" fill="#e3f5ec" stroke="#1e7d4f"/>
+          <text x="250" y="144" text-anchor="middle" fill="#1e7d4f" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="700">5. Explanation System (Why answer chosen)</text>
+        </svg>
+      </div>
+      <ul class="d-points">
+        <li>Memorise all <strong>5 named parts</strong>: User Interface, Inference Engine, Knowledge Base, Rules Base, Explanation System.</li>
+        <li>Outputs probable diagnoses with percentage confidence — lacks human empathy and can make errors if rules are outdated.</li>
+      </ul>
+    </article>
+
+    <!-- 6.9 Retail POS & Stock Control -->
+    <article class="d-card">
+      <div>
+        <h3>6.9 Retail POS &amp; Automatic Stock Re-Ordering</h3>
+        <div class="d-meta">Barcode Lookup · Stock Decrement · EFTPOS</div>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retail POS barcode scan to stock database and auto reorder">
+          <rect x="10" y="34" width="104" height="62" rx="8" fill="#0e7c86"/>
+          <text x="62" y="60" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">POS Scanner</text>
+          <text x="62" y="76" text-anchor="middle" fill="#e0f4f5" font-family="Segoe UI,sans-serif" font-size="9">Reads barcode</text>
+          <line x1="114" y1="65" x2="146" y2="65" stroke="#1F3864" stroke-width="2.5"/>
+          <rect x="148" y="28" width="132" height="74" rx="8" fill="#1F3864"/>
+          <text x="214" y="54" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">Stock Database</text>
+          <text x="214" y="70" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,sans-serif" font-size="9">Returns price + name</text>
+          <text x="214" y="85" text-anchor="middle" fill="#f0b85a" font-family="Segoe UI,sans-serif" font-size="9" font-weight="700">Stock = Stock - 1</text>
+          <line x1="280" y1="65" x2="314" y2="65" stroke="#1F3864" stroke-width="2.5"/>
+          <polygon points="366,22 418,65 366,108 314,65" fill="#fdf3e1" stroke="#b7791f" stroke-width="2"/>
+          <text x="366" y="61" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Stock &lt;=</text>
+          <text x="366" y="74" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Re-order?</text>
+          <line x1="418" y1="65" x2="438" y2="65" stroke="#1e7d4f" stroke-width="2.5"/>
+          <rect x="440" y="34" width="72" height="62" rx="8" fill="#1e7d4f"/>
+          <text x="476" y="58" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="10" font-weight="700">YES:</text>
+          <text x="476" y="73" text-anchor="middle" fill="#e3f5ec" font-family="Segoe UI,sans-serif" font-size="9">Auto-order</text>
+          <text x="476" y="85" text-anchor="middle" fill="#e3f5ec" font-family="Segoe UI,sans-serif" font-size="9">supplier</text>
+        </svg>
+      </div>
+      <ul class="d-points">
+        <li>Barcode stores ONLY the product code (not the price); price is fetched live from the Stock Database.</li>
+        <li><strong>EFTPOS</strong> checks PIN/contactless chip, verifies balance with customer's bank, and transfers funds electronically.</li>
+      </ul>
+    </article>
+
+    <!-- 6.10 Recognition Systems -->
+    <article class="d-card">
+      <div>
+        <h3>6.10 Recognition Systems (OMR · OCR · RFID/NFC · Biometrics)</h3>
+        <div class="d-meta">2026–2028 Syllabus Only (MICR is excluded!)</div>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OMR OCR RFID and Biometrics comparison">
+          <rect x="10" y="18" width="116" height="98" rx="8" fill="#eef2f8" stroke="#1F3864" stroke-width="1.5"/>
+          <text x="68" y="42" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">OMR</text>
+          <text x="68" y="62" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9.5">Reads shaded</text>
+          <text x="68" y="76" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9.5">pencil marks</text>
+          <text x="68" y="98" text-anchor="middle" fill="#0e7c86" font-family="Segoe UI,sans-serif" font-size="9" font-weight="700">MCQ exams</text>
+
+          <rect x="138" y="18" width="116" height="98" rx="8" fill="#eef2f8" stroke="#1F3864" stroke-width="1.5"/>
+          <text x="196" y="42" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">OCR</text>
+          <text x="196" y="62" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9.5">Converts text</text>
+          <text x="196" y="76" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9.5">image → editable</text>
+          <text x="196" y="98" text-anchor="middle" fill="#0e7c86" font-family="Segoe UI,sans-serif" font-size="9" font-weight="700">ANPR / passports</text>
+
+          <rect x="266" y="18" width="116" height="98" rx="8" fill="#eef2f8" stroke="#1F3864" stroke-width="1.5"/>
+          <text x="324" y="42" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">RFID / NFC</text>
+          <text x="324" y="62" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9.5">Radio waves read</text>
+          <text x="324" y="76" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9.5">no line-of-sight</text>
+          <text x="324" y="98" text-anchor="middle" fill="#0e7c86" font-family="Segoe UI,sans-serif" font-size="9" font-weight="700">Luggage / tap pay</text>
+
+          <rect x="394" y="18" width="116" height="98" rx="8" fill="#eef2f8" stroke="#1F3864" stroke-width="1.5"/>
+          <text x="452" y="42" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">Biometrics</text>
+          <text x="452" y="62" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9.5">Fingerprint, iris,</text>
+          <text x="452" y="76" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9.5">facial geometry</text>
+          <text x="452" y="98" text-anchor="middle" fill="#0e7c86" font-family="Segoe UI,sans-serif" font-size="9" font-weight="700">Border gates</text>
+        </svg>
+      </div>
+      <ul class="d-points">
+        <li><strong>OMR vs OCR:</strong> OMR checks mark position only (very high accuracy on MCQs); OCR turns printed text into editable characters (used in ANPR &amp; e-passports).</li>
+        <li><strong>RFID</strong> reads tags from metres away without line-of-sight; <strong>NFC</strong> is ultra-short-range (&lt;4 cm) for contactless payments.</li>
+      </ul>
+    </article>
+
+    <!-- 6.11 Satellite Systems -->
+    <article class="d-card" style="grid-column: 1 / -1;">
+      <div>
+        <h3>6.11 Satellite Systems — GPS Trilateration, GIS Map Layers &amp; Uplink / Downlink</h3>
+        <div class="d-meta">Navigation, Geographic Information Systems &amp; Media Broadcast</div>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GPS trilateration, GIS map layers, and satellite uplink downlink">
+          <!-- Panel 1: GPS -->
+          <rect x="8" y="10" width="236" height="155" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="126" y="30" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">GPS Trilateration (3+ Sats)</text>
+          <circle cx="52" cy="58" r="10" fill="#1F3864"/>
+          <circle cx="198" cy="56" r="10" fill="#1F3864"/>
+          <circle cx="126" cy="46" r="10" fill="#1F3864"/>
+          <line x1="52" y1="68" x2="126" y2="126" stroke="#0e7c86" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="198" y1="66" x2="126" y2="126" stroke="#0e7c86" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="126" y1="56" x2="126" y2="126" stroke="#0e7c86" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <circle cx="126" cy="128" r="8" fill="#1e7d4f"/>
+          <text x="126" y="152" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="10">Time delay → exact distance &amp; position</text>
+
+          <!-- Panel 2: GIS -->
+          <rect x="262" y="10" width="236" height="155" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="380" y="30" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">GIS Map Layering</text>
+          <polygon points="310,64 380,46 450,64 380,82" fill="#e0f4f5" stroke="#0e7c86" stroke-width="1.5"/>
+          <text x="380" y="67" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Layer 3: Flood / Weather</text>
+          <polygon points="310,94 380,76 450,94 380,112" fill="#fdf3e1" stroke="#b7791f" stroke-width="1.5"/>
+          <text x="380" y="97" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Layer 2: Roads &amp; Hospitals</text>
+          <polygon points="310,124 380,106 450,124 380,142" fill="#e3f5ec" stroke="#1e7d4f" stroke-width="1.5"/>
+          <text x="380" y="127" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Layer 1: Base Terrain Map</text>
+          <text x="380" y="156" text-anchor="middle" fill="#334155" font-family="Segoe UI,sans-serif" font-size="9.5">Combines spatial data for decisions</text>
+
+          <!-- Panel 3: Satellite Comms -->
+          <rect x="516" y="10" width="236" height="155" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="634" y="30" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="12" font-weight="700">Media Satellite Uplink/Downlink</text>
+          <rect x="606" y="42" width="56" height="24" rx="5" fill="#1F3864"/>
+          <text x="634" y="58" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Satellite</text>
+          <line x1="566" y1="126" x2="620" y2="66" stroke="#b7791f" stroke-width="2.2"/>
+          <line x1="648" y1="66" x2="702" y2="126" stroke="#0e7c86" stroke-width="2.2"/>
+          <text x="576" y="94" fill="#b7791f" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Uplink</text>
+          <text x="668" y="94" fill="#0e7c86" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Downlink</text>
+          <rect x="530" y="126" width="76" height="26" rx="5" fill="#eef2f8" stroke="#1F3864"/>
+          <text x="568" y="143" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Broadcast HQ</text>
+          <rect x="662" y="126" width="76" height="26" rx="5" fill="#eef2f8" stroke="#1F3864"/>
+          <text x="700" y="143" text-anchor="middle" fill="#1F3864" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700">Home Dish</text>
+        </svg>
+      </div>
+      <ul class="d-points">
+        <li><strong>GPS:</strong> Satellites broadcast atomic-clock timestamps; the receiver calculates distance from at least 3 satellites (trilateration) to find latitude/longitude (4th satellite gives altitude).</li>
+        <li><strong>GIS:</strong> Stores geographic data in toggleable map layers so emergency planners, farmers or councils can analyse patterns visually.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- 2. INTERACTIVE SYSTEM-MATCHING & AO SORT -->
+<section class="panel" id="sort">
+  <div class="sec-header">
+    <h2>02. Interactive Unit 6 System-Matching Card Sort (12 Cards)</h2>
+    <span class="ko">Unit 6 시스템 분류 활동 · 드래그 또는 버튼 클릭 후 즉시 채점</span>
+  </div>
+  <p style="margin:0 0 16px;color:var(--muted)">Drag each Unit 6 exam statement into the matching ICT Application system below and click <strong>Check All Cards</strong> for instant explanations.</p>
+
+  <div class="ao-controls">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn accent" id="checkBtn">Check All Cards</button>
+      <button type="button" class="btn" id="resetBtn">Reset Deck</button>
+    </div>
+    <div id="deckStatus" style="font-size:.9rem;font-weight:600;color:var(--muted)">12 cards remaining in deck</div>
+  </div>
+
+  <div class="ao-deck" id="deck" data-zone="deck"></div>
+
+  <div class="ao-zones">
+    <div class="ao-zone" data-zone="control">
+      <div class="ao-zone-head"><h3>6.3 Control Systems</h3><p>Sensors, ADC/DAC, Actuators</p></div>
+      <div class="ao-zone-list" id="zone-control"></div>
+    </div>
+    <div class="ao-zone" data-zone="expert">
+      <div class="ao-zone-head"><h3>6.8 Expert Systems</h3><p>Inference Engine, Knowledge &amp; Rules Base</p></div>
+      <div class="ao-zone-list" id="zone-expert"></div>
+    </div>
+    <div class="ao-zone" data-zone="recog">
+      <div class="ao-zone-head"><h3>6.9–6.10 Retail &amp; Recognition</h3><p>POS, OMR, OCR, RFID/NFC, Biometrics</p></div>
+      <div class="ao-zone-list" id="zone-recog"></div>
+    </div>
+    <div class="ao-zone" data-zone="sat">
+      <div class="ao-zone-head"><h3>6.11 Satellite Systems</h3><p>GPS Trilateration, GIS Layers, Sat-Comms</p></div>
+      <div class="ao-zone-list" id="zone-sat"></div>
+    </div>
+  </div>
+  <div class="ao-summary" id="sortSummary" aria-live="polite"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Unit 6 ICT Applications Visual Diagram Pack · Mr. Joshua's ICT · Weihai Zhongshi Foreign School · Cambridge IGCSE ICT 0417 (2026–2028) aligned.
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var savedTheme = localStorage.getItem("wzfs-theme");
+  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("wzfs-theme", next); } catch (e) {}
+  });
+
+  var CARDS = [
+    { id: "u1", text: "Uses an ADC to convert analogue temperature readings into digital data for a microprocessor.", tag: "AO1 Recall", cat: "control", why: "Control loops rely on Sensor → ADC → Microprocessor → DAC → Actuator." },
+    { id: "u2", text: "Compares moisture readings against a pre-set value and triggers a water valve actuator.", tag: "AO1 Process", cat: "control", why: "Pre-set threshold comparison + actuator feedback is 6.3 Control Systems." },
+    { id: "u3", text: "Applies IF...THEN rules from the Rules Base to facts in the Knowledge Base via an Inference Engine.", tag: "AO1 Architecture", cat: "expert", why: "Inference Engine + Rules Base + Knowledge Base are core 6.8 Expert System components." },
+    { id: "u4", text: "Includes an Explanation System showing the user why a particular medical diagnosis was suggested.", tag: "AO1 Component", cat: "expert", why: "The Explanation System is the 5th Cambridge component of an Expert System." },
+    { id: "u5", text: "Scans a barcode to look up a price, subtracts 1 from stock and auto-reorders when below minimum level.", tag: "AO1 Process", cat: "recog", why: "Automatic stock control at a POS terminal belongs to 6.9 Retail Systems." },
+    { id: "u6", text: "Uses OMR to read shaded pencil marks on a multiple-choice exam sheet at high speed.", tag: "AO1 Device", cat: "recog", why: "OMR detects mark positions accurately for MCQ sheets (6.10 Recognition)." },
+    { id: "u7", text: "Reads radio tags inside airport luggage without needing line-of-sight.", tag: "AO1 Device", cat: "recog", why: "RFID uses radio waves so tags can be read through suitcases (6.10 Recognition)." },
+    { id: "u8", text: "Converts scanned car number-plate characters into editable text inside an ANPR car-park system.", tag: "AO1 Device", cat: "recog", why: "OCR turns printed character images into editable text (6.10 Recognition)." },
+    { id: "u9", text: "Calculates a vehicle's exact position using time-delay signals from at least 3 orbiting satellites.", tag: "AO1 Process", cat: "sat", why: "GPS uses trilateration from 3+ satellites (6.11 Satellite Systems)." },
+    { id: "u10", text: "Overlays flood-zone data on top of roads and hospital maps to plan emergency routes.", tag: "AO3 Application", cat: "sat", why: "Toggleable spatial map layers are the core function of GIS (6.11)." },
+    { id: "u11", text: "Broadcasts television channels from a ground station uplink to an orbiting transponder downlink.", tag: "AO1 Comms", cat: "sat", why: "Satellite media communication uses uplink and downlink beams (6.11)." },
+    { id: "u12", text: "Evaluate why a greenhouse microprocessor control system is more consistent than manual watering.", tag: "AO3 Evaluate", cat: "control", why: "24/7 continuous sensor monitoring + automatic actuators is 6.3 Control Systems." }
+  ];
+
+  var selectedId = null;
+  function renderDeck() {
+    var deck = document.getElementById("deck");
+    deck.innerHTML = "";
+    ["control", "expert", "recog", "sat"].forEach(function (z) { document.getElementById("zone-" + z).innerHTML = ""; });
+    CARDS.forEach(function (item) {
+      var el = document.createElement("div");
+      el.className = "sort-card"; el.draggable = true; el.dataset.id = item.id;
+      el.innerHTML =
+        '<div class="card-q">' + item.text + '</div>' +
+        '<div class="card-cmd">' + item.tag + '</div>' +
+        '<div class="quick-move">' +
+          '<button type="button" data-move="control">→ 6.3 Control</button>' +
+          '<button type="button" data-move="expert">→ 6.8 Expert</button>' +
+          '<button type="button" data-move="recog">→ 6.9–6.10</button>' +
+          '<button type="button" data-move="sat">→ 6.11 Sat</button>' +
+        '</div>' +
+        '<div class="card-fb"></div>';
+      el.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", item.id); selectedId = item.id; });
+      el.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-move]");
+        if (btn) { moveCard(item.id, btn.dataset.move); return; }
+        document.querySelectorAll(".sort-card.selected").forEach(function (c) { c.classList.remove("selected"); });
+        selectedId = item.id; el.classList.add("selected");
+      });
+      deck.appendChild(el);
+    });
+    updateCount();
+    document.getElementById("sortSummary").textContent = "";
+  }
+  function moveCard(id, zone) {
+    var el = document.querySelector('.sort-card[data-id="' + id + '"]');
+    if (!el) return;
+    el.classList.remove("selected", "correct", "wrong");
+    el.querySelector(".card-fb").textContent = "";
+    var target = zone === "deck" ? document.getElementById("deck") : document.getElementById("zone-" + zone);
+    target.appendChild(el);
+    selectedId = null;
+    updateCount();
+  }
+  function updateCount() {
+    var left = document.getElementById("deck").querySelectorAll(".sort-card").length;
+    document.getElementById("deckStatus").textContent = left === 0 ? "All 12 cards sorted — click Check All Cards" : left + " card" + (left === 1 ? "" : "s") + " remaining in deck";
+  }
+  document.querySelectorAll(".ao-zone, #deck").forEach(function (zoneEl) {
+    zoneEl.addEventListener("dragover", function (e) { e.preventDefault(); zoneEl.classList.add("drag-over"); });
+    zoneEl.addEventListener("dragleave", function () { zoneEl.classList.remove("drag-over"); });
+    zoneEl.addEventListener("drop", function (e) {
+      e.preventDefault(); zoneEl.classList.remove("drag-over");
+      var cid = e.dataTransfer.getData("text/plain") || selectedId;
+      if (cid) moveCard(cid, zoneEl.dataset.zone);
+    });
+    zoneEl.addEventListener("click", function (e) {
+      if (selectedId && !e.target.closest(".sort-card")) moveCard(selectedId, zoneEl.dataset.zone);
+    });
+  });
+  document.getElementById("checkBtn").addEventListener("click", function () {
+    var correct = 0, placed = 0;
+    CARDS.forEach(function (item) {
+      var el = document.querySelector('.sort-card[data-id="' + item.id + '"]');
+      var z = el.closest("[data-zone]").dataset.zone;
+      var fb = el.querySelector(".card-fb");
+      if (z === "deck") { fb.textContent = "Not sorted yet."; return; }
+      placed++;
+      if (z === item.cat) {
+        correct++; el.classList.add("correct"); el.classList.remove("wrong");
+        fb.textContent = "Correct — " + item.why;
+      } else {
+        el.classList.add("wrong"); el.classList.remove("correct");
+        fb.textContent = "Try again — " + item.why;
+      }
+    });
+    var sum = document.getElementById("sortSummary");
+    sum.style.color = correct === CARDS.length ? "var(--good)" : "var(--navy)";
+    sum.textContent = "Result: " + correct + " / " + CARDS.length + " correct (" + placed + " placed).";
+  });
+  document.getElementById("resetBtn").addEventListener("click", renderDeck);
+  renderDeck();
+})();
+</script>
+<script src="../assets/eal-bar.js" defer></script>
+</body>
+</html>

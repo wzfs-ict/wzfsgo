@@ -218,8 +218,8 @@ figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
 .opt.right { background: var(--good-soft); border-color: var(--good); font-weight: 600; }
 .opt.wrong { background: var(--bad-soft); border-color: var(--bad); text-decoration: line-through; }
 .explain { margin-top: 9px; font-size: .92rem; padding: 9px 11px; border-radius: 8px; background: var(--surface-2); }
-.explain.ok::before { content: "✓ Correct. "; font-weight: 700; color: var(--good); }
-.explain.no::before { content: "✗ Not quite. "; font-weight: 700; color: var(--bad); }
+.explain.ok::before { content: "Correct. "; font-weight: 700; color: var(--good); }
+.explain.no::before { content: "Not quite. "; font-weight: 700; color: var(--bad); }
 
 /* ---------- Blanks ---------- */
 .blank-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin: 8px 0; }
@@ -308,7 +308,7 @@ footer.foot { text-align: center; color: var(--muted); font-size: .85rem; paddin
 
 .noprint {}
 @media print {
-  .topnav, .noprint, .toolbar, .theme-btn, .sandbox iframe { display: none !important; }
+  .topnav, .noprint, .toolbar, .theme-btn, .sandbox iframe, .eal-global-wrap { display: none !important; }
   body { background: #fff; color: #000; font-size: 12pt; }
   .card, .q, .exam-q, .blank-item { box-shadow: none; break-inside: avoid; }
   .ms { display: block !important; }
@@ -416,3 +416,51 @@ table.tk-frames tr.tint td { background: var(--accent-soft); }
 .tk-pt { background: var(--good-soft); border: 1px solid var(--good); border-radius: 10px; padding: 8px 12px; }
 .tk-pt[hidden] { display: none; }
 .tk-pt .m { float: right; }
+
+/* ---------- Site-wide EAL support bar & drawer ---------- */
+body.hide-ko .ko,
+body.hide-ko .ko-line,
+body.hide-ko .ko-sub,
+body.hide-ko .flash .front .k { display: none !important; }
+
+.eal-global-wrap { margin: 0 0 18px; }
+.eal-global-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 14px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
+  font-size: .88rem;
+}
+.eal-global-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-weight: 700; color: var(--navy); }
+.eal-global-title .ko { font-weight: 500; color: var(--muted); font-size: .84rem; }
+.eal-global-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.eal-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.eal-seg button {
+  font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px;
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+}
+.eal-seg button.active { background: #1F3864; color: #fff; }
+:root[data-theme="dark"] .eal-seg button.active { background: var(--accent); color: #0e131c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .eal-seg button.active { background: var(--accent); color: #0e131c; }
+}
+.eal-drawer-btn {
+  font: inherit; font-size: .82rem; font-weight: 600; padding: 5px 11px; border-radius: 7px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+}
+.eal-drawer-btn:hover { border-color: var(--accent); }
+.eal-drawer {
+  margin-top: 10px; padding: 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
+  font-size: .89rem; line-height: 1.55;
+}
+.eal-drawer[hidden] { display: none !important; }
+.eal-drawer-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.eal-box { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); }
+.eal-box h4 { margin: 0 0 6px; font-size: .92rem; color: var(--navy); }
+.eal-box p, .eal-box li { margin: 4px 0; font-size: .85rem; }
+.eal-box ul { margin: 4px 0 0; padding-left: 18px; }
+.eal-trap-bar {
+  margin-top: 12px; padding: 10px 12px; border-radius: 8px;
+  border-left: 4px solid var(--bad); background: var(--bad-soft); font-size: .84rem;
+}
+

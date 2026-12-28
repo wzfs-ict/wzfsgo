@@ -3,50 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IGCSE ICT Study Guides</title>
-<meta name="description" content="Cambridge IGCSE ICT 0417 study guides and resource packs by Mr Glen Joshua, WZFS — Units 1, 2, 12 and 13–16.">
+<title>IGCSE ICT Study Guides — By Grade &amp; Syllabus Unit | Mr. Joshua's ICT</title>
+<meta name="description" content="Cambridge IGCSE ICT 0417 (2026–2028) study guides organized cleanly by Grade 8, Grade 9 and Grade 10 pathways with bilingual EAL support.">
 <link rel="stylesheet" href="../practice/practice.css">
 <link rel="stylesheet" href="study-guides.css">
+<style>
+  .grade-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .grade-bar .wrap {
+    max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .pathway-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pathway-tabs a {
+    text-decoration: none; font-size: .86rem; font-weight: 600; padding: 6px 12px;
+    border-radius: 6px; border: 1px solid var(--border); color: var(--muted); background: var(--surface);
+  }
+  .pathway-tabs a:hover { border-color: var(--navy); color: var(--navy); }
+  .pathway-tabs a.current { background: #1F3864; color: #fff; border-color: #1F3864; }
+  .eal-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .eal-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .eal-btn {
+    font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .eal-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  body.hide-ko .ko, body.hide-ko .ko-line, body.hide-ko .ko-sub { display: none !important; }
+  .ko-sub { display: block; font-size: .84rem; color: var(--muted); margin-top: 4px; font-weight: 400; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+  .filter-bar .btn { font-weight: 700; }
+  .filter-bar .btn.active { background: #1F3864; color: #fff; border-color: #1F3864; }
+  .grade-group[hidden] { display: none; }
+</style>
 </head>
 <body>
+
+<div class="grade-bar noprint">
+  <div class="wrap">
+    <nav class="pathway-tabs" aria-label="Grade pathways">
+      <a href="../index.html">Home</a>
+      <a href="../middle.html">Grade 8</a>
+      <a href="../grade9.html">Grade 9</a>
+      <a href="../grade10.html">Grade 10</a>
+      <a href="index.html" class="current" aria-current="page">Study Guides</a>
+    </nav>
+    <div class="eal-controls" role="group" aria-label="Language support">
+      <span class="eal-label">EAL Support:</span>
+      <button type="button" class="eal-btn active" data-lang="both">English + 한국어</button>
+      <button type="button" class="eal-btn" data-lang="en">English only</button>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</div>
+
 <header class="banner">
   <div class="wrap">
-    <a class="home" href="../IGCSE_ICT.html">← IGCSE ICT hub</a>
-    <div class="eyebrow" style="margin-top:10px">C A M B R I D G E &nbsp; I G C S E &nbsp; I C T &nbsp; 0 4 1 7 &nbsp; · &nbsp; 2 0 2 6 – 2 8</div>
+    <div class="eyebrow">CAMBRIDGE IGCSE ICT 0417 &nbsp;·&nbsp; 2026–2028 &nbsp;·&nbsp; ALL 21 UNITS</div>
     <h1>Study Guides &amp; Resource Packs</h1>
-    <div class="ko">학습 가이드 및 자료 모음</div>
-    <div class="meta"><span class="chip">How to understand the question and write the answer</span><span class="chip">Mr Glen Joshua · WZFS · Fall 2026</span></div>
+    <div class="ko">전체 21단원 학습 가이드 및 자료 모음 (학년별 분리 보기)</div>
   </div>
 </header>
+
 <main>
-  <p class="lead">Each pack teaches how the exam is marked: command words, sentence frames, model answers, the traps that score zero, and every keyword in English and 한국어. Keep one open beside you every time you do a past paper. Each page can also be printed.</p>
-  <div class="guide-cards" style="margin-bottom:20px">
-    <a href="../finals.html"><div class="card" style="border-left:5px solid var(--amber)"><h3>📅 Fall 2026 Final Exams — Timetable &amp; Revision Hub →</h3><p><strong>Grade 9:</strong> Thu 31 Dec 8:15 am (1 hr 30 min · Document Production Practical) · <strong>Grade 8:</strong> Mon 4 Jan 8:15 am (70% HTML/CSS/JS + 30% Inkscape) · <strong>Grade 10 (2 Exams · 1 hr 30 min each):</strong> Mon 4 Jan Theory (Units 1–6, 8 to Vishing, 10) &amp; Practical Afternoon (Unit 21 ONLY).</p></div></a>
+  <p class="lead">Each study pack teaches how Cambridge marks the exam: command words, PAR and NAME·SAY·TIE sentence frames, model answers, zero-mark traps, and English–한국어 key-word glossaries. Choose your grade below to hide other classes.</p>
+
+  <div class="filter-bar noprint" role="group" aria-label="Filter study guides by grade">
+    <button type="button" class="btn active" data-filter="all">All Grades (Separated)</button>
+    <button type="button" class="btn" data-filter="g8">Grade 8 Only</button>
+    <button type="button" class="btn" data-filter="g9">Grade 9 Only</button>
+    <button type="button" class="btn" data-filter="g10">Grade 10 Only</button>
   </div>
-  <h2 style="color:var(--navy)">Theory (Paper 1)</h2>
-  <div class="guide-cards">
-    <a href="grade10-theory.html"><div class="card"><h3>📘 Grade 10 Theory Final — Units 1–6, 8 (to Vishing) &amp; 10</h3><p>Complete exam-scope study guide (1 hr 30 min): Units 1–6, Unit 8 (8.1, 8.2 &amp; threats up to vishing), Unit 10 + 20 MCQs, blanks, 8 exam Qs &amp; 28 flashcards.</p></div></a>
-    <a href="exam-techniques.html"><div class="card"><h3>✍ Paper 1 Exam Techniques</h3><p>Connectives (Time, Opposing, Adding, Result), avoiding zero-mark words, keyword-to-mark mapping and self-marked practice.</p></div></a>
-    <a href="unit1.html"><div class="card"><h3>Unit 1 — Types and Components of Computer Systems</h3><p>Golden rule, command words, sentence frames, NAME · SAY · TIE, 7 model answers, zero-mark mistakes, 33-term glossary.</p></div></a>
-    <a href="unit2.html"><div class="card"><h3>Unit 2 — Input and Output Devices</h3><p>Exam questions with the scoring words, device-for-scenario table, advantages and disadvantages of every device, 41-term glossary.</p></div></a>
-  </div>
-  <h2 style="color:var(--navy)">Practical units &amp; printable checklists (Papers 2 and 3)</h2>
-  <div class="guide-cards">
-    <a href="units11-17.html"><div class="card"><h3>Units 11–17 — Complete Mastery Study Guide</h3><p>2026–2028 syllabus checklist from File Management to Document Production, Got it / Nearly / Revise tracker and EN/한국어 glossary.</p></div></a>
-    <a href="checklists.html"><div class="card"><h3>✓ Paper 2 &amp; Paper 3 Printable Checklists</h3><p>Bilingual EN/한국어 Paper 2 skills checklist, Paper 3 formula cheat sheet, HTML5 video syntax and zero-tolerance printing protocols.</p></div></a>
-    <a href="unit12.html"><div class="card"><h3>Unit 12 — Images</h3><p>Aspect ratio, file size, crop vs resize, brightness vs contrast, text wrap, grouping, 29-term glossary.</p></div></a>
-    <a href="units13-16.html"><div class="card"><h3>Units 13–16 — Layout, Styles, Proofing, Graphs and Charts</h3><p>Headers and footers, house style, validation vs verification, choosing a chart, 60-term glossary.</p></div></a>
-  </div>
-  <h2 style="color:var(--navy)">Practise next</h2>
-  <div class="guide-cards">
-    <a href="../practice/databases.html"><div class="card"><h3>🗄 Paper 2 Databases Practice (Unit 18)</h3><p>Interactive query lab, relational keys, calculated fields, MCQs, exam questions and flashcards.</p></div></a>
-    <a href="../practice/paper3.html"><div class="card"><h3>✎ Paper 3 — Spreadsheets &amp; Web Practice</h3><p>Live Formula Lab (VLOOKUP, SUMIFS, COUNTIFS, AVERAGEIFS), test data tables, Web Lab and mini mock.</p></div></a>
-    <a href="../practice/grade9.html"><div class="card"><h3>✎ Grade 9 practice — Units 11–13</h3><p>Multiple choice, calculations, structured questions with mark schemes.</p></div></a>
-    <a href="../practice/grade10.html"><div class="card"><h3>✎ Grade 10 practice — Units 1–3 + Document Production</h3><p>32 structured questions with mark schemes and Paper 2 mock tasks.</p></div></a>
-    <a href="../practice/functions.html"><div class="card"><h3>ƒ Spreadsheet Functions Glossary</h3><p>Every section 20 function (including IFS, SUMIFS, AVERAGEIFS, LEFT/RIGHT/MID) with a live spreadsheet.</p></div></a>
-  </div>
+
+  <!-- GRADE 8 STUDY GUIDES -->
+  <section class="block grade-group" data-group="g8" id="g8">
+    <div class="sec-head">
+      <span class="num">G8</span>
+      <h2>Grade 8 Study Guides (IGCSE Foundation)</h2>
+      <span class="ko">8학년 전용 학습 가이드</span>
+    </div>
+    <div class="guide-cards">
+      <a href="../practice/grade8-web.html"><div class="card"><h3>Grade 8 — HTML, CSS &amp; JavaScript (70% Final)</h3><p>Complete web authoring notes, 2 live sandboxes, 20 MCQs, 14 code blanks, debugging Qs &amp; EN/한국어 glossary.</p></div></a>
+      <a href="../practice/grade8.html"><div class="card"><h3>Grade 8 — Vector Graphics in Inkscape (30% Final)</h3><p>Unit 12 foundation: Vector vs Bitmap, SVG/XML live editor, Inkscape tools, Bezier curves &amp; EN/한국어 flashcards.</p></div></a>
+      <a href="../practice/g8-spring-lab.html"><div class="card"><h3>Grade 8 Spring — Spreadsheets &amp; Python Basics</h3><p>Topic 20 preview (BIDMAS, SUM/IF/VLOOKUP, charts), Python variables/loops/lists/CSV, live Code-Trace lab &amp; 20 flashcards.</p></div></a>
+    </div>
+  </section>
+
+  <!-- GRADE 9 STUDY GUIDES -->
+  <section class="block grade-group" data-group="g9" id="g9">
+    <div class="sec-head">
+      <span class="num">G9</span>
+      <h2>Grade 9 Study Guides (Year 1 · Fall Units 9–17 · Spring Units 20–21)</h2>
+      <span class="ko">9학년 전용 학습 가이드 (가을 단원 9–17 · 봄 단원 20–21)</span>
+    </div>
+    <div class="guide-cards">
+      <a href="units11-17.html"><div class="card"><h3>Units 11–17 — Document Production Mastery Guide</h3><p>Complete 2026–2028 practical guide from File Management to Document Production (no mail merge), self-check tracker &amp; EN/한국어 glossary.</p></div></a>
+      <a href="unit12.html"><div class="card"><h3>Unit 12 — Images</h3><p>Aspect ratio, resolution &amp; file size, crop vs resize, brightness vs contrast, text wrap, grouping &amp; 29-term EN/한국어 glossary.</p></div></a>
+      <a href="units13-16.html"><div class="card"><h3>Units 13–16 — Layout, Styles, Proofing &amp; Charts</h3><p>Tables, automated headers/footers, corporate house style, validation vs verification, widows/orphans, chart choice &amp; 60-term glossary.</p></div></a>
+      <a href="units7-10.html#u9"><div class="card"><h3>Units 9 &amp; 10 — Audience, Copyright &amp; Communication</h3><p>Audience appreciation, software copyright protection, email (CC/BCC/spam), Internet vs WWW &amp; evaluating online information.</p></div></a>
+      <a href="checklists.html#p2"><div class="card"><h3>Paper 2 &amp; 2027 Paperless Checklist (EN / 한국어)</h3><p>Bilingual English/한국어 toggle checklist for Document Production and 2027 digital file-saving rules.</p></div></a>
+      <a href="units19-20.html"><div class="card"><h3>Spring: Unit 20 — Spreadsheets (plus Unit 19)</h3><p>Absolute references, VLOOKUP/XLOOKUP, IFS/SUMIFS/COUNTIFS, Formulae/Values PDF exports &amp; 24 EN/한국어 flashcards.</p></div></a>
+      <a href="../practice/unit21-web.html"><div class="card"><h3>Spring: Unit 21 — Website Authoring</h3><p>HTML head metatags, tables, relative paths, external CSS cascade, 2 live labs &amp; 2027 Evidence rules.</p></div></a>
+    </div>
+  </section>
+
+  <!-- GRADE 10 STUDY GUIDES -->
+  <section class="block grade-group" data-group="g10" id="g10">
+    <div class="sec-head">
+      <span class="num">G10</span>
+      <h2>Grade 10 Study Guides (Year 2 · Paper 1 Theory &amp; Papers 2–3 Practicals)</h2>
+      <span class="ko">10학년 전용 학습 가이드 (Paper 1 이론 전체 · Paper 2 &amp; 3 실기)</span>
+    </div>
+    <div class="guide-cards">
+      <a href="grade10-theory.html"><div class="card"><h3>Grade 10 Theory Final — Units 1–6, 8 (8.1–8.2) &amp; 10</h3><p>Complete Fall Final exam scope (1 hr 30 min): full notes, 20 MCQs, 14 blanks, 8 mark-schemed questions &amp; 28 EN/한국어 flashcards.</p></div></a>
+      <a href="unit1.html"><div class="card"><h3>Unit 1 — Types and Components of Computer Systems</h3><p>Golden rule, command words, NAME · SAY · TIE, 7 model answers, zero-mark mistakes &amp; 33-term EN/한국어 glossary.</p></div></a>
+      <a href="unit2.html"><div class="card"><h3>Unit 2 — Input and Output Devices (No MICR)</h3><p>Scoring words, device-for-scenario table, pros and cons of every input, direct data entry and output device &amp; 41-term glossary.</p></div></a>
+      <a href="units3-5.html"><div class="card"><h3>Units 3, 4 &amp; 5 — Storage, Networks &amp; Effects of IT</h3><p>Magnetic/optical/SSD storage, routers/switches/Wi-Fi/Bluetooth/cloud, smart devices &amp; health + AO3 scenario matcher &amp; 24 flashcards.</p></div></a>
+      <a href="unit6-visuals.html"><div class="card"><h3>Unit 6 — Visual Diagrams &amp; System Sort</h3><p>7 crisp offline SVG diagrams (Media, Control Loop, Booking Lock, Expert System, POS, Recognition — no MICR, GPS/GIS) + 12-card sort.</p></div></a>
+      <a href="units7-10.html"><div class="card"><h3>Units 7, 8, 9 &amp; 10 — SLC, Safety, Audience &amp; Comms</h3><p>Systems Life Cycle (7), Physical/eSafety &amp; full 8.3 security (8), Audience &amp; copyright (9), Email &amp; Internet (10) + 28 flashcards.</p></div></a>
+      <a href="exam-techniques.html"><div class="card"><h3>Paper 1 Exam Techniques &amp; Connectives</h3><p>Time/Opposing/Adding/Result connectives, 4 banned zero-mark words, keyword-to-mark mapping &amp; self-marked drills.</p></div></a>
+      <a href="units19-20.html"><div class="card"><h3>Units 19 &amp; 20 — Presentations &amp; Spreadsheets</h3><p>Master slides, handouts/notes PDF exports, absolute refs, VLOOKUP/XLOOKUP, IFS/SUMIFS/COUNTIFS + Formula Checker.</p></div></a>
+      <a href="../practice/unit21-web.html"><div class="card"><h3>Unit 21 — Website Authoring (Fall Final Practical)</h3><p>Focused 90-minute practical hub: HTML, external CSS, tables, metatags, relative paths, HTML5 video &amp; 2027 digital saving rules.</p></div></a>
+      <a href="checklists.html"><div class="card"><h3>Paper 2 &amp; Paper 3 Checklists (2027 No-Printing Rules)</h3><p>Bilingual EN/한국어 Paper 2 checklist, Paper 3 formula cheat sheet, HTML5 video syntax &amp; 2027 PDF export protocols.</p></div></a>
+    </div>
+  </section>
 </main>
-<footer class="foot">Cambridge IGCSE ICT 0417 · Mr Glen Joshua · WZFS</footer>
+
+<footer class="foot">Cambridge IGCSE ICT 0417 · AY 2026–27 · Mr Glen Joshua · WZFS</footer>
+
 <script src="../practice/practice.js"></script>
+<script>
+(function () {
+  var btns = document.querySelectorAll(".filter-bar .btn");
+  var groups = document.querySelectorAll(".grade-group");
+  function setFilter(f) {
+    btns.forEach(function (b) { b.classList.toggle("active", b.dataset.filter === f); });
+    groups.forEach(function (g) { g.hidden = f !== "all" && g.dataset.group !== f; });
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setFilter(b.dataset.filter); }); });
+  var hash = (location.hash || "").replace("#", "");
+  if (hash === "g8" || hash === "g9" || hash === "g10") setFilter(hash);
+
+  var ealBtns = document.querySelectorAll(".eal-btn[data-lang]");
+  var KEY = "wzfs-eal-lang";
+  function applyLang(mode, skipSave) {
+    document.body.classList.toggle("hide-ko", mode === "en");
+    ealBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.lang === mode); });
+    if (!skipSave) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
+  }
+  ealBtns.forEach(function (b) { b.addEventListener("click", function () { applyLang(b.dataset.lang); }); });
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "en" || saved === "both") applyLang(saved, true);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

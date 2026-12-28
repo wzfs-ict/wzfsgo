@@ -1,170 +1,431 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mr. Joshua's ICT</title>
-    <link rel="stylesheet" href="assets/tailwind.css">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a; /* Deep slate, traditional academic feel */
-            color: #f8fafc;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        .traditional-heading {
-            font-family: 'Merriweather', serif;
-        }
-        .academic-card {
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            transition: all 0.3s ease;
-        }
-        .academic-card:hover {
-            transform: translateY(-5px);
-            border-color: #f59e0b;
-            box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.15);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Joshua's ICT — Weihai Zhongshi Foreign School</title>
+<meta name="description" content="Mr. Joshua's ICT Department at Weihai Zhongshi Foreign School (AY 2026–27): separate study pathways for Grade 8, Grade 9 and Grade 10 Cambridge IGCSE ICT 0417 with bilingual EAL support.">
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #162033;
+    --surface-2: #1e293b;
+    --border: #2a374d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --gold: #f59e0b;
+    --gold-soft: rgba(245, 158, 11, .12);
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, .12);
+    --sky: #38bdf8;
+    --sky-soft: rgba(56, 189, 248, .12);
+    --font: "Inter", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", "Consolas", "Menlo", monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font); font-size: 16px; line-height: 1.6;
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+  a { color: inherit; }
+  body.hide-ko .ko-txt { display: none !important; }
+
+  /* Top Navigation Bar (3 zones) */
+  .topbar {
+    border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, .94);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand {
+    text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 1.08rem;
+    letter-spacing: -.01em; color: #fff;
+  }
+  .brand small {
+    display: block; font-family: var(--font); font-size: .72rem; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+  }
+  .top-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .top-links a {
+    text-decoration: none; font-size: .88rem; font-weight: 600; color: var(--muted);
+    padding: 6px 11px; border-radius: 6px; transition: color .15s, background .15s;
+  }
+  .top-links a:hover { color: #fff; background: var(--surface-2); }
+  .eal-group { display: flex; align-items: center; gap: 6px; }
+  .eal-lbl { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .eal-btn {
+    font: inherit; font-size: .78rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer;
+  }
+  .eal-btn.active { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+
+  /* Hero */
+  .hero {
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(30, 41, 59, .45) 0%, rgba(15, 23, 42, 0) 100%);
+    padding: 44px 20px 36px;
+  }
+  .hero-inner { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    font-family: var(--mono); font-size: .76rem; font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.15;
+    margin: 10px 0 10px; color: #fff; font-weight: 700;
+  }
+  .hero-lead {
+    margin: 0; max-width: 68ch; color: var(--muted); font-size: 1.02rem;
+  }
+  .hero-lead .ko-txt { display: block; margin-top: 6px; font-size: .92rem; color: #cbd5e1; }
+  .hero-meta {
+    margin-top: 16px; font-size: .86rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* Main Container */
+  main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 34px 20px 64px; flex: 1; }
+  .section-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .section-head h2 {
+    margin: 0; font-family: var(--serif); font-size: 1.38rem; color: #fff; font-weight: 700;
+  }
+  .section-head .sub { font-size: .88rem; color: var(--muted); }
+
+  /* 3 Separate Grade Pathway Cards */
+  .grade-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  }
+  @media (max-width: 900px) { .grade-grid { grid-template-columns: 1fr; } }
+  .grade-card {
+    display: flex; flex-direction: column; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px 22px 20px; position: relative; transition: border-color .2s, transform .2s;
+  }
+  .grade-card:hover { transform: translateY(-3px); }
+  .grade-card.g8 { border-top: 3px solid var(--teal); }
+  .grade-card.g8:hover { border-color: var(--teal); }
+  .grade-card.g9 { border-top: 3px solid var(--gold); }
+  .grade-card.g9:hover { border-color: var(--gold); }
+  .grade-card.g10 { border-top: 3px solid var(--sky); }
+  .grade-card.g10:hover { border-color: var(--sky); }
+
+  .g-tag {
+    font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .grade-card.g8 .g-tag { color: var(--teal); }
+  .grade-card.g9 .g-tag { color: var(--gold); }
+  .grade-card.g10 .g-tag { color: var(--sky); }
+
+  .grade-card h3 {
+    margin: 0; font-family: var(--serif); font-size: 1.48rem; color: #fff; font-weight: 700;
+  }
+  .g-ko { font-size: .88rem; color: #cbd5e1; margin-top: 3px; }
+  .g-list {
+    list-style: none; padding: 0; margin: 16px 0 18px;
+    display: grid; gap: 10px; font-size: .9rem; color: var(--muted);
+  }
+  .g-list li { padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, .14); }
+  .g-list strong { color: #e2e8f0; display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+  .g-cta {
+    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .9rem; font-weight: 700;
+  }
+  .grade-card.g8 .g-cta { color: var(--teal); }
+  .grade-card.g9 .g-cta { color: var(--gold); }
+  .grade-card.g10 .g-cta { color: var(--sky); }
+
+  /* Fall Finals Schedule Strip */
+  .finals-wrap { margin-top: 44px; }
+  .finals-bar {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  }
+  @media (max-width: 860px) { .finals-bar { grid-template-columns: 1fr; } }
+  .final-slot {
+    display: block; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; transition: border-color .15s, background .15s;
+  }
+  .final-slot:hover { border-color: var(--gold); background: var(--surface-2); }
+  .final-when {
+    font-family: var(--mono); font-size: .76rem; font-weight: 700; letter-spacing: .06em;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .final-slot h3 { margin: 5px 0 4px; font-size: 1.02rem; color: #fff; }
+  .final-slot p { margin: 0; font-size: .86rem; color: var(--muted); }
+  .final-slot .ko-txt { display: block; margin-top: 4px; font-size: .8rem; color: #cbd5e1; }
+
+  /* Reference Library Row */
+  .ref-wrap { margin-top: 44px; }
+  .ref-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+  }
+  .ref-card {
+    display: flex; flex-direction: column; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; transition: border-color .15s, background .15s;
+  }
+  .ref-card:hover { border-color: #64748b; background: var(--surface-2); }
+  .ref-kicker {
+    font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .08em;
+  }
+  .ref-card h3 { margin: 5px 0 6px; font-size: 1rem; color: #fff; }
+  .ref-card p { margin: 0; font-size: .86rem; color: var(--muted); line-height: 1.5; }
+  .ref-card .ref-link { margin-top: auto; padding-top: 10px; font-size: .84rem; font-weight: 600; color: var(--gold); }
+
+  /* Primary School Footer Strip */
+  .primary-wrap { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .primary-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 20px; text-decoration: none; transition: border-color .15s;
+  }
+  .primary-row:hover { border-color: var(--gold); }
+  .primary-row h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.1rem; color: #fff; }
+  .primary-row p { margin: 0; font-size: .86rem; color: var(--muted); }
+  .archive-note { margin-top: 18px; text-align: center; font-size: .84rem; color: var(--muted); }
+  .archive-note a { color: var(--gold); text-decoration: none; }
+  .archive-note a:hover { text-decoration: underline; }
+
+  footer {
+    border-top: 1px solid var(--border); background: #0b1120;
+    padding: 24px 20px; text-align: center; font-size: .84rem; color: var(--muted);
+  }
+  footer strong { color: var(--gold); font-family: var(--serif); letter-spacing: .04em; }
+</style>
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header class="py-16 px-6 text-center border-b border-slate-800 bg-slate-900/50">
-        <div class="max-w-4xl mx-auto">
-            <h1 class="text-5xl md:text-6xl font-black text-white traditional-heading tracking-tight mb-4">
-                Mr. Joshua's ICT
-            </h1>
-            <p class="text-xl text-amber-500 font-medium tracking-wide uppercase mb-8">
-                Learn • Create • Succeed
-            </p>
-            <p class="inline-block mb-8 bg-amber-500/10 border border-amber-500/40 text-amber-300 rounded-full px-4 py-1 text-sm font-medium">Fall 2026 · Academic Year 2026–27 · Semester 1</p>
-            <div class="h-1 w-24 bg-amber-500 mx-auto rounded-full"></div>
+<nav class="topbar" aria-label="Main navigation">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      Mr. Joshua's ICT
+      <small>Weihai Zhongshi Foreign School</small>
+    </a>
+    <div class="top-links">
+      <a href="middle.html">Grade 8</a>
+      <a href="grade9.html">Grade 9</a>
+      <a href="grade10.html">Grade 10</a>
+      <a href="finals.html">Fall Finals</a>
+      <a href="past-papers.html">Past Papers</a>
+    </div>
+    <div class="eal-group" role="group" aria-label="Language support">
+      <span class="eal-lbl">EAL:</span>
+      <button type="button" class="eal-btn active" data-lang="both">EN + 한국어</button>
+      <button type="button" class="eal-btn" data-lang="en">EN only</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">ACADEMIC YEAR 2026–27 &nbsp;·&nbsp; CAMBRIDGE IGCSE ICT 0417 (2026–2028)</div>
+    <h1>Choose Your Grade Pathway</h1>
+    <p class="hero-lead">
+      Each class has its own dedicated page with Fall and Spring roadmaps, Final Exam revision steps, interactive AO1/AO2/AO3 labs and bilingual EAL support.
+      <span class="ko-txt">각 학년(8학년·9학년·10학년)별로 분리된 전용 학습 경로, 기말고사 복습 단계, AO 실습실 및 영어·한국어 EAL 지원이 제공됩니다.</span>
+    </p>
+    <div class="hero-meta">
+      2027 Practical Exam Rule: No paper printing — exact filenames, file extensions and digital PDF/Evidence exports apply across all practicals.
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. THREE SEPARATE GRADE PATHWAYS -->
+  <section aria-labelledby="grades-heading">
+    <div class="section-head">
+      <h2 id="grades-heading">Grades 8, 9 &amp; 10 — Separate Class Pathways</h2>
+      <span class="sub">Select your grade only <span class="ko-txt">· 본인 학년만 선택하세요</span></span>
+    </div>
+
+    <div class="grade-grid">
+      <!-- GRADE 8 -->
+      <a class="grade-card g8" href="middle.html">
+        <div class="g-tag">Grade 8 &nbsp;·&nbsp; IGCSE Foundation</div>
+        <h3>Grade 8 ICT</h3>
+        <div class="g-ko ko-txt">8학년 ICT 기초 과정</div>
+        <ul class="g-list">
+          <li>
+            <strong>Fall Final · Mon 4 Jan (8:15 am)</strong>
+            70% HTML, CSS &amp; JavaScript · 30% Vector Graphics (Inkscape)
+          </li>
+          <li>
+            <strong>Fall Semester (Weeks 1–18)</strong>
+            Inkscape Vector Graphics (Topic 12) + Web Authoring (HTML, CSS, JS)
+          </li>
+          <li>
+            <strong>Spring Semester (Weeks 1–18)</strong>
+            Spreadsheets (Topic 20 preview), Python Programming &amp; App Product
+          </li>
+        </ul>
+        <div class="g-cta">
+          <span>Enter Grade 8 Pathway</span>
+          <span>&rarr;</span>
         </div>
-    </header>
+      </a>
 
-    <!-- Main Navigation Grid -->
-    <main class="flex-1 max-w-7xl mx-auto w-full px-6 py-16">
-        <!-- Fall 2026 Final Exams Banner -->
-        <section class="academic-card rounded-2xl p-6 md:p-8 mb-8 relative overflow-hidden ring-1 ring-amber-500/20">
-            <div class="absolute top-0 left-0 w-full h-1 bg-amber-600"></div>
-            <div class="flex flex-col md:flex-row md:items-center gap-4">
-                <div class="flex-1">
-                    <p class="text-xs font-semibold tracking-widest text-amber-500 uppercase">Fall 2026 Final Exams · Grades 8, 9 &amp; 10</p>
-                    <h2 class="text-2xl md:text-3xl font-bold traditional-heading text-white mt-1">Final Exam Timetable &amp; Revision Hub</h2>
-                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Select your grade below for your exact exam time, step-by-step revision plan, interactive practice and exam-day checklist.</p>
-                </div>
-                <a href="finals.html" class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold rounded-lg px-5 py-3 text-sm whitespace-nowrap">Open Final Exams Hub &rarr;</a>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                <a href="finals.html#g9" class="block rounded-xl p-5 bg-slate-800 border border-slate-700 hover:border-amber-500 transition-colors">
-                    <p class="text-xs font-semibold tracking-widest text-amber-500 uppercase">Thu 31 Dec · 8:15 am</p>
-                    <h3 class="font-bold text-white mt-1">Grade 9 ICT Final</h3>
-                    <p class="text-slate-400 text-sm mt-1">1 hr 30 min · Document Production Practical (Units 11–17)</p>
-                </a>
-                <a href="finals.html#g8" class="block rounded-xl p-5 bg-slate-800 border border-slate-700 hover:border-violet-400 transition-colors">
-                    <p class="text-xs font-semibold tracking-widest text-violet-400 uppercase">Mon 4 Jan · 8:15 am · Period 1</p>
-                    <h3 class="font-bold text-white mt-1">Grade 8 ICT Final</h3>
-                    <p class="text-slate-400 text-sm mt-1">70% HTML, CSS &amp; JavaScript · 30% Vector Graphics (Inkscape)</p>
-                </a>
-                <a href="finals.html#g10" class="block rounded-xl p-5 bg-slate-800 border border-slate-700 hover:border-amber-500 transition-colors">
-                    <p class="text-xs font-semibold tracking-widest text-amber-500 uppercase">Mon 4 Jan · 2 Exams (1h 30m each)</p>
-                    <h3 class="font-bold text-white mt-1">Grade 10 ICT Finals</h3>
-                    <p class="text-slate-400 text-sm mt-1">Theory 8:15 am (Units 1–6, 8 to Vishing, 10) · Practical Afternoon (Unit 21 ONLY)</p>
-                </a>
-            </div>
-        </section>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <!-- Primary School -->
-            <a href="primary.html" class="academic-card group rounded-xl p-8 flex flex-col items-center text-center cursor-pointer text-slate-200 hover:text-white relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-slate-600 group-hover:bg-amber-500 transition-colors"></div>
-                <div class="w-16 h-16 mb-6 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 group-hover:border-amber-500 transition-colors">
-                    <span class="text-2xl font-bold text-slate-400 group-hover:text-amber-500">I</span>
-                </div>
-                <h2 class="text-2xl font-bold traditional-heading mb-3">Primary School</h2>
-                <p class="text-sm font-semibold tracking-widest text-slate-400 mb-4 uppercase">Grades 2 – 5</p>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Block coding every week. Grade 2 uses CodeJr. Grades 3–5 use micro:bit, then Minecraft Education in Semester 2.
-                </p>
-            </a>
-
-            <!-- Middle School -->
-            <a href="middle.html" class="academic-card group rounded-xl p-8 flex flex-col items-center text-center cursor-pointer text-slate-200 hover:text-white relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-slate-600 group-hover:bg-amber-500 transition-colors"></div>
-                <div class="w-16 h-16 mb-6 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 group-hover:border-amber-500 transition-colors">
-                    <span class="text-2xl font-bold text-slate-400 group-hover:text-amber-500">II</span>
-                </div>
-                <h2 class="text-2xl font-bold traditional-heading mb-3">Middle School</h2>
-                <p class="text-sm font-semibold tracking-widest text-slate-400 mb-4 uppercase">Grade 8</p>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Vector graphics in Inkscape — the foundation for IGCSE Unit 12 Images. Weekly plan and a study &amp; practice guide.
-                </p>
-            </a>
-
-            <!-- IGCSE ICT -->
-            <a href="IGCSE_ICT.html" class="academic-card group rounded-xl p-8 flex flex-col items-center text-center cursor-pointer text-slate-200 hover:text-white relative overflow-hidden ring-1 ring-amber-500/20">
-                <div class="absolute top-0 left-0 w-full h-1 bg-amber-600 group-hover:bg-amber-400 transition-colors"></div>
-                <div class="w-16 h-16 mb-6 rounded-full bg-amber-900/30 flex items-center justify-center border border-amber-700 group-hover:border-amber-400 transition-colors">
-                    <span class="text-2xl font-bold text-amber-500 group-hover:text-amber-400">III</span>
-                </div>
-                <h2 class="text-2xl font-bold traditional-heading mb-3 text-amber-500">IGCSE ICT</h2>
-                <p class="text-sm font-semibold tracking-widest text-amber-600/80 mb-4 uppercase">Grades 9 – 10</p>
-                <p class="text-slate-400 text-sm leading-relaxed">
-                    Cambridge 0417. Grade 9: Units 11–13. Grade 10: Units 1–3 and Document Production. Study guides with exam practice.
-                </p>
-            </a>
-
+      <!-- GRADE 9 -->
+      <a class="grade-card g9" href="grade9.html">
+        <div class="g-tag">Grade 9 &nbsp;·&nbsp; Cambridge 0417 Year 1</div>
+        <h3>Grade 9 IGCSE</h3>
+        <div class="g-ko ko-txt">9학년 IGCSE ICT (1년 차)</div>
+        <ul class="g-list">
+          <li>
+            <strong>Fall Final · Thu 31 Dec (8:15 am · 1h 30m)</strong>
+            Document Production Practical (Units 11–17 · 2027 Paperless Rule)
+          </li>
+          <li>
+            <strong>Fall Semester (Weeks 1–18)</strong>
+            Units 9–17: File Management, Images, Layout, Styles, Proofing, Charts, Audience &amp; Comms
+          </li>
+          <li>
+            <strong>Spring Semester (Weeks 1–18)</strong>
+            Paper 3 Mastery: Unit 20 Spreadsheets &amp; Unit 21 Website Authoring
+          </li>
+        </ul>
+        <div class="g-cta">
+          <span>Enter Grade 9 Pathway</span>
+          <span>&rarr;</span>
         </div>
-        
-        <div class="mt-16 text-center">
-            <p class="text-slate-400 text-base">
-                Please click on your class group above to find your lessons and materials.
-            </p>
+      </a>
+
+      <!-- GRADE 10 -->
+      <a class="grade-card g10" href="grade10.html">
+        <div class="g-tag">Grade 10 &nbsp;·&nbsp; Cambridge 0417 Year 2</div>
+        <h3>Grade 10 IGCSE</h3>
+        <div class="g-ko ko-txt">10학년 IGCSE ICT (2년 차)</div>
+        <ul class="g-list">
+          <li>
+            <strong>Fall Finals · Mon 4 Jan (2 Exams · 1h 30m each)</strong>
+            Theory 8:15 am (Units 1–6, 8.1–8.2, 10) · Practical Afternoon (Unit 21 ONLY)
+          </li>
+          <li>
+            <strong>Fall Semester (Weeks 1–18)</strong>
+            Units 1–5 Theory + Paper 2 Practicals (Units 17, 18 Databases, 19 Presentations)
+          </li>
+          <li>
+            <strong>Spring &amp; Board Exams</strong>
+            Units 6–8, Practical Mocks (6 &amp; 8 Apr), Cambridge Papers 2 &amp; 3 (16–22 Apr) &amp; Paper 1 (May)
+          </li>
+        </ul>
+        <div class="g-cta">
+          <span>Enter Grade 10 Pathway</span>
+          <span>&rarr;</span>
         </div>
+      </a>
+    </div>
+  </section>
 
-        <!-- Exam Resources -->
-        <div class="mt-16 pt-12 border-t border-slate-800">
-            <p class="text-center text-xs font-semibold tracking-widest text-slate-500 uppercase mb-6">Exam Resources</p>
-            <a href="past-papers.html" class="academic-card group rounded-xl p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6 cursor-pointer text-slate-200 hover:text-white relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-slate-600 group-hover:bg-amber-500 transition-colors"></div>
-                <div class="w-14 h-14 flex-shrink-0 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 group-hover:border-amber-500 transition-colors">
-                    <span class="text-xl font-bold text-slate-400 group-hover:text-amber-500">0417</span>
-                </div>
-                <div class="flex-1">
-                    <h2 class="text-xl md:text-2xl font-bold traditional-heading mb-2">IGCSE ICT Past Papers &amp; Revision Index</h2>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Every Cambridge 0417 question paper, mark scheme and source-file set from 2018 to 2024, plus all thirteen syllabus topics mapped to the three exam papers. Free to open &mdash; no login needed for the papers.
-                    </p>
-                </div>
-                <span class="text-amber-500 text-sm font-semibold whitespace-nowrap group-hover:translate-x-1 transition-transform">Open &rarr;</span>
-            </a>
-            <a href="practice/index.html" class="academic-card group rounded-xl p-6 md:p-8 mt-6 flex flex-col md:flex-row md:items-center gap-6 cursor-pointer text-slate-200 hover:text-white relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-slate-600 group-hover:bg-teal-500 transition-colors"></div>
-                <div class="w-14 h-14 flex-shrink-0 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 group-hover:border-teal-500 transition-colors">
-                    <span class="text-xl font-bold text-slate-400 group-hover:text-teal-500">✎</span>
-                </div>
-                <div class="flex-1">
-                    <h2 class="text-xl md:text-2xl font-bold traditional-heading mb-2">Study &amp; Practice Guides &mdash; Grades 8, 9 &amp; 10</h2>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Interactive notes and exam practice: multiple-choice quizzes, Cambridge-style questions with mark schemes, practical tasks and flashcards with 한국어 key terms. Progress is saved in your browser.
-                    </p>
-                </div>
-                <span class="text-teal-500 text-sm font-semibold whitespace-nowrap group-hover:translate-x-1 transition-transform">Open &rarr;</span>
-            </a>
-            <p class="text-center mt-8 text-sm text-slate-500">Looking for last year’s revision portal or study guides? <a href="archive/spring-2026/index.html" class="text-amber-500 hover:underline">Open the Spring 2026 archive</a>.</p>
-        </div>
-    </main>
+  <!-- 2. FALL FINALS QUICK SCHEDULE -->
+  <section class="finals-wrap" aria-labelledby="finals-heading">
+    <div class="section-head">
+      <h2 id="finals-heading">Fall Finals Quick Revision Links</h2>
+      <a href="finals.html" style="font-size:.88rem;font-weight:600;color:var(--gold);text-decoration:none">Open full Finals Hub &rarr;</a>
+    </div>
+    <div class="finals-bar">
+      <a class="final-slot" href="finals.html#g8">
+        <div class="final-when">Mon 4 Jan · 8:15 am (Period 1)</div>
+        <h3>Grade 8 Final Checklist</h3>
+        <p>70% HTML, CSS &amp; JS + 30% Vector Graphics (Inkscape)</p>
+        <span class="ko-txt">8학년 기말고사 체크리스트 · 웹 70% + 벡터 30%</span>
+      </a>
+      <a class="final-slot" href="finals.html#g9">
+        <div class="final-when">Thu 31 Dec · 8:15 am · 1 hr 30 min</div>
+        <h3>Grade 9 Final Checklist</h3>
+        <p>Document Production Practical (Units 11–17 · 2027 Paperless)</p>
+        <span class="ko-txt">9학년 기말고사 체크리스트 · 문서 제작 실기 (단원 11–17)</span>
+      </a>
+      <a class="final-slot" href="finals.html#g10">
+        <div class="final-when">Mon 4 Jan · 2 Exams (1 hr 30 min each)</div>
+        <h3>Grade 10 Dual-Exam Checklist</h3>
+        <p>Theory (U1–6, 8.1–8.2, 10) + Practical Afternoon (Unit 21 ONLY)</p>
+        <span class="ko-txt">10학년 기말고사 체크리스트 · 오전 이론 + 오후 Unit 21 실기</span>
+      </a>
+    </div>
+  </section>
 
-    <!-- Instructional Footer -->
-    <footer class="py-8 bg-slate-950 border-t border-slate-800 text-center mt-auto">
-        <p class="text-sm font-bold text-amber-500 uppercase tracking-widest traditional-heading">Mr. Joshua's ICT</p>
-        <p class="text-xs text-slate-500 mt-2 font-medium">Empowering students with digital skills for the future.</p>
-    </footer>
+  <!-- 3. REFERENCE & EXAM LIBRARIES -->
+  <section class="ref-wrap" aria-labelledby="ref-heading">
+    <div class="section-head">
+      <h2 id="ref-heading">Department Libraries &amp; Past Papers</h2>
+      <span class="sub">All resources filtered by grade inside each library <span class="ko-txt">· 자료실 내 학년별 필터 제공</span></span>
+    </div>
+    <div class="ref-grid">
+      <a class="ref-card" href="study-guides/index.html">
+        <div class="ref-kicker">All 21 Syllabus Units</div>
+        <h3>Study Guides Library</h3>
+        <p>Complete Cambridge 0417 notes, model answers, zero-mark traps, EAL frames and bilingual EN/한국어 glossaries.</p>
+        <span class="ref-link">Browse Study Guides &rarr;</span>
+      </a>
+      <a class="ref-card" href="practice/index.html">
+        <div class="ref-kicker">Interactive Quests &amp; Sandboxes</div>
+        <h3>Practice Labs Library</h3>
+        <p>HTML/CSS/JS sandboxes, AO1/AO2/AO3 card sorts, 2027 file-naming labs, SQL/Query labs and Formula simulators.</p>
+        <span class="ref-link">Browse Practice Labs &rarr;</span>
+      </a>
+      <a class="ref-card" href="IGCSE_ICT.html">
+        <div class="ref-kicker">Syllabus Map (2026–2028)</div>
+        <h3>Complete 0417 Curriculum Map</h3>
+        <p>All 21 Cambridge ICT topics mapped across Papers 1, 2 and 3, plus links to Grade 9 and Grade 10 hubs.</p>
+        <span class="ref-link">Open Curriculum Map &rarr;</span>
+      </a>
+      <a class="ref-card" href="past-papers.html">
+        <div class="ref-kicker">2018 – 2024 Archive</div>
+        <h3>IGCSE ICT Past Papers</h3>
+        <p>Cambridge 0417 question papers, mark schemes and practical source-file sets mapped to Papers 1, 2 and 3.</p>
+        <span class="ref-link">Open Past Papers &rarr;</span>
+      </a>
+    </div>
+  </section>
 
+  <!-- 4. PRIMARY SCHOOL (SECONDARY STRIP) -->
+  <section class="primary-wrap" aria-label="Primary School">
+    <a class="primary-row" href="primary.html">
+      <div>
+        <div class="ref-kicker">Primary School · Grades 2 to 5</div>
+        <h3>Primary ICT — CodeJr, micro:bit &amp; Minecraft Education</h3>
+        <p>Existing Primary lessons remain available here. Updated 2026–27 Primary Scheme of Work coming in the next update.</p>
+      </div>
+      <span style="font-size:.88rem;font-weight:700;color:var(--gold);white-space:nowrap">Open Primary &rarr;</span>
+    </a>
+    <p class="archive-note">
+      Looking for last year’s revision portal? <a href="archive/spring-2026/index.html">Open the Spring 2026 archive</a>.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Mr. Joshua's ICT</strong> &nbsp;·&nbsp; Weihai Zhongshi Foreign School &nbsp;·&nbsp; Academic Year 2026–27
+</footer>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll(".eal-btn[data-lang]");
+  var KEY = "wzfs-eal-lang";
+  function applyLang(mode, skipSave) {
+    document.body.classList.toggle("hide-ko", mode === "en");
+    btns.forEach(function (b) { b.classList.toggle("active", b.dataset.lang === mode); });
+    if (!skipSave) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.dataset.lang); });
+  });
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "en" || saved === "both") applyLang(saved, true);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Units 19 &amp; 20 — Presentations &amp; Spreadsheets Mastery | Mr. Joshua's ICT</title>
+<meta name="description" content="Cambridge IGCSE ICT 0417 (2026–2028) study and interactive practical pack for Unit 19 Presentations (Paper 2) and Unit 20 Spreadsheets (Paper 3) with 2027 paperless file-saving protocols.">
+<link rel="stylesheet" href="../practice/practice.css">
+<link rel="stylesheet" href="study-guides.css">
+<style>
+  .lab-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin: 14px 0; }
+  .drill-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); margin-top: 12px; }
+  .drill-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .drill-card label { font-weight: 700; font-size: .9rem; color: var(--navy); }
+  .drill-card .hint { font-size: .82rem; color: var(--muted); }
+  .drill-card input { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: .86rem; }
+  .drill-fb { font-size: .84rem; min-height: 1.2em; line-height: 1.45; }
+  .drill-fb.ok { color: #059669; font-weight: 600; }
+  .drill-fb.bad { color: #dc2626; font-weight: 600; }
+  .lab-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .lab-score { font-family: var(--mono); font-size: .9rem; font-weight: 700; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="index.html">← All study guides</a>
+    <div class="eyebrow" style="margin-top:10px">C A M B R I D G E &nbsp; 0 4 1 7 &nbsp; (2 0 2 6 – 2 8) &nbsp; · &nbsp; 2 0 2 7 &nbsp; P A P E R L E S S &nbsp; P R A C T I C A L S</div>
+    <h1>Units 19 &amp; 20 — Presentations &amp; Spreadsheets</h1>
+    <div class="ko">단원 19 프레젠테이션 (Paper 2) · 단원 20 스프레드시트 (Paper 3)</div>
+    <div class="meta">
+      <span class="chip">Grade 9 Spring: Unit 20 Spreadsheets</span>
+      <span class="chip">Grade 10 Fall: Unit 19 Presentations · Spring: Unit 20 Refresh</span>
+      <span class="chip">2027 Rule: Digital File &amp; PDF Submission Only</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#u19">Unit 19 Presentations</a>
+    <a href="#u20-model">20.1 Data Models</a>
+    <a href="#u20-manip">20.2–20.3 Manipulate &amp; Export</a>
+    <a href="#lab">Formula &amp; File Lab</a>
+    <a href="#s-quiz">Quiz (18)</a>
+    <a href="#s-blanks">Formula Blanks</a>
+    <a href="#s-exam">Exam Qs (6)</a>
+    <a href="#s-cards">Flashcards</a>
+    <span class="sep"></span>
+    <a class="prac" href="../practice/paper3.html">Live Sheet Lab</a>
+    <a class="prac" href="../practice/functions.html">ƒ Functions Glossary</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= UNIT 19 -->
+<section class="block" id="u19">
+  <div class="sec-head"><span class="num">19</span><h2>Unit 19 — Presentations (Paper 2 Practical &amp; Paper 1 Theory)</h2><span class="ko">단원 19 · 프레젠테이션 제작 및 디지털 내보내기</span></div>
+  <p class="lead">Presentations test precision on the <strong>Master Slide</strong>, consistent corporate house style, importing <code>.rtf</code> outlines, charts, accessibility (<code>alt</code> text), action buttons, and 2027 digital PDF handout exports.</p>
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+
+  <div class="callout warn" style="margin-top:12px">
+    <strong>2027 Paperless Rule (No Paper Printing!)</strong>
+    Save your presentation immediately in native format (<code>.pptx</code>) with the exact requested filename, and export all required outputs (handouts 2/3/6 slides per page, presenter notes pages, or single full-page slides) digitally as <strong><code>.pdf</code> files</strong> with exact filenames. Always verify that your Name, Centre Number and Candidate Number appear electronically on the Master Slide without overlapping any text!
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Master Slide Essentials (Top Slide!)</h3>
+      <ul class="points">
+        <li>Always edit the <strong>primary (top-most) Master Slide</strong> — NOT an individual layout child — so changes apply consistently to every slide.</li>
+        <li>Place recurring elements on the Master Slide: background colour/shape, horizontal/vertical lines, logo image (maintaining aspect ratio), font styles (serif/sans-serif, sizes, colours), <strong>automated slide numbers</strong> (<code>&lt;#&gt;</code>), and <strong>candidate details</strong>.</li>
+        <li>Check every single slide in Normal View afterwards to confirm <strong>zero overlap</strong> between Master Slide objects and slide content!</li>
+        <li>Screenshot the Master Slide view into your Evidence Document when requested.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Importing, Editing &amp; Digital Outputs</h3>
+      <ul class="points">
+        <li><strong>Import <code>.rtf</code> outline:</strong> Use <em>New Slide → Slides from Outline</em> (never copy-paste slide by slide!) so Heading 1 becomes slide titles and Heading 2 becomes bullets.</li>
+        <li><strong>Slide Layouts &amp; Bullets:</strong> Change layouts cleanly (e.g. Title Slide, Title and Content, Two Content); demote bullets with <kbd>Tab</kbd> for sub-bullets; add presenter notes in the Notes pane.</li>
+        <li><strong>Objects &amp; Interactivity:</strong> Insert tables, labelled charts (Section 16), images with <code>alt</code> text, hyperlinks to specific slides/URLs, action buttons, consistent slide transitions/animations, and hidden slides if instructed.</li>
+        <li><strong>Digital Export to PDF (2027):</strong> Choose <em>Export / Print to PDF</em> with exact layout (e.g. <strong>Handouts — 2 or 3 slides per page</strong>, <strong>Notes Pages</strong>, or <strong>Slide 4 Full Page</strong>) and inspect the PDF before submitting.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= UNIT 20.1 -->
+<section class="block" id="u20-model">
+  <div class="sec-head"><span class="num">20.1</span><h2>Unit 20 — Spreadsheets: Creating a Data Model (Paper 3)</h2><span class="ko">단원 20.1 · 스프레드시트 데이터 모델 및 수식</span></div>
+  <p class="lead">A spreadsheet <strong>formula</strong> is a user-typed mathematical calculation (e.g. <code>=(B2+C2)*$F$1</code>), whereas a <strong>function</strong> is a built-in named operation (e.g. <code>=SUM(B2:B20)</code>, <code>=VLOOKUP(...)</code>). Always save <code>.csv</code> source files immediately as native workbook format (<code>.xlsx</code>) or your formulas will be lost!</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Skill / Function</th><th>Exact Cambridge 0417 Syntax</th><th>Critical Exam Rules</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Absolute vs Relative Reference</strong></td><td>Relative: <code>B2</code> · Absolute: <code>$B$2</code></td><td>Lock fixed rates, tax cells and lookup tables with <code>$</code> (or a <strong>Named Range</strong>) before replicating down/across!</td></tr>
+        <tr><td><strong>Core Aggregation</strong></td><td><code>=SUM(A2:A20)</code>, <code>=AVERAGE(...)</code>, <code>=MAX(...)</code>, <code>=MIN(...)</code>, <code>=COUNT(...)</code>, <code>=COUNTA(...)</code></td><td><code>COUNT</code> counts numbers only; <code>COUNTA</code> counts all non-empty cells (including text).</td></tr>
+        <tr><td><strong>Rounding &amp; Integer</strong></td><td><code>=ROUND(B2, 2)</code> · <code>=INT(B2)</code></td><td><code>ROUND(cell, 0)</code> rounds to nearest integer; <code>INT(cell)</code> truncates down to whole integer (does NOT round up!).</td></tr>
+        <tr><td><strong>Conditional Count/Sum/Avg</strong></td><td><code>=COUNTIF(A2:A20,"Yes")</code><br><code>=SUMIF(A2:A20,"VIP",B2:B20)</code><br><code>=COUNTIFS(r1,c1,r2,c2)</code><br><code>=SUMIFS(sum_r,r1,c1,r2,c2)</code><br><code>=AVERAGEIFS(avg_r,r1,c1,r2,c2)</code></td><td><strong>Watch argument order!</strong> In <code>SUMIF</code>, <em>sum_range</em> is LAST; in <code>SUMIFS</code> and <code>AVERAGEIFS</code>, <em>sum_range / average_range</em> comes <strong>FIRST</strong>!</td></tr>
+        <tr><td><strong>IF, Nested IF &amp; IFS</strong></td><td><code>=IF(B2&gt;=80,"Distinction",IF(B2&gt;=50,"Pass","Fail"))</code><br><code>=IFS(B2&gt;=80,"Distinction",B2&gt;=50,"Pass",TRUE,"Fail")</code></td><td>Wrap text outputs in double quotes <code>"..."</code>; never put quotes around numbers you will calculate later.</td></tr>
+        <tr><td><strong>Lookups (Internal &amp; External)</strong></td><td><code>=VLOOKUP(A2,$F$2:$H$20,3,FALSE)</code><br><code>=HLOOKUP(A2,$A$1:$G$3,2,FALSE)</code><br><code>=XLOOKUP(A2,$F$2:$F$20,$H$2:$H$20,"Not Found")</code></td><td><code>FALSE</code> / <code>0</code> = exact match; <code>TRUE</code> / <code>1</code> = approximate match (lookup column must be sorted ascending). Keep external <code>.csv</code> files open while building lookups!</td></tr>
+        <tr><td><strong>Text &amp; Logical Functions</strong></td><td><code>=LEFT(A2,3)</code>, <code>=RIGHT(A2,2)</code>, <code>=MID(A2,2,4)</code><br><code>=AND(B2&gt;50,C2="Yes")</code>, <code>=OR(...)</code>, <code>=NOT(...)</code></td><td>Combine <code>LEFT</code>/<code>MID</code> inside <code>VLOOKUP</code> to extract codes from IDs (e.g. <code>=VLOOKUP(LEFT(A2,2),...)</code>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ======================================================= UNIT 20.2 & 20.3 -->
+<section class="block" id="u20-manip">
+  <div class="sec-head"><span class="num">20.2–3</span><h2>Manipulating Data, Formatting &amp; 2027 Paperless PDF Exports</h2><span class="ko">정렬·필터·서식 및 2027 PDF 디지털 제출</span></div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">20.2 Sort, Filter &amp; Conditional Formatting</h3>
+      <ul class="points">
+        <li><strong>Multi-level Sort:</strong> Select the <em>entire</em> data table (including headers, excluding summary totals!) so rows stay intact. Sort primary column, then secondary column.</li>
+        <li><strong>Search &amp; Filter:</strong> Use operators (<code>&gt;</code>, <code>&lt;</code>, <code>=</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>), AND/OR custom filters, and wildcards (<code>*</code> = any characters, <code>?</code> = one character). Screenshot filter criteria for Evidence if asked!</li>
+        <li><strong>Conditional Formatting:</strong> Highlight cells dynamically (e.g. red fill when <code>&lt; 40</code>, green fill when <code>&gt;= 70</code>) so trends/alerts stand out immediately.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">20.3 Dual Digital PDF Exports (No Printing in 2027!)</h3>
+      <ul class="points">
+        <li><strong>Workbook File:</strong> Save as <code>.xlsx</code> (never overwrite as <code>.csv</code>!) with exact requested filename.</li>
+        <li><strong>Export 1 — Formulae View (<code>_Formulae.pdf</code>):</strong> Toggle <kbd>Ctrl</kbd>+<kbd>`</kbd> (Show Formulas), <strong>autofit EVERY column</strong> (zero <code>=VLOOK...</code> truncation!), turn <strong>Gridlines ON</strong>, turn <strong>Row &amp; Column Headings ON</strong>, set <strong>Landscape</strong>, verify candidate details in header/footer, export as <code>.pdf</code>.</li>
+        <li><strong>Export 2 — Values View (<code>_Values.pdf</code>):</strong> Toggle <kbd>Ctrl</kbd>+<kbd>`</kbd> OFF, <strong>autofit AGAIN</strong> (zero <code>#####</code>!), check currency symbol &amp; exact decimal places, turn Row/Column headings OFF (unless asked), set <strong>Fit to 1 page wide</strong>, export as a separate <code>.pdf</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Units 19 &amp; 20 — 2027 Paperless Submission Checklist</h3>
+    <ul class="checklist" data-key="u19-20-paperless">
+      <li><strong>Unit 19 (.pptx):</strong> Imported <code>.rtf</code> outline cleanly, edited primary Master Slide with candidate details + automated slide number, checked zero text overlaps, saved as <code>.pptx</code>, and exported handouts/notes as <code>.pdf</code>.</li>
+      <li><strong>Unit 20 (.xlsx):</strong> Converted <code>.csv</code> immediately to <code>.xlsx</code>, locked lookup ranges &amp; fixed rates with <code>$</code>, verified exact currency symbols and decimal places.</li>
+      <li><strong>Unit 20 (_Formulae.pdf):</strong> Show Formulas ON, every column autofitted, Gridlines ON, Row &amp; Column Headings ON, Landscape, candidate details in header/footer.</li>
+      <li><strong>Unit 20 (_Values.pdf):</strong> Show Formulas OFF, every column autofitted (no <code>#####</code>), Row &amp; Column Headings OFF, Fit to 1 page wide, exact requested filename &amp; <code>.pdf</code> extension.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================= INTERACTIVE LAB -->
+<section class="block" id="lab">
+  <div class="sec-head"><span class="num">20+</span><h2>Interactive Formula &amp; 2027 File-Export Lab</h2><span class="ko">수식 및 디지털 파일명 자동 채점 실습</span></div>
+  <p class="lead">Type the exact Cambridge formula or 2027 digital filename for each task below and press <strong>Check My Answers</strong> for instant feedback.</p>
+  <div class="lab-box">
+    <div class="drill-grid" id="u1920-drills"></div>
+    <div class="lab-actions">
+      <button type="button" class="btn primary" id="u1920-check">Check My Answers</button>
+      <button type="button" class="btn" id="u1920-reset">Reset Lab</button>
+      <span class="lab-score" id="u1920-score">0 / 6 passed</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= QUIZ -->
+<section class="block" id="s-quiz">
+  <div class="sec-head"><span class="num">Q</span><h2>Units 19 &amp; 20 Multiple-Choice Quiz (18 questions)</h2><span class="ko">객관식 연습</span></div>
+  <div id="quiz"></div>
+</section>
+
+<!-- ======================================================= BLANKS -->
+<section class="block" id="s-blanks">
+  <div class="sec-head"><span class="num">B</span><h2>Formula &amp; Presentation Recall Blanks (12 drills)</h2><span class="ko">수식 · 용어 빈칸 채우기</span></div>
+  <div id="blanks"></div>
+</section>
+
+<!-- ======================================================= EXAM QS -->
+<section class="block" id="s-exam">
+  <div class="sec-head"><span class="num">E</span><h2>Cambridge 0417 Structured Exam Questions (6 questions)</h2><span class="ko">기출 스타일 서술형 문제</span></div>
+  <div id="exam"></div>
+</section>
+
+<!-- ======================================================= FLASHCARDS -->
+<section class="block" id="s-cards">
+  <div class="sec-head"><span class="num">F</span><h2>Units 19 &amp; 20 Flashcards &amp; EN / 한국어 Glossary</h2><span class="ko">핵심 용어 카드</span></div>
+  <div id="cards"></div>
+  <h3 style="margin-top:24px">Full Units 19 &amp; 20 Glossary Table</h3>
+  <div id="glossary"></div>
+</section>
+
+</main>
+
+<footer class="foot">Units 19 &amp; 20 Mastery Pack · Cambridge IGCSE ICT 0417 (2026–2028) · 2027 Paperless Edition · Mr Glen Joshua · WZFS</footer>
+
+<script>
+window.PRACTICE = {
+  id: "sg-units19-20-2026",
+  quiz: [
+    { t:"19 Presentations", q:"Why should you place your logo, horizontal line and automated slide number on the <strong>primary Master Slide</strong> instead of typing them on each slide?", o:["It doubles the file size","It ensures identical positioning and house-style consistency across every slide and saves time","Individual slides cannot hold text","It converts the file to .csv"], a:1, e:"Master Slide elements appear in the exact same position on every slide automatically." },
+    { t:"19 Presentations", q:"What is the correct method to generate slides automatically from a supplied <code>.rtf</code> text outline?", o:["Rename .rtf to .pptx in File Explorer","Use 'Slides from Outline' (Import outline) inside the presentation software","Screenshot the RTF file onto slide 1","Open it in a web browser"], a:1, e:"Importing an <code>.rtf</code> via <strong>Slides from Outline</strong> converts Heading 1 into titles and Heading 2 into bullets." },
+    { t:"19 Presentations", q:"In 2027 paperless exams, a question asks for '2 slides per page handouts' named <code>Eco_Handouts</code>. What must you submit?", o:["A printed stack of paper","An exported PDF file named Eco_Handouts.pdf showing 2 slides per page with candidate details visible","A plain .txt file","Only slide 1 as a .jpg"], a:1, e:"Export handouts digitally as <strong><code>Eco_Handouts.pdf</code></strong> and verify candidate details and layout visually." },
+    { t:"19 Presentations", q:"What happens when you <strong>demote</strong> a bullet point in a presentation slide?", o:["It is deleted","It moves to a lower (indented sub-bullet) hierarchy level","It turns bold and italic","It jumps to the previous slide"], a:1, e:"Demoting (Tab) indents a bullet point to a secondary sub-level beneath the parent point." },
+    { t:"19 Presentations", q:"Why should you add <strong>presenter notes</strong> to a slide rather than pasting a full paragraph onto the slide itself?", o:["Slides have a 10-word limit","Keeps slides clean and concise for the audience while giving the speaker detailed cues privately","Notes cannot be exported","Notes change the chart colours"], a:1, e:"Good presentation design keeps slides uncluttered while speaker cues stay in presenter notes." },
+    { t:"19 Presentations", q:"Which feature lets a presenter jump straight from Slide 2 to Slide 6 during a live slide show with one click?", o:["Action button / internal hyperlink","Master slide footer","Column break","Gridlines"], a:0, e:"An <strong>action button</strong> or internal slide hyperlink jumps directly to another specified slide." },
+    { t:"20.1 Spreadsheets", q:"Why must you save an opened <code>.csv</code> file immediately as a native workbook (<code>.xlsx</code>) before adding formulas and formatting?", o:["CSV files cannot open in spreadsheets","CSV stores plain comma-separated text only, so formulas, formatting and charts are lost if saved back as .csv","XLSX files cannot contain numbers","CSV deletes column A"], a:1, e:"Always <strong>Save As <code>.xlsx</code></strong> immediately to preserve formulas, number formatting and charts." },
+    { t:"20.1 Spreadsheets", q:"What is the exact difference between a spreadsheet <strong>formula</strong> and a <strong>function</strong>?", o:["A formula starts with = whereas a function does not","A formula is a user-written mathematical expression (e.g. =B2*C2), whereas a function is a built-in named operation (e.g. =SUM(B2:B10))","Functions cannot use cell references","Formulas cannot use brackets"], a:1, e:"Cambridge Paper 1 frequently tests this exact AO1 distinction!" },
+    { t:"20.1 Spreadsheets", q:"Why is <code>$F$2</code> used instead of <code>F2</code> in the formula <code>=B2*$F$2</code> before replicating down to row 20?", o:["To format the answer in US dollars","To lock the reference to cell F2 (absolute reference) so it does not shift to F3, F4... when filled down","To hide the formula","To convert text to uppercase"], a:1, e:"<code>$</code> locks column and row so replicated formulas always reference the fixed cell." },
+    { t:"20.1 Spreadsheets", q:"In <code>=VLOOKUP(A2, $E$2:$G$15, 3, FALSE)</code>, what does <code>FALSE</code> (or <code>0</code>) specify?", o:["Return column 0","Search for an exact match only","Hide error values","Sort the table descending"], a:1, e:"<code>FALSE</code> (or <code>0</code>) forces an <strong>exact match</strong>; <code>TRUE</code> (or <code>1</code>) performs an approximate match." },
+    { t:"20.1 Spreadsheets", q:"Which formula correctly adds values in <code>D2:D50</code> ONLY where <code>B2:B50</code> is <code>\"Paid\"</code> AND <code>C2:C50</code> is <code>&gt;100</code>?", o:["=SUMIFS(B2:B50,\"Paid\",C2:C50,\">100\",D2:D50)","=SUMIFS(D2:D50,B2:B50,\"Paid\",C2:C50,\">100\")","=SUMIF(D2:D50,\"Paid\",\">100\")","=COUNTIFS(D2:D50,B2:B50,\"Paid\")"], a:1, e:"In <code>SUMIFS</code> (and <code>AVERAGEIFS</code>), the <strong>sum_range comes FIRST</strong>!" },
+    { t:"20.1 Spreadsheets", q:"What value does <code>=INT(7.9)</code> return?", o:["8","7","7.9","0"], a:1, e:"<code>INT()</code> removes the fractional part (truncates down to <code>7</code>), whereas <code>ROUND(7.9,0)</code> gives <code>8</code>." },
+    { t:"20.1 Spreadsheets", q:"What is a major advantage of <code>=XLOOKUP(A2, $G$2:$G$20, $E$2:$E$20)</code> over <code>VLOOKUP</code>?", o:["It only works on column 1","It can return a column to the LEFT of the lookup column without counting column numbers","It deletes duplicate rows","It automatically turns on gridlines"], a:1, e:"<code>XLOOKUP</code> works left or right, needs no column index counting, and defaults to exact match." },
+    { t:"20.1 Spreadsheets", q:"Which formula extracts the first 2 characters from product code <code>AB-409</code> in cell <code>A2</code>?", o:["=RIGHT(A2,2)","=LEFT(A2,2)","=MID(A2,2,1)","=COUNT(A2,2)"], a:1, e:"<code>=LEFT(A2, 2)</code> extracts the leftmost 2 characters (<code>\"AB\"</code>)." },
+    { t:"20.2 Manipulate", q:"What does the wildcard criterion <code>M*</code> match when filtering a Customer Name column?", o:["Only names with exactly 2 letters","Any name starting with the letter M regardless of length","Only names ending in M","Numbers greater than M"], a:1, e:"<code>*</code> matches zero or more characters; <code>?</code> matches exactly one single character." },
+    { t:"20.3 Present", q:"In Values View, a cell displays <code>#####</code>. What caused this and how do you fix it?", o:["A division-by-zero error — delete the formula","The column is too narrow to display the formatted number — widen/autofit the column","The formula is missing an equals sign","Gridlines are switched off"], a:1, e:"<code>#####</code> means the column is too narrow! Always autofit columns BEFORE exporting your Values PDF." },
+    { t:"20.3 Export", q:"Which settings are mandatory when exporting the <strong>Formulae View PDF</strong> in Paper 3?", o:["Hide formulas, Gridlines OFF, Portrait","Show Formulas ON, all columns autofitted, Gridlines ON, Row & Column Headings ON, Landscape, candidate details visible","Save as .csv","Hide column letters A, B, C"], a:1, e:"Examiners need Row & Column Headings (A, B, C / 1, 2, 3), Gridlines, and 100% untruncated formulas." },
+    { t:"20.3 Export", q:"Why must Row &amp; Column Headings (A, B, C and 1, 2, 3) be visible on the Formulae View export?", o:["So the sheet looks colourful","So the examiner can verify that cell references inside every formula point to the exact right cells","So formulas calculate faster","So charts stay attached"], a:1, e:"Without row numbers and column letters, an examiner cannot verify whether <code>=B4*$G$2</code> references the correct cells!" }
+  ],
+  blanks: [
+    { t:"19 Master", s:"Recurring logos, fonts and automated slide numbers belong on the primary {{Master Slide}}.", h:"Two words" },
+    { t:"19 Import", s:"Import an <code>.rtf</code> text file into slides using Slides from {{Outline}}.", h:"Structure view word" },
+    { t:"19 Export", s:"Under 2027 paperless rules, export 2-slides-per-page handouts digitally as a {{.pdf}} file.", h:"Generic document extension" },
+    { t:"20.1 Format", s:"Save an imported <code>.csv</code> file immediately as {{.xlsx}} so formulas and formatting are preserved.", h:"Native spreadsheet extension" },
+    { t:"20.1 Ref", s:"Lock cell C1 using an absolute reference: {{$C$1}}.", code:true, h:"Dollar signs on column and row" },
+    { t:"20.1 Count", s:"Count all non-empty cells (text and numbers) in A2:A30: ={{COUNTA}}(A2:A30)", code:true, h:"COUNT with an extra letter" },
+    { t:"20.1 Sumifs", s:"In ={{SUMIFS}}(D2:D20, B2:B20, \"Paid\", C2:C20, \">50\"), the range to add comes first.", code:true, h:"Multi-criteria sum function" },
+    { t:"20.1 Lookup", s:"Exact match in VLOOKUP uses {{FALSE}} (or 0) as the fourth argument.", code:true, h:"Boolean word" },
+    { t:"20.1 Round", s:"Round cell B4 to 2 decimal places: ={{ROUND}}(B4, 2)", code:true, h:"5-letter function" },
+    { t:"20.2 Filter", s:"In search criteria, the wildcard {{*}} matches any number of characters, while {{?}} matches one character.", code:true, h:"Asterisk and question mark" },
+    { t:"20.3 Shortcut", s:"Press Ctrl + {{`}} (grave accent) to toggle Show Formulas ON and OFF.", code:true, h:"Key beside 1" },
+    { t:"20.3 Error", s:"A column too narrow for its formatted number displays {{#####}}.", code:true, h:"Five hash symbols" }
+  ],
+  exam: [
+    {
+      n:"Q1 (Unit 19 · AO1)", cmd:"Explain", m:3,
+      q:"Explain why a designer uses a <strong>Master Slide</strong> when creating a 20-slide company presentation.",
+      pts:[
+        "Allows fonts, colours, logos, lines and automated slide numbers to be set <strong>once</strong> and applied automatically to every slide.",
+        "Guarantees <strong>consistent corporate house style</strong> and identical object placement across all 20 slides.",
+        "Saves time when updating — changing a colour or logo on the Master Slide updates all slides instantly."
+      ],
+      trap:"Saying only 'it looks nice' — link consistency, identical positioning and time saved when editing.",
+      model:"Using a Master Slide lets the designer set the logo, fonts, colours and automated slide numbers once so they appear in the exact same position on all 20 slides. This guarantees consistent corporate house style and saves time because any future edit on the Master Slide updates every slide automatically."
+    },
+    {
+      n:"Q2 (Unit 20.1 · AO1)", cmd:"Explain", m:3,
+      q:"Explain the difference between a <strong>relative cell reference</strong> and an <strong>absolute cell reference</strong>, giving an example of when each is used.",
+      pts:[
+        "A <strong>relative reference</strong> (e.g. <code>B2</code>) changes automatically when a formula is replicated to adjacent rows/columns (e.g. multiplying each row's Quantity by its own Price).",
+        "An <strong>absolute reference</strong> (e.g. <code>$G$1</code>) stays locked to one exact cell when replicated.",
+        "<em>Example:</em> Locking a single fixed VAT/tax rate cell or a <code>VLOOKUP</code> table array so replicating down never shifts off the table."
+      ],
+      trap:"Forgetting to state what happens during REPLICATION (copying/filling down).",
+      model:"A relative cell reference such as B2 automatically adjusts to B3, B4 when replicated down a column, which is useful when calculating each item's subtotal. An absolute cell reference such as $G$1 stays fixed on that exact cell when replicated, which is needed when every row must multiply by one fixed tax rate or look up values in a fixed table array."
+    },
+    {
+      n:"Q3 (Unit 20.1 · AO1)", cmd:"Explain", m:3,
+      q:"Explain why a candidate must save an opened <code>.csv</code> file in native workbook format (<code>.xlsx</code>) before building a spreadsheet model.",
+      pts:[
+        "A <code>.csv</code> file is a generic plain-text comma-separated format that stores raw values only.",
+        "If work is saved back as <code>.csv</code>, all <strong>formulas, functions, cell formatting, column widths and charts are lost</strong>.",
+        "Saving in native spreadsheet format (<code>.xlsx</code>) preserves all formulas, formatting, multiple worksheets and charts."
+      ],
+      trap:"Saying 'Excel cannot open CSV files' — it CAN open CSVs, it just cannot save formulas/formatting inside a CSV!",
+      model:"A CSV file stores only plain comma-separated text values, so saving back to CSV strips away all formulas, number formatting, column widths and charts. Saving immediately as a native workbook (.xlsx) preserves every formula, style and chart."
+    },
+    {
+      n:"Q4 (Unit 20.3 · AO1)", cmd:"Explain", m:3,
+      q:"Explain why a spreadsheet's <strong>Formulae View PDF</strong> must be exported with <strong>row and column headings</strong> and <strong>fully widened columns</strong>.",
+      pts:[
+        "<strong>Row and column headings (1, 2, 3 / A, B, C):</strong> Allow the examiner to verify that every formula references the exact correct cell coordinates (e.g. <code>$B$2</code>).",
+        "<strong>Fully widened (autofitted) columns:</strong> Ensure no formula is cut off or truncated (e.g. <code>=VLOOK...</code>), because examiners cannot award marks for unseen formula parts.",
+        "<strong>Gridlines:</strong> Make cell boundaries clear so each formula is matched to the right cell."
+      ],
+      trap:"Saying 'so it looks neat' — explain how the examiner verifies cell coordinates and full formula syntax!",
+      model:"Row and column headings must be shown so the examiner can check that every formula references the exact right cell coordinates. Widening all columns ensures no formula is truncated or cut off, because marks can only be awarded when the entire formula syntax is clearly readable."
+    },
+    {
+      n:"Q5 (Unit 20.1 · AO2/AO3)", cmd:"Write formula", m:4,
+      q:"Cell <code>B2</code> holds a student's test mark (0–100). Write a spreadsheet formula using <strong>Nested IF</strong> (or <strong>IFS</strong>) to display <code>\"Merit\"</code> if 75 or above, <code>\"Pass\"</code> if 50 or above, and <code>\"Resit\"</code> otherwise.",
+      pts:[
+        "Starts with <code>=</code> and uses valid <code>IF</code> or <code>IFS</code> syntax.",
+        "Checks <code>B2&gt;=75</code> first and returns <code>\"Merit\"</code>.",
+        "Checks <code>B2&gt;=50</code> second and returns <code>\"Pass\"</code>.",
+        "Returns <code>\"Resit\"</code> for all remaining marks and closes all brackets accurately."
+      ],
+      trap:"Checking <code>B2&gt;=50</code> BEFORE <code>B2&gt;=75</code> — then a score of 90 would stop at 'Pass'!",
+      model:"<code>=IF(B2&gt;=75,\"Merit\",IF(B2&gt;=50,\"Pass\",\"Resit\"))</code>  (or <code>=IFS(B2&gt;=75,\"Merit\",B2&gt;=50,\"Pass\",TRUE,\"Resit\")</code>)"
+    },
+    {
+      n:"Q6 (Unit 20.1 · AO1)", cmd:"Explain", m:3,
+      q:"Explain what a <strong>computer spreadsheet model</strong> is and give <strong>two advantages</strong> of using one for financial planning.",
+      pts:[
+        "A mathematical representation of a real-life financial situation built with variables, inputs and formulas.",
+        "<em>Advantage 1 (What-if analysis):</em> Users can change input values (e.g. ticket price or costs) and immediately see recalculated profits without risking real money.",
+        "<em>Advantage 2:</em> Automatic recalculation avoids manual arithmetic errors and allows charts/forecasts to update instantly."
+      ],
+      trap:"Only saying 'it does maths' — mention what-if modelling and testing scenarios safely!",
+      model:"A spreadsheet model represents a real financial situation using input cells and formulas. It allows users to perform 'what-if' testing by changing prices or costs to see instant recalculated profit forecasts without risking real money, while reducing human calculation errors."
+    }
+  ],
+  cards: [
+    { en:"Master Slide", ko:"마스터 슬라이드", d:"Top template slide controlling fonts, colours, logos, footers and automated slide numbers across all slides." },
+    { en:"Slides from Outline", ko:"개요에서 슬라이드 가져오기", d:"Imports an .rtf file so Heading 1 becomes slide titles and Heading 2 becomes bullet points." },
+    { en:"Demote bullet", ko:"목록 수준 내리기", d:"Indents a bullet point to a lower sub-level (Tab key)." },
+    { en:"Action button", ko:"실행 단추", d:"Clickable slide object that navigates to a specific slide, URL or file." },
+    { en:"Presenter notes", ko:"발표자 노트", d:"Private speaker prompts attached to a slide without cluttering the audience view." },
+    { en:"Handouts PDF", ko:"유인물 PDF 내보내기", d:"Digital export displaying multiple slides per page (e.g. 2, 3 or 6) under 2027 paperless rules." },
+    { en:"Formula vs Function", ko:"수식 vs 함수", d:"Formula is user-written arithmetic (=B2*C2); function is a built-in named operation (=SUM(B2:B10))." },
+    { en:"Absolute reference ($)", ko:"절대 참조", d:"Locks column/row (e.g. $F$2) so the cell reference never shifts when replicated." },
+    { en:"Relative reference", ko:"상대 참조", d:"Automatically adjusts row/column coordinates when copied across cells." },
+    { en:"Named range", ko:"이름 지정 범위", d:"Human-readable label for a cell/range (e.g. TaxRate or PriceTable) that stays absolute automatically." },
+    { en:"VLOOKUP", ko:"수직 조회 함수", d:"Looks up a value vertically in column 1 of a table array; FALSE = exact match, TRUE = approximate." },
+    { en:"HLOOKUP", ko:"수평 조회 함수", d:"Looks up a value horizontally across row 1 of a table array." },
+    { en:"XLOOKUP", ko:"확장 조회 함수", d:"Modern lookup searching any column/row left or right with exact match by default." },
+    { en:"Nested IF / IFS", ko:"중첩 IF / IFS 함수", d:"Tests multiple conditions in sequence to choose from 3 or more outcomes." },
+    { en:"COUNTIFS", ko:"다중 조건 개수 세기", d:"Counts rows matching ALL specified criteria ranges." },
+    { en:"SUMIFS / AVERAGEIFS", ko:"다중 조건 합계 / 평균", d:"Sums or averages cells matching multiple criteria — target range comes FIRST!" },
+    { en:"INT vs ROUND", ko:"정수 버림 vs 반올림", d:"INT truncates decimals down (INT(7.9)=7); ROUND rounds mathematically (ROUND(7.9,0)=8)." },
+    { en:"LEFT / RIGHT / MID", ko:"문자열 추출 함수", d:"Extracts characters from the start, end or middle of a text string." },
+    { en:"COUNT vs COUNTA", ko:"숫자 개수 vs 비어있지 않은 셀 개수", d:"COUNT counts numeric cells only; COUNTA counts all non-empty cells." },
+    { en:"Conditional formatting", ko:"조건부 서식", d:"Automatically changes cell colour/font when cell values meet a rule." },
+    { en:"What-if modelling", ko:"가상(What-if) 시뮬레이션", d:"Changing input values in a spreadsheet model to predict outcomes safely." },
+    { en:"Formulae View PDF", ko:"수식 보기 PDF", d:"Ctrl+` ON, autofit all columns, Gridlines ON, Row/Col Headings ON, Landscape." },
+    { en:"Values View PDF", ko:"값 보기 PDF", d:"Ctrl+` OFF, autofit (no #####), exact number formats, Fit to 1 page wide." },
+    { en:"##### error", ko:"열 너비 부족 표시", d:"Column is too narrow to show a formatted number or date — autofit column to fix." }
+  ]
+};
+</script>
+<script src="../practice/practice.js"></script>
+<script>
+(function () {
+  var drills = [
+    {
+      label: "1. Lock cell G2 to multiply B2 by fixed tax rate in G2",
+      hint: "Start with = and use absolute reference on G2",
+      placeholder: "=B2*$G$2",
+      check: function (v) { return /^=\s*(b2\s*\*\s*\$g\$2|\$g\$2\s*\*\s*b2)$/i.test(v); },
+      ok: "Exact! $G$2 locks both column and row when replicated.",
+      bad: "Expected: =B2*$G$2 (make sure both column and row of G2 have $)."
+    },
+    {
+      label: "2. Exact-match VLOOKUP of A2 in $E$2:$G$20 returning column 3",
+      hint: "Use FALSE or 0 for exact match",
+      placeholder: "=VLOOKUP(A2,$E$2:$G$20,3,FALSE)",
+      check: function (v) { return /^=\s*vlookup\(\s*a2\s*,\s*\$e\$2:\$g\$20\s*,\s*3\s*,\s*(false|0)\s*\)$/i.test(v); },
+      ok: "Spot on! Locked table array + column 3 + exact match.",
+      bad: "Expected: =VLOOKUP(A2,$E$2:$G$20,3,FALSE)"
+    },
+    {
+      label: "3. SUMIFS adding D2:D20 where B2:B20 is \"VIP\" and C2:C20 > 50",
+      hint: "Remember: sum_range comes FIRST in SUMIFS!",
+      placeholder: "=SUMIFS(D2:D20,B2:B20,\"VIP\",C2:C20,\">50\")",
+      check: function (v) { return /^=\s*sumifs\(\s*\$?d\$?2:\$?d\$?20\s*,\s*\$?b\$?2:\$?b\$?20\s*,\s*"vip"\s*,\s*\$?c\$?2:\$?c\$?20\s*,\s*">50"\s*\)$/i.test(v); },
+      ok: "Perfect! Sum range D2:D20 comes FIRST in SUMIFS.",
+      bad: "Expected: =SUMIFS(D2:D20,B2:B20,\"VIP\",C2:C20,\">50\")"
+    },
+    {
+      label: "4. Round cell C5 to 2 decimal places",
+      hint: "Use the ROUND function",
+      placeholder: "=ROUND(C5,2)",
+      check: function (v) { return /^=\s*round\(\s*c5\s*,\s*2\s*\)$/i.test(v); },
+      ok: "Correct! =ROUND(C5,2) rounds accurately to 2 decimal places.",
+      bad: "Expected: =ROUND(C5,2)"
+    },
+    {
+      label: "5. 2027 Paperless Filename: Export Formulae View of 'Sales' as PDF",
+      hint: "Exact filename requested: Sales_Formulae with PDF extension",
+      placeholder: "Sales_Formulae.pdf",
+      check: function (v) { return /^Sales_Formulae\.pdf$/.test(v.trim()); },
+      ok: "Exact filename and extension! Ready for digital submission.",
+      bad: "Exact case & extension required: Sales_Formulae.pdf"
+    },
+    {
+      label: "6. 2027 Paperless Filename: Save Unit 19 deck 'SolarTalk' in native format",
+      hint: "Native presentation extension (.pptx)",
+      placeholder: "SolarTalk.pptx",
+      check: function (v) { return /^SolarTalk\.pptx$/.test(v.trim()); },
+      ok: "Exact! Native presentation file saved cleanly as SolarTalk.pptx.",
+      bad: "Expected exact filename and extension: SolarTalk.pptx"
+    }
+  ];
+
+  var host = document.getElementById("u1920-drills");
+  drills.forEach(function (d, idx) {
+    var card = document.createElement("div");
+    card.className = "drill-card";
+    card.innerHTML = '<label for="d1920-' + idx + '">' + d.label + '</label><div class="hint">' + d.hint + '</div>';
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = "d1920-" + idx;
+    inp.placeholder = d.placeholder;
+    inp.autocomplete = "off";
+    var fb = document.createElement("div");
+    fb.className = "drill-fb";
+    fb.id = "fb1920-" + idx;
+    card.appendChild(inp);
+    card.appendChild(fb);
+    host.appendChild(card);
+  });
+
+  document.getElementById("u1920-check").addEventListener("click", function () {
+    var score = 0;
+    drills.forEach(function (d, idx) {
+      var val = document.getElementById("d1920-" + idx).value.trim();
+      var fb = document.getElementById("fb1920-" + idx);
+      if (d.check(val)) {
+        score++;
+        fb.className = "drill-fb ok";
+        fb.textContent = "Correct: " + d.ok;
+      } else {
+        fb.className = "drill-fb bad";
+        fb.textContent = "Not quite: " + d.bad;
+      }
+    });
+    document.getElementById("u1920-score").textContent = score + " / " + drills.length + " passed";
+  });
+
+  document.getElementById("u1920-reset").addEventListener("click", function () {
+    drills.forEach(function (_, idx) {
+      document.getElementById("d1920-" + idx).value = "";
+      var fb = document.getElementById("fb1920-" + idx);
+      fb.className = "drill-fb";
+      fb.textContent = "";
+    });
+    document.getElementById("u1920-score").textContent = "0 / " + drills.length + " passed";
+  });
+})();
+</script>
+</body>
+</html>

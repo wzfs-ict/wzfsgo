@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 Vector Graphics, Spreadsheets &amp; Python AO Lab | Mr. Joshua's ICT</title>
+<meta name="description" content="Single-file interactive Grade 8 practical revision portal covering Vector Graphics (30% Fall Final), Spreadsheets and Python & Testing with AO1/AO2/AO3 drag-and-drop card sort and 2027 paperless file-naming checks.">
+<style>
+:root {
+  --navy: #1F3864; --navy-2: #2c4b80;
+  --accent: #0e7c86; --accent-soft: #e0f4f5;
+  --gold: #b7791f; --gold-soft: #fdf3e1;
+  --good: #1e7d4f; --good-soft: #e3f5ec;
+  --bad: #b42318; --bad-soft: #fdecea;
+  --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef2f8;
+  --border: #d5dce8; --text: #1b2433; --muted: #5a6577;
+  --code-bg: #0f1724; --code-text: #e6edf6;
+  --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 2px 8px rgba(16,24,40,.05);
+  --font: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "Consolas", "Menlo", monospace;
+}
+:root[data-theme="dark"] {
+  --navy: #9db8ea; --navy-2: #c4d5f5;
+  --accent: #4fc3cc; --accent-soft: #11313a;
+  --gold: #f0b85a; --gold-soft: #33280f;
+  --good: #5fd39a; --good-soft: #10301f;
+  --bad: #ff8a80; --bad-soft: #3a1512;
+  --bg: #0e131c; --surface: #161d2a; --surface-2: #1d2636;
+  --border: #2b3649; --text: #e5eaf2; --muted: #9aa6b8; --shadow: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15.5px; line-height: 1.6; }
+code, pre, textarea { font-family: var(--mono); }
+code { background: var(--surface-2); padding: .08em .38em; border-radius: 5px; font-size: .88em; }
+button, input, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { color: var(--navy); font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+.topnav { display: flex; align-items: center; gap: 20px; overflow-x: auto; }
+.topnav a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; white-space: nowrap; flex-shrink: 0; padding: 4px 0; border-bottom: 2px solid transparent; }
+.topnav a:hover { color: var(--navy); border-bottom-color: var(--accent); }
+.top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: .88rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: #1F3864; color: #fff; border-color: #1F3864; }
+.btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.sm { padding: 6px 12px; font-size: .82rem; }
+.theme-toggle { width: 36px; height: 36px; padding: 0; }
+
+.hero { background: #1F3864; color: #fff; padding: 34px 20px 30px; }
+.hero-inner { max-width: 1200px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .84rem; color: rgba(255,255,255,.84); margin-bottom: 10px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.6vw, 2.45rem); line-height: 1.18; text-wrap: balance; font-weight: 700; }
+.hero p.sub { margin: 0; max-width: 74ch; color: rgba(255,255,255,.9); font-size: 1rem; }
+.student-bar { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); }
+.student-bar label { font-size: .86rem; color: rgba(255,255,255,.88); font-weight: 600; }
+.student-bar input { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.12); color: #fff; min-width: 210px; font-size: .9rem; }
+.student-bar input::placeholder { color: rgba(255,255,255,.65); }
+.score-strip { margin-left: auto; display: flex; flex-wrap: wrap; gap: 16px; font-size: .86rem; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.92); }
+.score-strip strong { color: #fff; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+section.panel { margin-bottom: 44px; }
+.sec-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.sec-header h2 { margin: 0; font-size: 1.38rem; color: var(--navy); font-weight: 700; }
+.sec-header .ko { font-size: .9rem; color: var(--muted); }
+.sec-intro { margin: 0 0 18px; color: var(--muted); max-width: 78ch; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: var(--surface-2); border-radius: 10px; width: fit-content; margin-bottom: 18px; }
+.tab-btn {
+  padding: 8px 16px; border: 0; border-radius: 7px; background: transparent;
+  color: var(--muted); font-weight: 600; font-size: .88rem; cursor: pointer; white-space: nowrap;
+}
+.tab-btn.active { background: var(--surface); color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.grid-2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-3 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.surface-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.surface-card h3 { margin: 0 0 10px; font-size: 1.04rem; color: var(--navy); }
+.surface-card ul { margin: 0; padding-left: 18px; }
+.surface-card li { margin-bottom: 6px; }
+.notice-2027 { background: var(--gold-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 20px; }
+.notice-2027 strong { color: var(--navy); display: block; margin-bottom: 4px; font-size: 1rem; }
+
+/* SVG Interactive Lab */
+.svg-lab { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; align-items: stretch; }
+@media (max-width: 820px) { .svg-lab { grid-template-columns: 1fr; } }
+textarea.code-box {
+  width: 100%; min-height: 220px; padding: 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--code-bg); color: var(--code-text); font-size: .86rem; line-height: 1.5;
+}
+.svg-stage {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+}
+
+/* AO Sort */
+.ao-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.ao-deck { display: flex; flex-wrap: wrap; gap: 10px; min-height: 82px; padding: 16px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); margin-bottom: 18px; }
+.sort-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; cursor: grab; max-width: 340px; flex: 1 1 240px; user-select: none;
+}
+.sort-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sort-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+.sort-card.correct { border-color: var(--good); background: var(--good-soft); }
+.sort-card.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.sort-card .card-q { font-weight: 600; font-size: .92rem; }
+.sort-card .card-cmd { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.sort-card .card-fb { font-size: .8rem; margin-top: 6px; font-weight: 600; }
+.sort-card.correct .card-fb { color: var(--good); }
+.sort-card.wrong .card-fb { color: var(--bad); }
+.quick-move { display: flex; gap: 6px; margin-top: 8px; }
+.quick-move button { padding: 3px 8px; font-size: .74rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.quick-move button:hover { border-color: var(--accent); color: var(--accent); }
+.ao-zones { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.ao-zone { background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius); padding: 16px; min-height: 220px; display: flex; flex-direction: column; gap: 10px; }
+.ao-zone.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.ao-zone-head { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.ao-zone-head h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+.ao-zone-head p { margin: 3px 0 0; font-size: .82rem; color: var(--muted); }
+.ao-zone-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ao-summary { margin-top: 14px; font-weight: 600; font-size: .94rem; min-height: 24px; }
+
+/* File Naming */
+.fn-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+.fn-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.fn-item p { margin: 0 0 10px; font-size: .92rem; }
+.fn-row { display: flex; gap: 8px; }
+.fn-row input { flex: 1; min-width: 0; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: var(--mono); font-size: .88rem; }
+.fn-fb { margin-top: 8px; font-size: .84rem; font-weight: 600; min-height: 20px; }
+.fn-fb.ok { color: var(--good); }
+.fn-fb.err { color: var(--bad); }
+
+/* Quiz */
+.quiz-list { display: grid; gap: 14px; }
+.q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.q-card p.q-stem { margin: 0 0 12px; font-weight: 600; }
+.q-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.q-opt { text-align: left; padding: 10px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-size: .9rem; }
+.q-opt:hover { border-color: var(--accent); }
+.q-opt.correct { background: var(--good-soft); border-color: var(--good); color: var(--good); font-weight: 600; }
+.q-opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); font-weight: 600; }
+.q-exp { margin-top: 10px; font-size: .86rem; color: var(--muted); display: none; }
+.q-exp.show { display: block; }
+
+.footer { border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; font-size: .86rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../middle.html">Grade 8 Hub &middot; Mr. Joshua's ICT</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#summary">Revision Summary</a>
+      <a href="#svg-lab">SVG Live Lab</a>
+      <a href="#ao-sort">AO1 / AO2 / AO3 Sort</a>
+      <a href="#file-naming">2027 File Saving</a>
+      <a href="#quiz">Spot-the-Error Quiz</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="btn theme-toggle" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+      <button type="button" class="btn primary" id="downloadReportBtn">Download Report</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span>Grade 8 ICT</span>
+      <span aria-hidden="true">·</span>
+      <span>Vector Graphics (30% Fall Final)</span>
+      <span aria-hidden="true">·</span>
+      <span>Spreadsheets &amp; Python (Spring)</span>
+      <span aria-hidden="true">·</span>
+      <span>2026–27 Curriculum Guide</span>
+    </div>
+    <h1>Grade 8 Practical Lab — Vector Graphics, Spreadsheets &amp; Python</h1>
+    <p class="sub">Revision summary with PAR writing frame, live SVG vector code editor, 15-card AO1 / AO2 / AO3 drag-and-drop card sort, 2027 paperless file-naming validator (<code>.svg</code>, <code>.png</code>, <code>.xlsx</code>, <code>.csv</code>, <code>.py</code>, <code>.pdf</code>), and instant-feedback practical quiz.</p>
+    <div class="student-bar">
+      <label for="studentName">Student Name:</label>
+      <input id="studentName" type="text" placeholder="Enter your name (for report)">
+      <div class="score-strip" aria-live="polite">
+        <span>AO Sort: <strong id="statAo">0 / 15</strong></span>
+        <span>File Saving: <strong id="statFn">0 / 8</strong></span>
+        <span>Quiz: <strong id="statQ">0 / 10</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- 1. TABBED REVISION SUMMARY -->
+<section class="panel" id="summary">
+  <div class="sec-header">
+    <h2>01. Brief Revision Summary by Practical Topic</h2>
+    <span class="ko">핵심 요약 · 벡터 그래픽(30% 기말) · 스프레드시트 · 파이썬과 테스트</span>
+  </div>
+
+  <div class="notice-2027">
+    <strong>2027 Practical Exam Rule — Digital File Submission Only (No Printing)</strong>
+    Save every editable working file in its native format AND export final graphics/reports in the exact requested generic format: Vector logo working file (<code>.svg</code>) + exported web graphic (<code>.png</code>), Spreadsheet workbook (<code>.xlsx</code>) + raw data (<code>.csv</code>) + locked values/formulae submission (<code>.pdf</code>), Python script (<code>.py</code>), and Evidence Document (<code>.docx</code>).
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="vec">Vector Graphics (Fall 30%)</button>
+    <button type="button" class="tab-btn" data-tab="sheet">Spreadsheets (Spring Unit 20)</button>
+    <button type="button" class="tab-btn" data-tab="py">Python &amp; Testing (Spring)</button>
+    <button type="button" class="tab-btn" data-tab="par">PAR Frame &amp; AOs</button>
+  </div>
+
+  <div class="tab-pane active" id="tab-vec">
+    <div class="grid-3">
+      <div class="surface-card">
+        <h3>Vector vs Bitmap (벡터 vs 비트맵)</h3>
+        <ul>
+          <li><strong>Vector (<code>.svg</code>):</strong> Stored as mathematical paths &amp; XML coordinates. Scales to any size without pixelation. Best for logos, icons &amp; badges.</li>
+          <li><strong>Bitmap (<code>.png</code>, <code>.jpg</code>):</strong> Stored as a grid of pixels. Blurs/pixelates when enlarged. Best for photographs.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>Core Inkscape Tools (Unit 12 Foundation)</h3>
+        <ul>
+          <li><strong>Align &amp; Distribute:</strong> Centre shapes accurately relative to page or selection.</li>
+          <li><strong>Path Operations:</strong> <em>Union</em> merges shapes; <em>Difference</em> cuts the top shape out of the bottom shape.</li>
+          <li><strong>Bezier &amp; Nodes:</strong> Draw custom curves and reshape anchor points.</li>
+          <li><strong>Text on Path:</strong> Curve text cleanly around a circle for badges.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>SVG XML Code Basics</h3>
+        <ul>
+          <li><code>&lt;rect x="10" y="10" width="80" height="40" fill="#1F3864"/&gt;</code></li>
+          <li><code>&lt;circle cx="100" cy="60" r="30" stroke="#0e7c86"/&gt;</code></li>
+          <li>Always save editable <code>.svg</code> first, then export <code>.png</code> at the requested pixel width.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-sheet">
+    <div class="grid-3">
+      <div class="surface-card">
+        <h3>Formulae &amp; Functions</h3>
+        <ul>
+          <li>Every formula starts with <code>=</code>. Follow BIDMAS with brackets.</li>
+          <li>Core functions: <code>=SUM(B2:B10)</code>, <code>=AVERAGE(...)</code>, <code>=MAX(...)</code>, <code>=MIN(...)</code>, <code>=COUNT(...)</code>, <code>=IF(B2&gt;=50,"Pass","Fail")</code>.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>Relative vs Absolute (<code>$</code>)</h3>
+        <ul>
+          <li><strong>Relative (<code>B2</code>):</strong> Shifts automatically when replicated down rows.</li>
+          <li><strong>Absolute (<code>$B$1</code>):</strong> Locked cell reference so a tax rate or exchange rate stays fixed when copied.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>2027 Digital Spreadsheet Saving</h3>
+        <ul>
+          <li>Never leave a <code>.csv</code> file as <code>.csv</code> — save immediately as <code>.xlsx</code> so formulae are preserved.</li>
+          <li>Export <strong>Values View</strong> and <strong>Formulae View</strong> (with gridlines &amp; row/column headings) as separate <code>.pdf</code> files.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-py">
+    <div class="grid-3">
+      <div class="surface-card">
+        <h3>Python Core Constructs</h3>
+        <ul>
+          <li>Input &amp; type casting: <code>age = int(input("Age: "))</code>.</li>
+          <li>Selection: <code>if score &gt;= 80: ... elif score &gt;= 50: ... else: ...</code> (mind indentation!).</li>
+          <li>Loops: <code>for i in range(5):</code> and <code>while total &lt; 100:</code>.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>Test Tables (테스트 표)</h3>
+        <ul>
+          <li><strong>Normal data:</strong> Typical valid input (e.g. score <code>75</code> for 0–100).</li>
+          <li><strong>Boundary / Extreme data:</strong> Exact edge limits (<code>0</code> and <code>100</code>).</li>
+          <li><strong>Abnormal / Invalid data:</strong> Out-of-range or wrong type (<code>-5</code>, <code>105</code>, <code>"abc"</code>).</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>Saving Python Files</h3>
+        <ul>
+          <li>Save scripts with the <code>.py</code> extension (e.g. <code>grade_checker.py</code>) — no spaces in filenames.</li>
+          <li>Place both code screenshots and test-run outputs inside your digital Evidence Document (<code>.docx</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-par">
+    <div class="grid-2">
+      <div class="surface-card">
+        <h3>PAR Writing Frame (Explain Questions)</h3>
+        <ul>
+          <li><strong>P — Problem:</strong> State the need or risk in the question (e.g. <em>"A logo looks blurry when enlarged on a poster..."</em>).</li>
+          <li><strong>A — Action:</strong> State the ICT method (e.g. <em>"...save it as a vector .svg graphic using mathematical paths..."</em>).</li>
+          <li><strong>R — Result:</strong> State the clear effect (e.g. <em>"...so edges stay sharp at any size without pixelation."</em>).</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>AO1 · AO2 · AO3 Quick Key</h3>
+        <ul>
+          <li><strong>AO1 (Know it):</strong> State, Identify, Define, Describe, Explain.</li>
+          <li><strong>AO2 (Do it):</strong> Create, Edit, Export, Format, Write formula/code, Save file.</li>
+          <li><strong>AO3 (Judge it):</strong> Compare (<em>whereas</em>), Evaluate, Discuss, Justify.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. LIVE SVG VECTOR CODE LAB -->
+<section class="panel" id="svg-lab">
+  <div class="sec-header">
+    <h2>02. Live SVG Vector Code Inspector (Fall Final 30% Skill)</h2>
+    <span class="ko">실시간 SVG 벡터 코드 편집기 · 해상도 손실 없는 확대 확인</span>
+  </div>
+  <p class="sec-intro">Edit the SVG XML attributes (<code>cx</code>, <code>cy</code>, <code>r</code>, <code>fill</code>, <code>width</code>) and test the zoom slider to verify why vector graphics never pixelate.</p>
+  <div class="svg-lab">
+    <div>
+      <textarea id="svgCode" class="code-box" spellcheck="false"><svg width="220" height="150" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="10" width="200" height="130" rx="14" fill="#1F3864" />
+  <circle cx="70" cy="75" r="34" fill="#0e7c86" stroke="#ffffff" stroke-width="3" />
+  <polygon points="145,42 178,108 112,108" fill="#f0b85a" />
+  <text x="110" y="130" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700">WZFS VECTOR</text>
+</svg></textarea>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap">
+        <label for="zoomRange" style="font-size:.86rem;font-weight:600">Scale Preview: <span id="zoomVal">100%</span></label>
+        <input id="zoomRange" type="range" min="70" max="150" value="100" style="flex:1;max-width:220px">
+        <button type="button" class="btn sm" id="resetSvgBtn">Reset SVG</button>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <div id="svgPreview" style="transition:transform .15s"></div>
+      <div style="font-size:.82rem;color:var(--muted)">Mathematical paths re-render sharply at every scale.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. AO1 / AO2 / AO3 CARD SORT -->
+<section class="panel" id="ao-sort">
+  <div class="sec-header">
+    <h2>03. Drag-and-Drop Card Sort: Grade 8 Practical AOs (15 Cards)</h2>
+    <span class="ko">벡터·스프레드시트·파이썬 문제를 AO1 / AO2 / AO3로 분류</span>
+  </div>
+  <p class="sec-intro">Sort all 15 Grade 8 practical &amp; theory prompts into <strong>AO1</strong>, <strong>AO2</strong>, or <strong>AO3</strong>, then click <strong>Check All Cards</strong> for instant feedback.</p>
+  <div class="ao-controls">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn accent" id="checkAoBtn">Check All Cards</button>
+      <button type="button" class="btn" id="resetAoBtn">Reset Deck</button>
+    </div>
+    <div id="aoStatus" style="font-size:.9rem;font-weight:600;color:var(--muted)">15 cards remaining in deck</div>
+  </div>
+  <div class="ao-deck" id="aoDeck" data-zone="deck"></div>
+  <div class="ao-zones">
+    <div class="ao-zone" data-zone="AO1">
+      <div class="ao-zone-head"><h3>AO1 — Knowledge &amp; Understanding</h3><p>State, Identify, Define, Describe, Explain</p></div>
+      <div class="ao-zone-list" id="zone-AO1"></div>
+    </div>
+    <div class="ao-zone" data-zone="AO2">
+      <div class="ao-zone-head"><h3>AO2 — Practical Application</h3><p>Draw, Export, Write formula/code, Save file</p></div>
+      <div class="ao-zone-list" id="zone-AO2"></div>
+    </div>
+    <div class="ao-zone" data-zone="AO3">
+      <div class="ao-zone-head"><h3>AO3 — Analyse, Compare &amp; Evaluate</h3><p>Compare, Contrast, Evaluate, Discuss, Justify</p></div>
+      <div class="ao-zone-list" id="zone-AO3"></div>
+    </div>
+  </div>
+  <div class="ao-summary" id="aoSummary" aria-live="polite"></div>
+</section>
+
+<!-- 4. 2027 FILE NAMING LAB -->
+<section class="panel" id="file-naming">
+  <div class="sec-header">
+    <h2>04. 2027 Paperless Saving — Grade 8 Multi-Topic File Naming Lab</h2>
+    <span class="ko">2027 인쇄 폐지 대비 · SVG / PNG / XLSX / CSV / PY / PDF 파일명 검증</span>
+  </div>
+  <div class="fn-list" id="fnContainer"></div>
+</section>
+
+<!-- 5. SPOT-THE-ERROR QUIZ -->
+<section class="panel" id="quiz">
+  <div class="sec-header">
+    <h2>05. Practical Spot-the-Error Quiz (10 Questions)</h2>
+    <span class="ko">실기 오류 찾기 10문제 (벡터 · 스프레드시트 · 파이썬 · 테스트)</span>
+  </div>
+  <div class="quiz-list" id="quizList"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Grade 8 Vector, Spreadsheet &amp; Python AO Lab · Mr. Joshua's ICT · Weihai Zhongshi Foreign School · Single-file offline-ready portal.
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var savedTheme = localStorage.getItem("wzfs-theme");
+  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("wzfs-theme", next); } catch (e) {}
+  });
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".tab-pane").forEach(function (p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  var STORAGE_KEY = "wzfs-g8-practical-ao-v1";
+  var state = { aoCorrect: 0, fnDone: {}, quizDone: {} };
+  try {
+    var loaded = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (loaded) state = Object.assign(state, loaded);
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateStats();
+  }
+  function updateStats() {
+    document.getElementById("statAo").textContent = state.aoCorrect + " / 15";
+    document.getElementById("statFn").textContent = Object.keys(state.fnDone).length + " / 8";
+    var qRight = Object.keys(state.quizDone).filter(function (k) { return state.quizDone[k]; }).length;
+    document.getElementById("statQ").textContent = qRight + " / 10";
+  }
+
+  // SVG Live Inspector (safe DOMParser render)
+  var svgInput = document.getElementById("svgCode");
+  var defaultSvg = svgInput.value;
+  var svgPreview = document.getElementById("svgPreview");
+  function renderSvg() {
+    var parser = new DOMParser();
+    var doc = parser.parseFromString(svgInput.value, "image/svg+xml");
+    svgPreview.innerHTML = "";
+    var err = doc.querySelector("parsererror");
+    if (err || !doc.documentElement || doc.documentElement.nodeName.toLowerCase() !== "svg") {
+      svgPreview.textContent = "Check SVG syntax (all tags must be closed properly).";
+      return;
+    }
+    // Strip any script elements defensively
+    doc.querySelectorAll("script").forEach(function (s) { s.remove(); });
+    svgPreview.appendChild(document.importNode(doc.documentElement, true));
+  }
+  svgInput.addEventListener("input", renderSvg);
+  document.getElementById("resetSvgBtn").addEventListener("click", function () {
+    svgInput.value = defaultSvg; renderSvg();
+  });
+  var zoomRange = document.getElementById("zoomRange");
+  zoomRange.addEventListener("input", function () {
+    document.getElementById("zoomVal").textContent = zoomRange.value + "%";
+    svgPreview.style.transform = "scale(" + (zoomRange.value / 100) + ")";
+  });
+  renderSvg();
+
+  // AO1 / AO2 / AO3 Card Sort (15 Cards across Vector, Spreadsheets, Python)
+  var AO_CARDS = [
+    { id: "g1", text: "Define what a vector graphic is and explain how it stores shapes.", cmd: "Vector · Define", ao: "AO1", why: "Define tests factual recall of vector storage (mathematical paths) (AO1)." },
+    { id: "g2", text: "Use Path > Difference in Inkscape to cut a star out of a circle and export as badge.png.", cmd: "Vector · Create / Export", ao: "AO2", why: "Executing Inkscape path operations and exporting files is AO2." },
+    { id: "g3", text: "Compare vector graphics (.svg) with bitmap graphics (.jpg) for printing a large school banner.", cmd: "Vector · Compare", ao: "AO3", why: "Compare contrasts both formats using 'whereas' for a scenario (AO3)." },
+    { id: "g4", text: "State the SVG tag used to draw a circle and name two of its attributes.", cmd: "Vector · State", ao: "AO1", why: "State asks for direct factual recall (<circle>, cx, cy, r) (AO1)." },
+    { id: "g5", text: "Curve the text 'WEIHAI ICT' around a circular badge using Text > Put on Path and save as badge.svg.", cmd: "Vector · Apply / Save", ao: "AO2", why: "Applying Inkscape tools and saving native .svg is practical AO2." },
+    { id: "g6", text: "Justify choosing PNG instead of JPG when exporting a logo with a transparent background.", cmd: "Vector · Justify", ao: "AO3", why: "Justify defends a format choice with reasoned ICT evidence (AO3)." },
+    { id: "g7", text: "Explain why an absolute cell reference ($B$1) is used before replicating a tax formula down 20 rows.", cmd: "Spreadsheets · Explain", ao: "AO1", why: "Explain uses PAR to show why absolute referencing works (AO1)." },
+    { id: "g8", text: "Open sales.csv, save immediately as sales_model.xlsx, and enter =SUM(C2:C15) in cell C16.", cmd: "Spreadsheets · Save / Enter", ao: "AO2", why: "Converting .csv to .xlsx and writing working formulae is AO2." },
+    { id: "g9", text: "Evaluate whether a pie chart or a line graph is better for showing daily temperature changes over 30 days.", cmd: "Spreadsheets · Evaluate", ao: "AO3", why: "Evaluate weighs pros/cons of each chart type and concludes (AO3)." },
+    { id: "g10", text: "Export both the Values View and Formulae View (with row/column headings) as separate PDF files.", cmd: "Spreadsheets · Export PDF", ao: "AO2", why: "Configuring page setup and exporting digital PDFs is practical AO2." },
+    { id: "g11", text: "Describe the difference between a spreadsheet formula and a spreadsheet function.", cmd: "Spreadsheets · Describe", ao: "AO1", why: "Describe recalls defining features of formulae vs built-in functions (AO1)." },
+    { id: "g12", text: "Write a Python if/elif/else program that grades a score and save it as grade_app.py.", cmd: "Python · Write / Save", ao: "AO2", why: "Writing and saving working Python code is practical AO2." },
+    { id: "g13", text: "Identify one normal, one boundary and one abnormal test value for a quiz score from 0 to 100.", cmd: "Testing · Identify", ao: "AO1", why: "Identify recalls and classifies test-data types (AO1)." },
+    { id: "g14", text: "Compare a for loop with a while loop when asking a user for a password until it is valid.", cmd: "Python · Compare", ao: "AO3", why: "Compare contrasts count-controlled vs condition-controlled loops (AO3)." },
+    { id: "g15", text: "Discuss two advantages of testing a program with abnormal data before releasing it to students.", cmd: "Testing · Discuss", ao: "AO3", why: "Discuss evaluates the impact and value of abnormal testing (AO3)." }
+  ];
+
+  var selectedCardId = null;
+  function renderAoDeck() {
+    var deck = document.getElementById("aoDeck");
+    deck.innerHTML = "";
+    ["AO1", "AO2", "AO3"].forEach(function (z) { document.getElementById("zone-" + z).innerHTML = ""; });
+    AO_CARDS.forEach(function (item) {
+      var el = document.createElement("div");
+      el.className = "sort-card"; el.draggable = true; el.dataset.id = item.id;
+      el.innerHTML =
+        '<div class="card-q">' + item.text + '</div>' +
+        '<div class="card-cmd">' + item.cmd + '</div>' +
+        '<div class="quick-move"><button type="button" data-move="AO1">→ AO1</button><button type="button" data-move="AO2">→ AO2</button><button type="button" data-move="AO3">→ AO3</button></div>' +
+        '<div class="card-fb"></div>';
+      el.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", item.id); selectedCardId = item.id; });
+      el.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-move]");
+        if (btn) { moveCardToZone(item.id, btn.dataset.move); return; }
+        document.querySelectorAll(".sort-card.selected").forEach(function (c) { c.classList.remove("selected"); });
+        selectedCardId = item.id; el.classList.add("selected");
+      });
+      deck.appendChild(el);
+    });
+    updateAoDeckCount();
+    document.getElementById("aoSummary").textContent = "";
+  }
+  function moveCardToZone(cardId, zoneName) {
+    var el = document.querySelector('.sort-card[data-id="' + cardId + '"]');
+    if (!el) return;
+    el.classList.remove("selected", "correct", "wrong");
+    el.querySelector(".card-fb").textContent = "";
+    var target = zoneName === "deck" ? document.getElementById("aoDeck") : document.getElementById("zone-" + zoneName);
+    target.appendChild(el);
+    selectedCardId = null;
+    updateAoDeckCount();
+  }
+  function updateAoDeckCount() {
+    var left = document.getElementById("aoDeck").querySelectorAll(".sort-card").length;
+    document.getElementById("aoStatus").textContent = left === 0 ? "All 15 cards sorted — click Check All Cards" : left + " card" + (left === 1 ? "" : "s") + " remaining in deck";
+  }
+  document.querySelectorAll(".ao-zone, #aoDeck").forEach(function (zoneEl) {
+    zoneEl.addEventListener("dragover", function (e) { e.preventDefault(); zoneEl.classList.add("drag-over"); });
+    zoneEl.addEventListener("dragleave", function () { zoneEl.classList.remove("drag-over"); });
+    zoneEl.addEventListener("drop", function (e) {
+      e.preventDefault(); zoneEl.classList.remove("drag-over");
+      var cid = e.dataTransfer.getData("text/plain") || selectedCardId;
+      if (cid) moveCardToZone(cid, zoneEl.dataset.zone);
+    });
+    zoneEl.addEventListener("click", function (e) {
+      if (selectedCardId && !e.target.closest(".sort-card")) moveCardToZone(selectedCardId, zoneEl.dataset.zone);
+    });
+  });
+  document.getElementById("checkAoBtn").addEventListener("click", function () {
+    var correct = 0, placed = 0;
+    AO_CARDS.forEach(function (item) {
+      var el = document.querySelector('.sort-card[data-id="' + item.id + '"]');
+      var parentZone = el.closest("[data-zone]").dataset.zone;
+      var fb = el.querySelector(".card-fb");
+      if (parentZone === "deck") { fb.textContent = "Not sorted yet."; return; }
+      placed++;
+      if (parentZone === item.ao) {
+        correct++; el.classList.add("correct"); el.classList.remove("wrong");
+        fb.textContent = "Correct (" + item.ao + ") — " + item.why;
+      } else {
+        el.classList.add("wrong"); el.classList.remove("correct");
+        fb.textContent = "Try again — this is " + item.ao + ". " + item.why;
+      }
+    });
+    state.aoCorrect = Math.max(state.aoCorrect, correct); saveState();
+    var sum = document.getElementById("aoSummary");
+    sum.style.color = correct === AO_CARDS.length ? "var(--good)" : "var(--navy)";
+    sum.textContent = "Result: " + correct + " / " + AO_CARDS.length + " correct (" + placed + " placed).";
+  });
+  document.getElementById("resetAoBtn").addEventListener("click", renderAoDeck);
+
+  // 2027 File Naming Lab (8 tasks)
+  var FN_TASKS = [
+    { id: "f1", prompt: "1. Save your editable Inkscape logo named 'school_badge' in its native vector format:", placeholder: "school_badge.svg", check: function (v) { return v === "school_badge.svg"; }, okMsg: "Correct — .svg keeps every vector path editable.", errMsg: "Use exact lowercase name + vector extension: school_badge.svg" },
+    { id: "f2", prompt: "2. Export 'school_badge' as a lossless web bitmap supporting transparency:", placeholder: "school_badge.png", check: function (v) { return v === "school_badge.png"; }, okMsg: "Correct — .png supports crisp transparent backgrounds.", errMsg: "Export as school_badge.png (not .jpg, which loses transparency)." },
+    { id: "f3", prompt: "3. You opened raw data 'budget.csv' in spreadsheet software. Save it as 'Trip_Budget' so formulae are NOT lost:", placeholder: "Trip_Budget.xlsx", check: function (v) { return v === "Trip_Budget.xlsx"; }, okMsg: "Correct — .xlsx keeps all formulae, formatting and charts (.csv deletes them!).", errMsg: "Must be native spreadsheet format: Trip_Budget.xlsx" },
+    { id: "f4", prompt: "4. Export the Formulae View of your spreadsheet for digital submission (no printing) named 'Trip_Budget_Formulae':", placeholder: "Trip_Budget_Formulae.pdf", check: function (v) { return v === "Trip_Budget_Formulae.pdf"; }, okMsg: "Correct — .pdf locks gridlines, row/column headings and full formulae.", errMsg: "Export digitally as Trip_Budget_Formulae.pdf" },
+    { id: "f5", prompt: "5. Save your Python score-checker script cleanly with lowercase & underscore as 'score_checker':", placeholder: "score_checker.py", check: function (v) { return v === "score_checker.py"; }, okMsg: "Correct — Python scripts use the .py extension.", errMsg: "Exact filename is score_checker.py (never .py.txt)." },
+    { id: "f6", prompt: "6. Save your digital Evidence Document for candidate 0088 as 'G8_Evidence_0088' in native word-processing format:", placeholder: "G8_Evidence_0088.docx", check: function (v) { return v === "G8_Evidence_0088.docx"; }, okMsg: "Correct — .docx preserves screenshots and header/footer details.", errMsg: "Exact filename is G8_Evidence_0088.docx" },
+    { id: "f7", prompt: "7. Which generic 3-letter format stores comma-separated tabular data with NO formulae or formatting? (with dot)", placeholder: ".csv", check: function (v) { return v.toLowerCase() === ".csv" || v.toLowerCase() === "csv"; }, okMsg: "Correct — .csv (Comma-Separated Values) is a generic plain-text table format.", errMsg: "Type .csv" },
+    { id: "f8", prompt: "8. Bundle your final digital project folder into a single compressed archive named 'G8_Project_0088' using a generic archive format:", placeholder: "G8_Project_0088.zip", check: function (v) { return v === "G8_Project_0088.zip" || v === "G8_Project_0088.rar"; }, okMsg: "Correct — .zip (or .rar) reduces file size and keeps folders intact.", errMsg: "Use G8_Project_0088.zip (or .rar)." }
+  ];
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderFileNaming() {
+    var box = document.getElementById("fnContainer");
+    box.innerHTML = "";
+    FN_TASKS.forEach(function (t) {
+      var div = document.createElement("div");
+      div.className = "fn-item";
+      div.innerHTML =
+        '<p>' + escHtml(t.prompt) + '</p>' +
+        '<div class="fn-row">' +
+          '<input type="text" id="in-' + t.id + '" placeholder="' + escHtml(t.placeholder) + '" value="' + escHtml(state.fnDone[t.id] || "") + '">' +
+          '<button type="button" class="btn sm accent" data-fn="' + t.id + '">Check</button>' +
+        '</div>' +
+        '<div class="fn-fb' + (state.fnDone[t.id] ? ' ok' : '') + '" id="fb-' + t.id + '">' + (state.fnDone[t.id] ? escHtml(t.okMsg) : '') + '</div>';
+      box.appendChild(div);
+    });
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-fn]");
+      if (!btn) return;
+      var task = FN_TASKS.find(function (x) { return x.id === btn.dataset.fn; });
+      var val = document.getElementById("in-" + task.id).value.trim();
+      var fb = document.getElementById("fb-" + task.id);
+      if (task.check(val)) {
+        fb.className = "fn-fb ok"; fb.textContent = task.okMsg;
+        state.fnDone[task.id] = val; saveState();
+      } else {
+        fb.className = "fn-fb err"; fb.textContent = task.errMsg;
+      }
+    });
+  }
+
+  // Spot-the-Error Quiz
+  var QUIZ = [
+    { q: "1. A logo enlarged to 400% shows blocky jagged edges (pixelation). What caused this?", opts: ["It was saved as a bitmap (.jpg/.png) instead of a vector (.svg)", "It used too many Bezier nodes", "It was aligned to the page centre", "It used a relative path"], ans: 0, exp: "Bitmap images store fixed pixels, so enlarging them causes pixelation; vectors scale mathematically." },
+    { q: "2. In Inkscape, which path operation cuts the top shape OUT of the bottom shape to make a crescent moon?", opts: ["Path > Union", "Path > Difference", "Object > Group", "Text > Put on Path"], ans: 1, exp: "Difference subtracts the top object from the bottom object; Union merges them." },
+    { q: "3. In SVG code, what does the attribute r=\"30\" control inside <circle cx=\"70\" cy=\"75\" r=\"30\"/>?", opts: ["Rotation angle", "Radius of the circle", "Red colour value", "Row height"], ans: 1, exp: "cx and cy set the centre coordinates; r sets the radius." },
+    { q: "4. A student replicates =B2*E1 down a spreadsheet column, and row 3 turns into =B3*E2 (giving 0). How do they fix it?", opts: ["Change E1 to $E$1 (absolute reference)", "Save the file as .csv", "Delete column B", "Use =COUNT(E1)"], ans: 0, exp: "Adding $ signs ($E$1) locks the reference so it does not shift when copied down." },
+    { q: "5. Why did a student's spreadsheet formulae disappear after closing and reopening 'budget.csv'?", opts: [".csv only stores plain text values, not formulae — it must be saved as .xlsx", "Excel deleted them automatically for security", "Row headings were switched off", "The font was too small"], ans: 0, exp: "CSV is a generic text-only format; always Save As native .xlsx immediately." },
+    { q: "6. In a spreadsheet Values View PDF export, a cell displays #####. What must the student fix?", opts: ["Widen the column (Autofit) so the full number is visible", "Turn on Show Formulas", "Delete the number", "Change it to text"], ans: 0, exp: "##### means the column is too narrow to show the formatted number." },
+    { q: "7. Look at this Python code: age = input('Age: ') followed by if age >= 13:. Why does it crash with a TypeError?", opts: ["input() returns a string — it needs int(input('Age: '))", "Python does not allow >=", "13 must be in quotes", "Variables cannot be named age"], ans: 0, exp: "input() always returns text (str); wrap it in int() or float() before numeric comparisons." },
+    { q: "8. A Python program accepts exam percentages from 0 to 100. Which test set checks BOUNDARY (extreme) values?", opts: ["45 and 72", "0 and 100", "-10 and 'hello'", "50 only"], ans: 1, exp: "0 and 100 sit on the exact minimum and maximum valid boundaries." },
+    { q: "9. In the PAR writing frame for an 'Explain' question, what does P-A-R stand for?", opts: ["Print – Align – Resize", "Problem – Action – Result", "Pixel – Aspect – Ratio", "Python – Array – Return"], ans: 1, exp: "PAR = Problem (the need), Action (the ICT step/tool), Result (the clear outcome)." },
+    { q: "10. Which Assessment Objective is tested when you 'Justify choosing a solid-state drive over a hard disk for a laptop'?", opts: ["AO1", "AO2", "AO3", "None"], ans: 2, exp: "Justify, Compare, Evaluate and Discuss require reasoned judgement (AO3)." }
+  ];
+
+  function renderQuiz() {
+    var box = document.getElementById("quizList");
+    box.innerHTML = "";
+    QUIZ.forEach(function (item, idx) {
+      var card = document.createElement("div");
+      card.className = "q-card";
+      var html = '<p class="q-stem">' + escHtml(item.q) + '</p><div class="q-opts">';
+      item.opts.forEach(function (opt, oi) {
+        html += '<button type="button" class="q-opt" data-q="' + idx + '" data-o="' + oi + '">' + escHtml(opt) + '</button>';
+      });
+      html += '</div><div class="q-exp" id="qexp-' + idx + '"></div>';
+      card.innerHTML = html;
+      box.appendChild(card);
+    });
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button.q-opt");
+      if (!btn) return;
+      var qi = parseInt(btn.dataset.q, 10), oi = parseInt(btn.dataset.o, 10);
+      var item = QUIZ[qi];
+      btn.closest(".q-card").querySelectorAll(".q-opt").forEach(function (b, bi) {
+        b.classList.remove("correct", "wrong");
+        if (bi === item.ans) b.classList.add("correct");
+        else if (bi === oi) b.classList.add("wrong");
+      });
+      var exp = document.getElementById("qexp-" + qi);
+      exp.className = "q-exp show";
+      exp.textContent = (oi === item.ans ? "Correct — " : "Incorrect — ") + item.exp;
+      state.quizDone[qi] = (oi === item.ans);
+      saveState();
+    });
+  }
+
+  document.getElementById("downloadReportBtn").addEventListener("click", function () {
+    var name = (document.getElementById("studentName").value || "Grade8_Student").trim();
+    var qRight = Object.keys(state.quizDone).filter(function (k) { return state.quizDone[k]; }).length;
+    var lines = [
+      "WZFS ICT — GRADE 8 PRACTICAL AO LAB REPORT",
+      "==========================================",
+      "Student Name: " + name,
+      "Date: " + new Date().toLocaleString(),
+      "Topics: Vector Graphics (30% Fall Final), Spreadsheets & Python",
+      "",
+      "1. AO1 / AO2 / AO3 Card Sort: " + state.aoCorrect + " / 15",
+      "2. 2027 Paperless File-Naming Lab: " + Object.keys(state.fnDone).length + " / 8",
+      "3. Practical Spot-the-Error Quiz: " + qRight + " / 10"
+    ];
+    var blob = new Blob([lines.join("\n")], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name.replace(/[^a-z0-9_-]/gi, "_") + "_G8_Practical_AO_Report.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  renderAoDeck();
+  renderFileNaming();
+  renderQuiz();
+  updateStats();
+})();
+</script>
+<script src="../assets/eal-bar.js" defer></script>
+</body>
+</html>

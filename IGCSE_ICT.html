@@ -1,137 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IGCSE ICT 0417 — Fall 2026 | Mr. Joshua's ICT</title>
-    <link rel="stylesheet" href="assets/tailwind.css">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-        .traditional-heading { font-family: 'Merriweather', serif; }
-        .academic-card { background-color: #1e293b; border: 1px solid #334155; transition: all 0.3s ease; }
-        a.academic-card:hover { transform: translateY(-4px); border-color: #f59e0b; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge IGCSE ICT 0417 — Complete 21-Unit Curriculum Map | Mr. Joshua's ICT</title>
+<meta name="description" content="Complete 21-unit Cambridge IGCSE ICT 0417 (2026–2028) curriculum reference linking to dedicated Grade 9 and Grade 10 pathways.">
+<link rel="stylesheet" href="practice/practice.css">
+<link rel="stylesheet" href="study-guides/study-guides.css">
+<style>
+  .grade-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .grade-bar .wrap {
+    max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .pathway-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pathway-tabs a {
+    text-decoration: none; font-size: .86rem; font-weight: 600; padding: 6px 12px;
+    border-radius: 6px; border: 1px solid var(--border); color: var(--muted); background: var(--surface);
+  }
+  .pathway-tabs a:hover { border-color: var(--navy); color: var(--navy); }
+  .pathway-tabs a.current { background: #1F3864; color: #fff; border-color: #1F3864; }
+  .eal-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .eal-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .eal-btn {
+    font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .eal-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  body.hide-ko .ko, body.hide-ko .ko-line, body.hide-ko .ko-sub { display: none !important; }
+  .ko-sub { display: block; font-size: .85rem; color: var(--muted); margin-top: 3px; }
+  .split-hubs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 16px 0; }
+  .hub-box {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 20px; transition: border-color .15s, transform .15s;
+  }
+  .hub-box:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .hub-box.g9 { border-top: 3px solid var(--gold); }
+  .hub-box.g10 { border-top: 3px solid var(--navy); }
+  .hub-kicker { font-family: var(--mono); font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); }
+  .hub-box.g10 .hub-kicker { color: var(--accent); }
+  .hub-box h3 { margin: 5px 0 6px; color: var(--navy); font-size: 1.18rem; }
+  .hub-box p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .hub-cta { margin-top: auto; padding-top: 12px; font-weight: 700; font-size: .88rem; color: var(--navy); }
+</style>
 </head>
 <body>
-    <header class="py-12 px-6 text-center border-b border-slate-800">
-        <a href="index.html" class="text-sm text-slate-400 hover:text-amber-500">← Back to Mr. Joshua's ICT</a>
-        <h1 class="mt-4 text-4xl md:text-5xl font-black traditional-heading">IGCSE ICT <span class="text-amber-500">0417</span></h1>
-        <p class="mt-3 text-amber-500 uppercase tracking-wide font-medium">Grades 9 – 10 · Fall 2026 · Syllabus 2026–2028</p>
-        <a href="finals.html" class="mt-4 inline-block bg-amber-500/10 border border-amber-500/40 hover:border-amber-500 text-amber-300 rounded-full px-4 py-1 text-sm font-medium">📅 Fall Final Exams: Grade 9 (Thu 31 Dec · 1h 30m Doc Production) · Grade 10 (Mon 4 Jan · Theory 1h 30m &amp; Unit 21 Practical 1h 30m) — Open Hub →</a>
-    </header>
 
-    <main class="flex-1 max-w-6xl mx-auto w-full px-6 py-12 space-y-12">
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="academic-card rounded-2xl p-6 md:p-8">
-                <p class="text-xs font-semibold tracking-widest text-amber-500 uppercase">Grade 9</p>
-                <h2 class="text-2xl font-bold traditional-heading mt-2">Units 11 – 13</h2>
-                <p class="text-slate-400 text-sm mt-1">Theory and practical, mixed</p>
-                <ul class="mt-4 space-y-2 text-slate-300 text-sm">
-                    <li>📁 <strong>11 File management</strong> — 11.1 manage files: locate, open and import, save in a folder structure with sensible names, save and export in application formats and generic formats (css, csv, gif, htm, jpg, pdf, png, rtf, txt, zip, rar) · 11.2 reduce file size by compression (.zip, .rar)</li>
-                    <li>🖼️ <strong>12 Images</strong> — place with precision, resize keeping or adjusting the aspect ratio, crop, rotate, reflect, brightness, contrast, group and layer · know that lower resolution or colour depth reduces file size</li>
-                    <li>📐 <strong>13 Layout</strong> — 13.1 create or edit a document (place objects, wrap text above, below, square, tight) · 13.2 tables (insert / delete rows and columns, merge cells, alignment, gridlines, shading, row height, column width) · 13.3 headers and footers with automated objects (file information, page numbers, total pages, date, time)</li>
-                </ul>
-                <p class="mt-3 text-sm text-amber-300 bg-amber-500/10 border border-amber-500/40 rounded-lg px-3 py-2"><strong>Final Exam:</strong> Thursday, 31 December · 8:15 am · 1 hr 30 min (Document Production Practical).</p>
-                <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="finals.html#g9" class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold rounded-lg px-5 py-3">📅 Grade 9 Final Exam Plan →</a>
-                    <a href="practice/grade9.html" class="inline-block border border-slate-600 hover:border-amber-500 text-slate-200 font-semibold rounded-lg px-5 py-3">✎ Study &amp; Practice Guide →</a>
-                </div>
-            </div>
-            <div class="academic-card rounded-2xl p-6 md:p-8">
-                <p class="text-xs font-semibold tracking-widest text-amber-500 uppercase">Grade 10</p>
-                <h2 class="text-2xl font-bold traditional-heading mt-2">Theory (Units 1–6, 8, 10) + Unit 21 Practical</h2>
-                <p class="text-slate-400 text-sm mt-1">Paper 1 theory (1 hr 30 min) and Unit 21 Website Authoring practical (1 hr 30 min)</p>
-                <ul class="mt-4 space-y-2 text-slate-300 text-sm">
-                    <li>💻 <strong>Theory Exam (1 hr 30 min):</strong> Units 1–5 (Systems, I/O, Storage, Networks, Effects of IT), Unit 6 (ICT Applications), Unit 8 (8.1 Physical safety, 8.2 eSafety &amp; threats up to Vishing) and Unit 10 (Communication).</li>
-                    <li>🌐 <strong>Practical Exam (1 hr 30 min):</strong> <strong>Unit 21 Website Authoring ONLY</strong> (HTML content layer, external CSS presentation layer, tables, metatags, relative paths, media, bookmarks &amp; Evidence Document).</li>
-                </ul>
-                <p class="mt-3 text-sm text-amber-300 bg-amber-500/10 border border-amber-500/40 rounded-lg px-3 py-2"><strong>Final Exams (Mon 4 Jan):</strong> Exam 1 Theory at 8:15 am (1 hr 30 min) · Exam 2 Practical in the afternoon after lunch (1 hr 30 min · Unit 21 ONLY).</p>
-                <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="finals.html#g10" class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold rounded-lg px-5 py-3">📅 Grade 10 Final Exam Plan →</a>
-                    <a href="study-guides/grade10-theory.html" class="inline-block border border-slate-600 hover:border-amber-500 text-slate-200 font-semibold rounded-lg px-5 py-3">📘 Theory Guide →</a>
-                    <a href="practice/unit21-web.html" class="inline-block border border-slate-600 hover:border-amber-500 text-slate-200 font-semibold rounded-lg px-5 py-3">🌐 Unit 21 Lab →</a>
-                </div>
-            </div>
-        </section>
+<div class="grade-bar noprint">
+  <div class="wrap">
+    <nav class="pathway-tabs" aria-label="Grade pathways">
+      <a href="index.html">Home</a>
+      <a href="middle.html">Grade 8</a>
+      <a href="grade9.html">Grade 9</a>
+      <a href="grade10.html">Grade 10</a>
+      <a href="IGCSE_ICT.html" class="current" aria-current="page">0417 Syllabus Map</a>
+    </nav>
+    <div class="eal-controls" role="group" aria-label="Language support">
+      <span class="eal-label">EAL Support:</span>
+      <button type="button" class="eal-btn active" data-lang="both">English + 한국어</button>
+      <button type="button" class="eal-btn" data-lang="en">English only</button>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</div>
 
-        <section>
-            <a href="study-guides/index.html" class="academic-card rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-4">
-                <div class="flex-1">
-                    <p class="text-xs font-semibold tracking-widest text-amber-500 uppercase">Study Guides &amp; Resource Packs</p>
-                    <h2 class="text-xl md:text-2xl font-bold traditional-heading mt-1">How to understand the question and write the answer</h2>
-                    <p class="text-slate-400 text-sm mt-2">Unit 1 · Unit 2 · Unit 12 · Units 13–16 · Units 11–17 Mastery · Paper 1 Exam Techniques · Paper 2 &amp; 3 Checklists — command words, connectives, model answers and EN/한국어 glossaries.</p>
-                </div>
-                <span class="text-amber-500 font-semibold whitespace-nowrap">Open the study guides →</span>
-            </a>
-        </section>
+<header class="banner">
+  <div class="wrap">
+    <div class="eyebrow">CAMBRIDGE IGCSE ICT 0417 &nbsp;·&nbsp; 2026–2028 SYLLABUS &nbsp;·&nbsp; COMPLETE 21-UNIT MAP</div>
+    <h1>IGCSE ICT 0417 Curriculum Reference</h1>
+    <div class="ko">케임브리지 IGCSE ICT 0417 전체 21단원 교육과정 안내</div>
+  </div>
+</header>
 
-        <section>
-            <h2 class="text-xl font-bold traditional-heading mb-4">Syllabus 2026–2028 at a glance — the 21 topics</h2>
-            <div class="overflow-x-auto rounded-xl border border-slate-700">
-                <table class="w-full text-sm">
-                    <thead class="bg-slate-800 text-slate-300"><tr><th class="text-left p-3">#</th><th class="text-left p-3">Topic</th><th class="text-left p-3">Examined in</th><th class="text-left p-3">Fall 2026</th></tr></thead>
-                    <tbody class="divide-y divide-slate-700 text-slate-300">
-                        <tr><td class="p-3">1</td><td class="p-3">Types and components of computer systems</td><td class="p-3">Paper 1</td><td class="p-3"><span class="text-amber-300 font-semibold">G10</span></td></tr>
-                        <tr><td class="p-3">2</td><td class="p-3">Input and output devices</td><td class="p-3">Paper 1</td><td class="p-3"><span class="text-amber-300 font-semibold">G10</span></td></tr>
-                        <tr><td class="p-3">3</td><td class="p-3">Storage devices and media</td><td class="p-3">Paper 1</td><td class="p-3"><span class="text-amber-300 font-semibold">G10</span></td></tr>
-                        <tr><td class="p-3">4</td><td class="p-3">Networks and the effects of using them</td><td class="p-3">Paper 1</td><td class="p-3"></td></tr>
-                        <tr><td class="p-3">5</td><td class="p-3">The effects of using IT</td><td class="p-3">Paper 1</td><td class="p-3"></td></tr>
-                        <tr><td class="p-3">6</td><td class="p-3">ICT applications</td><td class="p-3">Paper 1</td><td class="p-3"></td></tr>
-                        <tr><td class="p-3">7</td><td class="p-3">The systems life cycle</td><td class="p-3">Paper 1</td><td class="p-3"></td></tr>
-                        <tr><td class="p-3">8</td><td class="p-3">Safety and security</td><td class="p-3">Paper 1</td><td class="p-3"></td></tr>
-                        <tr><td class="p-3">9</td><td class="p-3">Audience</td><td class="p-3">Paper 1</td><td class="p-3"></td></tr>
-                        <tr><td class="p-3">10</td><td class="p-3">Communication</td><td class="p-3">Paper 1</td><td class="p-3"></td></tr>
-                        <tr><td class="p-3">11</td><td class="p-3">File management</td><td class="p-3">Papers 1, 2 and 3</td><td class="p-3"><span class="text-amber-300 font-semibold">G9</span></td></tr>
-                        <tr><td class="p-3">12</td><td class="p-3">Images</td><td class="p-3">Papers 1, 2 and 3</td><td class="p-3"><span class="text-amber-300 font-semibold">G9</span></td></tr>
-                        <tr><td class="p-3">13</td><td class="p-3">Layout</td><td class="p-3">Papers 1, 2 and 3</td><td class="p-3"><span class="text-amber-300 font-semibold">G9</span></td></tr>
-                        <tr><td class="p-3">14</td><td class="p-3">Styles</td><td class="p-3">Papers 1, 2 and 3</td><td class="p-3"><span class="text-amber-300 font-semibold">G10</span></td></tr>
-                        <tr><td class="p-3">15</td><td class="p-3">Proofing</td><td class="p-3">Papers 1, 2 and 3</td><td class="p-3"><span class="text-amber-300 font-semibold">G10</span></td></tr>
-                        <tr><td class="p-3">16</td><td class="p-3">Graphs and charts</td><td class="p-3">Papers 1, 2 and 3</td><td class="p-3"><span class="text-amber-300 font-semibold">G10</span></td></tr>
-                        <tr><td class="p-3">17</td><td class="p-3">Document production</td><td class="p-3">Papers 1 and 2</td><td class="p-3"><span class="text-amber-300 font-semibold">G10</span></td></tr>
-                        <tr><td class="p-3">18</td><td class="p-3">Databases</td><td class="p-3">Papers 1 and 2</td><td class="p-3"></td></tr>
-                        <tr><td class="p-3">19</td><td class="p-3">Presentations</td><td class="p-3">Papers 1 and 2</td><td class="p-3"><span class="text-amber-300 font-semibold">G10</span></td></tr>
-                        <tr><td class="p-3">20</td><td class="p-3">Spreadsheets</td><td class="p-3">Papers 1 and 3</td><td class="p-3"></td></tr>
-                        <tr><td class="p-3">21</td><td class="p-3">Website authoring</td><td class="p-3">Papers 1 and 3</td><td class="p-3"></td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="text-slate-400 text-sm mt-3">Paper 1 can ask theory questions on every topic. Topics 11–16 are skills used in both practical papers.</p>
-        </section>
+<main>
 
-        <section>
-            <h2 class="text-xl font-bold traditional-heading mb-4">How the qualification is assessed</h2>
-            <div class="overflow-x-auto rounded-xl border border-slate-700">
-                <table class="w-full text-sm">
-                    <thead class="bg-slate-800 text-slate-300"><tr><th class="text-left p-3">Paper</th><th class="text-left p-3">Title</th><th class="text-left p-3">Time</th><th class="text-left p-3">Marks</th><th class="text-left p-3">Weighting</th></tr></thead>
-                    <tbody class="divide-y divide-slate-700 text-slate-300">
-                        <tr><td class="p-3">1</td><td class="p-3">Theory — compulsory questions on sections 1–21</td><td class="p-3">1 h 30 min</td><td class="p-3">80</td><td class="p-3">40%</td></tr>
-                        <tr><td class="p-3">2</td><td class="p-3">Document Production, Databases and Presentations — practical (sections 17–19, using the skills in 11–16)</td><td class="p-3">2 h 15 min</td><td class="p-3">70</td><td class="p-3">30%</td></tr>
-                        <tr><td class="p-3">3</td><td class="p-3">Spreadsheets and Website Authoring — practical (sections 20–21, using the skills in 11–16)</td><td class="p-3">2 h 15 min</td><td class="p-3">70</td><td class="p-3">30%</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="text-slate-400 text-sm mt-3">The golden rule for the practical papers: type your <strong class="text-slate-200">name, centre number and candidate number</strong> on every piece of evidence before you print it.</p>
-        </section>
+  <section class="block" id="choose-year" style="margin-top:10px">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>Looking for your class page? Go straight to your grade pathway</h2>
+      <span class="ko">학년별 전용 페이지로 바로 이동</span>
+    </div>
+    <p class="lead">To avoid confusion between Year 1 and Year 2 schedules, Grade 9 and Grade 10 each have their own dedicated hub below.</p>
 
-        <section>
-            <h2 class="text-xl font-bold traditional-heading mb-4">More revision resources</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <a href="study-guides/grade10-theory.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">📘 Grade 10 Theory Final (Units 1–6, 8 &amp; 10)</h3><p class="text-slate-400 text-sm mt-1">Complete notes, 20 MCQs, blanks, mark-schemed exam Qs &amp; 28 flashcards covering Units 1–6, Unit 8 (to Vishing) &amp; Unit 10.</p></a>
-                <a href="practice/unit21-web.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">🌐 Unit 21 Website Authoring Practical</h3><p class="text-slate-400 text-sm mt-1">Dedicated 1 hr 30 min practical guide: HTML, external CSS, tables, metatags, relative paths, live labs &amp; Evidence rules.</p></a>
-                <a href="practice/databases.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">🗄 Paper 2 Databases (Unit 18)</h3><p class="text-slate-400 text-sm mt-1">Relational tables, CSV import, forms, interactive query lab, calculated fields, reports and mark schemes.</p></a>
-                <a href="study-guides/exam-techniques.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">✍ Paper 1 Exam Techniques</h3><p class="text-slate-400 text-sm mt-1">Connectives, avoiding zero-mark words, keyword-to-mark mapping and self-marked theory practice.</p></a>
-                <a href="study-guides/checklists.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">✓ Paper 2 &amp; 3 Printable Checklists</h3><p class="text-slate-400 text-sm mt-1">EN/한국어 Paper 2 skills checklist, Paper 3 formula cheat sheet, HTML5 video syntax and print protocols.</p></a>
-                <a href="study-guides/units11-17.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">📘 Units 11–17 Mastery Study Guide</h3><p class="text-slate-400 text-sm mt-1">Complete 2026–2028 syllabus checklist from File Management through Document Production with self-check.</p></a>
-                <a href="practice/paper3.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">✎ Paper 3 Practice</h3><p class="text-slate-400 text-sm mt-1">Formula lab (including COUNTIFS/SUMIFS/AVERAGEIFS), test data tables, web lab and exam questions.</p></a>
-                <a href="practice/functions.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">ƒ Functions Glossary</h3><p class="text-slate-400 text-sm mt-1">Every spreadsheet function in syllabus section 20 — try each one live.</p></a>
-                <a href="past-papers.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">📚 Past Papers &amp; Revision Index</h3><p class="text-slate-400 text-sm mt-1">Every 0417 question paper, mark scheme and source file, 2018–2024.</p></a>
-                <a href="archive/spring-2026/IGCSE_ICT.html" class="academic-card rounded-xl p-5 block"><h3 class="font-bold">📦 Spring 2026 Revision Hub</h3><p class="text-slate-400 text-sm mt-1">Paper 2 and 3 skills with real mock marking. Useful for Grade 10.</p></a>
-            </div>
-        </section>
-    </main>
+    <div class="split-hubs">
+      <a class="hub-box g9" id="g9-year1" href="grade9.html">
+        <div class="hub-kicker">Year 1 · Grade 9 Dedicated Hub</div>
+        <h3>Grade 9 IGCSE ICT Pathway</h3>
+        <p><strong>Fall:</strong> Units 9–17 (Document Production, Audience &amp; Comms) · <strong>Fall Final:</strong> Thu 31 Dec (1h 30m Practical) · <strong>Spring:</strong> Units 20–21 (Spreadsheets &amp; Web).</p>
+        <span class="ko-sub">9학년 전용 페이지: 단원 9–17(가을), 12월 31일 문서 제작 실기, 단원 20–21(봄)</span>
+        <span class="hub-cta">Open Grade 9 Pathway &rarr;</span>
+      </a>
 
-    <footer class="py-8 text-center border-t border-slate-800">
-        <p class="text-slate-500 text-sm">Mr. Joshua's ICT • Weihai Zhongshi Foreign School</p>
-    </footer>
+      <a class="hub-box g10" id="g10-year2" href="grade10.html">
+        <div class="hub-kicker">Year 2 · Grade 10 Dedicated Hub</div>
+        <h3>Grade 10 IGCSE ICT Pathway</h3>
+        <p><strong>Fall:</strong> Units 1–5 + Paper 2 (17–19) · <strong>Fall Finals (Mon 4 Jan):</strong> Theory (U1–6, 8.1–8.2, 10) + Practical (Unit 21 ONLY) · <strong>Spring:</strong> Units 6–8 &amp; Cambridge Exams.</p>
+        <span class="ko-sub">10학년 전용 페이지: 단원 1–5 + Paper 2, 1월 4일 2개 기말고사, 봄 케임브리지 공식 시험</span>
+        <span class="hub-cta">Open Grade 10 Pathway &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" id="syllabus-map">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>All 21 Cambridge 0417 Syllabus Units at a Glance</h2>
+      <span class="ko">전체 21개 단원 · 시험별 구성 및 학습 자료 연결</span>
+    </div>
+
+    <div class="callout gold">
+      <strong>2026–2028 Syllabus &amp; 2027 Paperless Practical Rule</strong>
+      Paper 1 Theory (40%, 1h 30m) tests Units 1–10 plus practical theory from Units 11–21. Paper 2 (30%, 2h 15m) tests Units 17–19 (using 11–16). Paper 3 (30%, 2h 15m) tests Units 20–21 (using 11–16). Mail merge and MICR are excluded. From 2027, practical papers are submitted digitally as files (no printing).
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Unit</th><th>Syllabus Topic</th><th>Taught In</th><th>Exam Paper</th><th>Study &amp; Practice Resource</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>Types and components of computer systems</td><td>Grade 10 Fall</td><td>Paper 1</td><td><a href="study-guides/unit1.html">Unit 1 Guide</a> · <a href="practice/grade10.html">Q Bank</a></td></tr>
+          <tr><td><strong>2</strong></td><td>Input and output devices (no MICR)</td><td>Grade 10 Fall</td><td>Paper 1</td><td><a href="study-guides/unit2.html">Unit 2 Guide</a> · <a href="practice/grade10.html">Q Bank</a></td></tr>
+          <tr><td><strong>3</strong></td><td>Storage devices and media</td><td>Grade 10 Fall</td><td>Paper 1</td><td><a href="study-guides/units3-5.html">Units 3–5 Guide</a></td></tr>
+          <tr><td><strong>4</strong></td><td>Networks and the effects of using them</td><td>Grade 10 Fall</td><td>Paper 1</td><td><a href="study-guides/units3-5.html#u4">Units 3–5 Guide</a></td></tr>
+          <tr><td><strong>5</strong></td><td>The effects of using IT</td><td>Grade 10 Fall</td><td>Paper 1</td><td><a href="study-guides/units3-5.html#u5">Units 3–5 Guide</a></td></tr>
+          <tr><td><strong>6</strong></td><td>ICT applications (6.1–6.11)</td><td>Grade 10 (Fall Final &amp; Spring)</td><td>Paper 1</td><td><a href="study-guides/unit6-visuals.html">Unit 6 Visuals</a> · <a href="study-guides/grade10-theory.html">G10 Theory</a></td></tr>
+          <tr><td><strong>7</strong></td><td>The systems life cycle</td><td>Grade 10 Spring</td><td>Paper 1</td><td><a href="study-guides/units7-10.html#u7">Units 7–10 Guide</a></td></tr>
+          <tr><td><strong>8</strong></td><td>Safety and security (8.1–8.3)</td><td>Grade 10 (8.1–8.2 Fall Final · 8.3 Spring)</td><td>Paper 1</td><td><a href="study-guides/units7-10.html#u8">Units 7–10 Guide</a></td></tr>
+          <tr><td><strong>9</strong></td><td>Audience (9.1–9.2)</td><td>Grade 9 Fall</td><td>Paper 1</td><td><a href="study-guides/units7-10.html#u9">Units 7–10 Guide</a> · <a href="practice/grade9.html">G9 Practice</a></td></tr>
+          <tr><td><strong>10</strong></td><td>Communication (10.1–10.2)</td><td>Grade 9 Fall &amp; Grade 10 Final</td><td>Paper 1</td><td><a href="study-guides/units7-10.html#u10">Units 7–10 Guide</a></td></tr>
+          <tr><td><strong>11</strong></td><td>File management (11 generic formats)</td><td>Grade 9 Fall</td><td>Papers 1, 2 &amp; 3</td><td><a href="study-guides/units11-17.html">Units 11–17 Guide</a> · <a href="practice/grade9.html">G9 Drills</a></td></tr>
+          <tr><td><strong>12</strong></td><td>Images</td><td>Grade 8 &amp; Grade 9 Fall</td><td>Papers 1, 2 &amp; 3</td><td><a href="study-guides/unit12.html">Unit 12 Guide</a></td></tr>
+          <tr><td><strong>13</strong></td><td>Layout (wrapping, tables, headers/footers)</td><td>Grade 9 Fall</td><td>Papers 1, 2 &amp; 3</td><td><a href="study-guides/units13-16.html">Units 13–16 Guide</a></td></tr>
+          <tr><td><strong>14</strong></td><td>Styles &amp; corporate house style</td><td>Grade 9 Fall</td><td>Papers 1, 2 &amp; 3</td><td><a href="study-guides/units13-16.html">Units 13–16 Guide</a></td></tr>
+          <tr><td><strong>15</strong></td><td>Proofing (validation &amp; verification)</td><td>Grade 9 Fall</td><td>Papers 1, 2 &amp; 3</td><td><a href="study-guides/units13-16.html">Units 13–16 Guide</a></td></tr>
+          <tr><td><strong>16</strong></td><td>Graphs and charts</td><td>Grade 9 Fall</td><td>Papers 1, 2 &amp; 3</td><td><a href="study-guides/units13-16.html">Units 13–16 Guide</a></td></tr>
+          <tr><td><strong>17</strong></td><td>Document production (no mail merge)</td><td>Grade 9 Fall &amp; Grade 10 Fall</td><td>Paper 2</td><td><a href="practice/g9-practical-quest.html">G9 AO Quest</a> · <a href="study-guides/units11-17.html">Units 11–17</a></td></tr>
+          <tr><td><strong>18</strong></td><td>Databases</td><td>Grade 10 Fall</td><td>Paper 2</td><td><a href="practice/databases.html">Unit 18 Databases Lab</a></td></tr>
+          <tr><td><strong>19</strong></td><td>Presentations</td><td>Grade 10 Fall</td><td>Paper 2</td><td><a href="study-guides/units19-20.html">Units 19–20 Guide</a></td></tr>
+          <tr><td><strong>20</strong></td><td>Spreadsheets</td><td>Grade 9 Spring &amp; Grade 10 Spring</td><td>Paper 3</td><td><a href="study-guides/units19-20.html">Units 19–20 Guide</a> · <a href="practice/paper3.html">Formula Lab</a> · <a href="practice/functions.html">Functions</a></td></tr>
+          <tr><td><strong>21</strong></td><td>Website authoring (HTML &amp; external CSS)</td><td>Grade 9 Spring &amp; Grade 10 Final/Spring</td><td>Paper 3</td><td><a href="practice/unit21-web.html">Unit 21 Guide</a> · <a href="practice/g10-practical-quest.html">G10 AO Quest</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">Cambridge IGCSE ICT 0417 (2026–2028) · AY 2026–27 · Mr Glen Joshua · WZFS</footer>
+
+<script src="practice/practice.js"></script>
+<script>
+(function () {
+  var btns = document.querySelectorAll(".eal-btn[data-lang]");
+  var KEY = "wzfs-eal-lang";
+  function applyLang(mode, skipSave) {
+    document.body.classList.toggle("hide-ko", mode === "en");
+    btns.forEach(function (b) { b.classList.toggle("active", b.dataset.lang === mode); });
+    if (!skipSave) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.dataset.lang); });
+  });
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "en" || saved === "both") applyLang(saved, true);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

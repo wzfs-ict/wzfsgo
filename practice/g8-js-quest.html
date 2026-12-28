@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 JavaScript Quest &amp; Make It React Lab | Mr. Joshua's ICT</title>
+<meta name="description" content="Single-file interactive Grade 8 JavaScript revision portal with Make It React live demos, AO1/AO2/AO3 card sort, 2027 paperless file-saving check, 10 live JS coding missions and quiz.">
+<style>
+:root {
+  --navy: #1F3864;
+  --navy-2: #2c4b80;
+  --accent: #0e7c86;
+  --accent-soft: #e0f4f5;
+  --gold: #b7791f;
+  --gold-soft: #fdf3e1;
+  --good: #1e7d4f;
+  --good-soft: #e3f5ec;
+  --bad: #b42318;
+  --bad-soft: #fdecea;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --border: #d5dce8;
+  --text: #1b2433;
+  --muted: #5a6577;
+  --code-bg: #0f1724;
+  --code-text: #e6edf6;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 2px 8px rgba(16,24,40,.05);
+  --font: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "Consolas", "Menlo", monospace;
+}
+:root[data-theme="dark"] {
+  --navy: #9db8ea; --navy-2: #c4d5f5;
+  --accent: #4fc3cc; --accent-soft: #11313a;
+  --gold: #f0b85a; --gold-soft: #33280f;
+  --good: #5fd39a; --good-soft: #10301f;
+  --bad: #ff8a80; --bad-soft: #3a1512;
+  --bg: #0e131c; --surface: #161d2a; --surface-2: #1d2636;
+  --border: #2b3649; --text: #e5eaf2; --muted: #9aa6b8;
+  --shadow: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 15.5px; line-height: 1.6;
+}
+code, pre, textarea.code-box { font-family: var(--mono); }
+code { background: var(--surface-2); padding: .08em .38em; border-radius: 5px; font-size: .88em; }
+button, input, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.brand { color: var(--navy); font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+.topnav { display: flex; align-items: center; gap: 20px; overflow-x: auto; }
+.topnav a {
+  color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500;
+  white-space: nowrap; flex-shrink: 0; padding: 4px 0; border-bottom: 2px solid transparent;
+}
+.topnav a:hover { color: var(--navy); border-bottom-color: var(--accent); }
+.top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: .88rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  transition: background .15s, border-color .15s, transform .12s;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: #1F3864; color: #fff; border-color: #1F3864; }
+.btn.primary:hover { background: #2c4b80; }
+.btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.sm { padding: 6px 12px; font-size: .82rem; }
+.theme-toggle { width: 36px; height: 36px; padding: 0; }
+
+.hero { background: #1F3864; color: #fff; padding: 34px 20px 30px; }
+.hero-inner { max-width: 1200px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .84rem; color: rgba(255,255,255,.84); margin-bottom: 10px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.18; text-wrap: balance; font-weight: 700; }
+.hero p.sub { margin: 0; max-width: 72ch; color: rgba(255,255,255,.9); font-size: 1rem; }
+.student-bar {
+  margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18);
+}
+.student-bar label { font-size: .86rem; color: rgba(255,255,255,.88); font-weight: 600; }
+.student-bar input {
+  padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.32);
+  background: rgba(255,255,255,.12); color: #fff; min-width: 210px; font-size: .9rem;
+}
+.student-bar input::placeholder { color: rgba(255,255,255,.65); }
+.score-strip { margin-left: auto; display: flex; flex-wrap: wrap; gap: 16px; font-size: .86rem; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.92); }
+.score-strip strong { color: #fff; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+section.panel { margin-bottom: 44px; }
+.sec-header {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.sec-header h2 { margin: 0; font-size: 1.38rem; color: var(--navy); font-weight: 700; }
+.sec-header .ko { font-size: .9rem; color: var(--muted); }
+.sec-intro { margin: 0 0 18px; color: var(--muted); max-width: 78ch; }
+
+.grid-3 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid-2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.surface-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.surface-card h3 { margin: 0 0 10px; font-size: 1.04rem; color: var(--navy); }
+.surface-card ul { margin: 0; padding-left: 18px; }
+.surface-card li { margin-bottom: 6px; }
+.notice-2027 {
+  background: var(--gold-soft); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 20px;
+}
+.notice-2027 strong { color: var(--navy); display: block; margin-bottom: 4px; font-size: 1rem; }
+
+/* Make It React Demo Grid */
+.demo-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); }
+.demo-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.demo-card h3 { margin: 0; font-size: .98rem; color: var(--navy); }
+.demo-stage {
+  padding: 14px; border-radius: 8px; background: var(--surface-2);
+  min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 8px; transition: background .2s, color .2s;
+}
+.demo-code {
+  margin: 0; padding: 9px 11px; border-radius: 8px; background: var(--code-bg);
+  color: var(--code-text); font-size: .76rem; overflow-x: auto; line-height: 1.45;
+}
+
+/* AO Sort */
+.ao-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.ao-deck {
+  display: flex; flex-wrap: wrap; gap: 10px; min-height: 82px; padding: 16px;
+  background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); margin-bottom: 18px;
+}
+.sort-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; cursor: grab; max-width: 340px; flex: 1 1 240px; user-select: none;
+  transition: transform .15s, border-color .15s, background .15s;
+}
+.sort-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sort-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+.sort-card.correct { border-color: var(--good); background: var(--good-soft); }
+.sort-card.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.sort-card .card-q { font-weight: 600; font-size: .92rem; }
+.sort-card .card-cmd { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.sort-card .card-fb { font-size: .8rem; margin-top: 6px; font-weight: 600; }
+.sort-card.correct .card-fb { color: var(--good); }
+.sort-card.wrong .card-fb { color: var(--bad); }
+.quick-move { display: flex; gap: 6px; margin-top: 8px; }
+.quick-move button {
+  padding: 3px 8px; font-size: .74rem; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+}
+.quick-move button:hover { border-color: var(--accent); color: var(--accent); }
+.ao-zones { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.ao-zone {
+  background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius);
+  padding: 16px; min-height: 220px; display: flex; flex-direction: column; gap: 10px;
+}
+.ao-zone.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.ao-zone-head { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.ao-zone-head h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+.ao-zone-head p { margin: 3px 0 0; font-size: .82rem; color: var(--muted); }
+.ao-zone-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ao-summary { margin-top: 14px; font-weight: 600; font-size: .94rem; min-height: 24px; }
+
+/* File Naming */
+.fn-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+.fn-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.fn-item p { margin: 0 0 10px; font-size: .92rem; }
+.fn-row { display: flex; gap: 8px; }
+.fn-row input {
+  flex: 1; min-width: 0; padding: 8px 11px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: var(--mono); font-size: .88rem;
+}
+.fn-fb { margin-top: 8px; font-size: .84rem; font-weight: 600; min-height: 20px; }
+.fn-fb.ok { color: var(--good); }
+.fn-fb.err { color: var(--bad); }
+
+/* JS Sandbox Missions */
+.mission-layout { display: grid; gap: 18px; grid-template-columns: 260px 1fr; align-items: start; }
+@media (max-width: 900px) { .mission-layout { grid-template-columns: 1fr; } }
+.mission-list {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 4px;
+}
+.m-btn {
+  text-align: left; padding: 9px 12px; border-radius: 8px; border: 1px solid transparent;
+  background: transparent; color: var(--text); cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: .88rem; font-weight: 500;
+}
+.m-btn:hover { background: var(--surface-2); }
+.m-btn.active { background: #1F3864; color: #fff; }
+.m-btn .m-state { font-size: .76rem; font-family: var(--mono); opacity: .85; }
+.m-workspace {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.m-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.m-head h3 { margin: 0; font-size: 1.12rem; color: var(--navy); }
+.m-grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 780px) { .m-grid { grid-template-columns: 1fr; } }
+textarea.code-box {
+  width: 100%; min-height: 240px; padding: 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--code-bg); color: var(--code-text);
+  font-size: .86rem; line-height: 1.5; resize: vertical;
+}
+.console-box {
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  display: flex; flex-direction: column; background: var(--surface-2); min-height: 240px;
+}
+.console-bar {
+  padding: 6px 12px; font-size: .78rem; color: var(--muted);
+  border-bottom: 1px solid var(--border); font-family: var(--mono);
+}
+.console-out {
+  padding: 12px; font-family: var(--mono); font-size: .84rem;
+  white-space: pre-wrap; flex: 1; background: #0f1724; color: #86efac;
+}
+.dom-sandbox {
+  padding: 12px; background: var(--surface); border-top: 1px solid var(--border);
+  font-size: .9rem;
+}
+.m-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+.m-feedback { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: .9rem; display: none; }
+.m-feedback.show { display: block; }
+.m-feedback.ok { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+.m-feedback.err { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+.m-hint { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: var(--surface-2); font-size: .86rem; display: none; }
+.m-hint.show { display: block; }
+
+/* Quiz */
+.quiz-list { display: grid; gap: 14px; }
+.q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.q-card p.q-stem { margin: 0 0 12px; font-weight: 600; }
+.q-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.q-opt {
+  text-align: left; padding: 10px 13px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-size: .9rem;
+}
+.q-opt:hover { border-color: var(--accent); }
+.q-opt.correct { background: var(--good-soft); border-color: var(--good); color: var(--good); font-weight: 600; }
+.q-opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); font-weight: 600; }
+.q-exp { margin-top: 10px; font-size: .86rem; color: var(--muted); display: none; }
+.q-exp.show { display: block; }
+
+.footer { border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; font-size: .86rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../middle.html">Grade 8 Hub &middot; Mr. Joshua's ICT</a>
+    <nav class="topnav" aria-label="Quest sections">
+      <a href="#summary">Summary</a>
+      <a href="#demos">Make It React</a>
+      <a href="#ao-sort">AO1 / AO2 / AO3 Sort</a>
+      <a href="#file-naming">2027 File Saving</a>
+      <a href="#missions">10 JS Missions</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="btn theme-toggle" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+      <button type="button" class="btn primary" id="downloadReportBtn">Download Report</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span>Grade 8 ICT</span>
+      <span aria-hidden="true">·</span>
+      <span>Behaviour Layer (JavaScript)</span>
+      <span aria-hidden="true">·</span>
+      <span>Fall 2026 Final (70% Web)</span>
+      <span aria-hidden="true">·</span>
+      <span>Mon 4 Jan · 8:15 am</span>
+    </div>
+    <h1>The JavaScript Quest &amp; "Make It React" Lab</h1>
+    <p class="sub">Interactive live DOM demos, drag-and-drop AO1 / AO2 / AO3 card sort, 2027 digital file-saving check, 10 sandboxed JavaScript coding challenges (with simulated <code>prompt()</code> and live DOM target), and instant-feedback quiz.</p>
+    <div class="student-bar">
+      <label for="studentName">Student Name:</label>
+      <input id="studentName" type="text" placeholder="Enter your name (for report)">
+      <div class="score-strip" aria-live="polite">
+        <span>AO Sort: <strong id="statAo">0 / 12</strong></span>
+        <span>File Saving: <strong id="statFn">0 / 6</strong></span>
+        <span>JS Missions: <strong id="statM">0 / 10</strong></span>
+        <span>Quiz: <strong id="statQ">0 / 10</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- 1. SUMMARY -->
+<section class="panel" id="summary">
+  <div class="sec-header">
+    <h2>01. Brief Revision Summary</h2>
+    <span class="ko">핵심 요약 · 변수 · DOM 조작 · 조건문 · 배열과 반복문 · 파일 저장</span>
+  </div>
+  <div class="notice-2027">
+    <strong>2027 Practical Exam Rule — Digital File Submission (No Printing)</strong>
+    Keep your HTML, CSS and JavaScript in one project folder using clean, exact filenames: <code>index.html</code>, <code>style.css</code>, <code>script.js</code>. Attach external JavaScript with a relative path: <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code>. Save screenshots of your code and working browser output inside your digital Evidence Document (<code>.docx</code> / <code>.pdf</code>).
+  </div>
+  <div class="grid-3">
+    <div class="surface-card">
+      <h3>Variables, Strings &amp; Operators</h3>
+      <ul>
+        <li><code>let score = 0;</code> (can change) vs <code>const school = "WZFS";</code> (fixed).</li>
+        <li>Arithmetic: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>. Join text: <code>"Hi " + name</code>.</li>
+        <li>String tools: <code>word.length</code>, <code>word.toUpperCase()</code>, <code>word.indexOf("a")</code>.</li>
+      </ul>
+    </div>
+    <div class="surface-card">
+      <h3>DOM &amp; Events (웹페이지 반응)</h3>
+      <ul>
+        <li>Find element: <code>document.getElementById("msg")</code>.</li>
+        <li>Update text safely: <code>el.textContent = "Saved!";</code>.</li>
+        <li>Update look: <code>el.style.backgroundColor = "#e3f5ec";</code>.</li>
+        <li>Listen for clicks: <code>btn.addEventListener("click", runTask);</code>.</li>
+      </ul>
+    </div>
+    <div class="surface-card">
+      <h3>Logic, Arrays &amp; Loops</h3>
+      <ul>
+        <li>Strict comparison: use <code>===</code> (checks equal), NOT <code>=</code> (assigns value).</li>
+        <li>Decision: <code>if (mark &gt;= 50) { ... } else { ... }</code>.</li>
+        <li>Arrays &amp; loops: <code>let items = ["HTML", "CSS", "JS"];</code> and <code>for (let i = 0; i &lt; items.length; i++)</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2. MAKE IT REACT LIVE DEMOS -->
+<section class="panel" id="demos">
+  <div class="sec-header">
+    <h2>02. "Make It React" — Interactive Live DOM Demos</h2>
+    <span class="ko">I Do / We Do / You Do 실시간 데모 — 버튼을 눌러 작동 원리와 코드 확인</span>
+  </div>
+  <p class="sec-intro">Test each interactive pattern below and read the exact JavaScript code powering it.</p>
+  <div class="demo-grid">
+    <div class="demo-card">
+      <h3>1. Change Text (textContent)</h3>
+      <div class="demo-stage">
+        <div id="dText" style="font-weight:700">Waiting for click...</div>
+        <button type="button" class="btn sm accent" id="dTextBtn">Change Message</button>
+      </div>
+      <pre class="demo-code">document.getElementById("dText").textContent = "JavaScript works!";</pre>
+    </div>
+
+    <div class="demo-card">
+      <h3>2. Background Colour Switch</h3>
+      <div class="demo-stage" id="dColorBox">
+        <div style="font-weight:600">Pick a surface colour</div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn sm" data-c="#e0f4f5">Teal</button>
+          <button type="button" class="btn sm" data-c="#fdf3e1">Gold</button>
+          <button type="button" class="btn sm" data-c="#e3f5ec">Green</button>
+        </div>
+      </div>
+      <pre class="demo-code">box.style.backgroundColor = "#e0f4f5";</pre>
+    </div>
+
+    <div class="demo-card">
+      <h3>3. Hide / Show Toggle</h3>
+      <div class="demo-stage">
+        <div id="dSecret" style="font-weight:700;color:var(--navy)">Exam Tip: Check === vs =</div>
+        <button type="button" class="btn sm" id="dToggleBtn">Hide / Show Tip</button>
+      </div>
+      <pre class="demo-code">el.style.display = (el.style.display === "none") ? "block" : "none";</pre>
+    </div>
+
+    <div class="demo-card">
+      <h3>4. Click Counter Variable</h3>
+      <div class="demo-stage">
+        <div id="dCount" style="font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums">0</div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn sm accent" id="dAddBtn">+1 Click</button>
+          <button type="button" class="btn sm" id="dResetBtn">Reset</button>
+        </div>
+      </div>
+      <pre class="demo-code">count = count + 1;
+el.textContent = count;</pre>
+    </div>
+
+    <div class="demo-card">
+      <h3>5. Form Check (if / else)</h3>
+      <div class="demo-stage">
+        <input id="dAge" type="number" placeholder="Enter score (0-100)" style="padding:6px 10px;border-radius:6px;border:1px solid var(--border);width:170px;background:var(--surface);color:var(--text)">
+        <button type="button" class="btn sm accent" id="dCheckBtn">Check Pass</button>
+        <div id="dAgeOut" style="font-size:.84rem;font-weight:700"></div>
+      </div>
+      <pre class="demo-code">if (score &gt;= 50) { out.textContent = "Pass"; }
+else { out.textContent = "Revise more"; }</pre>
+    </div>
+
+    <div class="demo-card">
+      <h3>6. SVG Icon Swap &amp; Hover</h3>
+      <div class="demo-stage" id="dHoverStage">
+        <svg id="dSvg" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="18" fill="#1F3864"/>
+          <path d="M15 22l5 5 10-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div id="dHoverMsg" style="font-size:.85rem;font-weight:600">Hover or click to swap icon</div>
+        <button type="button" class="btn sm" id="dSwapBtn">Swap SVG State</button>
+      </div>
+      <pre class="demo-code">btn.addEventListener("click", swapIcon);
+stage.addEventListener("mouseenter", onHover);</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 3. AO1 / AO2 / AO3 CARD SORT -->
+<section class="panel" id="ao-sort">
+  <div class="sec-header">
+    <h2>03. Drag-and-Drop Card Sort: JavaScript &amp; Testing AOs (AO1 / AO2 / AO3)</h2>
+    <span class="ko">평가 목표 분류 · JavaScript와 테스트 문제를 AO1 / AO2 / AO3로 분류</span>
+  </div>
+  <p class="sec-intro">Drag each task card into the correct Assessment Objective column (or use the quick-move buttons on mobile) and click <strong>Check All Cards</strong>.</p>
+  <div class="ao-controls">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn accent" id="checkAoBtn">Check All Cards</button>
+      <button type="button" class="btn" id="resetAoBtn">Reset Deck</button>
+    </div>
+    <div id="aoStatus" style="font-size:.9rem;font-weight:600;color:var(--muted)">12 cards remaining in deck</div>
+  </div>
+  <div class="ao-deck" id="aoDeck" data-zone="deck"></div>
+  <div class="ao-zones">
+    <div class="ao-zone" data-zone="AO1">
+      <div class="ao-zone-head"><h3>AO1 — Knowledge &amp; Understanding</h3><p>Define, State, Identify, Describe, Explain</p></div>
+      <div class="ao-zone-list" id="zone-AO1"></div>
+    </div>
+    <div class="ao-zone" data-zone="AO2">
+      <div class="ao-zone-head"><h3>AO2 — Practical Application</h3><p>Write code, Debug, Link script, Save files</p></div>
+      <div class="ao-zone-list" id="zone-AO2"></div>
+    </div>
+    <div class="ao-zone" data-zone="AO3">
+      <div class="ao-zone-head"><h3>AO3 — Analyse, Compare &amp; Evaluate</h3><p>Compare, Evaluate, Discuss, Justify</p></div>
+      <div class="ao-zone-list" id="zone-AO3"></div>
+    </div>
+  </div>
+  <div class="ao-summary" id="aoSummary" aria-live="polite"></div>
+</section>
+
+<!-- 4. 2027 FILE SAVING -->
+<section class="panel" id="file-naming">
+  <div class="sec-header">
+    <h2>04. 2027 Paperless Saving — JavaScript &amp; Web Folder Naming Check</h2>
+    <span class="ko">2027 디지털 제출 · JS 파일 확장자 및 상대경로 검증</span>
+  </div>
+  <div class="fn-list" id="fnContainer"></div>
+</section>
+
+<!-- 5. 10 LIVE JS MISSIONS -->
+<section class="panel" id="missions">
+  <div class="sec-header">
+    <h2>05. 10 Live Sandboxed JavaScript Coding Missions</h2>
+    <span class="ko">실시간 JavaScript 코딩 미션 10단계 · 즉시 실행 및 자동 채점</span>
+  </div>
+  <p class="sec-intro">Write JavaScript in the editor and click <strong>Run &amp; Check</strong>. Use <code>console.log(...)</code> to print results, <code>prompt(...)</code> for simulated input, and <code>sandboxEl</code> (or <code>document.getElementById("demoBox")</code>) for DOM tasks.</p>
+
+  <div class="mission-layout">
+    <div class="mission-list" id="missionList"></div>
+    <div class="m-workspace">
+      <div class="m-head">
+        <h3 id="mTitle">Mission 1</h3>
+        <span id="mTag" style="font-size:.82rem;color:var(--muted);font-family:var(--mono)">Variables</span>
+      </div>
+      <p id="mBrief" style="margin:0 0 14px"></p>
+      <div class="m-grid">
+        <div>
+          <label for="codeInput" style="display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px;font-weight:600">JavaScript Code Editor</label>
+          <textarea id="codeInput" class="code-box" spellcheck="false"></textarea>
+        </div>
+        <div class="console-box">
+          <div class="console-bar">Sandbox Console &amp; Mini DOM Output</div>
+          <div class="console-out" id="consoleOut">// Click "Run & Check" to see output</div>
+          <div class="dom-sandbox">
+            <div style="font-size:.76rem;color:var(--muted);margin-bottom:4px">Mini DOM Target (<code>#demoBox</code> &amp; <code>#demoBtn</code>):</div>
+            <div id="demoBox" style="padding:8px 10px;border-radius:6px;background:var(--surface-2);font-weight:600">Default Box Text</div>
+            <button type="button" class="btn sm" id="demoBtn" style="margin-top:8px">Test Button (#demoBtn)</button>
+          </div>
+        </div>
+      </div>
+      <div class="m-actions">
+        <button type="button" class="btn accent" id="runMissionBtn">Run &amp; Check</button>
+        <button type="button" class="btn" id="hintMissionBtn">Show Hint</button>
+        <button type="button" class="btn" id="resetMissionBtn">Reset Starter</button>
+      </div>
+      <div class="m-hint" id="mHint"></div>
+      <div class="m-feedback" id="mFeedback" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. QUIZ -->
+<section class="panel" id="quiz">
+  <div class="sec-header">
+    <h2>06. JavaScript Final Exam Quiz (10 Questions)</h2>
+    <span class="ko">기말고사 대비 JavaScript 10문제</span>
+  </div>
+  <div class="quiz-list" id="quizList"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Grade 8 JavaScript Quest · Mr. Joshua's ICT · Weihai Zhongshi Foreign School · Single-file offline-ready portal.
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var savedTheme = localStorage.getItem("wzfs-theme");
+  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("wzfs-theme", next); } catch (e) {}
+  });
+
+  var STORAGE_KEY = "wzfs-g8-js-quest-v1";
+  var state = { aoCorrect: 0, fnDone: {}, missionsDone: {}, quizDone: {} };
+  try {
+    var loaded = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (loaded) state = Object.assign(state, loaded);
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateStats();
+  }
+  function updateStats() {
+    document.getElementById("statAo").textContent = state.aoCorrect + " / 12";
+    document.getElementById("statFn").textContent = Object.keys(state.fnDone).length + " / 6";
+    document.getElementById("statM").textContent = Object.keys(state.missionsDone).length + " / 10";
+    var qRight = Object.keys(state.quizDone).filter(function (k) { return state.quizDone[k]; }).length;
+    document.getElementById("statQ").textContent = qRight + " / 10";
+  }
+
+  // ========================================================
+  // 2. MAKE IT REACT LIVE DEMOS
+  // ========================================================
+  var textToggled = false;
+  document.getElementById("dTextBtn").addEventListener("click", function () {
+    textToggled = !textToggled;
+    document.getElementById("dText").textContent = textToggled ? "JavaScript updated this text!" : "Waiting for click...";
+  });
+
+  document.querySelectorAll("#dColorBox button[data-c]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var box = document.getElementById("dColorBox");
+      box.style.backgroundColor = b.dataset.c;
+      box.style.color = "#1b2433";
+    });
+  });
+
+  document.getElementById("dToggleBtn").addEventListener("click", function () {
+    var el = document.getElementById("dSecret");
+    el.style.display = el.style.display === "none" ? "block" : "none";
+  });
+
+  var dCount = 0;
+  document.getElementById("dAddBtn").addEventListener("click", function () {
+    dCount++;
+    document.getElementById("dCount").textContent = dCount;
+  });
+  document.getElementById("dResetBtn").addEventListener("click", function () {
+    dCount = 0;
+    document.getElementById("dCount").textContent = "0";
+  });
+
+  document.getElementById("dCheckBtn").addEventListener("click", function () {
+    var val = Number(document.getElementById("dAge").value);
+    var out = document.getElementById("dAgeOut");
+    if (document.getElementById("dAge").value === "" || isNaN(val)) {
+      out.textContent = "Enter a number first";
+      out.style.color = "var(--bad)";
+    } else if (val >= 50) {
+      out.textContent = "Pass (" + val + " >= 50)";
+      out.style.color = "var(--good)";
+    } else {
+      out.textContent = "Keep revising (" + val + " < 50)";
+      out.style.color = "var(--bad)";
+    }
+  });
+
+  var iconAlt = false;
+  function renderSwapSvg() {
+    var svg = document.getElementById("dSvg");
+    svg.innerHTML = iconAlt
+      ? '<rect x="5" y="5" width="34" height="34" rx="8" fill="#0e7c86"/><polygon points="22,12 25,19 32,20 27,25 28,32 22,28 16,32 17,25 12,20 19,19" fill="#fff"/>'
+      : '<circle cx="22" cy="22" r="18" fill="#1F3864"/><path d="M15 22l5 5 10-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  }
+  document.getElementById("dSwapBtn").addEventListener("click", function () {
+    iconAlt = !iconAlt;
+    renderSwapSvg();
+  });
+  var hoverStage = document.getElementById("dHoverStage");
+  hoverStage.addEventListener("mouseenter", function () {
+    document.getElementById("dHoverMsg").textContent = "Mouse entered stage (mouseenter event)!";
+  });
+  hoverStage.addEventListener("mouseleave", function () {
+    document.getElementById("dHoverMsg").textContent = "Hover or click to swap icon";
+  });
+
+  // ========================================================
+  // 3. AO1 / AO2 / AO3 CARD SORT
+  // ========================================================
+  var AO_CARDS = [
+    { id: "j1", text: "Define the behaviour layer of a web page and name the scripting language used.", cmd: "Command: Define", ao: "AO1", why: "Define tests factual recall of the behaviour layer (AO1)." },
+    { id: "j2", text: "Write a JavaScript function that changes the textContent of #status when a button is clicked.", cmd: "Command: Write / Create", ao: "AO2", why: "Writing and testing working DOM code is practical application (AO2)." },
+    { id: "j3", text: "Compare using let with using const when declaring variables in a quiz app.", cmd: "Command: Compare", ao: "AO3", why: "Compare contrasts both options using 'whereas' (AO3)." },
+    { id: "j4", text: "State the difference between the = operator and the === operator.", cmd: "Command: State", ao: "AO1", why: "State requires clear factual recall (= assigns, === compares value and type) (AO1)." },
+    { id: "j5", text: "Save your external script as quiz_logic.js and link it inside index.html using a relative path.", cmd: "Command: Save / Link", ao: "AO2", why: "Correct digital file saving and relative linking is practical AO2." },
+    { id: "j6", text: "Evaluate whether client-side JavaScript form validation alone is sufficient for a school login system.", cmd: "Command: Evaluate", ao: "AO3", why: "Evaluate weighs strengths, security risks and gives a conclusion (AO3)." },
+    { id: "j7", text: "Explain why a for loop is better than copying the same console.log line 50 times.", cmd: "Command: Explain", ao: "AO1", why: "Explain uses PAR (Problem-Action-Result) to explain an ICT concept (AO1)." },
+    { id: "j8", text: "Debug the if statement so scores of 50 or above display 'Pass' and test with normal, boundary and invalid data.", cmd: "Command: Debug / Test", ao: "AO2", why: "Fixing code and executing test cases is practical AO2 skill." },
+    { id: "j9", text: "Justify using textContent instead of innerHTML when displaying a name typed by a user.", cmd: "Command: Justify", ao: "AO3", why: "Justify defends the safer choice (prevents HTML/script injection) (AO3)." },
+    { id: "j10", text: "Identify the index number of the first item inside a JavaScript array.", cmd: "Command: Identify", ao: "AO1", why: "Identify tests direct factual recall (index 0) (AO1)." },
+    { id: "j11", text: "Attach a click event listener to #themeBtn and capture browser Evidence inside G8_JS_Evidence.docx.", cmd: "Command: Attach / Capture", ao: "AO2", why: "Implementing events and saving digital evidence is AO2." },
+    { id: "j12", text: "Discuss one advantage and one disadvantage of storing quiz progress in localStorage.", cmd: "Command: Discuss", ao: "AO3", why: "Discuss analyses two sides of a technical decision (AO3)." }
+  ];
+
+  var selectedCardId = null;
+
+  function renderAoDeck() {
+    var deck = document.getElementById("aoDeck");
+    deck.innerHTML = "";
+    ["AO1", "AO2", "AO3"].forEach(function (z) { document.getElementById("zone-" + z).innerHTML = ""; });
+    AO_CARDS.forEach(function (item) {
+      var el = document.createElement("div");
+      el.className = "sort-card";
+      el.draggable = true;
+      el.dataset.id = item.id;
+      el.innerHTML =
+        '<div class="card-q">' + item.text + '</div>' +
+        '<div class="card-cmd">' + item.cmd + '</div>' +
+        '<div class="quick-move">' +
+          '<button type="button" data-move="AO1">→ AO1</button>' +
+          '<button type="button" data-move="AO2">→ AO2</button>' +
+          '<button type="button" data-move="AO3">→ AO3</button>' +
+        '</div>' +
+        '<div class="card-fb"></div>';
+      el.addEventListener("dragstart", function (e) {
+        e.dataTransfer.setData("text/plain", item.id);
+        selectedCardId = item.id;
+      });
+      el.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-move]");
+        if (btn) { moveCardToZone(item.id, btn.dataset.move); return; }
+        document.querySelectorAll(".sort-card.selected").forEach(function (c) { c.classList.remove("selected"); });
+        selectedCardId = item.id;
+        el.classList.add("selected");
+      });
+      deck.appendChild(el);
+    });
+    updateAoDeckCount();
+    document.getElementById("aoSummary").textContent = "";
+  }
+
+  function moveCardToZone(cardId, zoneName) {
+    var el = document.querySelector('.sort-card[data-id="' + cardId + '"]');
+    if (!el) return;
+    el.classList.remove("selected", "correct", "wrong");
+    el.querySelector(".card-fb").textContent = "";
+    var target = zoneName === "deck" ? document.getElementById("aoDeck") : document.getElementById("zone-" + zoneName);
+    target.appendChild(el);
+    selectedCardId = null;
+    updateAoDeckCount();
+  }
+
+  function updateAoDeckCount() {
+    var left = document.getElementById("aoDeck").querySelectorAll(".sort-card").length;
+    document.getElementById("aoStatus").textContent = left === 0
+      ? "All 12 cards sorted — click Check All Cards"
+      : left + " card" + (left === 1 ? "" : "s") + " remaining in deck";
+  }
+
+  document.querySelectorAll(".ao-zone, #aoDeck").forEach(function (zoneEl) {
+    zoneEl.addEventListener("dragover", function (e) { e.preventDefault(); zoneEl.classList.add("drag-over"); });
+    zoneEl.addEventListener("dragleave", function () { zoneEl.classList.remove("drag-over"); });
+    zoneEl.addEventListener("drop", function (e) {
+      e.preventDefault();
+      zoneEl.classList.remove("drag-over");
+      var cid = e.dataTransfer.getData("text/plain") || selectedCardId;
+      if (cid) moveCardToZone(cid, zoneEl.dataset.zone);
+    });
+    zoneEl.addEventListener("click", function (e) {
+      if (selectedCardId && !e.target.closest(".sort-card")) moveCardToZone(selectedCardId, zoneEl.dataset.zone);
+    });
+  });
+
+  document.getElementById("checkAoBtn").addEventListener("click", function () {
+    var correct = 0, placed = 0;
+    AO_CARDS.forEach(function (item) {
+      var el = document.querySelector('.sort-card[data-id="' + item.id + '"]');
+      var parentZone = el.closest("[data-zone]").dataset.zone;
+      var fb = el.querySelector(".card-fb");
+      if (parentZone === "deck") {
+        el.classList.remove("correct", "wrong");
+        fb.textContent = "Not sorted yet — place into AO1, AO2 or AO3.";
+        return;
+      }
+      placed++;
+      if (parentZone === item.ao) {
+        correct++;
+        el.classList.add("correct"); el.classList.remove("wrong");
+        fb.textContent = "Correct (" + item.ao + ") — " + item.why;
+      } else {
+        el.classList.add("wrong"); el.classList.remove("correct");
+        fb.textContent = "Try again — this is " + item.ao + ". " + item.why;
+      }
+    });
+    state.aoCorrect = Math.max(state.aoCorrect, correct);
+    saveState();
+    var sum = document.getElementById("aoSummary");
+    sum.style.color = correct === AO_CARDS.length ? "var(--good)" : "var(--navy)";
+    sum.textContent = "Result: " + correct + " / " + AO_CARDS.length + " correct (" + placed + " placed).";
+  });
+  document.getElementById("resetAoBtn").addEventListener("click", renderAoDeck);
+
+  // ========================================================
+  // 4. 2027 FILE SAVING LAB
+  // ========================================================
+  var FN_TASKS = [
+    {
+      id: "jfn1",
+      prompt: "1. What file extension (with dot) must an external JavaScript file have?",
+      placeholder: "e.g. .js",
+      check: function (v) { return v.toLowerCase() === ".js"; },
+      okMsg: "Correct — external JavaScript files must end with .js (never .js.txt).",
+      errMsg: "Type .js (including the dot)."
+    },
+    {
+      id: "jfn2",
+      prompt: "2. Write the HTML tag to attach app.js in the same folder using a relative path:",
+      placeholder: '<script src="app.js"><\/script>',
+      check: function (v) {
+        var s = v.replace(/'/g, '"').replace(/\s+/g, " ").trim().toLowerCase();
+        return s === '<script src="app.js"><\/script>';
+      },
+      okMsg: "Correct — <script src=\"app.js\"><\/script> links the script with a relative path.",
+      errMsg: 'Exact tag needed: <script src="app.js"><\/script>'
+    },
+    {
+      id: "jfn3",
+      prompt: "3. Fix this broken filename that has spaces and a wrong extension: 'my quiz code.js.txt' → use underscores and lowercase:",
+      placeholder: "my_quiz_code.js",
+      check: function (v) { return v === "my_quiz_code.js"; },
+      okMsg: "Correct — my_quiz_code.js has no spaces and ends cleanly with .js.",
+      errMsg: "Use lowercase with underscores and remove .txt: my_quiz_code.js"
+    },
+    {
+      id: "jfn4",
+      prompt: "4. You must submit your whole website folder (index.html, style.css, script.js) as ONE compressed generic archive. What extension (with dot) do you create?",
+      placeholder: "e.g. .zip",
+      check: function (v) { return v.toLowerCase() === ".zip" || v.toLowerCase() === ".rar"; },
+      okMsg: "Correct — .zip (or .rar) bundles all web files while keeping relative paths intact.",
+      errMsg: "Use a generic compressed archive format: .zip (or .rar)."
+    },
+    {
+      id: "jfn5",
+      prompt: "5. Save your digital Evidence Document for candidate 0045 as 'G8_JS_Evidence_0045' in native word-processing format:",
+      placeholder: "Exact filename",
+      check: function (v) { return v === "G8_JS_Evidence_0045.docx"; },
+      okMsg: "Correct — G8_JS_Evidence_0045.docx preserves headers, footers and clear screenshots.",
+      errMsg: "Exact requested name + native format is G8_JS_Evidence_0045.docx."
+    },
+    {
+      id: "jfn6",
+      prompt: "6. Which attribute inside <script> specifies the relative path to an external JavaScript file? (href or src)",
+      placeholder: "Type one attribute name",
+      check: function (v) { return v.toLowerCase() === "src"; },
+      okMsg: "Correct — <script> and <img> use src, while <a> and <link> use href.",
+      errMsg: "Use src (not href)."
+    }
+  ];
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderFileNaming() {
+    var box = document.getElementById("fnContainer");
+    box.innerHTML = "";
+    FN_TASKS.forEach(function (t) {
+      var div = document.createElement("div");
+      div.className = "fn-item";
+      div.innerHTML =
+        '<p>' + escHtml(t.prompt) + '</p>' +
+        '<div class="fn-row">' +
+          '<input type="text" id="in-' + t.id + '" placeholder="' + escHtml(t.placeholder) + '" value="' + escHtml(state.fnDone[t.id] || "") + '">' +
+          '<button type="button" class="btn sm accent" data-fn="' + t.id + '">Check</button>' +
+        '</div>' +
+        '<div class="fn-fb' + (state.fnDone[t.id] ? ' ok' : '') + '" id="fb-' + t.id + '">' + (state.fnDone[t.id] ? escHtml(t.okMsg) : '') + '</div>';
+      box.appendChild(div);
+    });
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-fn]");
+      if (!btn) return;
+      var task = FN_TASKS.find(function (x) { return x.id === btn.dataset.fn; });
+      var val = document.getElementById("in-" + task.id).value.trim();
+      var fb = document.getElementById("fb-" + task.id);
+      if (task.check(val)) {
+        fb.className = "fn-fb ok"; fb.textContent = task.okMsg;
+        state.fnDone[task.id] = val; saveState();
+      } else {
+        fb.className = "fn-fb err"; fb.textContent = task.errMsg;
+      }
+    });
+  }
+
+  // ========================================================
+  // 5. 10 LIVE SANDBOXED JS MISSIONS
+  // ========================================================
+  var MISSIONS = [
+    {
+      id: "js1", title: "1. Variables & Console", tag: "Variables",
+      brief: "Declare a variable named school set to \"WZFS\" and log it with console.log(school).",
+      starter: 'let school = "";\nconsole.log(school);',
+      hint: 'let school = "WZFS"; console.log(school);',
+      check: function (code, logs) { return /let|const/.test(code) && logs.some(function (l) { return l.indexOf("WZFS") !== -1; }); }
+    },
+    {
+      id: "js2", title: "2. Arithmetic Operators", tag: "Operators",
+      brief: "Calculate total = 15 * 4 + 10 and log the result (70) to the console.",
+      starter: "let total = 0;\nconsole.log(total);",
+      hint: "let total = 15 * 4 + 10; console.log(total);",
+      check: function (code, logs) { return /\*/.test(code) && logs.some(function (l) { return l.trim() === "70"; }); }
+    },
+    {
+      id: "js3", title: "3. Simulated Input (prompt)", tag: "Input / Output",
+      brief: "Use prompt('Enter name:') to store a user name (sandbox simulates 'Minjun') and log 'Welcome Minjun'.",
+      starter: 'let user = prompt("Enter name:");\nconsole.log(user);',
+      hint: 'console.log("Welcome " + user);',
+      check: function (code, logs) { return /prompt\s*\(/.test(code) && logs.some(function (l) { return /welcome\s+minjun/i.test(l); }); }
+    },
+    {
+      id: "js4", title: "4. String Methods (.length)", tag: "Strings",
+      brief: "Given word = \"Cambridge\", log both word.length (9) and word.toUpperCase() (CAMBRIDGE).",
+      starter: 'let word = "Cambridge";\n// Log length and uppercase\n',
+      hint: "console.log(word.length); console.log(word.toUpperCase());",
+      check: function (code, logs) {
+        var joined = logs.join(" ");
+        return /\.length/.test(code) && joined.indexOf("9") !== -1 && joined.indexOf("CAMBRIDGE") !== -1;
+      }
+    },
+    {
+      id: "js5", title: "5. DOM Update (#demoBox)", tag: "DOM",
+      brief: "Use document.getElementById(\"demoBox\") to change its textContent to \"File Saved!\" and its backgroundColor to \"#e3f5ec\".",
+      starter: 'let box = document.getElementById("demoBox");\n// Update textContent and style.backgroundColor\n',
+      hint: 'box.textContent = "File Saved!"; box.style.backgroundColor = "#e3f5ec";',
+      check: function (code, logs, boxEl) {
+        return /getElementById/.test(code) && boxEl.textContent.trim() === "File Saved!" && boxEl.style.backgroundColor !== "";
+      }
+    },
+    {
+      id: "js6", title: "6. Functions with Parameters", tag: "Functions",
+      brief: "Write a function doubleScore(n) that returns n * 2, then log doubleScore(25) (should print 50).",
+      starter: "function doubleScore(n) {\n  // return doubled value\n}\nconsole.log(doubleScore(25));",
+      hint: "return n * 2;",
+      check: function (code, logs) { return /function\s+doubleScore/.test(code) && logs.some(function (l) { return l.trim() === "50"; }); }
+    },
+    {
+      id: "js7", title: "7. Decision Making (if / else)", tag: "Selection",
+      brief: "Set mark = 72. Write an if / else block: if mark >= 50 log \"Pass\", else log \"Retake\".",
+      starter: "let mark = 72;\n// Write if / else here\n",
+      hint: 'if (mark >= 50) { console.log("Pass"); } else { console.log("Retake"); }',
+      check: function (code, logs) { return /if\s*\(/.test(code) && /else/.test(code) && logs.some(function (l) { return l.trim() === "Pass"; }); }
+    },
+    {
+      id: "js8", title: "8. Arrays & Indexing", tag: "Arrays",
+      brief: "Create an array files = [\"index.html\", \"style.css\", \"script.js\"] and log the 2nd item (index 1: style.css).",
+      starter: 'let files = ["index.html", "style.css", "script.js"];\n// Log index 1\n',
+      hint: "console.log(files[1]);",
+      check: function (code, logs) { return /\[1\]/.test(code) && logs.some(function (l) { return l.trim() === "style.css"; }); }
+    },
+    {
+      id: "js9", title: "9. For Loop Counter", tag: "Iteration",
+      brief: "Use a for loop to log the numbers 1, 2, 3, 4, 5 (one per line).",
+      starter: "// Write a for loop from 1 to 5\n",
+      hint: "for (let i = 1; i <= 5; i++) { console.log(i); }",
+      check: function (code, logs) { return /for\s*\(/.test(code) && logs.join(",") === "1,2,3,4,5"; }
+    },
+    {
+      id: "js10", title: "10. Click Event Listener", tag: "Events",
+      brief: "Attach a click listener to #demoBtn using addEventListener(\"click\", ...) that updates #demoBox textContent to \"Clicked!\".",
+      starter: 'let btn = document.getElementById("demoBtn");\nlet box = document.getElementById("demoBox");\n// Add click event listener\n',
+      hint: 'btn.addEventListener("click", function() { box.textContent = "Clicked!"; });',
+      check: function (code, logs, boxEl, btnEl) {
+        if (!/addEventListener\s*\(\s*["']click["']/.test(code)) return false;
+        btnEl.click();
+        return boxEl.textContent.trim() === "Clicked!";
+      }
+    }
+  ];
+
+  var activeMission = 0;
+
+  function renderMissionButtons() {
+    var list = document.getElementById("missionList");
+    list.innerHTML = "";
+    MISSIONS.forEach(function (m, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m-btn" + (idx === activeMission ? " active" : "");
+      btn.innerHTML = '<span>' + m.title + '</span><span class="m-state">' + (state.missionsDone[m.id] ? "PASS" : "") + '</span>';
+      btn.addEventListener("click", function () { selectMission(idx); });
+      list.appendChild(btn);
+    });
+  }
+
+  function resetDemoDom() {
+    var box = document.getElementById("demoBox");
+    box.textContent = "Default Box Text";
+    box.style.backgroundColor = "";
+    box.style.color = "";
+    var oldBtn = document.getElementById("demoBtn");
+    var newBtn = oldBtn.cloneNode(true);
+    oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+  }
+
+  function selectMission(idx) {
+    activeMission = idx;
+    var m = MISSIONS[idx];
+    document.getElementById("mTitle").textContent = m.title;
+    document.getElementById("mTag").textContent = m.tag;
+    document.getElementById("mBrief").textContent = m.brief;
+    document.getElementById("codeInput").value = state.missionsDone[m.id] || m.starter;
+    document.getElementById("mHint").textContent = "Hint: " + m.hint;
+    document.getElementById("mHint").classList.remove("show");
+    document.getElementById("mFeedback").className = "m-feedback";
+    document.getElementById("consoleOut").textContent = '// Click "Run & Check" to execute your code';
+    resetDemoDom();
+    renderMissionButtons();
+  }
+
+  document.getElementById("hintMissionBtn").addEventListener("click", function () {
+    document.getElementById("mHint").classList.toggle("show");
+  });
+  document.getElementById("resetMissionBtn").addEventListener("click", function () {
+    document.getElementById("codeInput").value = MISSIONS[activeMission].starter;
+    resetDemoDom();
+  });
+
+  document.getElementById("runMissionBtn").addEventListener("click", function () {
+    var m = MISSIONS[activeMission];
+    var code = document.getElementById("codeInput").value;
+    var logs = [];
+    var outEl = document.getElementById("consoleOut");
+    var fb = document.getElementById("mFeedback");
+    resetDemoDom();
+    var boxEl = document.getElementById("demoBox");
+    var btnEl = document.getElementById("demoBtn");
+
+    var fakeConsole = {
+      log: function () {
+        var parts = Array.prototype.slice.call(arguments).map(function (a) { return String(a); });
+        logs.push(parts.join(" "));
+      }
+    };
+    var fakePrompt = function () { return "Minjun"; };
+    var safeDoc = {
+      getElementById: function (id) {
+        if (id === "demoBox") return boxEl;
+        if (id === "demoBtn") return btnEl;
+        return null;
+      }
+    };
+
+    try {
+      var runner = new Function("console", "prompt", "document", '"use strict";\n' + code);
+      runner(fakeConsole, fakePrompt, safeDoc);
+      outEl.style.color = "#86efac";
+      outEl.textContent = logs.length ? logs.join("\n") : "(Ran cleanly with no console.log output)";
+      if (m.check(code, logs, boxEl, btnEl)) {
+        fb.className = "m-feedback show ok";
+        fb.textContent = "Pass — Mission complete!";
+        state.missionsDone[m.id] = code;
+        saveState();
+        renderMissionButtons();
+      } else {
+        fb.className = "m-feedback show err";
+        fb.textContent = "Code ran, but the mission target is not met yet. Check the brief or click Show Hint.";
+      }
+    } catch (err) {
+      outEl.style.color = "#fca5a5";
+      outEl.textContent = "Error: " + err.message;
+      fb.className = "m-feedback show err";
+      fb.textContent = "Syntax / Runtime Error: " + err.message;
+    }
+  });
+
+  // ========================================================
+  // 6. QUIZ (10 QUESTIONS)
+  // ========================================================
+  var QUIZ = [
+    { q: "1. Which keyword creates a variable whose value CANNOT be reassigned?", opts: ["let", "const", "var", "change"], ans: 1, exp: "const declares a constant whose reference cannot be reassigned." },
+    { q: "2. What is the difference between = and === in JavaScript?", opts: ["= compares values; === assigns", "= assigns a value; === checks strict equality", "Both do the exact same thing", "=== is only used in CSS"], ans: 1, exp: "Single = assigns a value; triple === checks equal value and type." },
+    { q: "3. Which method finds an HTML element using id=\"score\"?", opts: ["document.getElementById(\"score\")", "document.find(\"#score\")", "html.select(\"score\")", "window.getId(\"score\")"], ans: 0, exp: "document.getElementById(\"score\") returns the matching DOM element." },
+    { q: "4. What does \"ICT0417\".length return?", opts: ["6", "7", "8", "0"], ans: 1, exp: "There are 7 characters in I-C-T-0-4-1-7." },
+    { q: "5. In let topics = [\"HTML\", \"CSS\", \"JS\"]; what is topics[0]?", opts: ["\"CSS\"", "\"JS\"", "\"HTML\"", "undefined"], ans: 2, exp: "JavaScript arrays are zero-indexed, so index 0 is the first item." },
+    { q: "6. Which CSS property name is used in JavaScript when writing el.style.___?", opts: ["background-color", "backgroundColor", "bg_color", "backColor"], ans: 1, exp: "JavaScript style properties use camelCase: backgroundColor." },
+    { q: "7. Why should you prefer textContent over innerHTML for plain text updates?", opts: ["It is safer against accidental HTML/script injection", "It automatically creates CSS files", "It prints the page", "It only works with numbers"], ans: 0, exp: "textContent inserts literal text without parsing HTML tags." },
+    { q: "8. How many times does for (let i = 0; i < 4; i++) run?", opts: ["3 times", "4 times", "5 times", "Forever"], ans: 1, exp: "i takes values 0, 1, 2, 3 — four iterations." },
+    { q: "9. Which tag correctly links an external JavaScript file named main.js?", opts: ["<link src=\"main.js\">", "<js href=\"main.js\">", "<script src=\"main.js\"><\/script>", "<script href=\"main.js\">"], ans: 2, exp: "External scripts use <script src=\"main.js\"><\/script>." },
+    { q: "10. Testing a score checker (pass >= 50) with 49, 50 and 51 is an example of:", opts: ["Boundary / extreme testing", "Compression", "Encryption", "Formatting"], ans: 0, exp: "Testing values right at and beside the threshold (49, 50, 51) checks boundary logic." }
+  ];
+
+  function renderQuiz() {
+    var box = document.getElementById("quizList");
+    box.innerHTML = "";
+    QUIZ.forEach(function (item, idx) {
+      var card = document.createElement("div");
+      card.className = "q-card";
+      var html = '<p class="q-stem">' + escHtml(item.q) + '</p><div class="q-opts">';
+      item.opts.forEach(function (opt, oi) {
+        html += '<button type="button" class="q-opt" data-q="' + idx + '" data-o="' + oi + '">' + escHtml(opt) + '</button>';
+      });
+      html += '</div><div class="q-exp" id="qexp-' + idx + '"></div>';
+      card.innerHTML = html;
+      box.appendChild(card);
+    });
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button.q-opt");
+      if (!btn) return;
+      var qi = parseInt(btn.dataset.q, 10), oi = parseInt(btn.dataset.o, 10);
+      var item = QUIZ[qi];
+      btn.closest(".q-card").querySelectorAll(".q-opt").forEach(function (b, bi) {
+        b.classList.remove("correct", "wrong");
+        if (bi === item.ans) b.classList.add("correct");
+        else if (bi === oi) b.classList.add("wrong");
+      });
+      var exp = document.getElementById("qexp-" + qi);
+      exp.className = "q-exp show";
+      exp.textContent = (oi === item.ans ? "Correct — " : "Incorrect — ") + item.exp;
+      state.quizDone[qi] = (oi === item.ans);
+      saveState();
+    });
+  }
+
+  document.getElementById("downloadReportBtn").addEventListener("click", function () {
+    var name = (document.getElementById("studentName").value || "Grade8_Student").trim();
+    var qRight = Object.keys(state.quizDone).filter(function (k) { return state.quizDone[k]; }).length;
+    var lines = [
+      "WZFS ICT — GRADE 8 JAVASCRIPT QUEST REPORT",
+      "==========================================",
+      "Student Name: " + name,
+      "Date: " + new Date().toLocaleString(),
+      "",
+      "1. AO1 / AO2 / AO3 Card Sort: " + state.aoCorrect + " / 12",
+      "2. 2027 Paperless File-Naming Check: " + Object.keys(state.fnDone).length + " / 6",
+      "3. Live JavaScript Missions Passed: " + Object.keys(state.missionsDone).length + " / 10",
+      "4. Quiz Score: " + qRight + " / 10"
+    ];
+    var blob = new Blob([lines.join("\n")], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name.replace(/[^a-z0-9_-]/gi, "_") + "_G8_JS_Quest_Report.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  renderAoDeck();
+  renderFileNaming();
+  selectMission(0);
+  renderQuiz();
+  updateStats();
+})();
+</script>
+<script src="../assets/eal-bar.js" defer></script>
+</body>
+</html>

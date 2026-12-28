@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 10 Unit 21 &amp; All-Practicals AO Quest | Mr. Joshua's ICT</title>
+<meta name="description" content="Single-file interactive Grade 10 Cambridge IGCSE ICT 0417 practical portal featuring Unit 21 Website Authoring (Fall Final Practical) plus Units 17-20, 18-card AO1/AO2/AO3 drag-and-drop sort, 2027 paperless file-naming lab and live Paper 3 HTML/CSS checker.">
+<style>
+:root {
+  --navy: #1F3864; --navy-2: #2c4b80;
+  --accent: #0e7c86; --accent-soft: #e0f4f5;
+  --gold: #b7791f; --gold-soft: #fdf3e1;
+  --good: #1e7d4f; --good-soft: #e3f5ec;
+  --bad: #b42318; --bad-soft: #fdecea;
+  --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef2f8;
+  --border: #d5dce8; --text: #1b2433; --muted: #5a6577;
+  --code-bg: #0f1724; --code-text: #e6edf6;
+  --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 2px 8px rgba(16,24,40,.05);
+  --font: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "Consolas", "Menlo", monospace;
+}
+:root[data-theme="dark"] {
+  --navy: #9db8ea; --navy-2: #c4d5f5;
+  --accent: #4fc3cc; --accent-soft: #11313a;
+  --gold: #f0b85a; --gold-soft: #33280f;
+  --good: #5fd39a; --good-soft: #10301f;
+  --bad: #ff8a80; --bad-soft: #3a1512;
+  --bg: #0e131c; --surface: #161d2a; --surface-2: #1d2636;
+  --border: #2b3649; --text: #e5eaf2; --muted: #9aa6b8; --shadow: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15.5px; line-height: 1.6; }
+code, pre, textarea.code-box { font-family: var(--mono); }
+code { background: var(--surface-2); padding: .08em .38em; border-radius: 5px; font-size: .88em; }
+button, input, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { color: var(--navy); font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+.topnav { display: flex; align-items: center; gap: 20px; overflow-x: auto; }
+.topnav a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; white-space: nowrap; flex-shrink: 0; padding: 4px 0; border-bottom: 2px solid transparent; }
+.topnav a:hover { color: var(--navy); border-bottom-color: var(--accent); }
+.top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: .88rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: #1F3864; color: #fff; border-color: #1F3864; }
+.btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.sm { padding: 6px 12px; font-size: .82rem; }
+.theme-toggle { width: 36px; height: 36px; padding: 0; }
+
+.hero { background: #1F3864; color: #fff; padding: 34px 20px 30px; }
+.hero-inner { max-width: 1200px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .84rem; color: rgba(255,255,255,.84); margin-bottom: 10px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.6vw, 2.45rem); line-height: 1.18; text-wrap: balance; font-weight: 700; }
+.hero p.sub { margin: 0; max-width: 76ch; color: rgba(255,255,255,.9); font-size: 1rem; }
+.student-bar { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); }
+.student-bar label { font-size: .86rem; color: rgba(255,255,255,.88); font-weight: 600; }
+.student-bar input { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.12); color: #fff; min-width: 210px; font-size: .9rem; }
+.student-bar input::placeholder { color: rgba(255,255,255,.65); }
+.score-strip { margin-left: auto; display: flex; flex-wrap: wrap; gap: 16px; font-size: .86rem; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.92); }
+.score-strip strong { color: #fff; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+section.panel { margin-bottom: 44px; }
+.sec-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.sec-header h2 { margin: 0; font-size: 1.38rem; color: var(--navy); font-weight: 700; }
+.sec-header .ko { font-size: .9rem; color: var(--muted); }
+.sec-intro { margin: 0 0 18px; color: var(--muted); max-width: 78ch; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: var(--surface-2); border-radius: 10px; width: fit-content; margin-bottom: 18px; }
+.tab-btn { padding: 8px 15px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-weight: 600; font-size: .88rem; cursor: pointer; white-space: nowrap; }
+.tab-btn.active { background: var(--surface); color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.grid-2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-3 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.surface-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.surface-card h3 { margin: 0 0 10px; font-size: 1.04rem; color: var(--navy); }
+.surface-card ul { margin: 0; padding-left: 18px; }
+.surface-card li { margin-bottom: 6px; }
+.notice-2027 { background: var(--gold-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 20px; }
+.notice-2027 strong { color: var(--navy); display: block; margin-bottom: 4px; font-size: 1rem; }
+
+/* AO Sort */
+.ao-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.ao-deck { display: flex; flex-wrap: wrap; gap: 10px; min-height: 82px; padding: 16px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); margin-bottom: 18px; }
+.sort-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; cursor: grab; max-width: 340px; flex: 1 1 240px; user-select: none;
+}
+.sort-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sort-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+.sort-card.correct { border-color: var(--good); background: var(--good-soft); }
+.sort-card.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.sort-card .card-q { font-weight: 600; font-size: .92rem; }
+.sort-card .card-cmd { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.sort-card .card-fb { font-size: .8rem; margin-top: 6px; font-weight: 600; }
+.sort-card.correct .card-fb { color: var(--good); }
+.sort-card.wrong .card-fb { color: var(--bad); }
+.quick-move { display: flex; gap: 6px; margin-top: 8px; }
+.quick-move button { padding: 3px 8px; font-size: .74rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.quick-move button:hover { border-color: var(--accent); color: var(--accent); }
+.ao-zones { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.ao-zone { background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius); padding: 16px; min-height: 220px; display: flex; flex-direction: column; gap: 10px; }
+.ao-zone.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.ao-zone-head { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.ao-zone-head h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+.ao-zone-head p { margin: 3px 0 0; font-size: .82rem; color: var(--muted); }
+.ao-zone-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ao-summary { margin-top: 14px; font-weight: 600; font-size: .94rem; min-height: 24px; }
+
+/* File Naming */
+.fn-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+.fn-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.fn-item p { margin: 0 0 10px; font-size: .92rem; }
+.fn-row { display: flex; gap: 8px; }
+.fn-row input { flex: 1; min-width: 0; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: var(--mono); font-size: .88rem; }
+.fn-fb { margin-top: 8px; font-size: .84rem; font-weight: 600; min-height: 20px; }
+.fn-fb.ok { color: var(--good); }
+.fn-fb.err { color: var(--bad); }
+
+/* Unit 21 Live Missions */
+.mission-layout { display: grid; gap: 18px; grid-template-columns: 270px 1fr; align-items: start; }
+@media (max-width: 900px) { .mission-layout { grid-template-columns: 1fr; } }
+.mission-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.m-btn {
+  text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid transparent;
+  background: transparent; color: var(--text); cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .88rem; font-weight: 500;
+}
+.m-btn:hover { background: var(--surface-2); }
+.m-btn.active { background: #1F3864; color: #fff; }
+.m-btn .m-state { font-size: .76rem; font-family: var(--mono); opacity: .85; }
+.m-workspace { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.m-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.m-head h3 { margin: 0; font-size: 1.12rem; color: var(--navy); }
+.m-grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 780px) { .m-grid { grid-template-columns: 1fr; } }
+textarea.code-box {
+  width: 100%; min-height: 255px; padding: 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--code-bg); color: var(--code-text); font-size: .86rem; line-height: 1.5; resize: vertical;
+}
+.preview-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; min-height: 255px; }
+.preview-bar { background: var(--surface-2); color: var(--muted); font-size: .78rem; padding: 6px 12px; border-bottom: 1px solid var(--border); font-family: var(--mono); }
+.preview-frame { width: 100%; flex: 1; min-height: 220px; border: 0; background: #fff; }
+.m-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.m-feedback { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: .9rem; display: none; }
+.m-feedback.show { display: block; }
+.m-feedback.ok { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+.m-feedback.err { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+.m-hint { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: var(--surface-2); font-size: .86rem; display: none; }
+.m-hint.show { display: block; }
+
+.footer { border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; font-size: .86rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../grade10.html">Grade 10 Hub &middot; Mr. Joshua's ICT</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#summary">Revision Summary</a>
+      <a href="#ao-sort">18-Card AO Sort</a>
+      <a href="#file-naming">2027 Paperless Saving</a>
+      <a href="#unit21-lab">Unit 21 Live Lab</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="btn theme-toggle" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+      <button type="button" class="btn primary" id="downloadReportBtn">Download Report</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span>Grade 10 ICT (IGCSE 0417 Year 2)</span>
+      <span aria-hidden="true">·</span>
+      <span>Fall Final Practical: Mon 4 Jan Afternoon (1 hr 30 min · Unit 21 ONLY)</span>
+      <span aria-hidden="true">·</span>
+      <span>Full Paper 2 &amp; Paper 3 Readiness (Units 17–21)</span>
+    </div>
+    <h1>Grade 10 Unit 21 &amp; All-Practicals AO Quest</h1>
+    <p class="sub">Focused on your <strong>Fall Final Practical (Unit 21 Website Authoring)</strong> plus full-year readiness for Units 17–20 (Documents, Databases, Presentations, Spreadsheets). Includes 18-card AO1 / AO2 / AO3 drag-and-drop sort, 10-task 2027 Paperless File-Naming Lab, and 4 auto-checked Unit 21 HTML/CSS missions.</p>
+    <div class="student-bar">
+      <label for="studentName">Student Name:</label>
+      <input id="studentName" type="text" placeholder="Enter your name (for report)">
+      <div class="score-strip" aria-live="polite">
+        <span>AO Sort: <strong id="statAo">0 / 18</strong></span>
+        <span>2027 File Saving: <strong id="statFn">0 / 10</strong></span>
+        <span>Unit 21 Lab: <strong id="statM">0 / 4</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- 1. TABBED REVISION SUMMARY -->
+<section class="panel" id="summary">
+  <div class="sec-header">
+    <h2>01. Practical Revision Summary (Fall Final Unit 21 + Full 0417 Units 17–20)</h2>
+    <span class="ko">10학년 실기 요약 · 가을 기말 Unit 21 전용 + 전 단원(17–20) 완벽 대비</span>
+  </div>
+
+  <div class="notice-2027">
+    <strong>2027 Cambridge 0417 Practical Rule — NO PRINTING: Everything Saved as Digital Files</strong>
+    Physical paper printouts are gone. Every output is submitted digitally: exact filenames, exact extensions (<code>.htm</code>, <code>.css</code>, <code>.docx</code>, <code>.accdb</code>, <code>.pptx</code>, <code>.xlsx</code>, <code>.pdf</code>), electronic Name / Centre / Candidate Number in every header/footer and CSS comment, and separate named <code>.pdf</code> exports for Values View, Formulae View, Database Reports and Slide Handouts.
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="u21">Unit 21 Web (Fall Final ONLY)</button>
+    <button type="button" class="tab-btn" data-tab="u20">Unit 20 Spreadsheets (P3)</button>
+    <button type="button" class="tab-btn" data-tab="u18">Unit 18 Databases (P2)</button>
+    <button type="button" class="tab-btn" data-tab="u1719">Units 17 &amp; 19 Docs/Slides (P2)</button>
+  </div>
+
+  <div class="tab-pane active" id="tab-u21">
+    <div class="grid-3">
+      <div class="surface-card">
+        <h3>21.1–21.2 HTML Content Layer</h3>
+        <ul>
+          <li><code>&lt;head&gt;</code>: <code>&lt;title&gt;</code>, <code>meta</code> (<code>charset="UTF-8"</code>, <code>description</code>, <code>keywords</code>, <code>author</code>, <code>viewport</code>), <code>&lt;base target="_blank"&gt;</code>.</li>
+          <li>Tables: <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>, <code>colspan</code>, <code>rowspan</code>, widths in <code>px</code> or <code>%</code>.</li>
+          <li>Media &amp; Links: <code>&lt;video controls&gt;&lt;source src="..." type="video/mp4"&gt;Fallback&lt;/video&gt;</code>, bookmarks (<code>id="top"</code> → <code>href="#top"</code>), <code>mailto:</code> links, <strong>relative paths ONLY</strong>.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>21.3 CSS Presentation Layer</h3>
+        <ul>
+          <li>Place <code>/* Name, Centre, Candidate */</code> at the top of every <code>.css</code> file.</li>
+          <li>Cascade priority: <strong>inline style &gt; last attached <code>.css</code> &gt; first attached <code>.css</code></strong>.</li>
+          <li>Tables in CSS: <code>margin-left: auto; margin-right: auto;</code> (centre), <code>border-collapse: collapse;</code>, <code>#RRGGBB</code> hex colours.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>2027 Digital Evidence (Unit 21)</h3>
+        <ul>
+          <li>Save web pages with exact requested <code>.htm</code> / <code>.html</code> and <code>.css</code> names inside the single working folder.</li>
+          <li>Evidence Document (<code>.docx</code> / <code>.pdf</code>): Browser preview (address bar + full page visible), full HTML markup, full CSS code.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-u20">
+    <div class="grid-2">
+      <div class="surface-card">
+        <h3>20.1–20.2 Core Formulae &amp; Manipulation</h3>
+        <ul>
+          <li>Save <code>.csv</code> immediately as <code>.xlsx</code> so formulae are never lost.</li>
+          <li><code>VLOOKUP</code>, <code>HLOOKUP</code>, <code>XLOOKUP</code>, <code>IF</code>, nested <code>IF</code>, <code>IFS</code>, <code>SUMIFS</code>, <code>COUNTIFS</code>, <code>AVERAGEIFS</code>, <code>ROUND</code>, <code>INT</code>.</li>
+          <li>Lock lookup tables &amp; fixed rates with <code>$A$2:$D$50</code> or named ranges before replicating.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>20.3 Paperless Digital Exports (Values &amp; Formulae)</h3>
+        <ul>
+          <li><strong>Formulae Export (<code>_Formulae.pdf</code>):</strong> Show Formulas (<code>Ctrl + `</code>), Autofit all columns, Gridlines ON, Row &amp; Column Headings ON, Landscape.</li>
+          <li><strong>Values Export (<code>_Values.pdf</code>):</strong> Hide Formulas, Autofit again (zero <code>####</code>), exact currency/decimal places, Fit to 1 page wide.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-u18">
+    <div class="grid-2">
+      <div class="surface-card">
+        <h3>18.1–18.2 Tables, Forms &amp; Queries</h3>
+        <ul>
+          <li>Import <code>.csv</code> with exact field names, data types (Short Text, Number, Currency, Date/Time, Boolean Yes/No) and Primary Key.</li>
+          <li>Create One-to-Many (<code>1:∞</code>) relationship via Primary Key → Foreign Key.</li>
+          <li>Queries: <code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>LIKE "M*"</code>, <code>&gt;=</code>, <code>&lt;&gt;</code>, and run-time calculated fields (e.g. <code>NewPrice: [Cost]*1.2</code>).</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>18.3 Reports &amp; Paperless Export</h3>
+        <ul>
+          <li>Build tabular reports from queries, multi-level sort, summary calculations (<code>=SUM()</code>, <code>=AVG()</code>, <code>=COUNT()</code>) in <strong>Report Footer</strong> (not Page Footer).</li>
+          <li>Fit all fields on 1 page wide, zero truncation, candidate details in header/footer, export digitally as <code>.pdf</code> + save native <code>.accdb</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-u1719">
+    <div class="grid-2">
+      <div class="surface-card">
+        <h3>17 Document Production (Paper 2)</h3>
+        <ul>
+          <li>Convert <code>.rtf</code> → <code>.docx</code> immediately; create/modify named Serif/Sans-Serif styles and screenshot Modify Style dialogs.</li>
+          <li>Continuous section breaks for multi-column layouts, zero widows/orphans, automated fields in headers/footers. (No mail merge!)</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>19 Presentations (Paper 2)</h3>
+        <ul>
+          <li>Import <code>.rtf</code> outline directly into slides; edit the <strong>Primary (1st) Master Slide</strong> for logo, lines, automated slide numbers &amp; candidate details.</li>
+          <li>Export requested views (e.g. 2-slide or 3-slide Handouts, Presenter Notes, single full slide) as clearly named <code>.pdf</code> files + native <code>.pptx</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 18-CARD AO1/AO2/AO3 SORT -->
+<section class="panel" id="ao-sort">
+  <div class="sec-header">
+    <h2>02. Drag-and-Drop Card Sort: All Grade 10 Practicals (18 Cards · AO1 / AO2 / AO3)</h2>
+    <span class="ko">18개 실기·이론 문항을 AO1 / AO2 / AO3로 분류하고 즉시 피드백 받기</span>
+  </div>
+  <p class="sec-intro">Sort all 18 Cambridge 0417 cards (covering Units 17–21) into <strong>AO1</strong>, <strong>AO2</strong>, or <strong>AO3</strong>, then click <strong>Check All Cards</strong>.</p>
+  <div class="ao-controls">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn accent" id="checkAoBtn">Check All Cards</button>
+      <button type="button" class="btn" id="resetAoBtn">Reset Deck</button>
+    </div>
+    <div id="aoStatus" style="font-size:.9rem;font-weight:600;color:var(--muted)">18 cards remaining in deck</div>
+  </div>
+  <div class="ao-deck" id="aoDeck" data-zone="deck"></div>
+  <div class="ao-zones">
+    <div class="ao-zone" data-zone="AO1">
+      <div class="ao-zone-head"><h3>AO1 — Knowledge &amp; Understanding</h3><p>State, Identify, Define, Describe, Explain (Paper 1 · 80%)</p></div>
+      <div class="ao-zone-list" id="zone-AO1"></div>
+    </div>
+    <div class="ao-zone" data-zone="AO2">
+      <div class="ao-zone-head"><h3>AO2 — Practical Application</h3><p>Code, Query, Format, Calculate, Export PDF (Papers 2 &amp; 3 · 100%)</p></div>
+      <div class="ao-zone-list" id="zone-AO2"></div>
+    </div>
+    <div class="ao-zone" data-zone="AO3">
+      <div class="ao-zone-head"><h3>AO3 — Analyse, Compare &amp; Evaluate</h3><p>Compare, Contrast, Evaluate, Discuss, Justify (Paper 1 · 20%)</p></div>
+      <div class="ao-zone-list" id="zone-AO3"></div>
+    </div>
+  </div>
+  <div class="ao-summary" id="aoSummary" aria-live="polite"></div>
+</section>
+
+<!-- 3. 2027 PAPERLESS FILE NAMING LAB -->
+<section class="panel" id="file-naming">
+  <div class="sec-header">
+    <h2>03. 2027 No-Printing File-Naming &amp; Extension Lab (10 Practical Scenarios)</h2>
+    <span class="ko">2027 인쇄 폐지 대비 · 웹·스프레드시트·DB·프레젠테이션 디지털 파일명 검증</span>
+  </div>
+  <p class="sec-intro">Exact naming conventions and file extensions are now mandatory across Paper 2 and Paper 3. Complete all 10 scenarios with instant validation.</p>
+  <div class="fn-list" id="fnContainer"></div>
+</section>
+
+<!-- 4. LIVE UNIT 21 PAPER 3 HTML/CSS CHECKER -->
+<section class="panel" id="unit21-lab">
+  <div class="sec-header">
+    <h2>04. Live Unit 21 Paper 3 HTML &amp; CSS Code Checker (Fall Final Practical)</h2>
+    <span class="ko">가을 기말 실기 전용 · Unit 21 HTML/CSS 4대 핵심 미션 자동 채점</span>
+  </div>
+  <p class="sec-intro">Practise the 4 highest-mark Cambridge Paper 3 Unit 21 coding skills with live preview and instant automated checking.</p>
+
+  <div class="mission-layout">
+    <div class="mission-list" id="missionList"></div>
+    <div class="m-workspace">
+      <div class="m-head">
+        <h3 id="mTitle">Mission 1</h3>
+        <span id="mTag" style="font-size:.82rem;color:var(--muted);font-family:var(--mono)">Unit 21.2</span>
+      </div>
+      <p id="mBrief" style="margin:0 0 14px"></p>
+      <div class="m-grid">
+        <div>
+          <label for="codeInput" style="display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px;font-weight:600">Paper 3 HTML / CSS Code</label>
+          <textarea id="codeInput" class="code-box" spellcheck="false"></textarea>
+        </div>
+        <div class="preview-box">
+          <div class="preview-bar">Live Browser Preview</div>
+          <iframe id="previewFrame" class="preview-frame" title="Unit 21 preview" sandbox=""></iframe>
+        </div>
+      </div>
+      <div class="m-actions">
+        <button type="button" class="btn accent" id="checkMissionBtn">Check Paper 3 Code</button>
+        <button type="button" class="btn" id="hintMissionBtn">Show Hint</button>
+        <button type="button" class="btn" id="resetMissionBtn">Reset Starter</button>
+      </div>
+      <div class="m-hint" id="mHint"></div>
+      <div class="m-feedback" id="mFeedback" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Grade 10 Unit 21 &amp; All-Practicals AO Quest · Mr. Joshua's ICT · Weihai Zhongshi Foreign School · Cambridge IGCSE ICT 0417 (2026–2028) aligned.
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var savedTheme = localStorage.getItem("wzfs-theme");
+  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("wzfs-theme", next); } catch (e) {}
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".tab-pane").forEach(function (p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  var STORAGE_KEY = "wzfs-g10-practical-quest-v1";
+  var state = { aoCorrect: 0, fnDone: {}, missionsDone: {} };
+  try {
+    var loaded = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (loaded) state = Object.assign(state, loaded);
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateStats();
+  }
+  function updateStats() {
+    document.getElementById("statAo").textContent = state.aoCorrect + " / 18";
+    document.getElementById("statFn").textContent = Object.keys(state.fnDone).length + " / 10";
+    document.getElementById("statM").textContent = Object.keys(state.missionsDone).length + " / 4";
+  }
+
+  // 18-Card AO1 / AO2 / AO3 Sort (Units 17-21)
+  var AO_CARDS = [
+    { id: "t1", text: "Explain why an absolute file path must not be used for a locally saved web page.", cmd: "Unit 21.2 · Explain", ao: "AO1", why: "Explain uses PAR to recall why absolute paths break on another computer (AO1)." },
+    { id: "t2", text: "Attach base.css first and override.css second in the <head> section using relative paths.", cmd: "Unit 21.3 · Attach", ao: "AO2", why: "Attaching stylesheets in exact cascade order is practical AO2." },
+    { id: "t3", text: "Compare using an external CSS stylesheet with using inline styles across a 20-page website.", cmd: "Unit 21.3 · Compare", ao: "AO3", why: "Compare contrasts both approaches using 'whereas' (AO3)." },
+    { id: "t4", text: "State the purpose of the viewport meta tag inside an HTML5 <head> section.", cmd: "Unit 21.2 · State", ao: "AO1", why: "State asks for direct factual recall (scales layout to device width) (AO1)." },
+    { id: "t5", text: "Insert an HTML5 <video> element with controls, an .mp4 source and text fallback inside a table cell.", cmd: "Unit 21.2 · Insert", ao: "AO2", why: "Writing valid HTML5 video markup is hands-on AO2." },
+    { id: "t6", text: "Justify keeping the content layer (HTML) separate from the presentation layer (CSS).", cmd: "Unit 21.1 · Justify", ao: "AO3", why: "Justify provides reasoned judgement supporting layer separation (AO3)." },
+    { id: "t7", text: "Write a VLOOKUP function referencing an external table array locked with $ signs and save as sales_model.xlsx.", cmd: "Unit 20.1 · Create / Save", ao: "AO2", why: "Building working spreadsheet formulae and saving native .xlsx is AO2." },
+    { id: "t8", text: "Explain why the Formulae View of a spreadsheet is exported to PDF with row and column headings switched on.", cmd: "Unit 20.3 · Explain", ao: "AO1", why: "Explain recalls why examiners need A/B/C & 1/2/3 references to verify formulae (AO1)." },
+    { id: "t9", text: "Compare VLOOKUP with XLOOKUP when returning a value located to the left of the lookup column.", cmd: "Unit 20.1 · Compare", ao: "AO3", why: "Compare weighs capabilities of both lookup functions using 'whereas' (AO3)." },
+    { id: "t10", text: "Import students.csv into a database, set appropriate data types and assign Student_ID as the Primary Key.", cmd: "Unit 18.1 · Import", ao: "AO2", why: "Importing CSV data and configuring database schema is practical AO2." },
+    { id: "t11", text: "Compare a flat-file database with a relational database for a school library system.", cmd: "Unit 18.1 · Compare", ao: "AO3", why: "Compare contrasts data redundancy and integrity across both designs (AO3)." },
+    { id: "t12", text: "Describe the difference between a Primary Key and a Foreign Key in a one-to-many relationship.", cmd: "Unit 18.1 · Describe", ao: "AO1", why: "Describe recalls key definitions and roles (AO1)." },
+    { id: "t13", text: "Build a database query with criteria Weight > 50 AND Type = 'Electric' and export the sorted report as Report_Electric.pdf.", cmd: "Unit 18.2–18.3 · Query / Export", ao: "AO2", why: "Filtering records, designing a report and exporting PDF is AO2." },
+    { id: "t14", text: "Edit the Primary Master Slide to include an automated slide number, a horizontal rule and candidate details.", cmd: "Unit 19 · Edit Master", ao: "AO2", why: "Applying consistent master-slide formatting is practical AO2." },
+    { id: "t15", text: "Explain why placing a logo on the Master Slide is better than pasting it onto each slide individually.", cmd: "Unit 19 · Explain", ao: "AO1", why: "Explain recalls consistency and time-saving benefits (AO1)." },
+    { id: "t16", text: "Evaluate whether a 2-slide-per-page handout PDF or a Presenter Notes PDF is better for the audience.", cmd: "Unit 19 · Evaluate", ao: "AO3", why: "Evaluate weighs advantages/disadvantages for the audience and concludes (AO3)." },
+    { id: "t17", text: "Identify the syllabus purpose of gutter margins and section breaks in Document Production.", cmd: "Unit 17 · Identify", ao: "AO1", why: "Identify recalls factual definitions (binding space / isolating layout) (AO1)." },
+    { id: "t18", text: "Save the edited document as FINAL_BROCHURE.docx and capture all Evidence screenshots in Candidate_Evidence.docx.", cmd: "Unit 17 · Save / Evidence", ao: "AO2", why: "Digital file saving and compiling Evidence screenshots is AO2." }
+  ];
+
+  var selectedCardId = null;
+  function renderAoDeck() {
+    var deck = document.getElementById("aoDeck");
+    deck.innerHTML = "";
+    ["AO1", "AO2", "AO3"].forEach(function (z) { document.getElementById("zone-" + z).innerHTML = ""; });
+    AO_CARDS.forEach(function (item) {
+      var el = document.createElement("div");
+      el.className = "sort-card"; el.draggable = true; el.dataset.id = item.id;
+      el.innerHTML =
+        '<div class="card-q">' + item.text + '</div>' +
+        '<div class="card-cmd">' + item.cmd + '</div>' +
+        '<div class="quick-move"><button type="button" data-move="AO1">→ AO1</button><button type="button" data-move="AO2">→ AO2</button><button type="button" data-move="AO3">→ AO3</button></div>' +
+        '<div class="card-fb"></div>';
+      el.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", item.id); selectedCardId = item.id; });
+      el.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-move]");
+        if (btn) { moveCardToZone(item.id, btn.dataset.move); return; }
+        document.querySelectorAll(".sort-card.selected").forEach(function (c) { c.classList.remove("selected"); });
+        selectedCardId = item.id; el.classList.add("selected");
+      });
+      deck.appendChild(el);
+    });
+    updateAoDeckCount();
+    document.getElementById("aoSummary").textContent = "";
+  }
+  function moveCardToZone(cardId, zoneName) {
+    var el = document.querySelector('.sort-card[data-id="' + cardId + '"]');
+    if (!el) return;
+    el.classList.remove("selected", "correct", "wrong");
+    el.querySelector(".card-fb").textContent = "";
+    var target = zoneName === "deck" ? document.getElementById("aoDeck") : document.getElementById("zone-" + zoneName);
+    target.appendChild(el);
+    selectedCardId = null;
+    updateAoDeckCount();
+  }
+  function updateAoDeckCount() {
+    var left = document.getElementById("aoDeck").querySelectorAll(".sort-card").length;
+    document.getElementById("aoStatus").textContent = left === 0 ? "All 18 cards sorted — click Check All Cards" : left + " card" + (left === 1 ? "" : "s") + " remaining in deck";
+  }
+  document.querySelectorAll(".ao-zone, #aoDeck").forEach(function (zoneEl) {
+    zoneEl.addEventListener("dragover", function (e) { e.preventDefault(); zoneEl.classList.add("drag-over"); });
+    zoneEl.addEventListener("dragleave", function () { zoneEl.classList.remove("drag-over"); });
+    zoneEl.addEventListener("drop", function (e) {
+      e.preventDefault(); zoneEl.classList.remove("drag-over");
+      var cid = e.dataTransfer.getData("text/plain") || selectedCardId;
+      if (cid) moveCardToZone(cid, zoneEl.dataset.zone);
+    });
+    zoneEl.addEventListener("click", function (e) {
+      if (selectedCardId && !e.target.closest(".sort-card")) moveCardToZone(selectedCardId, zoneEl.dataset.zone);
+    });
+  });
+  document.getElementById("checkAoBtn").addEventListener("click", function () {
+    var correct = 0, placed = 0;
+    AO_CARDS.forEach(function (item) {
+      var el = document.querySelector('.sort-card[data-id="' + item.id + '"]');
+      var parentZone = el.closest("[data-zone]").dataset.zone;
+      var fb = el.querySelector(".card-fb");
+      if (parentZone === "deck") { fb.textContent = "Not sorted yet."; return; }
+      placed++;
+      if (parentZone === item.ao) {
+        correct++; el.classList.add("correct"); el.classList.remove("wrong");
+        fb.textContent = "Correct (" + item.ao + ") — " + item.why;
+      } else {
+        el.classList.add("wrong"); el.classList.remove("correct");
+        fb.textContent = "Try again — this is " + item.ao + ". " + item.why;
+      }
+    });
+    state.aoCorrect = Math.max(state.aoCorrect, correct); saveState();
+    var sum = document.getElementById("aoSummary");
+    sum.style.color = correct === AO_CARDS.length ? "var(--good)" : "var(--navy)";
+    sum.textContent = "Result: " + correct + " / " + AO_CARDS.length + " correct (" + placed + " placed).";
+  });
+  document.getElementById("resetAoBtn").addEventListener("click", renderAoDeck);
+
+  // 10-Task 2027 No-Printing Digital File-Naming Lab
+  var FN_TASKS = [
+    { id: "p1", prompt: "1. Unit 21: Save the Paper 3 home page requested as 'coastal' using the Cambridge generic 3-letter HTML extension:", placeholder: "coastal.htm", check: function (v) { return v === "coastal.htm" || v === "coastal.html"; }, okMsg: "Correct — coastal.htm (generic 0417 format; .html also valid if specified).", errMsg: "Use coastal.htm (or coastal.html)." },
+    { id: "p2", prompt: "2. Unit 21: Save your edited stylesheet named 'coastal_0451' with the exact CSS extension (no trailing .txt!):", placeholder: "coastal_0451.css", check: function (v) { return v === "coastal_0451.css"; }, okMsg: "Correct — coastal_0451.css links cleanly in <head>.", errMsg: "Exact name and extension: coastal_0451.css" },
+    { id: "p3", prompt: "3. Unit 21: Write a valid CSS comment containing candidate details 'Alex Kim, CN001, 0451':", placeholder: "/* Alex Kim, CN001, 0451 */", check: function (v) { return /^\/\*[\s\S]*0451[\s\S]*\*\/$/.test(v); }, okMsg: "Correct — /* ... */ is valid CSS comment syntax (never use <!-- --> inside CSS!).", errMsg: "CSS comments must start with /* and end with */ including 0451." },
+    { id: "p4", prompt: "4. Unit 20: Open 'n27prices.csv' and save immediately as 'Prices_0451' in native spreadsheet format so formulae remain active:", placeholder: "Prices_0451.xlsx", check: function (v) { return v === "Prices_0451.xlsx"; }, okMsg: "Correct — native .xlsx keeps every VLOOKUP, IF and formatting rule.", errMsg: "Must be native spreadsheet format: Prices_0451.xlsx" },
+    { id: "p5", prompt: "5. Unit 20 (2027 Paperless): Export the Formulae View (gridlines + headings ON) instead of printing, named 'Prices_Formulae_0451':", placeholder: "Prices_Formulae_0451.pdf", check: function (v) { return v === "Prices_Formulae_0451.pdf"; }, okMsg: "Correct — separate .pdf exports replace physical Formulae and Values printouts.", errMsg: "Export digitally as Prices_Formulae_0451.pdf" },
+    { id: "p6", prompt: "6. Unit 20 (2027 Paperless): Export the Values View (Fit to 1 page wide, zero ####) named 'Prices_Values_0451':", placeholder: "Prices_Values_0451.pdf", check: function (v) { return v === "Prices_Values_0451.pdf"; }, okMsg: "Correct — clearly naming Values vs Formulae PDFs ensures accurate digital marking.", errMsg: "Export digitally as Prices_Values_0451.pdf" },
+    { id: "p7", prompt: "7. Unit 18: Export your sorted Paper 2 database report digitally (no printing) named 'Electric_Report_0451':", placeholder: "Electric_Report_0451.pdf", check: function (v) { return v === "Electric_Report_0451.pdf"; }, okMsg: "Correct — exporting database reports to .pdf preserves layout, headers and Report Footer totals.", errMsg: "Export as Electric_Report_0451.pdf" },
+    { id: "p8", prompt: "8. Unit 19: Save the native presentation file named 'Solar_Talk_0451' (NOT the PDF handouts yet):", placeholder: "Solar_Talk_0451.pptx", check: function (v) { return v === "Solar_Talk_0451.pptx"; }, okMsg: "Correct — .pptx is the editable native presentation format.", errMsg: "Use Solar_Talk_0451.pptx" },
+    { id: "p9", prompt: "9. Unit 19 (2027 Paperless): Export 2-slides-per-page handouts digitally named 'Solar_Handouts_0451':", placeholder: "Solar_Handouts_0451.pdf", check: function (v) { return v === "Solar_Handouts_0451.pdf"; }, okMsg: "Correct — handout layouts are exported directly to .pdf in 2027 paperless exams.", errMsg: "Export as Solar_Handouts_0451.pdf" },
+    { id: "p10", prompt: "10. Evidence: Save your master Paper 3 Evidence Document for candidate 0451 named 'P3_Evidence_0451' in native format:", placeholder: "P3_Evidence_0451.docx", check: function (v) { return v === "P3_Evidence_0451.docx"; }, okMsg: "Correct — ensure Name, Centre & Candidate Number sit in the header/footer on every page.", errMsg: "Exact filename is P3_Evidence_0451.docx" }
+  ];
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderFileNaming() {
+    var box = document.getElementById("fnContainer");
+    box.innerHTML = "";
+    FN_TASKS.forEach(function (t) {
+      var div = document.createElement("div");
+      div.className = "fn-item";
+      div.innerHTML =
+        '<p>' + escHtml(t.prompt) + '</p>' +
+        '<div class="fn-row">' +
+          '<input type="text" id="in-' + t.id + '" placeholder="' + escHtml(t.placeholder) + '" value="' + escHtml(state.fnDone[t.id] || "") + '">' +
+          '<button type="button" class="btn sm accent" data-fn="' + t.id + '">Check</button>' +
+        '</div>' +
+        '<div class="fn-fb' + (state.fnDone[t.id] ? ' ok' : '') + '" id="fb-' + t.id + '">' + (state.fnDone[t.id] ? escHtml(t.okMsg) : '') + '</div>';
+      box.appendChild(div);
+    });
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-fn]");
+      if (!btn) return;
+      var task = FN_TASKS.find(function (x) { return x.id === btn.dataset.fn; });
+      var val = document.getElementById("in-" + task.id).value.trim();
+      var fb = document.getElementById("fb-" + task.id);
+      if (task.check(val)) {
+        fb.className = "fn-fb ok"; fb.textContent = task.okMsg;
+        state.fnDone[task.id] = val; saveState();
+      } else {
+        fb.className = "fn-fb err"; fb.textContent = task.errMsg;
+      }
+    });
+  }
+
+  // 4 Live Paper 3 Unit 21 HTML/CSS Missions
+  var MISSIONS = [
+    {
+      id: "u21m1", title: "1. Head Meta Tags & CSS Cascade", tag: "Unit 21.2 / 21.3",
+      brief: "Inside <head>: add charset=\"UTF-8\", a viewport meta tag, an author meta tag, and attach base.css BEFORE theme.css using relative paths (so theme.css has higher priority).",
+      starter: '<!DOCTYPE html>\n<html>\n<head>\n  <title>Paper 3 Web Task</title>\n  <!-- Add meta tags and 2 stylesheet links in correct cascade order -->\n</head>\n<body>\n  <h1>Coastal Conservation</h1>\n</body>\n</html>',
+      hint: '<meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta name="author" content="Candidate"> <link rel="stylesheet" href="base.css"> <link rel="stylesheet" href="theme.css">',
+      check: function (code) {
+        var iBase = code.toLowerCase().indexOf('href="base.css"');
+        var iTheme = code.toLowerCase().indexOf('href="theme.css"');
+        return /charset=["']?utf-8/i.test(code) && /name=["']viewport["']/i.test(code) && /name=["']author["']/i.test(code) && iBase !== -1 && iTheme !== -1 && iBase < iTheme && !/[a-z]:\\/i.test(code);
+      }
+    },
+    {
+      id: "u21m2", title: "2. Table with colspan, rowspan & % Width", tag: "Unit 21.2 Tables",
+      brief: "Create a table with style=\"width:85%\", a top header cell spanning 3 columns (colspan=\"3\"), and a left cell in row 2 spanning 2 rows (rowspan=\"2\").",
+      starter: '<style>table{border-collapse:collapse}td,th{border:1px solid #1F3864;padding:8px}</style>\n<table>\n  <tr><th>WZFS Marine Survey</th></tr>\n  <tr><td>Site A</td><td>Depth</td><td>14 m</td></tr>\n  <tr><td>Temp</td><td>18 C</td></tr>\n</table>',
+      hint: '<table style="width:85%">, <th colspan="3">..., <td rowspan="2">Site A</td>',
+      check: function (code) {
+        return /85%/.test(code) && /colspan=["']?3/i.test(code) && /rowspan=["']?2/i.test(code);
+      }
+    },
+    {
+      id: "u21m3", title: "3. External CSS Spec + Candidate Comment", tag: "Unit 21.3 CSS",
+      brief: "At the top of <style>, add a CSS comment /* Name, CN001, 0451 */. Centre the table with margin-left: auto; margin-right: auto;, collapse borders, and style h1 with #1F3864 and a sans-serif font fallback (Arial, Helvetica, sans-serif).",
+      starter: '<style>\n  /* Candidate comment */\n  table {\n    width: 80%;\n  }\n  td { border: 2px solid #0e7c86; padding: 8px; }\n  h1 {\n    /* Colour and font fallback */\n  }\n</style>\n<h1>Paper 3 Stylesheet</h1>\n<table><tr><td>Cell 1</td><td>Cell 2</td></tr></table>',
+      hint: '/* Name, CN001, 0451 */  table { margin-left: auto; margin-right: auto; border-collapse: collapse; }  h1 { color: #1F3864; font-family: Arial, Helvetica, sans-serif; }',
+      check: function (code) {
+        return /\/\*[\s\S]*0451[\s\S]*\*\//.test(code) && /margin-left\s*:\s*auto/i.test(code) && /margin-right\s*:\s*auto/i.test(code) && /border-collapse\s*:\s*collapse/i.test(code) && /#1f3864/i.test(code) && /sans-serif/i.test(code);
+      }
+    },
+    {
+      id: "u21m4", title: "4. HTML5 Video, Bookmark & Mailto Link", tag: "Unit 21.2 Media & Links",
+      brief: "Add: (1) a <video controls> tag with <source src=\"clip.mp4\" type=\"video/mp4\"> and fallback text, (2) a bookmark id=\"top\" on <h1> with an anchor href=\"#top\", and (3) a mailto: link.",
+      starter: '<h1>Ocean Watch</h1>\n<!-- Add video tag with controls, source and fallback text -->\n\n<p><a href="">Back to Top</a> | <a href="">Email Team</a></p>',
+      hint: '<h1 id="top">...</h1>, <video controls width="280"><source src="clip.mp4" type="video/mp4">Browser does not support video.</video>, <a href="#top"> and <a href="mailto:ict@wzfs.edu">',
+      check: function (code) {
+        return /<video[^>]*controls/i.test(code) && /<source[^>]*src=["']clip\.mp4["'][^>]*type=["']video\/mp4["']/i.test(code) && /id=["']top["']/i.test(code) && /href=["']#top["']/i.test(code) && /href=["']mailto:[^"']+/i.test(code);
+      }
+    }
+  ];
+
+  var activeMission = 0;
+  function renderMissionButtons() {
+    var list = document.getElementById("missionList");
+    list.innerHTML = "";
+    MISSIONS.forEach(function (m, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m-btn" + (idx === activeMission ? " active" : "");
+      btn.innerHTML = '<span>' + m.title + '</span><span class="m-state">' + (state.missionsDone[m.id] ? "PASS" : "") + '</span>';
+      btn.addEventListener("click", function () { selectMission(idx); });
+      list.appendChild(btn);
+    });
+  }
+  function updatePreview() {
+    var raw = document.getElementById("codeInput").value;
+    var doc = /<html/i.test(raw) ? raw : '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Segoe UI,sans-serif;padding:12px;margin:0;color:#1b2433}</style></head><body>' + raw + '</body></html>';
+    document.getElementById("previewFrame").srcdoc = doc;
+  }
+  function selectMission(idx) {
+    activeMission = idx;
+    var m = MISSIONS[idx];
+    document.getElementById("mTitle").textContent = m.title;
+    document.getElementById("mTag").textContent = m.tag;
+    document.getElementById("mBrief").textContent = m.brief;
+    document.getElementById("codeInput").value = state.missionsDone[m.id] || m.starter;
+    document.getElementById("mHint").textContent = "Hint: " + m.hint;
+    document.getElementById("mHint").classList.remove("show");
+    document.getElementById("mFeedback").className = "m-feedback";
+    renderMissionButtons();
+    updatePreview();
+  }
+  document.getElementById("codeInput").addEventListener("input", updatePreview);
+  document.getElementById("hintMissionBtn").addEventListener("click", function () { document.getElementById("mHint").classList.toggle("show"); });
+  document.getElementById("resetMissionBtn").addEventListener("click", function () { document.getElementById("codeInput").value = MISSIONS[activeMission].starter; updatePreview(); });
+  document.getElementById("checkMissionBtn").addEventListener("click", function () {
+    var m = MISSIONS[activeMission];
+    var code = document.getElementById("codeInput").value;
+    var fb = document.getElementById("mFeedback");
+    if (m.check(code)) {
+      fb.className = "m-feedback show ok";
+      fb.textContent = "Pass — Your Unit 21 Paper 3 code meets every mark-scheme check.";
+      state.missionsDone[m.id] = code; saveState(); renderMissionButtons();
+    } else {
+      fb.className = "m-feedback show err";
+      fb.textContent = "Not quite yet — review every requirement in the brief or click Show Hint.";
+    }
+  });
+
+  document.getElementById("downloadReportBtn").addEventListener("click", function () {
+    var name = (document.getElementById("studentName").value || "Grade10_Student").trim();
+    var lines = [
+      "WZFS ICT — GRADE 10 UNIT 21 & ALL-PRACTICALS AO REPORT",
+      "======================================================",
+      "Student Name: " + name,
+      "Date: " + new Date().toLocaleString(),
+      "Fall Final Practical: Mon 4 Jan Afternoon · 1 hr 30 min · Unit 21 ONLY",
+      "",
+      "1. AO1 / AO2 / AO3 Card Sort (Units 17-21): " + state.aoCorrect + " / 18",
+      "2. 2027 Paperless File-Naming Lab: " + Object.keys(state.fnDone).length + " / 10",
+      "3. Live Unit 21 Paper 3 Missions Passed: " + Object.keys(state.missionsDone).length + " / 4"
+    ];
+    var blob = new Blob([lines.join("\n")], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name.replace(/[^a-z0-9_-]/gi, "_") + "_G10_Practical_AO_Report.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  renderAoDeck();
+  renderFileNaming();
+  selectMission(0);
+  updateStats();
+})();
+</script>
+<script src="../assets/eal-bar.js" defer></script>
+</body>
+</html>

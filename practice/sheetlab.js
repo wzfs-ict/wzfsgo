@@ -503,7 +503,7 @@
     function enter() {
       if (!sel) { msg.className = "sl-msg warn"; msg.textContent = "Click a cell first, then type in the formula bar."; return; }
       var entry = parseEntry(input.value);
-      if (typeof entry === "string" && entry[0] === "=") { try { parse(entry.slice(1)); } catch (e) { msg.className = "sl-msg bad"; msg.textContent = "⚠ " + e.message; return; } }
+      if (typeof entry === "string" && entry[0] === "=") { try { parse(entry.slice(1)); } catch (e) { msg.className = "sl-msg bad"; msg.textContent = "Error: " + e.message; return; } }
       var t = taskFor(sel.sheet, sel.addr);
       if (t && typeof entry === "string" && entry[0] === "=") { checkTask(t, entry); return; }
       if (typeof entry === "string" && entry[0] !== "=" && /^[A-Za-z]+\(|^(SUM|IF|VLOOKUP|COUNT)/i.test(entry)) { msg.className = "sl-msg warn"; msg.textContent = "Tip: a formula must start with = — otherwise the spreadsheet treats it as text."; }
@@ -542,11 +542,11 @@
       var res = host.querySelector('.sl-task[data-id="' + t.id + '"] .sl-res');
       var fb;
       if (!wrong.length) {
-        fb = "✓ Correct" + (addrs.length > 1 ? " in all " + addrs.length + " rows" : "") + ".";
+        fb = "Correct" + (addrs.length > 1 ? " in all " + addrs.length + " rows" : "") + ".";
         state.done = state.done || {}; state.done[t.id] = true;
       } else {
         var w = wrong[0];
-        fb = "✗ " + wrong.length + " of " + addrs.length + " cell" + (addrs.length > 1 ? "s" : "") + " wrong. " + w.a + " shows " + (fmtVal(w.got) || "(blank)") + " but should be " + fmtVal(w.want) + ".";
+        fb = "Not quite: " + wrong.length + " of " + addrs.length + " cell" + (addrs.length > 1 ? "s" : "") + " wrong. " + w.a + " shows " + (fmtVal(w.got) || "(blank)") + " but should be " + fmtVal(w.want) + ".";
         if (addrs.length > 1 && firstOk) fb += " The first row is right but the copied rows are wrong — click " + wrong[0].a + " and look at the copied formula. Should a reference be absolute ($)?";
         else if (isErr(w.got) && w.got.err === "#NAME?") fb += " #NAME? means a function name is misspelt, a named range doesn't exist, or text is missing its speech marks.";
         else if (isErr(w.got) && w.got.err === "#N/A") fb += " #N/A means the lookup value was not found — check the table range and FALSE for an exact match.";
@@ -578,7 +578,7 @@
           "<p>" + t.prompt + "</p>" +
           '<div class="toolbar"><button type="button" class="btn small primary sl-go" data-a="' + first + '">Go to ' + first + "</button>" +
           '<button type="button" class="btn small sl-hint">Hint</button><button type="button" class="btn small sl-ans">Show answer</button></div>' +
-          '<div class="sl-hinttxt" hidden>💡 ' + t.hint + "</div>" +
+          '<div class="sl-hinttxt" hidden><strong>Hint:</strong> ' + t.hint + "</div>" +
           '<div class="sl-anstxt" hidden>Model answer: <code>' + esc(t.answer) + "</code>" + (t.alt ? "<br>Also accepted: " + t.alt.map(function (x) { return "<code>" + esc(x) + "</code>"; }).join(" ") : "") + "</div>" +
           '<div class="sl-res"></div></div>';
       }).join("");

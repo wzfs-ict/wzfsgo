@@ -1,69 +1,350 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Middle School ICT — Fall 2026 | Mr. Joshua</title>
-    <link rel="stylesheet" href="assets/tailwind.css">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-        .traditional-heading { font-family: 'Merriweather', serif; }
-        .academic-card { background-color: #1e293b; border: 1px solid #334155; transition: all 0.3s ease; }
-        a.academic-card:hover { transform: translateY(-4px); border-color: #a78bfa; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 ICT (IGCSE Foundation) — Study Pathway | Mr. Joshua's ICT</title>
+<meta name="description" content="Dedicated Grade 8 ICT Foundation pathway for AY 2026–27: Mon 4 Jan Fall Final (70% HTML/CSS/JS + 30% Vector Graphics), Fall & Spring roadmaps, interactive quests and bilingual EAL support.">
+<link rel="stylesheet" href="practice/practice.css">
+<link rel="stylesheet" href="study-guides/study-guides.css">
+<style>
+  .grade-bar {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .grade-bar .wrap {
+    max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .pathway-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pathway-tabs a {
+    text-decoration: none; font-size: .86rem; font-weight: 600; padding: 6px 12px;
+    border-radius: 6px; border: 1px solid var(--border); color: var(--muted); background: var(--surface);
+  }
+  .pathway-tabs a:hover { border-color: var(--navy); color: var(--navy); }
+  .pathway-tabs a.current { background: #1F3864; color: #fff; border-color: #1F3864; }
+  .eal-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .eal-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .eal-btn {
+    font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .eal-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  body.hide-ko .ko, body.hide-ko .ko-line, body.hide-ko .ko-sub { display: none !important; }
+  .ko-sub { display: block; font-size: .86rem; color: var(--muted); margin-top: 3px; font-weight: 400; }
+  .meta-line { margin-top: 12px; font-size: .88rem; opacity: .9; }
+  .pathway-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 14px 0; }
+  .path-card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 15px 16px; transition: border-color .15s, transform .15s;
+  }
+  .path-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .path-card.priority { border-top: 3px solid var(--accent); }
+  .path-card.vector { border-top: 3px solid var(--gold); }
+  .path-card.spring { border-top: 3px solid var(--good); }
+  .path-kicker {
+    font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+  }
+  .path-card.vector .path-kicker { color: var(--gold); }
+  .path-card.spring .path-kicker { color: var(--good); }
+  .path-card h3 { margin: 0 0 6px; font-size: 1.03rem; color: var(--navy); }
+  .path-card p { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .path-cta { margin-top: auto; padding-top: 10px; font-size: .84rem; font-weight: 700; color: var(--navy); }
+  .roadmap-list { display: grid; gap: 10px; margin: 14px 0; }
+  .roadmap-row {
+    display: grid; grid-template-columns: 120px 1fr auto; gap: 14px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px;
+  }
+  .rm-wk { font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--navy); }
+  .rm-body strong { display: block; color: var(--navy); font-size: .98rem; }
+  .rm-body span { display: block; font-size: .88rem; color: var(--muted); }
+  .rm-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rm-links a {
+    font-size: .82rem; font-weight: 600; text-decoration: none; padding: 5px 10px;
+    border-radius: 6px; border: 1px solid var(--border); color: var(--navy); background: var(--surface-2);
+    white-space: nowrap;
+  }
+  .rm-links a:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 720px) {
+    .roadmap-row { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
 </head>
 <body>
-    <header class="py-12 px-6 text-center border-b border-slate-800">
-        <a href="index.html" class="text-sm text-slate-400 hover:text-violet-400">← Back to Mr. Joshua's ICT</a>
-        <h1 class="mt-4 text-4xl md:text-5xl font-black traditional-heading">Middle School ICT</h1>
-        <p class="mt-3 text-violet-400 uppercase tracking-wide font-medium">Grade 8 · Fall 2026 · Semester 1</p>
-        <a href="finals.html#g8" class="mt-4 inline-block bg-amber-500/10 border border-amber-500/40 hover:border-amber-500 text-amber-300 rounded-full px-4 py-1 text-sm font-medium">📅 Grade 8 ICT Final Exam: Mon 4 Jan · 8:15 am (Period 1) — 70% HTML, CSS &amp; JS + 30% Inkscape →</a>
-    </header>
 
-    <main class="flex-1 max-w-5xl mx-auto w-full px-6 py-12 space-y-10">
-        <section class="academic-card rounded-2xl p-6 md:p-8">
-            <p class="text-xs font-semibold tracking-widest text-violet-400 uppercase">Now · Unit 12 Images &amp; Graphics (Cambridge 0417 foundation)</p>
-            <h2 class="text-2xl md:text-3xl font-bold traditional-heading mt-2">📕 Grade 8 — Vector Graphics in Inkscape</h2>
-            <p class="text-slate-400 mt-3">An 8-week practical strand. You learn how vector images work, then build your own vector product. These skills are the base for IGCSE Unit 12 (Images) in Grades 9 and 10.</p>
-            <div class="mt-6 overflow-x-auto rounded-xl border border-slate-700">
-                <table class="w-full text-sm">
-                    <thead class="bg-slate-800 text-slate-300"><tr><th class="text-left p-3">Week</th><th class="text-left p-3">Focus</th><th class="text-left p-3">Hand in?</th></tr></thead>
-                    <tbody class="divide-y divide-slate-700 text-slate-300">
-                        <tr><td class="p-3">1</td><td class="p-3">Vector vs bitmap, SVG code</td><td class="p-3">No</td></tr>
-                        <tr><td class="p-3">2</td><td class="p-3">Shapes, Align, Distribute, Group</td><td class="p-3">No</td></tr>
-                        <tr><td class="p-3">3</td><td class="p-3">Path operations: Union and Difference</td><td class="p-3">No</td></tr>
-                        <tr><td class="p-3">4</td><td class="p-3">Consolidation — screenshot portfolio</td><td class="p-3 text-violet-300 font-semibold">Yes</td></tr>
-                        <tr><td class="p-3">5</td><td class="p-3">Nodes and the Bezier tool — book cover</td><td class="p-3 text-violet-300 font-semibold">Yes (PNG)</td></tr>
-                        <tr><td class="p-3">6</td><td class="p-3">Logo tracing, Text on Path, Linked Offset</td><td class="p-3 text-violet-300 font-semibold">Yes (PNG)</td></tr>
-                        <tr><td class="p-3">7</td><td class="p-3">Independent vector product — plan, create, evaluate</td><td class="p-3 text-violet-300 font-semibold">Yes</td></tr>
-                        <tr><td class="p-3">8</td><td class="p-3">Revision and test (35 min: XML code, tool word bank, practical)</td><td class="p-3 text-violet-300 font-semibold">Yes</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="mt-6 flex flex-wrap gap-3">
-                <a href="practice/grade8-web.html" class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold rounded-lg px-5 py-3">🌐 HTML, CSS &amp; JS Final Guide (70%) →</a>
-                <a href="finals.html#g8" class="inline-block border border-amber-500/40 hover:border-amber-500 text-amber-300 font-semibold rounded-lg px-5 py-3">📅 Final Exam Revision Plan →</a>
-                <a href="practice/grade8.html" class="inline-block bg-violet-500 hover:bg-violet-400 text-white font-semibold rounded-lg px-5 py-3">✎ Inkscape Guide (30%) →</a>
-                <a href="practice/grade8-tasks.html" class="inline-block bg-violet-500 hover:bg-violet-400 text-white font-semibold rounded-lg px-5 py-3">🛠 Weekly Practice Tasks →</a>
-                <a href="practice/grade8-mock.html" class="inline-block bg-violet-500 hover:bg-violet-400 text-white font-semibold rounded-lg px-5 py-3">⏱ Inkscape Mock Test →</a>
-                <a href="https://inkscape.org/" target="_blank" rel="noopener" class="inline-block border border-slate-600 hover:border-violet-400 text-slate-200 rounded-lg px-5 py-3">Inkscape ↗</a>
-            </div>
-        </section>
+<div class="grade-bar noprint">
+  <div class="wrap">
+    <nav class="pathway-tabs" aria-label="Grade pathways">
+      <a href="index.html">Home</a>
+      <a href="middle.html" class="current" aria-current="page">Grade 8</a>
+      <a href="grade9.html">Grade 9</a>
+      <a href="grade10.html">Grade 10</a>
+      <a href="finals.html#g8">Grade 8 Final</a>
+    </nav>
+    <div class="eal-controls" role="group" aria-label="Language support">
+      <span class="eal-label">EAL Support:</span>
+      <button type="button" class="eal-btn active" data-lang="both">English + 한국어</button>
+      <button type="button" class="eal-btn" data-lang="en">English only</button>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</div>
 
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <a href="IGCSE_ICT.html" class="academic-card rounded-2xl p-6 block">
-                <h3 class="font-bold text-lg">Looking ahead: IGCSE ICT</h3>
-                <p class="text-slate-400 text-sm mt-2">See what Grades 9 and 10 study for Cambridge 0417.</p>
-            </a>
-            <a href="archive/spring-2026/index.html" class="academic-card rounded-2xl p-6 block">
-                <h3 class="font-bold text-lg">📦 Spring 2026 archive</h3>
-                <p class="text-slate-400 text-sm mt-2">Last year’s Grade 6, 7 and 8 study guides.</p>
-            </a>
-        </section>
-    </main>
+<header class="banner">
+  <div class="wrap">
+    <div class="eyebrow">GRADE 8 PATHWAY &nbsp;·&nbsp; CAMBRIDGE IGCSE 0417 FOUNDATION YEAR &nbsp;·&nbsp; AY 2026–27</div>
+    <h1>Grade 8 ICT</h1>
+    <div class="ko">8학년 ICT (IGCSE 기초 과정) 전용 학습 경로</div>
+    <p class="meta-line">
+      Fall Final: Mon 4 Jan, 8:15 am (70% HTML/CSS/JS · 30% Vector Graphics) &nbsp;·&nbsp;
+      Spring: Spreadsheets, Python &amp; App Product
+    </p>
+  </div>
+</header>
 
-    <footer class="py-8 text-center border-t border-slate-800">
-        <p class="text-slate-500 text-sm">Mr. Joshua's ICT • Weihai Zhongshi Foreign School</p>
-    </footer>
+<nav class="topnav" aria-label="Grade 8 sections">
+  <div class="wrap">
+    <a href="#finals">01 · Fall Final (4 Jan)</a>
+    <a href="#fall-roadmap">02 · Fall Semester (Weeks 1–18)</a>
+    <a href="#spring-roadmap">03 · Spring Semester (Weeks 1–18)</a>
+    <a href="#eal-support">04 · EAL &amp; AO1/AO2/AO3 Toolkit</a>
+    <span class="sep"></span>
+    <a class="prac" href="practice/g8-html-css-quest.html">HTML/CSS Quest</a>
+    <a class="prac" href="practice/g8-js-quest.html">JavaScript Quest</a>
+    <a class="prac" href="practice/g8-spring-lab.html">Spring Lab</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= 01 FALL FINAL -->
+<section class="block" id="finals">
+  <div class="sec-head">
+    <span class="num">01</span>
+    <h2>Fall Final Exam Pathway — Monday, 4 January · 8:15 am (Period 1)</h2>
+    <span class="ko">8학년 가을 기말고사 · 1월 4일 (월) 1교시 오전 8:15</span>
+  </div>
+
+  <div class="callout tip">
+    <strong>Exam Weighting: 70% HTML, CSS &amp; JavaScript · 30% Vector Graphics (Inkscape) · 2027 Paperless Rule</strong>
+    <strong>70% of your final exam</strong> tests HTML structure, external CSS styling and JavaScript interactivity (variables, DOM updates, click events, <code>if / else</code>). The remaining <strong>30%</strong> revisits Vector Graphics from the midterm (Vector vs Bitmap, SVG/XML code and Inkscape tools). Save every file with clean lowercase names and exact extensions (<code>.html</code>, <code>.css</code>, <code>.js</code>, <code>.svg</code>, <code>.png</code>, <code>.docx</code>) — no paper printing.
+    <span class="ko-sub">기말고사 비중: 70% HTML·CSS·JavaScript, 30% 벡터 그래픽(Inkscape). 인쇄 없이 정확한 파일명과 확장자(.html, .css, .js, .svg, .png)로 저장해야 합니다.</span>
+  </div>
+
+  <div class="pathway-grid">
+    <a class="path-card priority" href="practice/g8-html-css-quest.html">
+      <div class="path-kicker">Step 1 · 70% Final · HTML &amp; CSS</div>
+      <h3>HTML &amp; CSS Quest + AO Sort</h3>
+      <p>13 live auto-checked HTML/CSS coding missions (including Unit 21 Paper 3 bridge), 12-card AO1/AO2/AO3 sort, 2027 file-naming lab &amp; quiz.</p>
+      <span class="ko-sub">1단계: HTML/CSS 실시간 코딩 미션 13개, AO 카드 분류, 파일 저장 연습</span>
+      <span class="path-cta">Start HTML &amp; CSS Quest →</span>
+    </a>
+
+    <a class="path-card priority" href="practice/g8-js-quest.html">
+      <div class="path-kicker">Step 2 · 70% Final · JavaScript</div>
+      <h3>JavaScript Quest &amp; DOM Lab</h3>
+      <p>6 live "Make It React" interactive demos, 10 sandboxed JS missions (variables, DOM, events, if/else, loops), 12-card AO sort &amp; quiz.</p>
+      <span class="ko-sub">2단계: 실시간 반응형 DOM 데모 6개 및 JavaScript 코딩 미션 10개</span>
+      <span class="path-cta">Start JavaScript Quest →</span>
+    </a>
+
+    <a class="path-card priority" href="practice/grade8-web.html">
+      <div class="path-kicker">Step 3 · Complete Web Revision</div>
+      <h3>HTML, CSS &amp; JavaScript Full Study Guide</h3>
+      <p>Complete notes, 2 live code sandboxes, 20 MCQs, 14 code blanks, debugging exam questions and EN/한국어 flashcards.</p>
+      <span class="ko-sub">3단계: HTML/CSS/JS 전체 개념 정리, 오류 수정 문제 및 단어 카드</span>
+      <span class="path-cta">Open Web Study Guide →</span>
+    </a>
+
+    <a class="path-card vector" href="practice/g8-practical-ao-lab.html">
+      <div class="path-kicker">Step 4 · 30% Final · Vector &amp; AO Lab</div>
+      <h3>Vector SVG, Spreadsheets &amp; AO Lab</h3>
+      <p>Live SVG XML editor, 15-card AO1/AO2/AO3 sort, 8-task 2027 file-naming lab, PAR writing frame and Spot-the-Error quiz.</p>
+      <span class="ko-sub">4단계: SVG XML 편집기, AO1/AO2/AO3 분류, PAR 작성 틀 연습</span>
+      <span class="path-cta">Open Vector &amp; AO Lab →</span>
+    </a>
+
+    <a class="path-card vector" href="practice/grade8.html">
+      <div class="path-kicker">Step 5 · 30% Final · Inkscape Notes</div>
+      <h3>Vector Graphics (Inkscape) Guide</h3>
+      <p>Vector vs Bitmap, SVG/XML live lab, Align &amp; Distribute, Union/Difference, Bezier nodes, Text on Path &amp; EN/한국어 flashcards.</p>
+      <span class="ko-sub">5단계: 벡터 vs 비트맵, Inkscape 도구 정리 및 플래시카드</span>
+      <span class="path-cta">Open Vector Guide →</span>
+    </a>
+
+    <a class="path-card vector" href="practice/grade8-mock.html">
+      <div class="path-kicker">Step 6 · Timed Rehearsal</div>
+      <h3>Vector Graphics Timed Mock Test</h3>
+      <p>Timed theory + practical Vector Graphics mock exam with instant grading and practical task cards.</p>
+      <span class="ko-sub">6단계: Inkscape 시간 제한 모의고사 및 즉각 채점</span>
+      <span class="path-cta">Start Timed Mock →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ======================================================= 02 FALL ROADMAP -->
+<section class="block" id="fall-roadmap">
+  <div class="sec-head">
+    <span class="num">02</span>
+    <h2>Fall Semester Roadmap — Weeks 1 to 18</h2>
+    <span class="ko">가을 학기 진도표 (1–18주 · 벡터 그래픽 및 웹 제작)</span>
+  </div>
+
+  <div class="roadmap-list">
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 1–9</div>
+      <div class="rm-body">
+        <strong>Know Your Syllabus (AO1/AO2/AO3) &amp; Vector Graphics in Inkscape</strong>
+        <span>Bitmap vs Vector, SVG XML, Shapes, Align &amp; Distribute, Path Operations (Union/Difference/Intersection), Bezier curves, Trace Bitmap &amp; Midterm.</span>
+        <span class="ko-sub">0417 평가 목표 이해, SVG 코드, Inkscape 도형·정렬·패스 연산·베지어 곡선</span>
+      </div>
+      <div class="rm-links">
+        <a href="practice/grade8.html">Vector Guide</a>
+        <a href="practice/grade8-tasks.html">Task Cards</a>
+        <a href="practice/grade8-mock.html">Mock Test</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 10–12</div>
+      <div class="rm-body">
+        <strong>HTML Content Layer (Topic 21.1–21.2 Foundation)</strong>
+        <span>Three web layers, document structure (<code>html</code>, <code>head</code>, <code>title</code>, <code>body</code>), headings, lists, images (<code>alt</code>), relative hyperlinks &amp; tables.</span>
+        <span class="ko-sub">웹 3계층, HTML 기본 구조, 목록·이미지·상대 경로 링크·표</span>
+      </div>
+      <div class="rm-links">
+        <a href="practice/g8-html-css-quest.html">HTML Quest</a>
+        <a href="practice/grade8-web.html">Web Guide</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 13–14</div>
+      <div class="rm-body">
+        <strong>CSS Presentation Layer (Topic 21.3 Foundation)</strong>
+        <span>External stylesheets, selectors (element, <code>.class</code>, <code>#id</code>), hex colours, fonts, box model (padding/border/margin) &amp; Flexbox navigation.</span>
+        <span class="ko-sub">외부 스타일시트, 선택자, 16진수 색상, 박스 모델, Flexbox 레이아웃</span>
+      </div>
+      <div class="rm-links">
+        <a href="practice/g8-html-css-quest.html">CSS Missions</a>
+        <a href="practice/grade8-web.html">Web Guide</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 15–18</div>
+      <div class="rm-body">
+        <strong>JavaScript Behaviour Layer, Website Product &amp; Fall Final</strong>
+        <span>Variables (<code>let</code>/<code>const</code>), functions, <code>onclick</code> events, DOM text/style updates, <code>if / else</code> checks, testing &amp; Fall Final (Mon 4 Jan).</span>
+        <span class="ko-sub">자바스크립트 변수·함수·클릭 이벤트·DOM 변경·조건문 및 기말고사</span>
+      </div>
+      <div class="rm-links">
+        <a href="practice/g8-js-quest.html">JS Quest</a>
+        <a href="finals.html#g8">Final Checklist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 03 SPRING ROADMAP -->
+<section class="block" id="spring-roadmap">
+  <div class="sec-head">
+    <span class="num">03</span>
+    <h2>Spring Semester Roadmap — Spreadsheets, Python &amp; App Project</h2>
+    <span class="ko">봄 학기 진도표 (스프레드시트 · 파이썬 프로그래밍 · 앱 프로젝트)</span>
+  </div>
+
+  <div class="pathway-grid">
+    <a class="path-card spring" href="practice/g8-spring-lab.html">
+      <div class="path-kicker">Spring Hub · Weeks 1–18</div>
+      <h3>Grade 8 Spring — Spreadsheets &amp; Python Lab</h3>
+      <p>Complete Spring revision: BIDMAS, SUM/AVERAGE/IF/COUNTIF/VLOOKUP, charts, Python variables/loops/lists/CSV, live Code-Trace Predictor &amp; 20 flashcards.</p>
+      <span class="ko-sub">봄 학기 통합 실습실: 스프레드시트 수식·함수·차트 및 파이썬 코드 추적기</span>
+      <span class="path-cta">Open Spring Lab →</span>
+    </a>
+
+    <a class="path-card spring" href="practice/functions.html">
+      <div class="path-kicker">Spring Weeks 1–5 · Topic 20 Preview</div>
+      <h3>Spreadsheet Functions Interactive Glossary</h3>
+      <p>Test SUM, AVERAGE, MAX, MIN, COUNT, IF, COUNTIF and VLOOKUP live in an offline spreadsheet simulator.</p>
+      <span class="ko-sub">스프레드시트 주요 함수 실시간 테스트</span>
+      <span class="path-cta">Open Functions Glossary →</span>
+    </a>
+
+    <a class="path-card spring" href="practice/g8-practical-ao-lab.html">
+      <div class="path-kicker">Spring Weeks 13–18 · Testing &amp; PAR</div>
+      <h3>Normal / Abnormal / Extreme Testing &amp; PAR Lab</h3>
+      <p>Practise 2027 file extensions (<code>.xlsx</code>, <code>.pdf</code>, <code>.py</code>, <code>.csv</code>), test-data types and PAR project evaluation.</p>
+      <span class="ko-sub">정상·비정상·극단 테스트 데이터, 파일 저장 규칙 및 PAR 평가 작성</span>
+      <span class="path-cta">Open Testing &amp; AO Lab →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ======================================================= 04 EAL SUPPORT -->
+<section class="block" id="eal-support">
+  <div class="sec-head">
+    <span class="num">04</span>
+    <h2>Grade 8 EAL Support Toolkit &amp; Key Vocabulary</h2>
+    <span class="ko">8학년 EAL 학습 지원 도구 및 핵심 영한 단어장</span>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Know Your Assessment Objectives <span class="ko-line">평가 목표 3가지</span></h3>
+      <ul class="points">
+        <li><strong>AO1 — Know it (32% · 기억/이해):</strong> Recall and explain ICT concepts. Command words: <em>State, Identify, Define, Describe, Explain</em>.</li>
+        <li><strong>AO2 — Do it (60% · 실기 적용):</strong> Build, code, format, export and show Evidence screenshots.</li>
+        <li><strong>AO3 — Judge it (8% · 분석/평가):</strong> Compare with <em>whereas</em>, evaluate pros/cons and justify choices.</li>
+      </ul>
+      <h3>PAR Writing Frame <span class="ko-line">설명·평가 문장 틀</span></h3>
+      <p style="margin-bottom:0"><strong>P (Problem / 문제):</strong> What went wrong or what the user needs.<br>
+      <strong>A (Action / 조치):</strong> The exact HTML/CSS/JS/Inkscape step you took.<br>
+      <strong>R (Result / 결과):</strong> What improved because of your action.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Grade 8 Core Bilingual Glossary <span class="ko-line">핵심 용어 영한 대조</span></h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>English</th><th>한국어</th><th>Plain-English Meaning</th></tr></thead>
+          <tbody>
+            <tr><th>Vector / Bitmap</th><td>벡터 / 비트맵</td><td>Vector uses maths/paths (no pixelation); Bitmap uses fixed pixels.</td></tr>
+            <tr><th>Relative path</th><td>상대 경로</td><td>Short path from the current folder (<code>banner.png</code>), never <code>C:\...</code>.</td></tr>
+            <tr><th>External CSS</th><td>외부 스타일시트</td><td>Separate <code>.css</code> file linked in <code>&lt;head&gt;</code> to style every page consistently.</td></tr>
+            <tr><th>DOM / Event</th><td>DOM / 이벤트</td><td>JavaScript finds HTML elements by <code>id</code> and reacts to clicks.</td></tr>
+            <tr><th>Variable / Loop</th><td>변수 / 반복문</td><td>Named box storing data (<code>let</code>/<code>const</code>); loop repeats code automatically.</td></tr>
+            <tr><th>Evidence Document</th><td>증거 문서</td><td>Word file with your Name &amp; Class in the header + clear screenshots.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Grade 8 ICT (IGCSE 0417 Foundation) · AY 2026–27 · Mr Glen Joshua · WZFS</footer>
+
+<script src="practice/practice.js"></script>
+<script>
+(function () {
+  var btns = document.querySelectorAll(".eal-btn[data-lang]");
+  var KEY = "wzfs-eal-lang";
+  function applyLang(mode, skipSave) {
+    document.body.classList.toggle("hide-ko", mode === "en");
+    btns.forEach(function (b) { b.classList.toggle("active", b.dataset.lang === mode); });
+    if (!skipSave) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.dataset.lang); });
+  });
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "en" || saved === "both") applyLang(saved, true);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

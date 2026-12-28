@@ -3,81 +3,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICT Practice Guides</title>
+<title>ICT Practice Labs &amp; Quests — By Grade | Mr. Joshua's ICT</title>
+<meta name="description" content="Interactive ICT practice labs, coding quests, AO1/AO2/AO3 card sorts and 2027 paperless drills organized separately for Grade 8, Grade 9 and Grade 10.">
 <link rel="stylesheet" href="practice.css">
+<style>
+  .grade-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .grade-bar .wrap {
+    max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .pathway-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pathway-tabs a {
+    text-decoration: none; font-size: .86rem; font-weight: 600; padding: 6px 12px;
+    border-radius: 6px; border: 1px solid var(--border); color: var(--muted); background: var(--surface);
+  }
+  .pathway-tabs a:hover { border-color: var(--navy); color: var(--navy); }
+  .pathway-tabs a.current { background: #1F3864; color: #fff; border-color: #1F3864; }
+  .eal-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .eal-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .eal-btn {
+    font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .eal-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  body.hide-ko .ko, body.hide-ko .ko-line, body.hide-ko .ko-sub { display: none !important; }
+  .ko-sub { display: block; font-size: .84rem; color: var(--muted); margin-top: 4px; font-weight: 400; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+  .filter-bar .btn { font-weight: 700; }
+  .filter-bar .btn.active { background: #1F3864; color: #fff; border-color: #1F3864; }
+  .grade-group[hidden] { display: none; }
+  .lab-card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 15px 16px; transition: border-color .15s, transform .15s;
+  }
+  .lab-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .lab-card.g8 { border-top: 3px solid var(--accent); }
+  .lab-card.g9 { border-top: 3px solid var(--gold); }
+  .lab-card.g10 { border-top: 3px solid var(--navy); }
+  .lab-kicker { font-family: var(--mono); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 4px; }
+  .lab-card.g9 .lab-kicker { color: var(--gold); }
+  .lab-card h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--navy); }
+  .lab-card p { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .lab-cta { margin-top: auto; padding-top: 10px; font-size: .84rem; font-weight: 700; color: var(--navy); }
+</style>
 </head>
 <body>
+
+<div class="grade-bar noprint">
+  <div class="wrap">
+    <nav class="pathway-tabs" aria-label="Grade pathways">
+      <a href="../index.html">Home</a>
+      <a href="../middle.html">Grade 8</a>
+      <a href="../grade9.html">Grade 9</a>
+      <a href="../grade10.html">Grade 10</a>
+      <a href="index.html" class="current" aria-current="page">Practice Labs</a>
+    </nav>
+    <div class="eal-controls" role="group" aria-label="Language support">
+      <span class="eal-label">EAL Support:</span>
+      <button type="button" class="eal-btn active" data-lang="both">English + 한국어</button>
+      <button type="button" class="eal-btn" data-lang="en">English only</button>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</div>
+
 <header class="banner">
   <div class="wrap">
-    <a class="home" href="../index.html">← Mr. Joshua's ICT</a>
-    <div class="eyebrow" style="margin-top:10px">C A M B R I D G E &nbsp; I G C S E &nbsp; I C T &nbsp; 0 4 1 7</div>
-    <h1>Study &amp; Practice Guides</h1>
-    <div class="ko">학습 및 연습 가이드</div>
+    <div class="eyebrow">CAMBRIDGE IGCSE ICT 0417 &nbsp;·&nbsp; AY 2026–27 &nbsp;·&nbsp; INTERACTIVE PRACTICE</div>
+    <h1>Practice Labs &amp; Interactive Quests</h1>
+    <div class="ko">학년별 인터랙티브 실습실 및 퀴즈 모음 (8학년 · 9학년 · 10학년 분리)</div>
   </div>
 </header>
+
 <main>
-  <a class="card" href="../finals.html" style="display:block;margin-top:20px;text-decoration:none;color:inherit;border-left:5px solid var(--amber)">
-    <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)">Fall 2026 Final Exams · Grades 8, 9 &amp; 10</div>
-    <h3 style="margin:4px 0 6px">📅 Open the Fall 2026 Final Exams Study Hub →</h3>
-    <p style="margin:0"><strong>Grade 9:</strong> Thu 31 Dec 8:15 am (1 hr 30 min · Document Production Practical) · <strong>Grade 8:</strong> Mon 4 Jan 8:15 am (70% HTML/CSS/JS + 30% Inkscape) · <strong>Grade 10 (2 Exams · 1 hr 30 min each):</strong> Mon 4 Jan Theory (Units 1–6, 8 to Vishing, 10) &amp; Practical Afternoon (Unit 21 ONLY).</p>
-  </a>
-  <div class="grid three" style="margin-top:20px">
-    <a class="card" href="grade8-web.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">🌐 Grade 8 — HTML, CSS &amp; JS (70%)</h3>
-      <p>Primary Grade 8 Final Exam guide: HTML tags, CSS selectors &amp; box model, JavaScript DOM &amp; events, 2 live sandboxes, 20 MCQs and debugging drills.</p>
-    </a>
-    <a class="card" href="grade8.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">Grade 8 — Vector Graphics (30%)</h3>
-      <p>Unit 12 foundation · notes, 60+ MCQs, SVG code lab, blanks. Plus <a href="grade8-tasks.html">weekly practice tasks</a> and a <a href="grade8-mock.html">mock test</a>.</p>
-    </a>
-    <a class="card" href="grade9.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">Grade 9 — Units 11–13</h3>
-      <p>File management, Images &amp; Layout · MCQs, calculations, 16 Cambridge-style questions with mark schemes, practical tasks with evidence rules.</p>
-    </a>
+  <p class="lead">Filter by your grade below so you only see the quests, sandboxes and drills for your class. Every page runs offline with instant feedback and 2027 paperless file-naming checks.</p>
+
+  <div class="filter-bar noprint" role="group" aria-label="Filter labs by grade">
+    <button type="button" class="btn active" data-filter="all">All Grades (Separated)</button>
+    <button type="button" class="btn" data-filter="g8">Grade 8 Only</button>
+    <button type="button" class="btn" data-filter="g9">Grade 9 Only</button>
+    <button type="button" class="btn" data-filter="g10">Grade 10 Only</button>
   </div>
-  <div class="grid three" style="margin-top:16px">
-    <a class="card" href="unit21-web.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">🌐 Grade 10 — Unit 21 Website Authoring</h3>
-      <p>Dedicated 1 hr 30 min practical exam guide: HTML, external CSS, tables, metatags, relative paths, HTML5 video, 2 live labs &amp; Evidence checklist.</p>
-    </a>
-    <a class="card" href="grade10.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">Grade 10 — Units 1–3 Question Bank</h3>
-      <p>Theory Units 1–3 + Document production · MCQs, 32 structured questions with mark schemes and EAL Answer Toolkit.</p>
-    </a>
-    <a class="card" href="databases.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">🗄 Paper 2 — Databases (Unit 18)</h3>
-      <p>Relational tables, CSV import, interactive query &amp; calculated field lab, MCQs, exam questions and EN/한국어 flashcards.</p>
-    </a>
-  </div>
-  <div class="grid three" style="margin-top:16px">
-    <a class="card" href="../study-guides/grade10-theory.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">📘 Grade 10 Theory Final (U1–6, 8, 10)</h3>
-      <p>Full 1 hr 30 min theory exam guide: Units 1–6, Unit 8 (8.1–8.2 &amp; up to Vishing) and Unit 10 with 20 MCQs, blanks &amp; exam Qs.</p>
-    </a>
-    <a class="card" href="paper3.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">Paper 3 — Formula Lab &amp; Web Lab</h3>
-      <p>Spreadsheets &amp; Website Authoring: live Formula Lab (including COUNTIFS/SUMIFS/AVERAGEIFS), test data tables and Web Lab.</p>
-    </a>
-    <a class="card" href="functions.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">ƒ Spreadsheet Functions Glossary</h3>
-      <p>Every function and formula skill in syllabus section 20, with a live spreadsheet to try each one.</p>
-    </a>
-  </div>
-  <div class="grid three" style="margin-top:16px">
-    <a class="card" href="../study-guides/index.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">📘 Study Guides &amp; Units 11–17</h3>
-      <p>Unit 1, Unit 2, Unit 12, Units 13–16 and the complete Units 11–17 Mastery Guide with glossaries.</p>
-    </a>
-    <a class="card" href="../study-guides/exam-techniques.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">✍ Paper 1 Exam Techniques</h3>
-      <p>Connectives, zero-mark traps, keyword-to-mark mapping drills and self-marked structured questions.</p>
-    </a>
-    <a class="card" href="../study-guides/checklists.html" style="text-decoration:none;color:inherit">
-      <h3 style="margin-top:0">✓ Paper 2 &amp; 3 Checklists</h3>
-      <p>Printable interactive checklists (with English / 한국어 toggle for Paper 2) and zero-tolerance print protocols.</p>
-    </a>
-  </div>
+
+  <!-- GRADE 8 LABS -->
+  <section class="block grade-group" data-group="g8" id="g8">
+    <div class="sec-head">
+      <span class="num">G8</span>
+      <h2>Grade 8 Practice Labs &amp; Coding Quests</h2>
+      <span class="ko">8학년 전용 실습실 (웹 70% · 벡터 30% · 봄 학기 파이썬/스프레드시트)</span>
+    </div>
+    <div class="grid three">
+      <a class="lab-card g8" href="g8-html-css-quest.html">
+        <div class="lab-kicker">Fall Final (70%) · HTML &amp; CSS</div>
+        <h3>HTML &amp; CSS Quest + AO Sort</h3>
+        <p>13 live auto-checked HTML/CSS missions (with Unit 21 Paper 3 bridge), 12-card AO1/AO2/AO3 sort, 2027 file-naming lab &amp; quiz.</p>
+        <span class="ko-sub">HTML/CSS 코딩 미션 13개 · AO 분류 · 파일 저장 연습</span>
+        <span class="lab-cta">Open Quest &rarr;</span>
+      </a>
+      <a class="lab-card g8" href="g8-js-quest.html">
+        <div class="lab-kicker">Fall Final (70%) · JavaScript</div>
+        <h3>JavaScript Quest &amp; DOM Lab</h3>
+        <p>6 live interactive DOM demos, 10 sandboxed JS missions (variables, DOM, events, if/else, loops), 12-card AO sort &amp; quiz.</p>
+        <span class="ko-sub">실시간 DOM 데모 6개 · JavaScript 코딩 미션 10개</span>
+        <span class="lab-cta">Open Quest &rarr;</span>
+      </a>
+      <a class="lab-card g8" href="grade8-web.html">
+        <div class="lab-kicker">Fall Final (70%) · Full Guide</div>
+        <h3>HTML, CSS &amp; JS Study &amp; Sandboxes</h3>
+        <p>Complete notes, 2 live sandboxes, 20 MCQs, 14 code blanks, debugging exam questions &amp; EN/한국어 flashcards.</p>
+        <span class="ko-sub">HTML/CSS/JS 전체 복습, 오류 수정 문제 및 단어 카드</span>
+        <span class="lab-cta">Open Guide &rarr;</span>
+      </a>
+      <a class="lab-card g8" href="g8-practical-ao-lab.html">
+        <div class="lab-kicker">Fall (30%) + Spring · AO Lab</div>
+        <h3>Vector SVG, Spreadsheets &amp; AO Lab</h3>
+        <p>Live SVG XML editor, Spring spreadsheet &amp; Python preview, 15-card AO sort, PAR frame &amp; 2027 file-naming lab.</p>
+        <span class="ko-sub">SVG 편집기, AO1/AO2/AO3 분류, PAR 작성 틀</span>
+        <span class="lab-cta">Open Lab &rarr;</span>
+      </a>
+      <a class="lab-card g8" href="grade8.html">
+        <div class="lab-kicker">Fall Final (30%) · Inkscape</div>
+        <h3>Vector Graphics (Inkscape) Guide</h3>
+        <p>Unit 12 foundation: Inkscape tools, path operations, SVG XML live lab, 60+ MCQs, blanks &amp; flashcards.</p>
+        <span class="ko-sub">Inkscape 도구, 패스 연산, SVG 실습</span>
+        <span class="lab-cta">Open Guide &rarr;</span>
+      </a>
+      <a class="lab-card g8" href="grade8-mock.html">
+        <div class="lab-kicker">Timed Rehearsal · Inkscape</div>
+        <h3>Vector Graphics Timed Mock Test</h3>
+        <p>Timed theory + practical rehearsal with instant grading, paired with <span style="text-decoration:underline">Task Cards</span>.</p>
+        <span class="ko-sub">벡터 그래픽 시간 제한 모의고사</span>
+        <span class="lab-cta">Start Mock &rarr;</span>
+      </a>
+      <a class="lab-card g8" href="g8-spring-lab.html">
+        <div class="lab-kicker">Spring Semester · Weeks 1–18</div>
+        <h3>Spring — Spreadsheets &amp; Python Lab</h3>
+        <p>BIDMAS, SUM/IF/VLOOKUP, charts, Python variables/loops/lists/CSV, live Code-Trace Predictor &amp; 20 EN/한국어 flashcards.</p>
+        <span class="ko-sub">봄 학기 스프레드시트 함수 및 파이썬 코드 추적 실습</span>
+        <span class="lab-cta">Open Spring Lab &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- GRADE 9 LABS -->
+  <section class="block grade-group" data-group="g9" id="g9">
+    <div class="sec-head">
+      <span class="num">G9</span>
+      <h2>Grade 9 IGCSE Practice Labs (Year 1)</h2>
+      <span class="ko">9학년 전용 실습실 (가을 단원 9–17 · 봄 단원 20–21)</span>
+    </div>
+    <div class="grid three">
+      <a class="lab-card g9" href="g9-practical-quest.html">
+        <div class="lab-kicker">Fall Final (Thu 31 Dec) · Units 11–17</div>
+        <h3>Document Production AO Quest</h3>
+        <p>Interactive MSREVIEW layout inspector, 15-card AO1/AO2/AO3 sort, 2027 paperless file-naming lab &amp; spec audit quiz.</p>
+        <span class="ko-sub">MSREVIEW 레이아웃 점검, AO 분류, 2027 파일 저장 연습</span>
+        <span class="lab-cta">Start Quest &rarr;</span>
+      </a>
+      <a class="lab-card g9" href="grade9.html">
+        <div class="lab-kicker">Fall Full AY · Units 9–17</div>
+        <h3>Grade 9 Practice Bank (Units 9–17)</h3>
+        <p>11 generic formats, images, layout, styles, proofing, charts, 16 mark-schemed questions &amp; EN/한국어 flashcards.</p>
+        <span class="ko-sub">단원 9–17 핵심 문제, 채점 기준 서술형 및 플래시카드</span>
+        <span class="lab-cta">Open Drills &rarr;</span>
+      </a>
+      <a class="lab-card g9" href="paper3.html">
+        <div class="lab-kicker">Spring Semester · Unit 20</div>
+        <h3>Paper 3 Formula Lab &amp; Web Drills</h3>
+        <p>Live spreadsheet Formula Lab (VLOOKUP, SUMIFS, COUNTIFS, AVERAGEIFS), test data tables &amp; Paper 3 web drills.</p>
+        <span class="ko-sub">스프레드시트 수식 실습실 및 Paper 3 실전 훈련</span>
+        <span class="lab-cta">Open Formula Lab &rarr;</span>
+      </a>
+      <a class="lab-card g9" href="functions.html">
+        <div class="lab-kicker">Spring Reference · Unit 20</div>
+        <h3>Spreadsheet Functions Glossary</h3>
+        <p>Every Cambridge 0417 Section 20 function with a live interactive sheet to try each formula.</p>
+        <span class="ko-sub">단원 20 전체 함수 사전 및 실습 시트</span>
+        <span class="lab-cta">Open Glossary &rarr;</span>
+      </a>
+      <a class="lab-card g9" href="unit21-web.html">
+        <div class="lab-kicker">Spring Semester · Unit 21</div>
+        <h3>Website Authoring Practical Lab</h3>
+        <p>HTML head metatags, tables, relative paths, external CSS cascade, 2 live sandboxes, 18 MCQs &amp; exam questions.</p>
+        <span class="ko-sub">단원 21 HTML/CSS 실습실 및 2027 파일 저장 수칙</span>
+        <span class="lab-cta">Open Unit 21 Lab &rarr;</span>
+      </a>
+      <a class="lab-card g9" href="../study-guides/checklists.html#p2">
+        <div class="lab-kicker">Bilingual Checklist · EN / 한국어</div>
+        <h3>Paper 2 &amp; 2027 Saving Checklist</h3>
+        <p>Switchable EN/한국어 Document Production checklist covering styles, breaks, headers/footers and PDF submission.</p>
+        <span class="ko-sub">영어/한국어 전환 실기 체크리스트</span>
+        <span class="lab-cta">Open Checklist &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- GRADE 10 LABS -->
+  <section class="block grade-group" data-group="g10" id="g10">
+    <div class="sec-head">
+      <span class="num">G10</span>
+      <h2>Grade 10 IGCSE Practice Labs (Year 2)</h2>
+      <span class="ko">10학년 전용 실습실 (기말 Unit 21 실기 · Paper 1 이론 · Paper 2 &amp; 3)</span>
+    </div>
+    <div class="grid three">
+      <a class="lab-card g10" href="g10-practical-quest.html">
+        <div class="lab-kicker">Fall Final Practical · Unit 21 ONLY</div>
+        <h3>Unit 21 &amp; All-Practicals AO Quest</h3>
+        <p>Unit 21 (Fall Final) + Units 17–20 revision, 18-card AO1/AO2/AO3 sort, 10-task 2027 paperless file lab &amp; 4 live Paper 3 missions.</p>
+        <span class="ko-sub">Unit 21 기말 실기 AO 분류, 파일 저장 연습 및 코딩 미션</span>
+        <span class="lab-cta">Start Quest &rarr;</span>
+      </a>
+      <a class="lab-card g10" href="unit21-web.html">
+        <div class="lab-kicker">Fall Final Practical · 1 hr 30 min</div>
+        <h3>Unit 21 — Website Authoring Lab</h3>
+        <p>Dedicated 90-minute practical hub: metatags, relative paths, tables, HTML5 video, CSS cascade, 2 live labs &amp; 18 MCQs.</p>
+        <span class="ko-sub">단원 21 전용 90분 실기 대비 가이드 및 라이브 실습실</span>
+        <span class="lab-cta">Open Unit 21 &rarr;</span>
+      </a>
+      <a class="lab-card g10" href="grade10.html">
+        <div class="lab-kicker">Theory + Paper 2 · Question Bank</div>
+        <h3>Units 1–3 &amp; Paper 2 Question Bank</h3>
+        <p>32 structured mark-schemed exam questions, MCQs and step-by-step EAL Answer Toolkit.</p>
+        <span class="ko-sub">단원 1–3 서술형 문제 은행 및 EAL 답변 구성 도구</span>
+        <span class="lab-cta">Open Question Bank &rarr;</span>
+      </a>
+      <a class="lab-card g10" href="databases.html">
+        <div class="lab-kicker">Paper 2 · Unit 18</div>
+        <h3>Databases Interactive Query Lab</h3>
+        <p>Relational tables, CSV import, interactive query &amp; calculated field lab, MCQs, exam questions &amp; EN/한국어 flashcards.</p>
+        <span class="ko-sub">관계형 데이터베이스, 쿼리·계산 필드 실습 및 단어 카드</span>
+        <span class="lab-cta">Open Databases Lab &rarr;</span>
+      </a>
+      <a class="lab-card g10" href="../study-guides/grade10-theory.html">
+        <div class="lab-kicker">Fall Final Theory · 1 hr 30 min</div>
+        <h3>Grade 10 Theory Final (U1–6, 8, 10)</h3>
+        <p>Full theory exam scope with 20 MCQs, 14 blanks, 8 mark-schemed exam questions &amp; 28 EN/한국어 flashcards.</p>
+        <span class="ko-sub">10학년 기말 이론 전체 범위(단원 1–6, 8.1–8.2, 10)</span>
+        <span class="lab-cta">Open Theory Hub &rarr;</span>
+      </a>
+      <a class="lab-card g10" href="paper3.html">
+        <div class="lab-kicker">Spring Board Prep · Paper 3</div>
+        <h3>Paper 3 Spreadsheets &amp; Web Lab</h3>
+        <p>Live Formula Lab (VLOOKUP, XLOOKUP, SUMIFS, COUNTIFS, AVERAGEIFS), test tables &amp; Paper 3 mini mock.</p>
+        <span class="ko-sub">Paper 3 스프레드시트·웹 통합 실습실</span>
+        <span class="lab-cta">Open Paper 3 Lab &rarr;</span>
+      </a>
+    </div>
+  </section>
 </main>
-<footer class="foot">Mr Glen Joshua · WZFS</footer>
+
+<footer class="foot">Cambridge IGCSE ICT 0417 · AY 2026–27 · Mr Glen Joshua · WZFS</footer>
+
+<script src="practice.js"></script>
+<script>
+(function () {
+  var btns = document.querySelectorAll(".filter-bar .btn");
+  var groups = document.querySelectorAll(".grade-group");
+  function setFilter(f) {
+    btns.forEach(function (b) { b.classList.toggle("active", b.dataset.filter === f); });
+    groups.forEach(function (g) { g.hidden = f !== "all" && g.dataset.group !== f; });
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setFilter(b.dataset.filter); }); });
+  var hash = (location.hash || "").replace("#", "");
+  if (hash === "g8" || hash === "g9" || hash === "g10") setFilter(hash);
+
+  var ealBtns = document.querySelectorAll(".eal-btn[data-lang]");
+  var KEY = "wzfs-eal-lang";
+  function applyLang(mode, skipSave) {
+    document.body.classList.toggle("hide-ko", mode === "en");
+    ealBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.lang === mode); });
+    if (!skipSave) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
+  }
+  ealBtns.forEach(function (b) { b.addEventListener("click", function () { applyLang(b.dataset.lang); }); });
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "en" || saved === "both") applyLang(saved, true);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

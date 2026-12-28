@@ -47,14 +47,14 @@
     <a href="#web">Website Authoring</a>
     <a href="#css">CSS</a>
     <span class="sep"></span>
-    <a class="prac" href="#p-blanks">✎ Recall</a>
-    <a class="prac" href="#case">✎ Formula lab</a>
+    <a class="prac" href="#p-blanks">Recall</a>
+    <a class="prac" href="#case">Formula lab</a>
     <a class="prac" href="functions.html">ƒ Glossary</a>
-    <a class="prac" href="../study-guides/checklists.html#p3-formulas">✓ P3 Checklist</a>
-    <a class="prac" href="#p-exam">✎ Exam questions</a>
-    <a class="prac" href="#p-web">✎ Web lab</a>
-    <a class="prac" href="#p-mock">✎ Mock paper</a>
-    <a class="prac" href="#p-cards">✎ Key terms</a>
+    <a class="prac" href="../study-guides/checklists.html#p3-formulas">P3 Checklist</a>
+    <a class="prac" href="#p-exam">Exam questions</a>
+    <a class="prac" href="#p-web">Web lab</a>
+    <a class="prac" href="#p-mock">Mock paper</a>
+    <a class="prac" href="#p-cards">Key terms</a>
     <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
   </div>
 </nav>
@@ -601,7 +601,7 @@ h2 { color: #0E7C86; font-size: 24px; text-align: center;
 </section>
 
 <section class="block" id="final">
-  <div class="sec-head"><span class="num">✓</span><h2>Before the midterm — I can…</h2><span class="ko">시험 전 체크리스트</span></div>
+  <div class="sec-head"><span class="num">Check</span><h2>Before the midterm — I can…</h2><span class="ko">시험 전 체크리스트</span></div>
   <div class="card">
     <ul class="checklist" data-key="cando9">
       <li>explain and use relative, absolute and mixed references</li>
@@ -775,11 +775,11 @@ SheetLab.create(document.getElementById("lab"), Object.assign({ id: "cyclehire-p
       var okRes = sels[1].value === tr.dataset.res;
       if (okType && okRes) {
         right++;
-        fb.textContent = "✓ Correct";
+        fb.textContent = "Correct";
         fb.style.color = "var(--good)";
         fb.style.fontWeight = "700";
       } else {
-        fb.textContent = "✗ Expected: " + tr.dataset.type + " · " + tr.dataset.res;
+        fb.textContent = "Expected: " + tr.dataset.type + " · " + tr.dataset.res;
         fb.style.color = "var(--bad)";
         fb.style.fontWeight = "600";
       }

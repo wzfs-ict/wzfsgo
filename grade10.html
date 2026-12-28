@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 10 IGCSE ICT (Year 2) — Study Pathway | Mr. Joshua's ICT</title>
+<meta name="description" content="Dedicated Grade 10 Cambridge IGCSE ICT 0417 (Year 2) pathway for AY 2026–27: Mon 4 Jan 2-Exam Finals (Theory + Unit 21 Practical), Fall Units 1–5 + Paper 2, Spring Units 6–8 & Cambridge Exams, and EAL writing toolkit.">
+<link rel="stylesheet" href="practice/practice.css">
+<link rel="stylesheet" href="study-guides/study-guides.css">
+<style>
+  .grade-bar {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .grade-bar .wrap {
+    max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .pathway-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pathway-tabs a {
+    text-decoration: none; font-size: .86rem; font-weight: 600; padding: 6px 12px;
+    border-radius: 6px; border: 1px solid var(--border); color: var(--muted); background: var(--surface);
+  }
+  .pathway-tabs a:hover { border-color: var(--navy); color: var(--navy); }
+  .pathway-tabs a.current { background: #1F3864; color: #fff; border-color: #1F3864; }
+  .eal-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .eal-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .eal-btn {
+    font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .eal-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  body.hide-ko .ko, body.hide-ko .ko-line, body.hide-ko .ko-sub { display: none !important; }
+  .ko-sub { display: block; font-size: .86rem; color: var(--muted); margin-top: 3px; font-weight: 400; }
+  .meta-line { margin-top: 12px; font-size: .88rem; opacity: .9; }
+  .dual-exams { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); margin: 14px 0; }
+  .exam-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
+  }
+  .exam-box.theory { border-top: 3px solid var(--navy); }
+  .exam-box.practical { border-top: 3px solid var(--gold); }
+  .exam-kicker {
+    font-family: var(--mono); font-size: .76rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--accent); margin-bottom: 4px;
+  }
+  .exam-box.practical .exam-kicker { color: var(--gold); }
+  .pathway-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 12px 0; }
+  .path-card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 15px 16px; transition: border-color .15s, transform .15s;
+  }
+  .path-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .path-card.theory { border-top: 3px solid var(--navy); }
+  .path-card.practical { border-top: 3px solid var(--gold); }
+  .path-card.spring { border-top: 3px solid var(--accent); }
+  .path-kicker {
+    font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+  }
+  .path-card.practical .path-kicker { color: var(--gold); }
+  .path-card h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--navy); }
+  .path-card p { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .path-cta { margin-top: auto; padding-top: 10px; font-size: .84rem; font-weight: 700; color: var(--navy); }
+  .roadmap-list { display: grid; gap: 10px; margin: 14px 0; }
+  .roadmap-row {
+    display: grid; grid-template-columns: 128px 1fr auto; gap: 14px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px;
+  }
+  .rm-wk { font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--navy); }
+  .rm-body strong { display: block; color: var(--navy); font-size: .98rem; }
+  .rm-body span { display: block; font-size: .88rem; color: var(--muted); }
+  .rm-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rm-links a {
+    font-size: .82rem; font-weight: 600; text-decoration: none; padding: 5px 10px;
+    border-radius: 6px; border: 1px solid var(--border); color: var(--navy); background: var(--surface-2);
+    white-space: nowrap;
+  }
+  .rm-links a:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 720px) {
+    .roadmap-row { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grade-bar noprint">
+  <div class="wrap">
+    <nav class="pathway-tabs" aria-label="Grade pathways">
+      <a href="index.html">Home</a>
+      <a href="middle.html">Grade 8</a>
+      <a href="grade9.html">Grade 9</a>
+      <a href="grade10.html" class="current" aria-current="page">Grade 10</a>
+      <a href="finals.html#g10">Grade 10 Finals</a>
+    </nav>
+    <div class="eal-controls" role="group" aria-label="Language support">
+      <span class="eal-label">EAL Support:</span>
+      <button type="button" class="eal-btn active" data-lang="both">English + 한국어</button>
+      <button type="button" class="eal-btn" data-lang="en">English only</button>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</div>
+
+<header class="banner">
+  <div class="wrap">
+    <div class="eyebrow">GRADE 10 PATHWAY &nbsp;·&nbsp; CAMBRIDGE IGCSE ICT 0417 (YEAR 2) &nbsp;·&nbsp; AY 2026–27</div>
+    <h1>Grade 10 IGCSE ICT</h1>
+    <div class="ko">10학년 케임브리지 IGCSE ICT (2년 차) 전용 학습 경로</div>
+    <p class="meta-line">
+      Fall Finals (Mon 4 Jan): Theory 1h 30m + Unit 21 Practical 1h 30m &nbsp;·&nbsp;
+      Cambridge Board Exams: 16–22 Apr (Papers 2 &amp; 3) &amp; Before 8 May (Paper 1)
+    </p>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Grade 10 sections">
+  <div class="wrap">
+    <a href="#finals">01 · Fall Finals (4 Jan · 2 Exams)</a>
+    <a href="#fall-roadmap">02 · Fall Units (1–5 + P2)</a>
+    <a href="#spring-roadmap">03 · Spring &amp; Cambridge Exams</a>
+    <a href="#eal-support">04 · EAL Exam Writing Toolkit</a>
+    <span class="sep"></span>
+    <a class="prac" href="study-guides/grade10-theory.html">Theory Final Guide</a>
+    <a class="prac" href="practice/g10-practical-quest.html">Unit 21 AO Quest</a>
+    <a class="prac" href="past-papers.html">Past Papers</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= 01 FALL FINALS (2 EXAMS) -->
+<section class="block" id="finals">
+  <div class="sec-head">
+    <span class="num">01</span>
+    <h2>Fall Final Exams — Monday, 4 January (2 Separate Exams)</h2>
+    <span class="ko">10학년 기말고사 · 1월 4일 (월) 2개 시험 (이론 1시간 30분 · 실기 1시간 30분)</span>
+  </div>
+
+  <div class="dual-exams">
+    <div class="exam-box theory">
+      <div class="exam-kicker">Exam 1 · Theory (Paper 1) · 8:15 am · 1 hr 30 min</div>
+      <h3 style="margin:0 0 6px">Units 1–5, Unit 6, Unit 8 (8.1 &amp; 8.2 up to vishing) &amp; Unit 10</h3>
+      <p style="margin:0;font-size:.9rem;color:var(--muted)">Written exam. <em>Excluded from Fall Final:</em> Unit 7, Unit 8.3 (taught in Spring) and Unit 9. Never write commercial brand names; remember MICR is excluded from 0417 (2026–2028).</p>
+      <span class="ko-sub">오전 이론 시험: 단원 1–6, 단원 8(8.1–8.2 보이스피싱/비싱까지), 단원 10. 상표명(브랜드명) 금지.</span>
+    </div>
+    <div class="exam-box practical">
+      <div class="exam-kicker">Exam 2 · Practical (Paper 3) · Afternoon · 1 hr 30 min · 2027 Paperless</div>
+      <h3 style="margin:0 0 6px">Unit 21 Website Authoring ONLY (HTML &amp; External CSS)</h3>
+      <p style="margin:0;font-size:.9rem;color:var(--muted)"><strong>No paper printing in 2027.</strong> Every deliverable (<code>.htm</code>, <code>.css</code>, Evidence <code>.docx</code>/<code>.pdf</code>) is submitted digitally. Exact filenames, extensions, relative paths and <code>/* Name, Centre, Candidate */</code> comments are essential.</p>
+      <span class="ko-sub">오후 실기 시험: 단원 21 웹사이트 제작 전용. 2027년부터 인쇄 없음 — 파일명·확장자·상대 경로·CSS 주석 정확히 확인.</span>
+    </div>
+  </div>
+
+  <h3>Exam 1: Theory Revision Pathway (8:15 am · 1 hr 30 min) <span class="ko-line">오전 이론 시험 복습 순서</span></h3>
+  <div class="pathway-grid">
+    <a class="path-card theory" href="study-guides/grade10-theory.html">
+      <div class="path-kicker">Primary Hub · Full Scope</div>
+      <h3>Grade 10 Theory Final Guide</h3>
+      <p>Complete notes for Units 1–6, Unit 8 (8.1–8.2) &amp; Unit 10 + 20 MCQs, 14 blanks, 8 mark-schemed questions &amp; 28 EN/한국어 flashcards.</p>
+      <span class="ko-sub">기말 이론 전체 범위 통합 가이드 · 객관식·서술형·단어 카드</span>
+      <span class="path-cta">Open Theory Final Hub →</span>
+    </a>
+
+    <a class="path-card theory" href="study-guides/unit1.html">
+      <div class="path-kicker">Unit 1 Pack</div>
+      <h3>Computer Systems</h3>
+      <p>Hardware vs software, ADC/DAC, RAM vs ROM, OS interfaces (CLI/GUI), desktop vs mobile, AI &amp; XR + 33-term EN/한국어 glossary.</p>
+      <span class="ko-sub">단원 1: 하드웨어/소프트웨어, RAM/ROM, 운영체제, AI/XR</span>
+      <span class="path-cta">Open Unit 1 →</span>
+    </a>
+
+    <a class="path-card theory" href="study-guides/unit2.html">
+      <div class="path-kicker">Unit 2 Pack</div>
+      <h3>Input, Direct Data Entry &amp; Output</h3>
+      <p>Every input, DDE (no MICR) and output device with scenario-selection table, pros/cons and 41-term EN/한국어 glossary.</p>
+      <span class="ko-sub">단원 2: 입력·직접 데이터 입력·출력 장치 및 시나리오 비교</span>
+      <span class="path-cta">Open Unit 2 →</span>
+    </a>
+
+    <a class="path-card theory" href="study-guides/units3-5.html">
+      <div class="path-kicker">Units 3, 4 &amp; 5 Pack</div>
+      <h3>Storage, Networks &amp; Effects of IT</h3>
+      <p>Magnetic/optical/SSD storage, routers/switches/Wi-Fi/Bluetooth/cloud, smart devices &amp; health + AO3 scenario matcher &amp; 24 flashcards.</p>
+      <span class="ko-sub">단원 3–5: 저장장치, 네트워크, IT의 영향과 건강 문제</span>
+      <span class="path-cta">Open Units 3–5 →</span>
+    </a>
+
+    <a class="path-card theory" href="study-guides/unit6-visuals.html">
+      <div class="path-kicker">Unit 6 Visual Pack</div>
+      <h3>ICT Applications Diagrams &amp; Sort</h3>
+      <p>7 offline SVG diagrams (Control Loop, Booking Lock, Expert System, POS, Recognition — no MICR, GPS/GIS) + 12-card interactive sort.</p>
+      <span class="ko-sub">단원 6: 7개 시스템 도식 및 12장 분류 연습</span>
+      <span class="path-cta">Open Unit 6 Visuals →</span>
+    </a>
+
+    <a class="path-card theory" href="study-guides/units7-10.html#u8">
+      <div class="path-kicker">Units 8 &amp; 10 Pack</div>
+      <h3>Safety (8.1–8.2) &amp; Communication (10)</h3>
+      <p>Physical safety, eSafety &amp; Data Protection (up to vishing), Email CC/BCC/spam, Internet vs WWW, HTTP/HTTPS/FTP/SSL + 28 flashcards.</p>
+      <span class="ko-sub">단원 8(물리적 안전·eSafety) 및 단원 10(이메일·인터넷 통신)</span>
+      <span class="path-cta">Open Units 8 &amp; 10 →</span>
+    </a>
+
+    <a class="path-card theory" href="study-guides/exam-techniques.html">
+      <div class="path-kicker">Exam Technique · Essential</div>
+      <h3>Paper 1 Exam Techniques</h3>
+      <p>Connectives, 4 banned zero-mark words, NAME · SAY · TIE structure and interactive keyword-to-mark mapping drills.</p>
+      <span class="ko-sub">Paper 1 감점 방지 전략, 연결어 및 채점 키워드 훈련</span>
+      <span class="path-cta">Open Exam Techniques →</span>
+    </a>
+
+    <a class="path-card theory" href="practice/grade10.html">
+      <div class="path-kicker">Question Bank</div>
+      <h3>Units 1–3 &amp; Paper 2 Question Bank</h3>
+      <p>32 structured mark-schemed exam questions, MCQs and step-by-step EAL Answer Toolkit.</p>
+      <span class="ko-sub">단원 1–3 서술형 문제 은행 및 EAL 답변 구성 도구</span>
+      <span class="path-cta">Open Question Bank →</span>
+    </a>
+  </div>
+
+  <h3>Exam 2: Practical Revision Pathway (Afternoon · 1 hr 30 min · Unit 21 ONLY) <span class="ko-line">오후 실기 시험 복습 순서 (단원 21 전용)</span></h3>
+  <div class="pathway-grid">
+    <a class="path-card practical" href="practice/g10-practical-quest.html">
+      <div class="path-kicker">Step 1 · Interactive AO Quest</div>
+      <h3>Unit 21 &amp; All-Practicals AO Quest</h3>
+      <p>18-card AO1/AO2/AO3 sort, 10-task 2027 paperless file-naming lab and 4 live auto-checked Paper 3 HTML/CSS coding missions.</p>
+      <span class="ko-sub">1단계: AO1/AO2/AO3 카드 분류, 2027 파일 저장 연습 및 Paper 3 실시간 코딩 미션</span>
+      <span class="path-cta">Start Unit 21 Quest →</span>
+    </a>
+
+    <a class="path-card practical" href="practice/unit21-web.html">
+      <div class="path-kicker">Step 2 · Dedicated Unit 21 Hub</div>
+      <h3>Unit 21 Website Authoring Guide</h3>
+      <p>21.1–21.3 HTML &amp; CSS notes, metatags, relative paths, tables (colspan/rowspan), HTML5 video, CSS cascade, 2 live labs &amp; 18 MCQs.</p>
+      <span class="ko-sub">2단계: 단원 21 핵심 정리, 2개 실시간 코딩 실습실 및 객관식 문제</span>
+      <span class="path-cta">Open Unit 21 Guide →</span>
+    </a>
+
+    <a class="path-card practical" href="study-guides/checklists.html#p3-web">
+      <div class="path-kicker">Step 3 · 2027 Submission Checklist</div>
+      <h3>Paper 3 Website &amp; Digital Saving Checklist</h3>
+      <p>Unit 21 exam checklist, HTML5 <code>&lt;video&gt;</code> syntax, CSS candidate comment rule and zero-tolerance 2027 digital saving checks.</p>
+      <span class="ko-sub">3단계: 단원 21 시험 직전 체크리스트 및 2027 무인쇄 제출 점검</span>
+      <span class="path-cta">Open Unit 21 Checklist →</span>
+    </a>
+
+    <a class="path-card practical" href="practice/paper3.html#web">
+      <div class="path-kicker">Step 4 · Extra Web Drills</div>
+      <h3>Paper 3 Extra Web Authoring Drills</h3>
+      <p>Additional HTML/CSS debugging exercises and Paper 3 troubleshooting tasks.</p>
+      <span class="ko-sub">4단계: 추가 HTML/CSS 오류 수정 및 실전 연습</span>
+      <span class="path-cta">Open Web Drills →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ======================================================= 02 FALL ROADMAP -->
+<section class="block" id="fall-roadmap">
+  <div class="sec-head">
+    <span class="num">02</span>
+    <h2>Fall Semester Curriculum Roadmap — Units 1–5 + Paper 2</h2>
+    <span class="ko">가을 학기 진도표 (단원 1–5 이론 + Paper 2 문서·프레젠테이션·데이터베이스)</span>
+  </div>
+
+  <div class="roadmap-list">
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 1–3</div>
+      <div class="rm-body">
+        <strong>Unit 1 — Computer Systems + Unit 17 Document Production</strong>
+        <span>Hardware, software, ADC/DAC, RAM/ROM, OS interfaces, emerging tech (AI/XR) + page layout, columns, breaks &amp; tabs.</span>
+        <span class="ko-sub">단원 1 컴퓨터 시스템 + 단원 17 문서 레이아웃·단·구분선</span>
+      </div>
+      <div class="rm-links">
+        <a href="study-guides/unit1.html">Unit 1</a>
+        <a href="study-guides/units11-17.html">Unit 17</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 4–6</div>
+      <div class="rm-body">
+        <strong>Unit 2 — Input &amp; Output Devices + Unit 17</strong>
+        <span>Input, direct data entry (no MICR), output devices &amp; printer justification (AO3) + lists, find/replace, bookmarks &amp; pagination.</span>
+        <span class="ko-sub">단원 2 입출력 장치 + 단원 17 목록·찾기/바꾸기·책갈피</span>
+      </div>
+      <div class="rm-links">
+        <a href="study-guides/unit2.html">Unit 2</a>
+        <a href="practice/grade10.html">Q Bank</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 7–9</div>
+      <div class="rm-body">
+        <strong>Unit 3 — Storage Devices + Unit 19 Presentations &amp; Midterm</strong>
+        <span>Magnetic, optical &amp; solid-state media + master slides, presenter notes, action buttons &amp; PDF handouts; Week 9 Midterm.</span>
+        <span class="ko-sub">단원 3 저장장치 + 단원 19 프레젠테이션 마스터 슬라이드</span>
+      </div>
+      <div class="rm-links">
+        <a href="study-guides/units3-5.html">Unit 3</a>
+        <a href="study-guides/units19-20.html">Unit 19</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 10–12</div>
+      <div class="rm-body">
+        <strong>Unit 4 — Networks + Unit 18.1 Databases</strong>
+        <span>Routers, switches, Wi-Fi vs Bluetooth, cloud, LAN/WLAN/WAN, authentication &amp; conferencing + CSV import, keys, relationships &amp; forms.</span>
+        <span class="ko-sub">단원 4 네트워크 + 단원 18.1 데이터베이스 테이블·관계·폼</span>
+      </div>
+      <div class="rm-links">
+        <a href="study-guides/units3-5.html#u4">Unit 4</a>
+        <a href="practice/databases.html">Unit 18 Lab</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 13–18</div>
+      <div class="rm-body">
+        <strong>Unit 5 — Effects of IT + Unit 18.2–18.3 Databases &amp; Fall Finals</strong>
+        <span>Smart home/transport effects (6-mark Evaluate), health issues (RSI, back, eye, headaches) + queries, calculated fields, reports &amp; Finals.</span>
+        <span class="ko-sub">단원 5 IT의 영향 및 건강 + 단원 18.2–18.3 쿼리·보고서 및 기말고사</span>
+      </div>
+      <div class="rm-links">
+        <a href="study-guides/units3-5.html#u5">Unit 5</a>
+        <a href="finals.html#g10">Finals Hub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 03 SPRING & CAMBRIDGE -->
+<section class="block" id="spring-roadmap">
+  <div class="sec-head">
+    <span class="num">03</span>
+    <h2>Spring Semester &amp; Cambridge 0417 Board Exams</h2>
+    <span class="ko">봄 학기 진도 및 케임브리지 공식 시험 일정</span>
+  </div>
+
+  <div class="roadmap-list">
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 1–3<br>1–19 Mar</div>
+      <div class="rm-body">
+        <strong>Unit 6 — ICT Applications + Paper 3 Spreadsheet Refresh</strong>
+        <span>Communication, modelling, computer control, school/booking/banking/medicine, expert systems, retail, recognition &amp; GPS/GIS + Unit 20 refresh.</span>
+        <span class="ko-sub">단원 6 ICT 응용 분야 전체 + Paper 3 스프레드시트 복습</span>
+      </div>
+      <div class="rm-links">
+        <a href="study-guides/unit6-visuals.html">Unit 6 Visuals</a>
+        <a href="study-guides/units19-20.html">Unit 20</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 4–6<br>22 Mar–9 Apr</div>
+      <div class="rm-body">
+        <strong>Unit 7 — Systems Life Cycle · Unit 8 — Safety &amp; Security + Practical Mocks</strong>
+        <span>Analysis, design, testing (normal/abnormal/extreme), changeover methods, full 8.3 security threats + Paper 2 (6 Apr) &amp; Paper 3 (8 Apr) mocks.</span>
+        <span class="ko-sub">단원 7 시스템 생명주기 · 단원 8 보안 위협 + 실기 모의고사</span>
+      </div>
+      <div class="rm-links">
+        <a href="study-guides/units7-10.html">Units 7–8</a>
+        <a href="study-guides/checklists.html">P2 &amp; P3 Checklists</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 7–10<br>12 Apr–7 May</div>
+      <div class="rm-body">
+        <strong>Cambridge IGCSE ICT Board Examinations</strong>
+        <span>16–22 April: Cambridge Practical Exams (Papers 2 &amp; 3) · 28 April: Theory Mock · Before 8 May: Cambridge Paper 1 (Theory).</span>
+        <span class="ko-sub">케임브리지 공식 시험: 실기(4월 16–22일) · 이론(5월 8일 이전)</span>
+      </div>
+      <div class="rm-links">
+        <a href="past-papers.html">Past Papers</a>
+        <a href="study-guides/exam-techniques.html">Paper 1 Technique</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 11–18<br>10 May–Jun</div>
+      <div class="rm-body">
+        <strong>Board Students: Grade 11 Bridging Project · Non-Board: Targeted Revision &amp; Finals</strong>
+        <span>Board candidates build a full SLC client solution (database, spreadsheet, website); non-board students complete Paper 1, 2 &amp; 3 revision &amp; school finals.</span>
+        <span class="ko-sub">응시생: 11학년 연계 프로젝트 · 비응시생: 집중 복습 및 학교 기말고사</span>
+      </div>
+      <div class="rm-links">
+        <a href="IGCSE_ICT.html">All 21 Units</a>
+        <a href="practice/index.html">Practice Labs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 04 EAL EXAM TOOLKIT -->
+<section class="block" id="eal-support">
+  <div class="sec-head">
+    <span class="num">04</span>
+    <h2>Grade 10 EAL Exam-Writing Toolkit</h2>
+    <span class="ko">10학년 EAL 이론·실기 고득점 작성 도구</span>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">NAME · SAY · TIE &amp; PAR Frames <span class="ko-line">서술형 만점 문장 구조</span></h3>
+      <ul class="points">
+        <li><strong>NAME (장치·개념 명명):</strong> Use the exact generic ICT term — never a brand name. <em>("Use a solid-state drive...")</em></li>
+        <li><strong>SAY (특징 설명):</strong> State the technical property. <em>("...which has no moving parts...")</em></li>
+        <li><strong>TIE (시나리오 연결):</strong> Connect to the exact user in the question. <em>("...so it is durable when carried by a travelling student.")</em></li>
+        <li><strong>PAR (Explain 문항):</strong> <strong>P</strong>roblem → <strong>A</strong>ction → <strong>R</strong>esult.</li>
+        <li><strong>Compare (AO3):</strong> Always write both sides linked with <strong>whereas</strong> or <strong>in contrast</strong>.</li>
+        <li><strong>Evaluate / Discuss (6 marks):</strong> At least 2 advantages + 2 disadvantages + 1 reasoned conclusion.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">4 Zero-Mark Words to Avoid <span class="ko-line">0점 처리되는 금지 표현 4가지</span></h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Never Write Alone</th><th>Write This Instead (Scores Marks)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>“Faster” / “Quick”</strong></td><td>“Faster data access time / reduces manual typing time because...”</td></tr>
+            <tr><td><strong>“Cheaper”</strong></td><td>“Lower cost per gigabyte / no need to buy toner cartridges.”</td></tr>
+            <tr><td><strong>“Easier” / “Better”</strong></td><td>“Requires less training because menus/icons are visible in a GUI.”</td></tr>
+            <tr><td><strong>Brand Names</strong><br><small>(Word, Excel, iPad)</small></td><td>“Word processing software”, “spreadsheet software”, “tablet computer”.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom:0;font-size:.86rem;color:var(--muted)"><strong>Tiered PPQ Path:</strong> Core (EN/한국어 word bank + sentence frames) → With support (command word underlined + hints) → Without support (timed Cambridge paper).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Grade 10 IGCSE ICT (Year 2) · Cambridge 0417 · AY 2026–27 · Mr Glen Joshua · WZFS</footer>
+
+<script src="practice/practice.js"></script>
+<script>
+(function () {
+  var btns = document.querySelectorAll(".eal-btn[data-lang]");
+  var KEY = "wzfs-eal-lang";
+  function applyLang(mode, skipSave) {
+    document.body.classList.toggle("hide-ko", mode === "en");
+    btns.forEach(function (b) { b.classList.toggle("active", b.dataset.lang === mode); });
+    if (!skipSave) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.dataset.lang); });
+  });
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "en" || saved === "both") applyLang(saved, true);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 9 Units 11–13 Practice</title>
-<meta name="description" content="Grade 9 Cambridge IGCSE ICT 0417 study and exam practice for Unit 11 File management, Unit 12 Images and Unit 13 Layout — theory and practical, with Cambridge-style questions and mark schemes.">
+<title>Grade 9 ICT 0417 — Full AY 2026–27 Practice (Units 9–17 &amp; Spring 20–21)</title>
+<meta name="description" content="Grade 9 Cambridge IGCSE ICT 0417 Year 1 study and exam practice: Fall Units 9–17 (Document Production, Audience &amp; Communication) and Spring Units 20–21 (Spreadsheets &amp; Web Authoring), with Cambridge-style questions and mark schemes.">
 <link rel="stylesheet" href="practice.css">
 <style>
   .unit-tag { display: inline-block; font-size: .75rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 6px; }
@@ -19,6 +19,10 @@
   .wrapdemo { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
   .wrapdemo figure { margin: 0; }
   .wrapdemo svg { width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .jump-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .jump-row a { display: inline-block; font-size: .85rem; font-weight: 700; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; }
+  .jump-row a:hover { border-color: var(--accent); color: var(--accent); }
+  .jump-row a.hot { background: var(--accent); color: #fff; border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -26,14 +30,14 @@
 <header class="banner">
   <div class="wrap">
     <a class="home" href="index.html">← All practice guides</a>
-    <div class="eyebrow" style="margin-top:10px">G R A D E &nbsp; 9 &nbsp; · &nbsp; U N I T S &nbsp; 1 1 – 1 3 &nbsp; · &nbsp; T H E O R Y &nbsp; + &nbsp; P R A C T I C A L</div>
-    <h1>File Management, Images &amp; Layout — Exam Practice</h1>
-    <div class="ko">파일 관리 · 이미지 · 레이아웃 — 시험 대비 연습</div>
+    <div class="eyebrow" style="margin-top:10px">G R A D E &nbsp; 9 &nbsp; · &nbsp; I G C S E &nbsp; Y E A R &nbsp; 1 &nbsp; · &nbsp; A Y &nbsp; 2 0 2 6 – 2 7</div>
+    <h1>Grade 9 Exam Practice — Units 9–17 (Fall) &amp; Spring Bridge (20–21)</h1>
+    <div class="ko">9학년 IGCSE ICT 1년차 전체 과정 · 1학기 문서 작성(9–17단원) &amp; 2학기 스프레드시트·웹(20–21단원)</div>
     <div class="meta">
       <span class="chip">Cambridge IGCSE ICT 0417 (2026–2028)</span>
-      <span class="chip">Unit 11 File management</span>
-      <span class="chip">Unit 12 Images</span>
-      <span class="chip">Unit 13 Layout</span>
+      <span class="chip">Fall Final: Thu 31 Dec · 8:15 am · 1h 30m</span>
+      <span class="chip">Fall: Units 9–17 (Document Production)</span>
+      <span class="chip">Spring: Units 20–21</span>
       <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
     </div>
   </div>
@@ -41,19 +45,20 @@
 
 <nav class="topnav" aria-label="Sections">
   <div class="wrap">
-    <a href="#start">Start</a>
-    <a href="#u11">U11 File management</a>
+    <a href="#start">AY Roadmap</a>
+    <a href="#u11">U11 Files</a>
     <a href="#u11c">U11 Compression</a>
     <a href="#u12">U12 Images</a>
     <a href="#u13">U13 Layout</a>
+    <a href="#u14-17">U9, 10 &amp; 14–17</a>
     <span class="sep"></span>
-    <a class="prac" href="#p-mcq">✎ Multiple choice</a>
-    <a class="prac" href="#p-blanks">✎ Recall</a>
-    <a class="prac" href="#p-calc">✎ Calculations</a>
-    <a class="prac" href="#p-toolkit">✍ Answer toolkit</a>
-    <a class="prac" href="#p-exam">✎ Written questions</a>
-    <a class="prac" href="#p-prac">✎ Practical tasks</a>
-    <a class="prac" href="#p-cards">✎ Key terms</a>
+    <a class="prac" href="#p-mcq">Multiple choice</a>
+    <a class="prac" href="#p-blanks">Recall</a>
+    <a class="prac" href="#p-calc">Calculations</a>
+    <a class="prac" href="#p-toolkit">Answer toolkit</a>
+    <a class="prac" href="#p-exam">Written questions</a>
+    <a class="prac" href="#p-prac">Practical tasks</a>
+    <a class="prac" href="#p-cards">Key terms</a>
     <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
   </div>
 </nav>
@@ -62,29 +67,44 @@
 
 <!-- ======================================================= START -->
 <section class="block" id="start">
-  <div class="sec-head"><span class="num">00</span><h2>How Units 11–13 are examined</h2><span class="ko">11–13단원 평가 방식</span></div>
-  <p class="lead">Units 11–13 are “practical” units, but they are examined <strong>twice</strong>: you <em>do</em> the skills in the practical papers, and you <em>write about</em> them in Paper 1. Paper 1 can ask about <strong>any</strong> section from 1 to 21 — not just 1 to 8.</p>
+  <div class="sec-head"><span class="num">00</span><h2>Grade 9 Full AY 2026–27 Roadmap &amp; Fall Final</h2><span class="ko">9학년 연간 커리큘럼 및 기말고사 안내</span></div>
+  <p class="lead">Grade 9 covers <strong>Units 9–17 in Fall</strong> (culminating in your <strong>Thu 31 Dec · 8:15 am · 1 hr 30 min Document Production Practical Final</strong>) and <strong>Units 20–21 in Spring</strong> (Spreadsheets &amp; Website Authoring). Remember: Paper 1 tests theory across <strong>all 21 syllabus sections</strong>, including the theory behind practical tools.</p>
   <div id="progress" class="progress-panel" aria-live="polite"></div>
+
+  <div class="card" style="margin-top:12px">
+    <h3 style="margin-top:0">Quick Jump to All Grade 9 Study &amp; Interactive Packs <span class="ko-line">9학년 전체 학습 팩 바로가기</span></h3>
+    <div class="jump-row">
+      <a class="hot" href="../finals.html#g9">Fall Final Hub (Thu 31 Dec) →</a>
+      <a href="g9-practical-quest.html">Units 11–17 AO Quest + MSREVIEW Inspector →</a>
+      <a href="../study-guides/units11-17.html">Units 11–17 Mastery Guide →</a>
+      <a href="../study-guides/units13-16.html">Units 13–16 Guide →</a>
+      <a href="../study-guides/units7-10.html#u9">Unit 9 Audience &amp; Unit 10 Comms →</a>
+      <a href="../study-guides/units19-20.html#u20-model">Spring: Unit 20 Spreadsheets →</a>
+      <a href="unit21-web.html">Spring: Unit 21 Website Authoring →</a>
+    </div>
+  </div>
+
   <div class="tbl-wrap" style="margin-top:12px"><table>
-    <thead><tr><th>Paper</th><th>Title</th><th>Time</th><th>Marks</th><th>Where Units 11–13 appear</th></tr></thead>
+    <thead><tr><th>Semester</th><th>Weeks &amp; Syllabus Units (2026–27 Curriculum Guide)</th><th>Exam / Assessment Focus</th></tr></thead>
     <tbody>
-      <tr><th>1</th><td>Theory</td><td>1 h 30 min</td><td>80</td><td>Compulsory questions on all 21 syllabus sections — for Grade 9: file management, compression, images and layout</td></tr>
-      <tr><th>2</th><td>Document Production, Databases and Presentations</td><td>2 h 15 min</td><td>70</td><td>Saving files correctly, placing/editing images, headers and footers, tables</td></tr>
-      <tr><th>3</th><td>Spreadsheets and Website Authoring</td><td>2 h 15 min</td><td>70</td><td>File formats (.csv, .css, .htm), saving, images on web pages</td></tr>
+      <tr><th>Fall (Weeks 1–9)</th><td>W1–3: <strong>11</strong> File management · W4–6: <strong>12</strong> Images · W7–8: <strong>13</strong> Layout · W9: Midterm</td><td>Core file handling, generic formats, image edits, tables &amp; automated fields</td></tr>
+      <tr><th>Fall (Weeks 10–18)</th><td>W10–11: <strong>14</strong> Styles + <strong>9</strong> Audience · W12–13: <strong>15</strong> Proofing + <strong>10</strong> Communication · W14–16: <strong>16</strong> Graphs &amp; charts · W17: Integrated <strong>11–17</strong> Document Production · W18: Final Exam</td><td><strong>Fall Final (Thu 31 Dec · 8:15 am · 1h 30m):</strong> Units 11–17 Document Production Practical + embedded theory</td></tr>
+      <tr><th>Spring (Weeks 1–9)</th><td>W1–3: <strong>20.1</strong> Data model · W4–6: <strong>20.2</strong> Manipulate &amp; <strong>20.3</strong> Present data · W7–8: Paper 3 Spreadsheets · W9: Midterm</td><td>Formulas, functions (<code>SUMIFS/VLOOKUP/XLOOKUP/IF</code>), charts &amp; Formulae/Values PDF exports</td></tr>
+      <tr><th>Spring (Weeks 10–18)</th><td>W10–12: <strong>21.1–21.2</strong> HTML · W13–15: <strong>21.3</strong> CSS · W16–17: Full Paper 3 practice · W18: Final Exam</td><td>Three web layers, semantic HTML tables/links, external CSS stylesheets &amp; relative paths</td></tr>
     </tbody>
   </table></div>
-  <div class="callout warn"><strong>The golden rule of the practical papers</strong>
-    Your <strong>name, centre number and candidate number</strong> must be typed electronically on every piece of evidence <em>before</em> it is printed — set them up in the header of your Evidence Document first so they appear on every page. Handwriting them on afterwards scores <strong>0</strong>.</div>
+  <div class="callout warn"><strong>2027 Paperless Rule (No Paper Printing)</strong>
+    Students no longer print exam papers on paper — <strong>every output is saved digitally as a file</strong>. Your <strong>name, centre number and candidate number</strong> must be typed electronically in the header/footer of every Evidence Document and PDF export, and every file must use the <strong>exact filename and extension</strong> specified in the brief (e.g. <code>.docx</code>, <code>.pdf</code>, <code>.csv</code>). Wrong file name or missing candidate header = <strong>0 marks</strong>.</div>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Objective</th><th>Weighting</th><th>Where</th><th>What it rewards</th></tr></thead>
     <tbody>
-      <tr><th>AO1 Recall</th><td>32%</td><td>Paper 1</td><td>Knowing and communicating ICT facts and terms</td></tr>
+      <tr><th>AO1 Recall</th><td>32%</td><td>Paper 1 (80%)</td><td>Knowing and communicating ICT facts and terms</td></tr>
       <tr><th>AO2 Apply</th><td>60%</td><td>100% of Papers 2 and 3</td><td>Practical output that matches the instruction <strong>exactly</strong> — no credit for “nearly”</td></tr>
-      <tr><th>AO3 Analyse / evaluate</th><td>8%</td><td>Paper 1</td><td>“Explain why”, judging which method suits which data</td></tr>
+      <tr><th>AO3 Analyse / evaluate</th><td>8%</td><td>Paper 1 (20%)</td><td>“Explain why”, comparing formats/tools, judging audience suitability</td></tr>
     </tbody>
   </table></div>
   <div class="grid two">
-    <div class="callout gold"><strong>Explain = point + reason</strong> A point alone is only half the answer. Join it to its reason with <em>so</em>, <em>because</em> or <em>which means</em>. No joining word? You probably haven’t finished the sentence.</div>
+    <div class="callout gold"><strong>Explain = PAR (Problem – Action – Result)</strong> A point alone is only half the answer. Join it to its reason with <em>so</em>, <em>because</em> or <em>which means</em>.</div>
     <div class="callout tip"><strong>Compare = both sides</strong> “.txt stores plain text only, <em>whereas</em> .rtf can store formatting.” A statement about only one format scores nothing.</div>
   </div>
 </section>
@@ -133,12 +153,13 @@
       <tr><th>.css</th><td>Cascading Style Sheets</td><td>Colours, fonts and layout rules for web pages</td><td>The stylesheet attached to a web page</td></tr>
       <tr><th>.jpg / .jpeg</th><td>Joint Photographic Experts Group</td><td>Bitmap image with <strong>lossy</strong> compression; millions of colours; <strong>no transparency</strong></td><td>Photographs, especially on websites</td></tr>
       <tr><th>.png</th><td>Portable Network Graphics</td><td>Bitmap image with <strong>lossless</strong> compression; supports <strong>transparency</strong></td><td>Logos/graphics needing a transparent background, screenshots</td></tr>
+      <tr><th>.gif</th><td>Graphics Interchange Format</td><td>Lossless bitmap (max 256 colours); supports <strong>simple animation</strong> &amp; transparency</td><td>Simple web icons, diagrams or short animations</td></tr>
     </tbody>
   </table></div>
-  <p class="ko-line">Compressed archives use <code>.zip</code> or <code>.rar</code>. Note: <code>.gif</code> is not on the 0417 generic-format list.</p>
+  <p class="ko-line">Official 0417 (2026–2028) list of 11 generic formats: <code>css, csv, gif, htm, jpg, pdf, png, rtf, txt, zip, rar</code>.</p>
   <div class="tbl-wrap"><table>
-    <thead><tr><th>Application (software-specific) formats</th><th>Generic formats</th></tr></thead>
-    <tbody><tr><td><code>.docx</code> word processor · <code>.xlsx</code> spreadsheet · <code>.pptx</code> presentation · <code>.accdb</code> database</td><td><code>.csv</code> <code>.txt</code> <code>.rtf</code> <code>.pdf</code> <code>.htm</code> <code>.css</code> <code>.jpg</code> <code>.png</code></td></tr></tbody>
+    <thead><tr><th>Application (software-specific) formats</th><th>Generic formats (all 11 syllabus formats)</th></tr></thead>
+    <tbody><tr><td><code>.docx</code> word processor · <code>.xlsx</code> spreadsheet · <code>.pptx</code> presentation · <code>.accdb</code> database</td><td><code>.css</code> <code>.csv</code> <code>.gif</code> <code>.htm</code> <code>.jpg</code> <code>.pdf</code> <code>.png</code> <code>.rtf</code> <code>.txt</code> <code>.zip</code> <code>.rar</code></td></tr></tbody>
   </table></div>
   <div class="callout tip"><strong>Folder screenshot evidence</strong> Use <strong>Details view</strong> so the examiner can see the <em>name, type, size and extension</em> of every file. A cropped corner or Icons view proves nothing.</div>
 
@@ -238,7 +259,7 @@
       <input type="range" id="ar-w" min="60" max="300" value="200">
       <label for="ar-h">Height: <span id="ar-hv">150</span> px</label>
       <input type="range" id="ar-h" min="45" max="240" value="150">
-      <div class="ar-out" id="ar-out">Ratio 4 : 3 ✓ not distorted</div>
+      <div class="ar-out" id="ar-out">Ratio 4 : 3 — not distorted</div>
     </div>
     <div class="ar-stage">
       <svg id="ar-img" width="200" height="150" viewBox="0 0 200 150" preserveAspectRatio="none" role="img" aria-label="Sample picture of a sun over a hill">
@@ -313,6 +334,44 @@
   <p class="ko-line">Also: <strong>In front of text</strong> (covers the words) and <strong>In line with text</strong> (the image behaves like one large character on the line).</p>
 </section>
 
+<!-- ======================================================= U9, U10 & U14–17 -->
+<section class="block" id="u14-17">
+  <div class="sec-head"><span class="num">14–17</span><h2>Fall Weeks 10–18: Units 9, 10 &amp; 14–17 Exam Essentials</h2><span class="ko">1학기 후반부(9·10·14–17단원) 핵심 정리</span></div>
+  <p class="lead">After the Midterm (Units 11–13), Grade 9 completes the full Document Production toolkit plus Audience &amp; Communication for the <strong>Thu 31 Dec Fall Final</strong>. Open the dedicated full packs below for deep drills and interactive checks.</p>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Unit 14 Styles &amp; Corporate House Style <span class="unit-tag">W10–11</span></h3>
+      <ul class="points">
+        <li>Create/modify paragraph styles (<strong>font face, serif vs sans-serif, pt size, colour, alignment, line spacing, space before/after</strong>) — always screenshot the <em>Modify Style</em> dialog into your Evidence Document.</li>
+        <li>A <span class="kw">corporate house style</span> enforces consistent branding across documents (same logo position, colours, fonts) — saves time and prevents formatting errors.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Unit 9 Audience &amp; Copyright <span class="unit-tag">W11</span></h3>
+      <ul class="points">
+        <li>Match layout, font size, language and visuals to the audience’s <strong>age, experience, expectations and needs</strong> (AO3).</li>
+        <li>Software copyright laws prohibit illegal copying/sharing; producers protect software with <strong>product keys, online activation, encryption and licences</strong>. <a href="../study-guides/units7-10.html#u9">Full Unit 9 pack →</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Unit 15 Proofing &amp; Unit 10 Communication <span class="unit-tag">W12–13</span></h3>
+      <ul class="points">
+        <li><strong>Validation</strong> (computer checks reasonableness: range, type, length, format, presence, check digit) vs <strong>Verification</strong> (checks copying accuracy: double entry, visual check).</li>
+        <li>Spell check misses valid wrong words (<em>their/there</em>); visual proofing catches <strong>widows, orphans, split tables &amp; blank pages</strong>.</li>
+        <li>Email constraints (<code>cc</code> visible vs <code>bcc</code> hidden, attachment limits, netiquette, spam) &amp; evaluating website reliability. <a href="../study-guides/units7-10.html#u10">Full Unit 10 pack →</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Unit 16 Charts &amp; Unit 17 Document Production <span class="unit-tag">W14–17</span></h3>
+      <ul class="points">
+        <li>Select contiguous/non-contiguous data; match chart type (<strong>bar</strong> categories, <strong>line</strong> trends over time, <strong>pie</strong> proportions); include <strong>title, axis titles, data labels, legend &amp; secondary axis</strong> when needed.</li>
+        <li>Unit 17 mastery: <strong>page setup, gutter margins, continuous section breaks for columns, tabs/hanging indents, superscript/subscript, Find &amp; Replace</strong>. <em>(Note: Mail Merge is excluded from 0417 2026–2028.)</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout tip"><strong>Ready for the full Grade 9 Fall Final simulation?</strong> Complete the <a href="g9-practical-quest.html"><strong>Grade 9 Practical AO1/AO2/AO3 Quest &amp; MSREVIEW Inspector</strong></a> and review the <a href="../study-guides/units11-17.html"><strong>Units 11–17 Mastery Guide</strong></a>.</div>
+</section>
+
 <!-- ======================================================= MCQ -->
 <section class="block" id="p-mcq">
   <div class="sec-head"><span class="num">P1</span><h2>Quick-check questions (multiple choice)</h2><span class="ko">객관식 확인 문제</span></div>
@@ -354,14 +413,14 @@
 <!-- ======================================================= EXAM -->
 <!-- ======================================================= ANSWER TOOLKIT -->
 <section class="block" id="p-toolkit">
-  <div class="sec-head"><span class="num">✍</span><h2>Answer toolkit — break down any question</h2><span class="ko">답안 도구 · 문제 분석하기</span></div>
+  <div class="sec-head"><span class="num">EAL</span><h2>Answer toolkit — break down any question</h2><span class="ko">답안 도구 · 문제 분석하기</span></div>
   <p class="lead">Use this before the written questions. It shows how to read a question, plan one point per mark, and write sentences that score. Korean terms are next to the English.</p>
   <h3>Toolkit 1/3 · Break the question down in six steps <span class="ko-line">문제 분석 6단계</span></h3>
   <div class="tk-map" role="group" aria-label="Six steps to break down a question"><div class="tk-col l"><div class="tk-card "><span class="tk-n">1</span><div><b>Command word <span class="ko-line">명령어</span></b><p>State = fact · Describe = how · Explain = why · Compare = both + whereas</p></div></div><div class="tk-card "><span class="tk-n">2</span><div><b>Key words <span class="ko-line">핵심어</span></b><p>Circle the ICT term. Is it the one you think? Check similar words.</p></div></div><div class="tk-card "><span class="tk-n">3</span><div><b>Marks <span class="ko-line">배점</span></b><p>[3] = different points. One sentence per mark.</p></div></div></div><div class="tk-centre">THE QUESTION<small>문제</small></div><div class="tk-col r"><div class="tk-card "><span class="tk-n">4</span><div><b>Context <span class="ko-line">상황</span></b><p>Who uses it? Where? Use their words in your answer.</p></div></div><div class="tk-card g"><span class="tk-n">5</span><div><b>Plan, then write <span class="ko-line">계획 · 쓰기</span></b><p>List one point per mark first, then write each as a sentence.</p></div></div><div class="tk-card g"><span class="tk-n">6</span><div><b>Check <span class="ko-line">확인</span></b><p>No “fast / cheap / easy / better” without “because…” or “than…”.</p></div></div></div></div>
   <h3>Toolkit 2/3 · Command words and sentence frames <span class="ko-line">명령어 · 문장 틀</span></h3>
   <div class="tbl-wrap"><table class="tk-frames"><thead><tr><th>Command word</th><th>What you do</th><th>Sentence frame</th><th>Example from these units</th></tr></thead><tbody><tr><td data-label="Command word"><strong>State · Give · Name</strong><br><span class="ko-line">제시하다</span></td><td data-label="What you do">Write the fact or name only. No reason needed.</td><td data-label="Sentence frame">“___ is used to ___.”</td><td data-label="Example">A .csv file is used to store table data as plain text, with commas between the values.</td></tr><tr><td data-label="Command word"><strong>Describe</strong><br><span class="ko-line">서술하다 (어떻게?)</span></td><td data-label="What you do">Say how — the steps or features, in order.</td><td data-label="Sentence frame">“First ___. Then ___.”</td><td data-label="Example">First, crop away the parts of the image that are not needed. Then reduce the resolution so there are fewer pixels.</td></tr><tr class="tint"><td data-label="Command word"><strong>Explain</strong><br><span class="ko-line">설명하다 (왜?)</span></td><td data-label="What you do">A point <strong>plus</strong> its reason. A point alone is half.</td><td data-label="Sentence frame">“___ because ___.”<br>“___, so ___.”</td><td data-label="Example">Lossy compression is suitable for a video because small losses of detail are not noticed, so the file becomes much smaller.</td></tr><tr><td data-label="Command word"><strong>Compare</strong><br><span class="ko-line">비교하다</span></td><td data-label="What you do">Both things in every sentence.</td><td data-label="Sentence frame">“___, whereas ___.”</td><td data-label="Example">Lossy compression permanently removes some data, whereas lossless compression keeps all the original data.</td></tr><tr><td data-label="Command word"><strong>Advantage · Disadvantage</strong><br><span class="ko-line">장점 · 단점</span></td><td data-label="What you do">Say what is better or worse, than what, and why.</td><td data-label="Sentence frame">“___ is ___er than ___ because ___.”</td><td data-label="Example">An .rtf file is more useful than a .txt file for a report because it keeps formatting such as bold and font size.</td></tr></tbody></table></div><div class="tk-ban">Banned on their own: fast · cheap · easy · better · good → always add “because…” or “than…” <span class="ko-line">(혼자 쓰면 0점!)</span></div>
   <h3>Toolkit 3/3 · Worked breakdown: Question 9 (Unit 12) <span class="ko-line">예시 분석</span></h3>
-  <div class="tk-q">A student <u class="c-key">changes only the width</u> of a photo from 12 cm to 6 cm. <u class="c-cmd">Explain</u> <u class="c-two">what happens to the photo</u> and <u class="c-two">how this should have been avoided</u>. <u class="c-mk">[3]</u></div><div class="tk-chips"><div class="tk-chip"><b>1 Command word <span class="ko-line">명령어</span></b><em>Explain</em> → say what happens <strong>and why</strong>; use “so” or “because”.</div><div class="tk-chip"><b>2 Key word <span class="ko-line">핵심어</span></b>“only the width” → think <strong>aspect ratio</strong> (width : height). Don't confuse it with cropping: nothing is cut off, the picture is squashed.</div><div class="tk-chip"><b>3 Marks <span class="ko-line">배점</span></b>[3] → three different points.</div><div class="tk-chip"><b>4 Parts <span class="ko-line">부분</span></b>Two parts: what happens (2 points) + how to avoid it (1 point). Answer both.</div></div><p><strong>5 Plan: 3 points = 3 sentences</strong> <span class="ko-line">(계획 — 점 하나에 문장 하나)</span></p><div class="tk-plan" id="tk-g9q9"><div class="tk-pt" hidden><span class="m">[1]</span><strong>Point 1 · What changed?</strong><br>Only the width was changed, so the aspect ratio was not kept.</div><div class="tk-pt" hidden><span class="m">[1]</span><strong>Point 2 · What does it look like?</strong><br>This means the photo is distorted — it looks squashed from the sides.</div><div class="tk-pt" hidden><span class="m">[1]</span><strong>Point 3 · How to avoid it?</strong><br>The student should have locked the aspect ratio (or dragged a corner handle) so the height changed in proportion.</div></div><button class="btn primary tk-next" type="button" data-target="tk-g9q9">Show next point (3)</button><div class="callout good"><strong>6 Check · 확인</strong>Both parts answered? ✔ what happens ✔ how to avoid it. “It looks bad” on its own scores 0 — say <em>distorted</em> and why.</div><p class="lead" style="margin-top:8px"><strong>Next step:</strong> Write Question 9 in your own words in <a href="#p-exam">Paper 1 — structured questions</a>, then use steps 1–6 on every other question.</p>
+  <div class="tk-q">A student <u class="c-key">changes only the width</u> of a photo from 12 cm to 6 cm. <u class="c-cmd">Explain</u> <u class="c-two">what happens to the photo</u> and <u class="c-two">how this should have been avoided</u>. <u class="c-mk">[3]</u></div><div class="tk-chips"><div class="tk-chip"><b>1 Command word <span class="ko-line">명령어</span></b><em>Explain</em> → say what happens <strong>and why</strong>; use “so” or “because”.</div><div class="tk-chip"><b>2 Key word <span class="ko-line">핵심어</span></b>“only the width” → think <strong>aspect ratio</strong> (width : height). Don't confuse it with cropping: nothing is cut off, the picture is squashed.</div><div class="tk-chip"><b>3 Marks <span class="ko-line">배점</span></b>[3] → three different points.</div><div class="tk-chip"><b>4 Parts <span class="ko-line">부분</span></b>Two parts: what happens (2 points) + how to avoid it (1 point). Answer both.</div></div><p><strong>5 Plan: 3 points = 3 sentences</strong> <span class="ko-line">(계획 — 점 하나에 문장 하나)</span></p><div class="tk-plan" id="tk-g9q9"><div class="tk-pt" hidden><span class="m">[1]</span><strong>Point 1 · What changed?</strong><br>Only the width was changed, so the aspect ratio was not kept.</div><div class="tk-pt" hidden><span class="m">[1]</span><strong>Point 2 · What does it look like?</strong><br>This means the photo is distorted — it looks squashed from the sides.</div><div class="tk-pt" hidden><span class="m">[1]</span><strong>Point 3 · How to avoid it?</strong><br>The student should have locked the aspect ratio (or dragged a corner handle) so the height changed in proportion.</div></div><button class="btn primary tk-next" type="button" data-target="tk-g9q9">Show next point (3)</button><div class="callout good"><strong>6 Check · 확인</strong>Both parts answered? (1) what happens (2) how to avoid it. “It looks bad” on its own scores 0 — say <em>distorted</em> and why.</div><p class="lead" style="margin-top:8px"><strong>Next step:</strong> Write Question 9 in your own words in <a href="#p-exam">Paper 1 — structured questions</a>, then use steps 1–6 on every other question.</p>
 </section>
 
 <section class="block" id="p-exam">
@@ -461,7 +520,7 @@
 </section>
 
 <section class="block" id="final">
-  <div class="sec-head"><span class="num">✓</span><h2>Before the test — I can…</h2><span class="ko">시험 전 체크리스트</span></div>
+  <div class="sec-head"><span class="num">Check</span><h2>Before the test — I can…</h2><span class="ko">시험 전 체크리스트</span></div>
   <div class="card">
     <ul class="checklist" data-key="cando9">
       <li>state the three papers: title, time and marks — and that Paper 1 covers sections 1 to 21</li>
@@ -625,7 +684,7 @@ window.PRACTICE = {
     document.getElementById("ar-wv").textContent = w.value;
     document.getElementById("ar-hv").textContent = h.value;
     var r = w.value / h.value, ok = Math.abs(r - ratio) < 0.02;
-    out.textContent = "Ratio " + r.toFixed(2) + " : 1 " + (ok ? "✓ not distorted" : "✗ distorted — aspect ratio changed");
+    out.textContent = "Ratio " + r.toFixed(2) + " : 1 " + (ok ? "— not distorted" : "— distorted (aspect ratio changed)");
     out.style.color = ok ? "var(--good)" : "var(--bad)";
   }
   w.addEventListener("input", function () { if (lock.checked) h.value = Math.round(w.value / ratio); show(); });

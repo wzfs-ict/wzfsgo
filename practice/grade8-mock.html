@@ -59,7 +59,7 @@
 </header>
 <nav class="topnav" aria-label="Sections"><div class="wrap">
   <a href="#tA">A Theory</a><a href="#p1">B1 XML</a><a href="#p2">B2 Tools</a><a href="#p3">B3 Practical</a><a href="#res">Results</a>
-  <span class="sep"></span><a class="prac" href="grade8-tasks.html">✎ Practice tasks</a>
+  <span class="sep"></span><a class="prac" href="grade8-tasks.html">Practice tasks</a>
   <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
 </div></nav>
 
@@ -76,7 +76,7 @@
     <div class="ver" role="group" aria-label="Version"><button type="button" class="btn small" data-v="A">Mock A</button><button type="button" class="btn small" data-v="B">Mock B</button></div>
     <span class="clock" id="clock">50:00</span>
     <button type="button" class="btn primary" id="start">▶ Start</button>
-    <button type="button" class="btn" id="finish">✓ Finish &amp; mark</button>
+    <button type="button" class="btn" id="finish">Finish &amp; mark</button>
     <button type="button" class="btn small" id="reset">↺ New attempt</button>
     <span class="pace" id="pace">Choose a version and press Start.</span>
   </div>
@@ -121,7 +121,7 @@
   </section>
 
   <section class="block results" id="res">
-    <div class="sec-head"><span class="num">✓</span><h2>Your results</h2><span class="ko">결과</span></div>
+    <div class="sec-head"><span class="num">Check</span><h2>Your results</h2><span class="ko">결과</span></div>
     <div class="card" id="gradecard" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-width:3px">
       <div style="text-align:center;min-width:110px"><div id="rg" style="font-size:3.4rem;font-weight:800;line-height:1">–</div><div class="ko-line">Grade</div></div>
       <div style="flex:1;min-width:220px"><div id="rwho" style="font-weight:700"></div><div><span class="scorebig" id="rt">–</span> <span class="ko-line" id="rtime"></span></div><div id="rgmsg" class="ko-line"></div></div>
@@ -140,7 +140,7 @@
       <div class="stat sB"><div class="v" id="r3">–</div><div class="l">B3 Practical (self-marked) / 20</div></div>
     </div>
     <div class="card" style="margin-top:12px"><strong>What to do next</strong><p id="radvice"></p></div>
-    <div class="toolbar noprint"><button type="button" class="btn small" onclick="window.print()">🖨 Print my results</button></div>
+    <div class="toolbar noprint"><button type="button" class="btn small" onclick="window.print()">Print my results</button></div>
     <h3>Previous attempts on this computer</h3>
     <div id="history" class="ko-line"></div>
   </section>
@@ -404,7 +404,7 @@
     if (hasB() && m[0] < 8) adv.push("B1: revise the shape attributes — r, cx, cy, width, height, rx, ry, x2, fill, stroke, stroke-width. <a href='grade8.html#t2'>SVG notes</a> · <a href='grade8.html#p-code'>Code lab</a>.");
     if (hasB() && m[1] < 5) adv.push("B2: learn what each tool does in one line — Align = straight line, Distribute = equal gaps, Union = melt, Difference = top shape cuts. <a href='grade8.html#p-blanks'>Practise the word bank</a>.");
     if (hasB() && s3 < 15) adv.push("B3: check your screenshot proves every step — the aligned circles, the curve and the text on it must be visible. <a href='grade8-tasks.html'>Redo the practice tasks</a>.");
-    document.getElementById("radvice").innerHTML = adv.length ? adv.join("<br>") : "Excellent — you are ready for the real test. 🎉";
+    document.getElementById("radvice").innerHTML = adv.length ? adv.join("<br>") : "Excellent — you are ready for the real test.";
     document.getElementById("res").classList.add("show");
     var h0 = st.hist[0];
     if (st.done && h0 && h0.id === st.start && h0.t !== total) { h0.t = total; h0.g = g.g; save(); hist(); }

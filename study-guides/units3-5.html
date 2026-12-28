@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Units 3, 4 &amp; 5 — Storage, Networks &amp; Effects of IT | Mr. Joshua's ICT</title>
+<meta name="description" content="Cambridge IGCSE ICT 0417 (2026–2028) study and interactive practice pack for Unit 3 Storage Devices &amp; Media, Unit 4 Networks &amp; the Effects of Using Them, and Unit 5 The Effects of Using IT.">
+<link rel="stylesheet" href="../practice/practice.css">
+<link rel="stylesheet" href="study-guides.css">
+<style>
+  .lab-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin: 14px 0; }
+  .lab-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 12px; }
+  .scenario-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .scenario-card label { font-weight: 700; font-size: .92rem; color: var(--navy); }
+  .scenario-card select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: .88rem; }
+  .scenario-fb { font-size: .85rem; line-height: 1.45; min-height: 1.2em; }
+  .scenario-fb.ok { color: #059669; font-weight: 600; }
+  .scenario-fb.bad { color: #dc2626; font-weight: 600; }
+  .lab-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .lab-score { font-family: var(--mono); font-size: .9rem; font-weight: 700; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <a class="home" href="index.html">← All study guides</a>
+    <div class="eyebrow" style="margin-top:10px">C A M B R I D G E &nbsp; 0 4 1 7 &nbsp; (2 0 2 6 – 2 8) &nbsp; · &nbsp; P A P E R &nbsp; 1 &nbsp; T H E O R Y</div>
+    <h1>Units 3, 4 &amp; 5 — Storage, Networks &amp; Effects of IT</h1>
+    <div class="ko">단원 3 저장장치 · 단원 4 네트워크 · 단원 5 IT 사용의 영향</div>
+    <div class="meta">
+      <span class="chip">Grade 10 · Fall Semester (Weeks 7–15)</span>
+      <span class="chip">AO1 Recall &amp; AO3 Compare / Evaluate</span>
+      <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#u3">Unit 3 Storage</a>
+    <a href="#u4">Unit 4 Networks</a>
+    <a href="#u5">Unit 5 Effects of IT</a>
+    <a href="#lab">Scenario Lab</a>
+    <a href="#s-quiz">Quiz (18)</a>
+    <a href="#s-blanks">Recall Blanks</a>
+    <a href="#s-exam">Exam Qs (6)</a>
+    <a href="#s-cards">Flashcards</a>
+    <span class="sep"></span>
+    <a class="prac" href="grade10-theory.html">G10 Theory Final</a>
+    <a class="prac" href="units7-10.html">Next: Units 7–10 →</a>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ======================================================= UNIT 3 -->
+<section class="block" id="u3">
+  <div class="sec-head"><span class="num">03</span><h2>Unit 3 — Storage Devices and Media</h2><span class="ko">단원 3 · 저장장치와 저장매체</span></div>
+  <p class="lead">Always distinguish the <strong>storage device</strong> (the drive that reads/writes data) from the <strong>storage media</strong> (the physical object holding the data). In <code>Compare</code> questions, write <strong>both sides</strong> using <em>whereas</em>.</p>
+  <div id="progress" class="progress-panel" aria-live="polite"></div>
+
+  <div class="tbl-wrap" style="margin-top:14px">
+    <table>
+      <thead>
+        <tr>
+          <th>Technology</th>
+          <th>Media &amp; Devices (0417 Syllabus)</th>
+          <th>How Data Is Stored &amp; Read</th>
+          <th>Key Advantages</th>
+          <th>Key Disadvantages &amp; Typical Uses</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Magnetic</strong></td>
+          <td>Fixed hard disk drive (HDD), portable HDD, magnetic tape drive &amp; magnetic tape</td>
+          <td>Platters or tape coated with magnetic material; read/write heads magnetise tiny spots (north/south = 1/0). Tape uses <strong>serial access</strong>; HDD uses <strong>direct access</strong>.</td>
+          <td>Very high capacity, low cost per GB, reliable for huge archives; tape stores terabytes cheaply off-site.</td>
+          <td>Moving parts break if dropped; slower access than SSD; magnetic tape is very slow to find one specific file (serial access).<br><em>Uses:</em> Desktop/server storage (HDD), overnight/off-site batch backups (tape).</td>
+        </tr>
+        <tr>
+          <td><strong>Optical</strong></td>
+          <td>CD-R / CD-RW / CD-ROM, DVD-R / DVD-RW / DVD-RAM, Blu-ray disc &amp; optical drive</td>
+          <td>Laser burns microscopic <strong>pits and lands</strong> on a reflective surface; laser reads reflected light differences. Blu-ray uses a shorter-wavelength blue laser for higher capacity.</td>
+          <td>Very cheap to mass-produce, lightweight, immune to magnetic fields, easy to distribute software/media.</td>
+          <td>Scratches easily, lower capacity and much slower transfer speeds than HDD/SSD; many modern laptops have no optical drive.<br><em>Uses:</em> Music/films, software distribution, read-only archives, HD video (Blu-ray).</td>
+        </tr>
+        <tr>
+          <td><strong>Solid-State</strong></td>
+          <td>Fixed SSD, portable SSD, pen/USB flash drive, memory cards (<strong>SD, xD, CFast</strong>)</td>
+          <td>Uses non-volatile <strong>flash memory (NAND transistors)</strong> with electronic charges — <strong>no moving parts</strong>. Direct access.</td>
+          <td>Shock-resistant (no moving parts), silent, lower power consumption (longer laptop battery), very fast boot &amp; data transfer, compact/portable.</td>
+          <td>Higher cost per GB than magnetic HDD; finite number of read/write cycles over many years.<br><em>Uses:</em> Modern laptops/tablets, digital cameras (SD/CFast), quick file transfer (pen drives).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout gold">
+    <strong>Exam Trap — Internal Memory vs Backing Storage!</strong>
+    <strong>RAM</strong> is volatile internal memory (loses data when power is off), whereas <strong>backing storage</strong> (HDD, SSD, optical, tape) is <strong>non-volatile</strong> (keeps files permanently when switched off) and has much larger capacity, though slower access speed than RAM. Never name commercial brands!
+  </div>
+</section>
+
+<!-- ======================================================= UNIT 4 -->
+<section class="block" id="u4">
+  <div class="sec-head"><span class="num">04</span><h2>Unit 4 — Networks and the Effects of Using Them</h2><span class="ko">단원 4 · 네트워크와 그 영향</span></div>
+
+  <h3>4.1 Networks — Hardware, Wireless, Cloud &amp; Network Scope</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Concept</th><th>Exact Cambridge 0417 Definition &amp; Key Points</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Router</strong></td><td>Connects a local network (LAN) to the <strong>internet (WAN)</strong>, stores IP addresses of connected devices in a <strong>routing table</strong>, inspects incoming <strong>data packets</strong>, and routes each packet along the most efficient path to its destination IP address.</td></tr>
+        <tr><td><strong>NIC (Network Interface Card)</strong></td><td>Hardware component inside a computer/device that enables wired or wireless network connection; each NIC has a unique hardware <strong>MAC address</strong>.</td></tr>
+        <tr><td><strong>Hub vs Switch</strong></td><td>A <strong>hub</strong> broadcasts every incoming data packet to <em>all</em> connected devices (wastes bandwidth, more collisions, less secure), <em>whereas</em> a <strong>switch</strong> checks the destination MAC address and sends packets <em>only</em> to the intended device (faster, more secure).</td></tr>
+        <tr><td><strong>Bridge</strong></td><td>Connects two separate LANs that use the <strong>same protocol</strong> so they operate as one single larger network.</td></tr>
+        <tr><td><strong>Wi-Fi vs Bluetooth</strong></td><td>Both use wireless radio waves. <strong>Wi-Fi</strong> offers longer range (~50–100 m), much faster transfer speeds and many simultaneous devices for LAN/internet access, <em>whereas</em> <strong>Bluetooth</strong> has short range (~10 m), lower speed and very low power consumption for pairing personal peripherals (e.g. headphones, wireless mouse, car hands-free).</td></tr>
+        <tr><td><strong>Cloud Computing</strong></td><td>Storing, managing and sharing data on remote internet servers instead of a local drive. <em>Pros:</em> access from any device anywhere, automatic backups, scalable storage, real-time collaboration. <em>Cons:</em> requires reliable internet, ongoing subscription cost, security/privacy depends on a third party, slow uploads for huge files.</td></tr>
+        <tr><td><strong>LAN / WLAN / WAN</strong></td><td><strong>LAN:</strong> wired network over a small geographical area (one building/school). <strong>WLAN:</strong> wireless LAN using wireless access points (WAPs). <strong>WAN:</strong> spans a large geographical area across cities/countries (e.g. the internet).</td></tr>
+        <tr><td><strong>Internet / Intranet / Extranet</strong></td><td><strong>Internet:</strong> global public network of networks (unpoliced, open to everyone). <strong>Intranet:</strong> private internal network within one organisation (policed, more secure, internal resources only). <strong>Extranet:</strong> controlled extension of an intranet securely accessible by authorised external partners, suppliers or customers.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.2 Network Issues, Authentication &amp; Electronic Conferencing</h3>
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">Security, Authentication &amp; Anti-Malware</h3>
+      <ul class="points">
+        <li><strong>Strong Passwords:</strong> Mix uppercase, lowercase, digits and symbols (minimum 8+ chars), never use personal details (name/DOB), change regularly, and use <strong>anti-spyware</strong> to block keyloggers.</li>
+        <li><strong>Authentication Methods:</strong>
+          <ul>
+            <li><strong>Zero login:</strong> Automatic identity recognition using biometrics/behaviour without typing passwords.</li>
+            <li><strong>Biometrics:</strong> Fingerprint, face, iris, retina, voice — unique to the user, cannot be forgotten or easily copied.</li>
+            <li><strong>Magnetic stripe / Smart card:</strong> Card swiped or chip read (often paired with PIN).</li>
+            <li><strong>Physical token:</strong> Small hardware device generating a one-time security code.</li>
+            <li><strong>Electronic token:</strong> Software app or SMS sending a temporary one-time passcode (OTP).</li>
+          </ul>
+        </li>
+        <li><strong>Anti-Malware / Anti-Virus:</strong> Scans external media before transfer and scans downloads/emails; compares against virus definitions (must be updated regularly) and <strong>quarantines</strong> or deletes threats.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Electronic Conferencing (Video · Audio · Web)</h3>
+      <ul class="points">
+        <li><strong>Video-conferencing:</strong> Live two-way audio + video. Requires webcam, microphone, speakers/headset, large display, codec/conferencing software, high-bandwidth internet.</li>
+        <li><strong>Audio-conferencing:</strong> Voice-only group call via phone/VoIP using mic, speaker/headset and conference PIN; needs lower bandwidth than video.</li>
+        <li><strong>Web-conferencing (Webinar):</strong> Browser-based online meeting with screen sharing, slide deck viewing, instant text chat and live polls.</li>
+        <li><strong>Advantages (AO3):</strong> Saves travel time and hotel/flight costs, safer (no risky travel), lowers carbon footprint, fast to arrange across offices.</li>
+        <li><strong>Disadvantages (AO3):</strong> High setup/equipment cost, audio/video lag or dropped connections, time-zone clashes, cannot sign physical contracts or read subtle body language easily.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= UNIT 5 -->
+<section class="block" id="u5">
+  <div class="sec-head"><span class="num">05</span><h2>Unit 5 — The Effects of Using IT</h2><span class="ko">단원 5 · IT 사용의 영향</span></div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3 style="margin-top:0">5.1 Microprocessor-Controlled Devices</h3>
+      <p><strong>In the Home</strong> (smart heating/thermostats, washing machines, smart fridges, robot vacuums, smart security cameras):</p>
+      <ul class="points">
+        <li><strong>Positive effects:</strong> Saves time on repetitive household chores → more leisure time; automatic shut-off reduces energy bills; controlled remotely via smartphone; improves independence for elderly/disabled users; smart alarms improve home security.</li>
+        <li><strong>Negative effects:</strong> More sedentary lifestyle → reduced physical fitness; less face-to-face social interaction; internet-connected devices can be <strong>hacked</strong> (data privacy &amp; security risks); loss of manual skills; expensive to repair/replace.</li>
+      </ul>
+      <p><strong>In Transport</strong> (autonomous/self-driving vehicles, smart traffic lights, adaptive cruise control):</p>
+      <ul class="points">
+        <li><strong>Positive effects:</strong> Fewer accidents caused by human fatigue/distraction; smoother traffic flow and lower fuel emissions; mobility for people unable to drive.</li>
+        <li><strong>Negative effects:</strong> Risk of hackers taking control of vehicles; privacy concerns from continuous GPS tracking; job losses for professional drivers; high initial cost and legal liability when software fails.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">5.2 Health Problems — Causes &amp; Prevention</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Health Issue</th><th>Cause</th><th>Prevention Strategy</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>RSI</strong><br>(Repetitive Strain Injury)</td>
+              <td>Prolonged typing or repeated mouse clicking with unsupported wrists.</td>
+              <td>Use ergonomic keyboard &amp; mouse, wrist rests, take regular breaks, use voice-recognition input.</td>
+            </tr>
+            <tr>
+              <td><strong>Back &amp; Neck Problems</strong></td>
+              <td>Slouching, wrong chair height, screen positioned too high or too low.</td>
+              <td>Use an adjustable ergonomic chair with lumbar support, footrest, place top of screen at eye level, sit upright.</td>
+            </tr>
+            <tr>
+              <td><strong>Eye Strain</strong></td>
+              <td>Staring at a glaring or flickering screen in poor lighting for long periods.</td>
+              <td>Use an anti-glare screen filter, match room lighting to screen, take regular breaks (look away every 20 min), regular eye tests.</td>
+            </tr>
+            <tr>
+              <td><strong>Headaches</strong></td>
+              <td>Screen glare/flicker, poor lighting, uncorrected vision, or dehydration during long sessions.</td>
+              <td>Reduce screen glare/brightness mismatch, take frequent breaks away from screens, have regular eye checks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout tip" style="margin-bottom:0">
+        <strong>Health vs Safety Trap!</strong> Unit 5.2 is <strong>Health</strong> (medical harm to your body from prolonged IT use: RSI, back, eyes, headaches). Unit 8.1 is <strong>Physical Safety</strong> (accidents in the room: electrocution, fire, tripping, falling hardware). Never mix them up!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= INTERACTIVE LAB -->
+<section class="block" id="lab">
+  <div class="sec-head"><span class="num">06</span><h2>Interactive AO3 Scenario Matcher (Units 3–5)</h2><span class="ko">단원 3~5 시나리오 선택 실습</span></div>
+  <p class="lead">Choose the most suitable ICT solution or health prevention for each Cambridge exam scenario and get instant AO3 justification feedback.</p>
+  <div class="lab-box">
+    <div class="lab-grid" id="u35-scenarios"></div>
+    <div class="lab-actions">
+      <button type="button" class="btn primary" id="u35-check">Check My Choices</button>
+      <button type="button" class="btn" id="u35-reset">Reset Lab</button>
+      <span class="lab-score" id="u35-score">0 / 6 matched</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= QUIZ -->
+<section class="block" id="s-quiz">
+  <div class="sec-head"><span class="num">07</span><h2>Units 3–5 Multiple-Choice Quiz (18 questions)</h2><span class="ko">객관식 연습</span></div>
+  <div id="quiz"></div>
+</section>
+
+<!-- ======================================================= BLANKS -->
+<section class="block" id="s-blanks">
+  <div class="sec-head"><span class="num">08</span><h2>Key-Term Recall Blanks (12 drills)</h2><span class="ko">핵심 용어 빈칸 채우기</span></div>
+  <div id="blanks"></div>
+</section>
+
+<!-- ======================================================= EXAM QS -->
+<section class="block" id="s-exam">
+  <div class="sec-head"><span class="num">09</span><h2>Cambridge 0417 Structured Exam Questions (6 questions)</h2><span class="ko">기출 스타일 서술형 문제 (PAR · Compare · Evaluate)</span></div>
+  <div id="exam"></div>
+</section>
+
+<!-- ======================================================= FLASHCARDS -->
+<section class="block" id="s-cards">
+  <div class="sec-head"><span class="num">10</span><h2>Units 3–5 Flashcards &amp; EN / 한국어 Glossary</h2><span class="ko">핵심 용어 카드</span></div>
+  <div id="cards"></div>
+  <h3 style="margin-top:24px">Full Units 3–5 Glossary Table</h3>
+  <div id="glossary"></div>
+</section>
+
+</main>
+
+<footer class="foot">Units 3, 4 &amp; 5 Study &amp; Practice Pack · Cambridge IGCSE ICT 0417 (2026–2028) · Mr Glen Joshua · WZFS</footer>
+
+<script>
+window.PRACTICE = {
+  id: "sg-units3-5-2026",
+  quiz: [
+    { t:"3 Storage", q:"Why is an SSD preferred over a magnetic HDD inside a portable student laptop?", o:["SSDs have moving platters that spin faster","SSDs have no moving parts, so they resist shock when dropped, boot faster and use less battery power","SSDs are always cheaper per GB than HDDs","SSDs use serial access"], a:1, e:"Solid-state drives have <strong>no moving parts</strong>, making them shock-resistant, quieter, faster and more energy-efficient." },
+    { t:"3 Storage", q:"Which backing storage medium is best for a bank's huge overnight off-site archive backup where lowest cost per TB matters most?", o:["CD-R","Magnetic tape","SD memory card","RAM"], a:1, e:"<strong>Magnetic tape</strong> holds enormous capacity at the lowest cost per GB, ideal for sequential batch archiving." },
+    { t:"3 Storage", q:"Why does a Blu-ray disc hold far more data than a standard DVD of the same physical diameter?", o:["It is made of magnetic iron","It uses a shorter-wavelength blue laser allowing smaller, closer pits and lands","It spins backwards","It uses flash memory chips inside"], a:1, e:"A shorter-wavelength blue/violet laser reads much tighter tracks and smaller pits, giving ~25–50 GB capacity." },
+    { t:"3 Storage", q:"Which memory card formats are explicitly named in the Cambridge 0417 (2026–2028) syllabus?", o:["SD, xD and CFast","HDD, Tape and ROM","DVD, CD and Floppy","RAM, Cache and BIOS"], a:0, e:"Section 3 names solid-state memory cards: <strong>SD, xD and CFast</strong>." },
+    { t:"3 Storage", q:"What is the main disadvantage of magnetic tape when restoring a single customer file from a 10 TB backup?", o:["It loses data when power is turned off","It uses serial access, so the drive must wind through earlier data before reaching that file","It cannot store text files","It breaks if exposed to light"], a:1, e:"Magnetic tape uses <strong>serial access</strong>, making single-file retrieval slow compared to direct-access HDDs/SSDs." },
+    { t:"3 Storage", q:"Which statement correctly compares optical discs and solid-state pen drives?", o:["Optical discs are faster than pen drives","Optical discs scratch easily and need an optical drive, whereas pen drives are more durable and plug into any USB port","Pen drives cannot be rewritten","Both use lasers to read pits"], a:1, e:"A good <code>Compare</code> answer states a feature of both media linked by <em>whereas</em>." },
+    { t:"4.1 Networks", q:"What is the main difference between a network hub and a network switch?", o:["A hub connects to the internet, a switch does not","A hub broadcasts incoming data packets to all connected devices, whereas a switch sends packets only to the intended MAC address","A switch only works wirelessly","A hub encrypts every file"], a:1, e:"A <strong>switch</strong> reduces collisions and improves security by forwarding packets strictly to the target device." },
+    { t:"4.1 Networks", q:"Which device stores IP addresses in a routing table and forwards data packets between a LAN and the internet?", o:["Router","Bridge","Hub","Scanner"], a:0, e:"A <strong>router</strong> connects a LAN to a WAN (the internet) and routes packets using IP addresses." },
+    { t:"4.1 Networks", q:"Which device connects two separate LANs that use the same network protocol so they function as one network?", o:["Bridge","Actuator","Sensor","Optical drive"], a:0, e:"A <strong>bridge</strong> links two LANs running the same protocol." },
+    { t:"4.1 Networks", q:"When is Bluetooth a better choice than Wi-Fi?", o:["Connecting 400 students across a school campus to the internet","Pairing wireless headphones or a wireless keyboard within ~10 metres with very low power draw","Uploading 50 GB backups to cloud servers","Connecting two cities across a WAN"], a:1, e:"<strong>Bluetooth</strong> is designed for short-range (~10 m), low-power personal area connections." },
+    { t:"4.1 Networks", q:"A hospital shares part of its private internal network securely with authorised outside ambulance services. What is this called?", o:["Internet","Intranet","Extranet","Bluetooth PAN"], a:2, e:"An <strong>extranet</strong> grants controlled access to part of an organisation's intranet to authorised external partners." },
+    { t:"4.1 Networks", q:"Which is a genuine disadvantage of storing all school coursework strictly in cloud computing?", o:["Files cannot be accessed from home","An internet outage blocks access to files, and data security/privacy depends on a third-party provider","Cloud storage can never be expanded","Only one person can view a file"], a:1, e:"Cloud computing requires an internet connection and introduces ongoing costs and third-party privacy/security reliance." },
+    { t:"4.2 Security", q:"Which authentication method automatically verifies a user's identity via biometrics or behaviour without typing a password?", o:["Zero login","Magnetic stripe","Hub broadcast","Serial access"], a:0, e:"<strong>Zero login</strong> removes typed passwords by relying on biometric/behavioural authentication." },
+    { t:"4.2 Security", q:"Which hardware list is required to run a two-way video conference?", o:["Printer, plotter and barcode reader","Webcam, microphone, speakers/headset, display screen and high-bandwidth internet","Only a keyboard and optical drive","Sensors and actuators"], a:1, e:"Video-conferencing requires audio + video capture/output hardware, conferencing software/codec and high-speed internet." },
+    { t:"5.1 Effects", q:"Which is a negative effect of microprocessor-controlled smart devices in the home?", o:["Reduced energy usage through automatic shut-off","Increased sedentary lifestyle reducing fitness, plus risk of devices being hacked","More independence for elderly residents","Less time spent on repetitive chores"], a:1, e:"Smart home devices can reduce physical activity, reduce social interaction and create cyber-security/privacy risks." },
+    { t:"5.1 Effects", q:"Which is a positive effect of microprocessor-controlled autonomous vehicles in transport?", o:["Higher risk of cyber-attacks","Job losses for taxi drivers","Fewer accidents caused by human error or fatigue, plus smoother traffic flow","Continuous GPS location tracking"], a:2, e:"Autonomous systems do not get tired or distracted, improving road safety and traffic efficiency." },
+    { t:"5.2 Health", q:"A student types essays for four hours straight and develops aching wrists and fingers. What health issue is this and how is it prevented?", o:["Electrocution — use a CO2 extinguisher","RSI (Repetitive Strain Injury) — use an ergonomic keyboard, wrist rests and take regular breaks","Tripping — install cable covers","Eye strain — lower the chair"], a:1, e:"<strong>RSI</strong> is caused by repetitive typing/mouse movements without support; prevent with ergonomic gear, wrist rests and breaks." },
+    { t:"5.2 Health", q:"Which strategy specifically prevents back and neck pain during long computer sessions?", o:["Install anti-virus software","Use an adjustable ergonomic chair, place top of screen at eye level, and use a footrest","Turn on a CO2 extinguisher","Use a hub instead of a switch"], a:1, e:"Ergonomic seating, proper screen height (top at eye level) and upright posture prevent back and neck strain." }
+  ],
+  blanks: [
+    { t:"3 Storage", s:"A hard disk drive uses {{direct}} access, whereas magnetic tape uses {{serial}} access.", h:"Jump straight to data vs wind through sequentially" },
+    { t:"3 Storage", s:"Solid-state drives have no {{moving}} parts, making them more resistant to physical shock.", h:"Mechanical word" },
+    { t:"3 Storage", s:"Optical discs store binary data as tiny {{pits}} and lands read by a laser beam.", h:"4-letter word paired with lands" },
+    { t:"4.1 Router", s:"A {{router}} stores IP addresses in a routing table and forwards data {{packets}} to the internet.", h:"WAN connection device + chunks of data" },
+    { t:"4.1 Switch", s:"A {{switch}} sends packets only to the target {{MAC}} address, unlike a hub.", h:"Smarter LAN device + hardware address" },
+    { t:"4.1 Scope", s:"A private internal company network is an {{intranet}}; sharing part of it with suppliers creates an {{extranet}}.", h:"Internal vs external partner access" },
+    { t:"4.1 Wireless", s:"{{Bluetooth}} has a short range (~10 m) and low power use, whereas {{Wi-Fi}} has longer range and higher speed.", h:"Two wireless radio technologies" },
+    { t:"4.2 Auth", s:"A small hardware device that generates a one-time security code is a {{physical}} token.", h:"Opposite of electronic" },
+    { t:"4.2 Malware", s:"When anti-virus software finds an infected file it cannot immediately clean, it moves it to {{quarantine}}.", h:"Isolation area" },
+    { t:"4.2 Conf", s:"{{Audio}}-conferencing needs less bandwidth than video-conferencing because it transmits voice only.", h:"Sound-only conferencing" },
+    { t:"5.2 Health", s:"Prolonged repetitive typing without wrist support can cause {{RSI}} (Repetitive Strain Injury).", h:"3-letter acronym" },
+    { t:"5.2 Health", s:"An {{anti-glare}} screen filter and regular breaks help prevent eye strain and headaches.", h:"Hyphenated filter reducing reflection" }
+  ],
+  exam: [
+    {
+      n:"Q1 (Unit 3 · AO3)", cmd:"Compare", m:4,
+      q:"Compare a <strong>magnetic hard disk drive (HDD)</strong> and a <strong>solid-state drive (SSD)</strong> for use in a student's laptop.",
+      pts:[
+        "An SSD has <strong>no moving parts</strong> so it is shock-resistant if dropped, <em>whereas</em> an HDD has spinning platters and moving heads that can be damaged.",
+        "An SSD has <strong>faster data access / boot times</strong>, <em>whereas</em> an HDD is slower because heads must physically move.",
+        "An SSD uses <strong>less electrical power</strong> (longer battery life) and runs silently, <em>whereas</em> an HDD uses more power and makes noise/heat.",
+        "An HDD has a <strong>lower cost per GB</strong> and higher typical capacity for the same price, <em>whereas</em> an SSD costs more per GB."
+      ],
+      trap:"Writing only about SSD without comparing it to HDD using 'whereas' — one-sided answers lose comparison marks.",
+      model:"An SSD has no moving parts so it resists shock when carried, whereas an HDD has moving platters that can break if dropped. An SSD accesses data and boots much faster, whereas an HDD is slower. An SSD consumes less battery power and runs silently, whereas an HDD uses more power. However, an HDD is cheaper per GB than an SSD."
+    },
+    {
+      n:"Q2 (Unit 4.1 · AO1)", cmd:"Describe", m:4,
+      q:"Describe the role of a <strong>router</strong> in connecting a school LAN to the internet.",
+      pts:[
+        "Connects the local area network (LAN) to the wide area network (WAN / internet).",
+        "Receives data packets sent from devices on the network or incoming from the internet.",
+        "Inspects the <strong>destination IP address</strong> stored inside each packet.",
+        "Uses its <strong>routing table</strong> to forward each packet along the best/most efficient path to its destination."
+      ],
+      trap:"Saying only 'a router gives Wi-Fi' — Cambridge specifically rewards IP addresses, data packets and routing tables!",
+      model:"A router connects the school LAN to the internet (WAN). When data packets arrive, the router inspects each packet's destination IP address and checks its routing table so it can forward the packet along the most efficient path to the target network or computer."
+    },
+    {
+      n:"Q3 (Unit 4.1 · AO3)", cmd:"Evaluate", m:6,
+      q:"A school plans to move all student files from local classroom drives to <strong>cloud computing</strong>. Evaluate the use of cloud storage for the school.",
+      pts:[
+        "<em>Advantage 1:</em> Students and teachers can access files from any device anywhere (school or home) with internet access.",
+        "<em>Advantage 2:</em> Automatic backups and scalable storage reduce the school's need to buy and maintain expensive local hard drives.",
+        "<em>Advantage 3:</em> Easy real-time collaboration and file sharing between staff and classes.",
+        "<em>Disadvantage 1:</em> Requires a reliable, high-speed internet connection — if the school's internet goes down, students cannot access work.",
+        "<em>Disadvantage 2:</em> Ongoing subscription costs and reliance on a third-party provider for data security and privacy.",
+        "<em>Reasoned conclusion (AO3):</em> Overall, cloud storage is highly effective for a school provided reliable bandwidth and strong access controls/encryption are in place."
+      ],
+      trap:"Listing only advantages or forgetting a reasoned final judgement/conclusion on an Evaluate question.",
+      model:"Cloud storage lets students access coursework from school or home on any device, provides automatic backups, and makes sharing easy. However, an internet outage stops work immediately, ongoing subscription fees add up, and student data privacy depends on a third-party provider. Overall, cloud storage is beneficial for the school as long as reliable internet and strong authentication protect student data."
+    },
+    {
+      n:"Q4 (Unit 4.2 · AO1)", cmd:"Explain", m:4,
+      q:"Explain <strong>two</strong> reasons why an international company might use <strong>video-conferencing</strong> instead of face-to-face meetings, and give <strong>two</strong> disadvantages.",
+      pts:[
+        "<em>Advantage 1 (PAR):</em> Employees do not need to fly or drive, which saves travel expenses and hotel costs.",
+        "<em>Advantage 2 (PAR):</em> Meetings can be arranged quickly across countries, saving travel time and reducing carbon emissions.",
+        "<em>Disadvantage 1:</em> Poor internet bandwidth can cause audio/video lag or dropped connections, disrupting discussions.",
+        "<em>Disadvantage 2:</em> Different time zones make scheduling difficult (or high initial setup cost for cameras/microphones/codecs)."
+      ],
+      trap:"Saying 'it is cheaper' without explaining WHY (saves travel/flights/hotels/time).",
+      model:"Video-conferencing saves money because staff no longer pay for flights and hotels, and meetings can be scheduled quickly without losing days to travel. However, weak internet connections can cause video lag or dropouts, and staff in different time zones may struggle to find a suitable meeting time."
+    },
+    {
+      n:"Q5 (Unit 5.1 · AO3)", cmd:"Discuss", m:6,
+      q:"Discuss the positive and negative effects of <strong>microprocessor-controlled devices in the home</strong>.",
+      pts:[
+        "<em>Positive 1:</em> Automates chores (e.g. washing machines, robot vacuums), giving people more free leisure time.",
+        "<em>Positive 2:</em> Smart thermostats and automatic timers save electricity and reduce household energy bills.",
+        "<em>Positive 3:</em> Remote control via smartphone and voice aids help elderly or disabled residents live independently.",
+        "<em>Negative 1:</em> Doing less physical housework can lead to a more sedentary lifestyle and lower fitness.",
+        "<em>Negative 2:</em> Internet-connected smart appliances can be hacked, risking household privacy and personal data.",
+        "<em>Conclusion / extra point:</em> Less face-to-face interaction or loss of manual skills, balanced against convenience."
+      ],
+      trap:"Writing only about smartphones instead of microprocessor-controlled home appliances.",
+      model:"Microprocessor-controlled home devices automate chores so people gain more leisure time, save energy via smart timers, and help elderly people live independently. On the other hand, relying on automation can cause a more sedentary lifestyle, reduce manual skills, and expose home networks to hacking and privacy risks. Overall, they improve daily convenience if households stay active and secure their devices."
+    },
+    {
+      n:"Q6 (Unit 5.2 · AO1)", cmd:"Describe", m:4,
+      q:"Describe <strong>two health problems</strong> caused by prolonged use of desktop computers and state <strong>one prevention method</strong> for each.",
+      pts:[
+        "<strong>Health problem 1:</strong> Repetitive Strain Injury (RSI) — pain/swelling in wrists or fingers from prolonged typing/clicking.",
+        "<strong>Prevention 1:</strong> Use an ergonomic keyboard/mouse, wrist rests, or take regular breaks.",
+        "<strong>Health problem 2:</strong> Eye strain (or back/neck pain) from staring at a glaring screen (or slouching at an unsuitable desk).",
+        "<strong>Prevention 2:</strong> Use an anti-glare filter, match room lighting and take frequent screen breaks (or use an adjustable ergonomic chair with the monitor top at eye level)."
+      ],
+      trap:"Writing 'electrocution' or 'tripping over cables' — those are Unit 8.1 PHYSICAL SAFETY hazards, NOT Unit 5.2 health problems!",
+      model:"One health problem is Repetitive Strain Injury (RSI) in the wrists from continuous typing; this can be prevented by using an ergonomic keyboard, wrist rests and taking regular breaks. Another problem is eye strain from staring at a glaring screen; this can be prevented by fitting an anti-glare filter and taking regular breaks to focus away from the monitor."
+    }
+  ],
+  cards: [
+    { en:"Magnetic storage", ko:"자기 저장장치", d:"HDDs and magnetic tape using magnetised surfaces; high capacity, low cost per GB." },
+    { en:"Optical storage", ko:"광학 저장매체", d:"CD, DVD and Blu-ray discs read by lasers using microscopic pits and lands." },
+    { en:"Solid-state storage", ko:"솔리드 스테이트 저장장치", d:"SSD, pen drives and SD/xD/CFast cards using flash memory with no moving parts." },
+    { en:"Serial access", ko:"순차 접근", d:"Reading data in order from the start until found (used by magnetic tape — slow for one file)." },
+    { en:"Direct access", ko:"직접 접근", d:"Jumping straight to the required file location without reading earlier records (HDD, SSD, optical)." },
+    { en:"Router", ko:"라우터", d:"Connects a LAN to a WAN/internet and routes data packets using IP addresses and a routing table." },
+    { en:"Switch", ko:"스위치", d:"Connects devices on a LAN and sends packets only to the target device's MAC address." },
+    { en:"Hub", ko:"허브", d:"Broadcasts incoming packets to every connected LAN device (slower, more collisions, less secure)." },
+    { en:"Bridge", ko:"브리지", d:"Connects two separate LANs that use the same protocol so they act as one network." },
+    { en:"NIC", ko:"네트워크 인터페이스 카드", d:"Hardware allowing a computer to connect to a wired or wireless network (has unique MAC address)." },
+    { en:"Wi-Fi", ko:"와이파이", d:"Longer-range (~50–100 m), high-speed wireless radio network connecting devices to a LAN/internet." },
+    { en:"Bluetooth", ko:"블루투스", d:"Short-range (~10 m), low-power wireless radio used to pair personal peripherals." },
+    { en:"LAN / WLAN / WAN", ko:"근거리·무선·광역 통신망", d:"Local (one site), Wireless Local, and Wide Area Network spanning cities/countries." },
+    { en:"Intranet", ko:"인트라넷", d:"Private, policed internal network used inside a single organisation." },
+    { en:"Extranet", ko:"엑스트라넷", d:"Part of an intranet securely shared with authorised external partners or suppliers." },
+    { en:"Cloud computing", ko:"클라우드 컴퓨팅", d:"Storing, managing and sharing files on remote internet servers." },
+    { en:"Biometrics", ko:"생체 인식", d:"Authentication using unique biological traits (fingerprint, face, iris, retina, voice)." },
+    { en:"Zero login", ko:"제로 로그인", d:"Automatic identity authentication without typing passwords (e.g. biometrics/behaviour)." },
+    { en:"Physical / Electronic token", ko:"물리적 / 전자적 토큰", d:"Hardware fob or software app generating temporary one-time authentication codes." },
+    { en:"Quarantine", ko:"격리 (검역)", d:"Isolating an infected file detected by anti-malware so it cannot harm the system." },
+    { en:"Video-conferencing", ko:"화상 회의", d:"Real-time two-way audio + video meeting requiring webcam, mic, speakers, codec and fast internet." },
+    { en:"Autonomous vehicle", ko:"자율 주행 차량", d:"Microprocessor-controlled transport using sensors to navigate without human steering." },
+    { en:"RSI", ko:"반복성 긴장 장애", d:"Wrist/finger pain from prolonged typing/mouse use — prevented with ergonomic gear, wrist rests and breaks." },
+    { en:"Ergonomic workstation", ko:"인체공학적 작업 환경", d:"Adjustable chair, eye-level monitor top, footrest and anti-glare lighting preventing back/eye strain." }
+  ]
+};
+</script>
+<script src="../practice/practice.js"></script>
+<script>
+(function () {
+  var scenarios = [
+    {
+      q: "1. A wildlife photographer needs a compact, shock-proof card inside a professional camera.",
+      opts: ["Choose best match...", "Magnetic tape", "SD / CFast solid-state memory card", "CD-ROM", "Network Hub"],
+      ans: 2,
+      ok: "Correct! SD / CFast memory cards are solid-state (no moving parts), compact and fast for camera photos.",
+      bad: "Think portable, solid-state and no moving parts for a camera: SD / CFast memory card."
+    },
+    {
+      q: "2. A bank needs to archive 50 TB of historical records off-site at the lowest possible cost per GB.",
+      opts: ["Choose best match...", "Magnetic tape", "USB pen drive", "Blu-ray disc", "RAM"],
+      ans: 1,
+      ok: "Correct! Magnetic tape gives massive capacity at the lowest cost per GB for sequential archive backups.",
+      bad: "For massive, low-cost sequential archive storage, magnetic tape is the Cambridge 0417 choice."
+    },
+    {
+      q: "3. A school wants to connect two separate building LANs that use the same protocol.",
+      opts: ["Choose best match...", "Bluetooth", "Bridge", "Optical drive", "Anti-glare filter"],
+      ans: 2,
+      ok: "Correct! A bridge connects two LANs using the same protocol so they act as a single network.",
+      bad: "A bridge connects two LANs with the same protocol (whereas a router connects a LAN to the internet/WAN)."
+    },
+    {
+      q: "4. A car supplier needs secure access to part of a car factory's private internal stock system.",
+      opts: ["Choose best match...", "Public internet", "Intranet only", "Extranet", "Bluetooth PAN"],
+      ans: 3,
+      ok: "Correct! An extranet securely opens part of a private intranet to authorised external partners/suppliers.",
+      bad: "Internal-only = Intranet; sharing part securely with external partners = Extranet."
+    },
+    {
+      q: "5. A runner wants wireless earphones paired to a phone in their pocket with minimal battery drain.",
+      opts: ["Choose best match...", "Wi-Fi", "Bluetooth", "Router", "WAN"],
+      ans: 2,
+      ok: "Correct! Bluetooth is short-range (~10 m) and uses very low power for personal peripherals.",
+      bad: "Short range (~10 m) and very low battery use for peripherals = Bluetooth."
+    },
+    {
+      q: "6. A data-entry worker reports aching wrists and stiff fingers after typing for hours.",
+      opts: ["Choose best match...", "CO2 fire extinguisher (Safety)", "Ergonomic keyboard, wrist rest & regular breaks (RSI)", "Cable covers (Tripping)", "Switch instead of hub"],
+      ans: 2,
+      ok: "Correct! Wrist/finger pain is RSI (Unit 5.2 Health) — prevented with ergonomic keyboard, wrist rests and breaks.",
+      bad: "Distinguish Unit 5.2 Health (RSI -> ergonomic keyboard/wrist rest/breaks) from Unit 8.1 Physical Safety."
+    }
+  ];
+
+  var host = document.getElementById("u35-scenarios");
+  scenarios.forEach(function (sc, idx) {
+    var card = document.createElement("div");
+    card.className = "scenario-card";
+    var lbl = document.createElement("label");
+    lbl.setAttribute("for", "u35-sel-" + idx);
+    lbl.textContent = sc.q;
+    var sel = document.createElement("select");
+    sel.id = "u35-sel-" + idx;
+    sc.opts.forEach(function (o, oi) {
+      var opt = document.createElement("option");
+      opt.value = String(oi);
+      opt.textContent = o;
+      sel.appendChild(opt);
+    });
+    var fb = document.createElement("div");
+    fb.className = "scenario-fb";
+    fb.id = "u35-fb-" + idx;
+    card.appendChild(lbl);
+    card.appendChild(sel);
+    card.appendChild(fb);
+    host.appendChild(card);
+  });
+
+  document.getElementById("u35-check").addEventListener("click", function () {
+    var score = 0;
+    scenarios.forEach(function (sc, idx) {
+      var val = Number(document.getElementById("u35-sel-" + idx).value);
+      var fb = document.getElementById("u35-fb-" + idx);
+      if (val === sc.ans) {
+        score++;
+        fb.className = "scenario-fb ok";
+        fb.textContent = "Correct: " + sc.ok;
+      } else {
+        fb.className = "scenario-fb bad";
+        fb.textContent = "Not quite: " + sc.bad;
+      }
+    });
+    document.getElementById("u35-score").textContent = score + " / " + scenarios.length + " matched";
+  });
+
+  document.getElementById("u35-reset").addEventListener("click", function () {
+    scenarios.forEach(function (_, idx) {
+      document.getElementById("u35-sel-" + idx).value = "0";
+      var fb = document.getElementById("u35-fb-" + idx);
+      fb.className = "scenario-fb";
+      fb.textContent = "";
+    });
+    document.getElementById("u35-score").textContent = "0 / " + scenarios.length + " matched";
+  });
+})();
+</script>
+</body>
+</html>

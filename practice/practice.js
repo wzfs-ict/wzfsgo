@@ -71,7 +71,7 @@
       });
       chips.appendChild(c);
     });
-    var bShuffle = el("button", "btn small", "🔀 Shuffle"); bShuffle.type = "button";
+    var bShuffle = el("button", "btn small", "Shuffle"); bShuffle.type = "button";
     var bWrong = el("button", "btn small", "Show only my mistakes"); bWrong.type = "button";
     var bReset = el("button", "btn small", "↺ Reset quiz"); bReset.type = "button";
     var score = el("span", "score");
@@ -135,7 +135,7 @@
         paint();
         list.appendChild(q);
       });
-      if (!n) list.appendChild(el("p", "lead", onlyWrong ? "No mistakes to show — great work! 🎉" : "No questions in this topic."));
+      if (!n) list.appendChild(el("p", "lead", onlyWrong ? "No mistakes to show — great work!" : "No questions in this topic."));
       updateScore();
     }
     render();
@@ -282,7 +282,7 @@
       });
       var self = el("div", "selfmark");
       ms.appendChild(self);
-      if (x.trap) ms.appendChild(el("div", "trap", "<strong>⚠ Zero-mark trap:</strong> " + x.trap));
+      if (x.trap) ms.appendChild(el("div", "trap", "<strong>Zero-mark trap:</strong> " + x.trap));
       if (x.model) ms.appendChild(el("div", "model", '<div class="label">Model answer</div>' + x.model));
       box.appendChild(ms);
       btn.addEventListener("click", function () { ms.classList.toggle("open"); btn.textContent = ms.classList.contains("open") ? "Hide mark scheme" : "Show mark scheme & self-mark"; });
@@ -314,7 +314,7 @@
     var host = document.getElementById("cards");
     if (host) {
       var bar = el("div", "toolbar noprint");
-      var bS = el("button", "btn small", "🔀 Shuffle cards"); bS.type = "button";
+      var bS = el("button", "btn small", "Shuffle cards"); bS.type = "button";
       var bF = el("button", "btn small", "Flip all"); bF.type = "button";
       bar.appendChild(bS); bar.appendChild(bF);
       bar.appendChild(el("span", "score", "Tap a card to flip it"));
@@ -451,8 +451,100 @@
   });
   }
 
+  /* ---------- Site-wide EAL Support bar & collapsible reference drawer ---------- */
+  function initEalSupport() {
+    var KEY = "wzfs-eal-lang";
+    function getLang() { try { return localStorage.getItem(KEY) || "both"; } catch (e) { return "both"; } }
+    function applyLang(mode) {
+      document.body.classList.toggle("hide-ko", mode === "en");
+      try { localStorage.setItem(KEY, mode); } catch (e) { /* ignore */ }
+      document.querySelectorAll("[data-eal-lang]").forEach(function (btn) {
+        var on = btn.getAttribute("data-eal-lang") === mode;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    var main = document.querySelector("main");
+    if (main && !document.querySelector(".grade-bar") && !document.querySelector(".eal-global-wrap")) {
+      var wrap = el("div", "eal-global-wrap noprint");
+      wrap.innerHTML =
+        '<div class="eal-global-bar" role="region" aria-label="EAL language and writing support">' +
+          '<div class="eal-global-title">' +
+            '<span>EAL Support</span>' +
+            '<span class="ko">영어·한국어 학습 및 서술 도우미</span>' +
+          '</div>' +
+          '<div class="eal-global-actions">' +
+            '<div class="eal-seg" role="group" aria-label="Korean translation display">' +
+              '<button type="button" data-eal-lang="both">EN + 한국어</button>' +
+              '<button type="button" data-eal-lang="en">EN only</button>' +
+            '</div>' +
+            '<button type="button" class="eal-drawer-btn" aria-expanded="false">Command Words, PAR &amp; Exam Rules</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="eal-drawer" hidden>' +
+          '<div class="eal-drawer-grid">' +
+            '<div class="eal-box">' +
+              '<h4>3-Tier Support Path <span class="ko">· 3단계 지원</span></h4>' +
+              '<ul>' +
+                '<li><strong>Core:</strong> Short steps + EN/KR key words + sentence frames.</li>' +
+                '<li><strong>With support:</strong> Command word underlined + word bank + first line started.</li>' +
+                '<li><strong>Without support:</strong> Full Cambridge exam question under time.</li>' +
+              '</ul>' +
+            '</div>' +
+            '<div class="eal-box">' +
+              '<h4>PAR Writing Frame <span class="ko">· Explain 문장 틀</span></h4>' +
+              '<p><strong>P — Problem:</strong> State the need or risk in the question.<br>' +
+                 '<strong>A — Action:</strong> State the exact ICT method or tool.<br>' +
+                 '<strong>R — Result:</strong> State the clear technical effect.</p>' +
+              '<p class="ko-line">문제(Problem) → ICT 조치(Action) → 구체적 결과(Result)</p>' +
+            '</div>' +
+            '<div class="eal-box">' +
+              '<h4>NAME · SAY · TIE <span class="ko">· 고득점 답안 공식</span></h4>' +
+              '<p><strong>NAME</strong> the exact ICT term (never a brand name).<br>' +
+                 '<strong>SAY</strong> what it does in one clear clause.<br>' +
+                 '<strong>TIE</strong> it back to the scenario in the question.</p>' +
+              '<p class="ko-line">정확한 ICT 용어 → 기능 설명 → 문제 상황에 연결</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="tbl-wrap" style="margin-top:12px">' +
+            '<table>' +
+              '<thead><tr><th>Command Word</th><th>AO</th><th>How to Answer</th><th class="ko">한국어 안내</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td><strong>State / Identify / Give / Define</strong></td><td>AO1</td><td>One clear fact per mark. No long story needed.</td><td class="ko">점수당 핵심 사실 1개씩 간결하게 쓰기</td></tr>' +
+                '<tr><td><strong>Describe</strong></td><td>AO1</td><td>Say what it is and its main features or steps.</td><td class="ko">무엇인지, 주요 특징이나 단계를 설명하기</td></tr>' +
+                '<tr><td><strong>Explain</strong></td><td>AO1 / AO3</td><td>Say why or how using <strong>PAR</strong> (Problem - Action - Result).</td><td class="ko">이유·원리를 PAR 구조로 인과관계 있게 쓰기</td></tr>' +
+                '<tr><td><strong>Compare / Contrast</strong></td><td>AO3</td><td>Link both sides in the same sentence using <strong>whereas</strong>.</td><td class="ko">whereas를 사용해 두 대상을 같은 문장에서 대조</td></tr>' +
+                '<tr><td><strong>Evaluate / Discuss / Justify</strong></td><td>AO3</td><td>Give advantages, disadvantages, and a reasoned conclusion.</td><td class="ko">장점 + 단점 + 근거 있는 결론까지 작성</td></tr>' +
+                '<tr><td><strong>Practical (Save / Format / Sort)</strong></td><td>AO2</td><td>Follow exact spelling, file name, extension &amp; Evidence screenshot.</td><td class="ko">정확한 파일명·확장자 저장 및 증거 스크린샷 포함</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div class="eal-trap-bar">' +
+            '<strong>Zero-Mark Traps to Avoid (0점 함정 주의):</strong> ' +
+            'Never write vague words alone (<em>easy, fast, better, cheaper</em>) — explain <em>what</em> is faster or cheaper. ' +
+            'Never write commercial brand names (<em>Word, Excel, Google</em>) — use generic terms (<em>word processor, spreadsheet, search engine</em>). ' +
+            '2027 Paperless Rule: no printing — save every file with the exact file name and generic extension (<code>.pdf</code>, <code>.csv</code>, <code>.rtf</code>, <code>.htm</code>, <code>.css</code>, <code>.png</code>, <code>.jpg</code>).' +
+          '</div>' +
+        '</div>';
+      var drawer = wrap.querySelector(".eal-drawer");
+      var toggleBtn = wrap.querySelector(".eal-drawer-btn");
+      toggleBtn.addEventListener("click", function () {
+        var open = drawer.hidden;
+        drawer.hidden = !open;
+        toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        toggleBtn.textContent = open ? "Hide Command Words & PAR Guide" : "Command Words, PAR & Exam Rules";
+      });
+      wrap.querySelectorAll("[data-eal-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyLang(btn.getAttribute("data-eal-lang")); });
+      });
+      main.insertBefore(wrap, main.firstChild);
+    }
+    applyLang(getLang());
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
+    initEalSupport();
     initChecklists();
     initQuiz();
     initBlanks();

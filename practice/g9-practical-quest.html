@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 9 Document Production &amp; Practical AO Quest | Mr. Joshua's ICT</title>
+<meta name="description" content="Single-file interactive Grade 9 IGCSE ICT 0417 practical revision portal for Document Production (Units 11-17) plus Spring Units 20-21 with AO1/AO2/AO3 drag-and-drop card sort, MSREVIEW spec preview and 2027 paperless file saving.">
+<style>
+:root {
+  --navy: #1F3864; --navy-2: #2c4b80;
+  --accent: #0e7c86; --accent-soft: #e0f4f5;
+  --gold: #b7791f; --gold-soft: #fdf3e1;
+  --good: #1e7d4f; --good-soft: #e3f5ec;
+  --bad: #b42318; --bad-soft: #fdecea;
+  --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef2f8;
+  --border: #d5dce8; --text: #1b2433; --muted: #5a6577;
+  --code-bg: #0f1724; --code-text: #e6edf6;
+  --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 2px 8px rgba(16,24,40,.05);
+  --font: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "Consolas", "Menlo", monospace;
+}
+:root[data-theme="dark"] {
+  --navy: #9db8ea; --navy-2: #c4d5f5;
+  --accent: #4fc3cc; --accent-soft: #11313a;
+  --gold: #f0b85a; --gold-soft: #33280f;
+  --good: #5fd39a; --good-soft: #10301f;
+  --bad: #ff8a80; --bad-soft: #3a1512;
+  --bg: #0e131c; --surface: #161d2a; --surface-2: #1d2636;
+  --border: #2b3649; --text: #e5eaf2; --muted: #9aa6b8; --shadow: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15.5px; line-height: 1.6; }
+code { font-family: var(--mono); background: var(--surface-2); padding: .08em .38em; border-radius: 5px; font-size: .88em; }
+button, input { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { color: var(--navy); font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+.topnav { display: flex; align-items: center; gap: 20px; overflow-x: auto; }
+.topnav a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; white-space: nowrap; flex-shrink: 0; padding: 4px 0; border-bottom: 2px solid transparent; }
+.topnav a:hover { color: var(--navy); border-bottom-color: var(--accent); }
+.top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: .88rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: #1F3864; color: #fff; border-color: #1F3864; }
+.btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.sm { padding: 6px 12px; font-size: .82rem; }
+.theme-toggle { width: 36px; height: 36px; padding: 0; }
+
+.hero { background: #1F3864; color: #fff; padding: 34px 20px 30px; }
+.hero-inner { max-width: 1200px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .84rem; color: rgba(255,255,255,.84); margin-bottom: 10px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.6vw, 2.45rem); line-height: 1.18; text-wrap: balance; font-weight: 700; }
+.hero p.sub { margin: 0; max-width: 74ch; color: rgba(255,255,255,.9); font-size: 1rem; }
+.student-bar { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); }
+.student-bar label { font-size: .86rem; color: rgba(255,255,255,.88); font-weight: 600; }
+.student-bar input { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.12); color: #fff; min-width: 210px; font-size: .9rem; }
+.student-bar input::placeholder { color: rgba(255,255,255,.65); }
+.score-strip { margin-left: auto; display: flex; flex-wrap: wrap; gap: 16px; font-size: .86rem; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.92); }
+.score-strip strong { color: #fff; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+section.panel { margin-bottom: 44px; }
+.sec-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.sec-header h2 { margin: 0; font-size: 1.38rem; color: var(--navy); font-weight: 700; }
+.sec-header .ko { font-size: .9rem; color: var(--muted); }
+.sec-intro { margin: 0 0 18px; color: var(--muted); max-width: 78ch; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: var(--surface-2); border-radius: 10px; width: fit-content; margin-bottom: 18px; }
+.tab-btn { padding: 8px 15px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-weight: 600; font-size: .88rem; cursor: pointer; white-space: nowrap; }
+.tab-btn.active { background: var(--surface); color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.grid-2 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-3 { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid-4 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.surface-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.surface-card h3 { margin: 0 0 10px; font-size: 1.04rem; color: var(--navy); }
+.surface-card ul { margin: 0; padding-left: 18px; }
+.surface-card li { margin-bottom: 6px; }
+.notice-2027 { background: var(--gold-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 20px; }
+.notice-2027 strong { color: var(--navy); display: block; margin-bottom: 4px; font-size: 1rem; }
+
+/* MSREVIEW Interactive Document Inspector */
+.doc-inspector { display: grid; gap: 20px; grid-template-columns: 1.15fr .85fr; align-items: start; }
+@media (max-width: 860px) { .doc-inspector { grid-template-columns: 1fr; } }
+.mock-page {
+  background: #ffffff; color: #1b2433; border: 1px solid var(--border);
+  border-radius: 10px; padding: 22px 24px; box-shadow: var(--shadow);
+}
+.mock-hf {
+  display: flex; justify-content: space-between; font-size: .76rem; color: #5a6577;
+  border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 12px; cursor: pointer;
+}
+.mock-hf.foot { border-bottom: 0; border-top: 1px solid #e2e8f0; padding-top: 6px; padding-bottom: 0; margin-top: 14px; margin-bottom: 0; }
+.mock-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 700; font-style: italic; text-align: center; margin: 0 0 10px; cursor: pointer; padding: 4px; border-radius: 6px; }
+.mock-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; font-size: .82rem; line-height: 1.5; }
+.mock-sub { font-family: "Segoe UI", Arial, sans-serif; font-size: .95rem; font-weight: 700; text-decoration: underline; margin: 0 0 6px; cursor: pointer; padding: 3px; border-radius: 4px; }
+.mock-zone { cursor: pointer; padding: 4px; border-radius: 6px; transition: background .15s; }
+.mock-zone:hover, .mock-zone.active { background: #e0f4f5; outline: 1px solid #0e7c86; }
+.mock-bullets { list-style-type: square; padding-left: 18px; margin: 6px 0; }
+.spec-readout { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.spec-readout h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.05rem; }
+.spec-table { width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 12px; }
+.spec-table th, .spec-table td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+.spec-table th { background: var(--surface-2); color: var(--navy); }
+
+/* AO Sort */
+.ao-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.ao-deck { display: flex; flex-wrap: wrap; gap: 10px; min-height: 82px; padding: 16px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); margin-bottom: 18px; }
+.sort-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; cursor: grab; max-width: 340px; flex: 1 1 240px; user-select: none;
+}
+.sort-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sort-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+.sort-card.correct { border-color: var(--good); background: var(--good-soft); }
+.sort-card.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.sort-card .card-q { font-weight: 600; font-size: .92rem; }
+.sort-card .card-cmd { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.sort-card .card-fb { font-size: .8rem; margin-top: 6px; font-weight: 600; }
+.sort-card.correct .card-fb { color: var(--good); }
+.sort-card.wrong .card-fb { color: var(--bad); }
+.quick-move { display: flex; gap: 6px; margin-top: 8px; }
+.quick-move button { padding: 3px 8px; font-size: .74rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.quick-move button:hover { border-color: var(--accent); color: var(--accent); }
+.ao-zones { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.ao-zone { background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius); padding: 16px; min-height: 220px; display: flex; flex-direction: column; gap: 10px; }
+.ao-zone.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.ao-zone-head { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.ao-zone-head h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+.ao-zone-head p { margin: 3px 0 0; font-size: .82rem; color: var(--muted); }
+.ao-zone-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ao-summary { margin-top: 14px; font-weight: 600; font-size: .94rem; min-height: 24px; }
+
+/* File Naming */
+.fn-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+.fn-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.fn-item p { margin: 0 0 10px; font-size: .92rem; }
+.fn-row { display: flex; gap: 8px; }
+.fn-row input { flex: 1; min-width: 0; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: var(--mono); font-size: .88rem; }
+.fn-fb { margin-top: 8px; font-size: .84rem; font-weight: 600; min-height: 20px; }
+.fn-fb.ok { color: var(--good); }
+.fn-fb.err { color: var(--bad); }
+
+/* Quiz */
+.quiz-list { display: grid; gap: 14px; }
+.q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.q-card p.q-stem { margin: 0 0 12px; font-weight: 600; }
+.q-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.q-opt { text-align: left; padding: 10px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-size: .9rem; }
+.q-opt:hover { border-color: var(--accent); }
+.q-opt.correct { background: var(--good-soft); border-color: var(--good); color: var(--good); font-weight: 600; }
+.q-opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); font-weight: 600; }
+.q-exp { margin-top: 10px; font-size: .86rem; color: var(--muted); display: none; }
+.q-exp.show { display: block; }
+
+.footer { border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; font-size: .86rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../grade9.html">Grade 9 Hub &middot; Mr. Joshua's ICT</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#summary">Revision Summary</a>
+      <a href="#inspector">MSREVIEW Inspector</a>
+      <a href="#ao-sort">AO1 / AO2 / AO3 Sort</a>
+      <a href="#file-naming">2027 File Saving</a>
+      <a href="#quiz">Spec Audit Quiz</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="btn theme-toggle" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+      <button type="button" class="btn primary" id="downloadReportBtn">Download Report</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span>Grade 9 ICT (IGCSE 0417 Year 1)</span>
+      <span aria-hidden="true">·</span>
+      <span>Fall Final: Thu 31 Dec · 8:15 am · 1 hr 30 min</span>
+      <span aria-hidden="true">·</span>
+      <span>Document Production Practical (Units 11–17)</span>
+    </div>
+    <h1>Grade 9 Document Production &amp; Practical AO Quest</h1>
+    <p class="sub">Complete 0417 (2026–2028) practical portal covering Units 11–17 for your Fall Final plus Spring Units 20–21 preview, interactive MSREVIEW layout inspector, 15-card AO1 / AO2 / AO3 drag-and-drop sort, 2027 paperless file-naming lab, and instant-feedback audit quiz.</p>
+    <div class="student-bar">
+      <label for="studentName">Student Name:</label>
+      <input id="studentName" type="text" placeholder="Enter your name (for report)">
+      <div class="score-strip" aria-live="polite">
+        <span>AO Sort: <strong id="statAo">0 / 15</strong></span>
+        <span>File Saving: <strong id="statFn">0 / 8</strong></span>
+        <span>Audit Quiz: <strong id="statQ">0 / 10</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- 1. REVISION SUMMARY -->
+<section class="panel" id="summary">
+  <div class="sec-header">
+    <h2>01. Brief Revision Summary &amp; 4-Step Paperless Exam Workflow</h2>
+    <span class="ko">핵심 요약 · Units 11–17 문서 작성 실기 · 2027 인쇄 없는 디지털 제출</span>
+  </div>
+
+  <div class="notice-2027">
+    <strong>2027 Exam Rule — No Printing: Save Everything as Digital Files</strong>
+    Cambridge 0417 practical exams now submit <strong>digital files instead of paper printouts</strong>. Your <strong>exact filename, file extension (<code>.docx</code>, <code>.pdf</code>, <code>.jpg</code>, <code>.png</code>, <code>.zip</code>), and electronic candidate details in headers/footers</strong> are mandatory. Also remember: <strong>mail merge is NOT in the 2026–2028 syllabus</strong>.
+  </div>
+
+  <div class="grid-4" style="margin-bottom:20px">
+    <div class="surface-card">
+      <h3>Step 1 · Extract &amp; Setup</h3>
+      <p style="margin:0;font-size:.9rem">Extract the <code>.zip</code> source folder. Create your Evidence Document first (<code>YourName_Evidence.docx</code>) with Name, Centre &amp; Candidate No. in the header.</p>
+    </div>
+    <div class="surface-card">
+      <h3>Step 2 · Convert Immediately</h3>
+      <p style="margin:0;font-size:.9rem">Open raw <code>.rtf</code> files and <strong>Save As native <code>.docx</code></strong> with the exact requested filename before applying styles or columns.</p>
+    </div>
+    <div class="surface-card">
+      <h3>Step 3 · Capture Evidence</h3>
+      <p style="margin:0;font-size:.9rem">Paste crisp screenshots of Modify Style dialogs, Page Setup, Details-view folder (showing extensions &amp; sizes) and headers into ONE Evidence file.</p>
+    </div>
+    <div class="surface-card">
+      <h3>Step 4 · Final Save &amp; Export</h3>
+      <p style="margin:0;font-size:.9rem">Check for widows/orphans, split tables and blank pages. Save native <code>.docx</code> AND export locked <code>.pdf</code> if requested.</p>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="u11-13">Units 11–13 (Files, Images, Layout)</button>
+    <button type="button" class="tab-btn" data-tab="u14-17">Units 14–17 (Styles, Proofing, Charts, Doc)</button>
+    <button type="button" class="tab-btn" data-tab="spring">Spring Preview (Units 20–21)</button>
+  </div>
+
+  <div class="tab-pane active" id="tab-u11-13">
+    <div class="grid-3">
+      <div class="surface-card">
+        <h3>11 File Management</h3>
+        <ul>
+          <li>Official 11 generic formats: <code>css, csv, gif, htm, jpg, pdf, png, rtf, txt, zip, rar</code>.</li>
+          <li>Always turn on File Name Extensions in Details view before screenshotting.</li>
+          <li>Compress folders with <code>.zip</code> / <code>.rar</code> for storage &amp; transmission.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>12 Images</h3>
+        <ul>
+          <li>Resize keeping <strong>aspect ratio locked</strong> (change width OR height, never distort).</li>
+          <li>Crop, rotate, reflect (flip horizontally/vertically), adjust brightness/contrast.</li>
+          <li>Lower resolution/colour depth reduces file size for faster web loading.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>13 Layout (Tables &amp; Headers)</h3>
+        <ul>
+          <li><strong>13.2 Tables:</strong> Merge cells, set column width/row height, cell shading, gridlines, alignment.</li>
+          <li><strong>13.3 Headers &amp; Footers:</strong> Use <strong>automated fields</strong> (Page Number, File Name, Date) aligned to left/centre/right tab stops.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-u14-17">
+    <div class="grid-3">
+      <div class="surface-card">
+        <h3>14 Styles &amp; House Style</h3>
+        <ul>
+          <li><strong>Serif</strong> (e.g. Times New Roman / Georgia) vs <strong>Sans-serif</strong> (e.g. Arial / Calibri).</li>
+          <li>Always base new styles on Normal/Default and check spacing before/after (e.g. 9pt after).</li>
+          <li>Corporate house style ensures consistency and brand recognition across documents.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>15 Proofing</h3>
+        <ul>
+          <li>Spell-check misses correctly spelled wrong words (<em>their/there</em>). Always visually proofread.</li>
+          <li>Fix <strong>widows</strong> (last line alone at top of page) and <strong>orphans</strong> (first line alone at bottom).</li>
+          <li>Keep tables and bulleted lists intact — never split across columns/pages.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>16 Charts &amp; 17 Doc Production</h3>
+        <ul>
+          <li>Select contiguous or non-contiguous (<code>Ctrl</code>) ranges; include title, axis labels, legend &amp; data labels.</li>
+          <li>Use <strong>Continuous Section Breaks</strong> so multi-column text (e.g. 2 columns, 1 cm gap) applies ONLY to the body, not the title.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-spring">
+    <div class="grid-2">
+      <div class="surface-card">
+        <h3>Unit 20 Spreadsheets (Spring)</h3>
+        <ul>
+          <li>Formulae, brackets (BIDMAS), relative vs <code>$A$1</code> absolute references, named ranges.</li>
+          <li><code>VLOOKUP</code>, <code>HLOOKUP</code>, <code>XLOOKUP</code>, <code>IF</code>, nested <code>IF</code>, <code>SUMIFS</code>, <code>COUNTIFS</code>.</li>
+          <li>Export Values View &amp; Formulae View as separate digital <code>.pdf</code> files with zero <code>####</code>.</li>
+        </ul>
+      </div>
+      <div class="surface-card">
+        <h3>Unit 21 Website Authoring (Spring)</h3>
+        <ul>
+          <li>Three web layers: Content (HTML), Presentation (CSS), Behaviour (theory only in 0417).</li>
+          <li><code>&lt;head&gt;</code> meta tags, tables (<code>colspan</code>/<code>rowspan</code>), relative paths, external <code>.css</code> cascade.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. INTERACTIVE MSREVIEW SPEC INSPECTOR -->
+<section class="panel" id="inspector">
+  <div class="sec-header">
+    <h2>02. Interactive Unit 17 Target Layout Inspector (MSREVIEW Model)</h2>
+    <span class="ko">문서 실기 완성본 분석기 · 각 영역을 클릭해 시험 채점 기준 확인</span>
+  </div>
+  <p class="sec-intro">Click any highlighted region of the mock exam document below to inspect the exact Cambridge 0417 practical settings examiners check.</p>
+
+  <div class="doc-inspector">
+    <div class="mock-page" aria-label="Interactive MSREVIEW layout preview">
+      <div class="mock-hf mock-zone active" data-spec="header">
+        <span>Automated File Name: MSREVIEW.docx</span>
+        <span>Name · CN001 · 0123</span>
+      </div>
+      <div class="mock-title mock-zone" data-spec="title">Motorsports Review — Season Report</div>
+      <div class="mock-cols">
+        <div>
+          <div class="mock-sub mock-zone" data-spec="subhead">Championship Overview</div>
+          <div class="mock-zone" data-spec="wrap" style="overflow:hidden">
+            <svg width="78" height="58" viewBox="0 0 78 58" style="float:left;margin:0 8px 4px 0;border:1px solid #cbd5e1;border-radius:4px" aria-hidden="true">
+              <rect width="78" height="58" fill="#1F3864"/>
+              <circle cx="24" cy="40" r="9" fill="#0e7c86"/>
+              <circle cx="56" cy="40" r="9" fill="#0e7c86"/>
+              <rect x="14" y="22" width="50" height="14" rx="4" fill="#f0b85a"/>
+            </svg>
+            This section uses a 2-column layout separated by a 1 cm gap. The cropped 4 cm image is aligned top-left with Square text wrapping so body text flows cleanly beside it.
+          </div>
+          <div class="mock-zone" data-spec="bullets">
+            <ul class="mock-bullets">
+              <li>Square bullet list indented 1 cm</li>
+              <li>Consistent 11pt serif body text</li>
+              <li>No split lists across columns</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="mock-sub mock-zone" data-spec="columns">Points by Team (Chart)</div>
+          <div class="mock-zone" data-spec="chart">
+            <svg width="100%" height="96" viewBox="0 0 210 96" aria-hidden="true">
+              <rect width="210" height="96" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="105" y="14" text-anchor="middle" font-size="9" font-weight="700" fill="#1F3864">Season Points Comparison</text>
+              <rect x="30" y="34" width="28" height="44" fill="#1F3864"/>
+              <rect x="74" y="24" width="28" height="54" fill="#0e7c86"/>
+              <rect x="118" y="42" width="28" height="36" fill="#2c4b80"/>
+              <rect x="162" y="30" width="28" height="48" fill="#b7791f"/>
+              <line x1="20" y1="78" x2="198" y2="78" stroke="#5a6577"/>
+              <text x="44" y="89" text-anchor="middle" font-size="8" fill="#334155">T1</text>
+              <text x="88" y="89" text-anchor="middle" font-size="8" fill="#334155">T2</text>
+              <text x="132" y="89" text-anchor="middle" font-size="8" fill="#334155">T3</text>
+              <text x="176" y="89" text-anchor="middle" font-size="8" fill="#334155">T4</text>
+            </svg>
+          </div>
+          <p style="margin:8px 0 0;font-size:.78rem;color:#5a6577">Check: A4 Portrait · 2 cm margins all round · zero widows/orphans.</p>
+        </div>
+      </div>
+      <div class="mock-hf foot mock-zone" data-spec="footer">
+        <span>Automated Date</span>
+        <span>Page 1 of 1</span>
+      </div>
+    </div>
+
+    <div class="spec-readout" id="specReadout" aria-live="polite">
+      <h3 id="specTitle">Header &amp; Automated Fields (Unit 13.3)</h3>
+      <p id="specBody" style="margin:0;font-size:.92rem">Candidate Name, Centre Number and Candidate Number are aligned to the right margin; the automated File Name field is aligned left. Automated fields update automatically if saved under a new name.</p>
+      <table class="spec-table">
+        <thead><tr><th>Check Item</th><th>Exact Requirement</th></tr></thead>
+        <tbody id="specRows">
+          <tr><td>Paper Size &amp; Margins</td><td>A4 Portrait · 2 cm top, bottom, left, right</td></tr>
+          <tr><td>File Format (2027)</td><td>Save as <code>MSREVIEW.docx</code> + export <code>MSREVIEW.pdf</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 3. AO1 / AO2 / AO3 CARD SORT -->
+<section class="panel" id="ao-sort">
+  <div class="sec-header">
+    <h2>03. Drag-and-Drop Card Sort: Grade 9 Practical &amp; Theory AOs (15 Cards)</h2>
+    <span class="ko">평가 목표 분류 · Units 11–17 및 20–21 문제를 AO1 / AO2 / AO3로 분류</span>
+  </div>
+  <p class="sec-intro">Drag each Cambridge 0417 Grade 9 prompt into <strong>AO1</strong>, <strong>AO2</strong>, or <strong>AO3</strong> (or use the quick-move buttons), then click <strong>Check All Cards</strong>.</p>
+  <div class="ao-controls">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn accent" id="checkAoBtn">Check All Cards</button>
+      <button type="button" class="btn" id="resetAoBtn">Reset Deck</button>
+    </div>
+    <div id="aoStatus" style="font-size:.9rem;font-weight:600;color:var(--muted)">15 cards remaining in deck</div>
+  </div>
+  <div class="ao-deck" id="aoDeck" data-zone="deck"></div>
+  <div class="ao-zones">
+    <div class="ao-zone" data-zone="AO1">
+      <div class="ao-zone-head"><h3>AO1 — Knowledge &amp; Understanding</h3><p>State, Identify, Define, Describe, Explain</p></div>
+      <div class="ao-zone-list" id="zone-AO1"></div>
+    </div>
+    <div class="ao-zone" data-zone="AO2">
+      <div class="ao-zone-head"><h3>AO2 — Practical Application</h3><p>Open, Save, Format, Crop, Insert, Export</p></div>
+      <div class="ao-zone-list" id="zone-AO2"></div>
+    </div>
+    <div class="ao-zone" data-zone="AO3">
+      <div class="ao-zone-head"><h3>AO3 — Analyse, Compare &amp; Evaluate</h3><p>Compare, Contrast, Evaluate, Discuss, Justify</p></div>
+      <div class="ao-zone-list" id="zone-AO3"></div>
+    </div>
+  </div>
+  <div class="ao-summary" id="aoSummary" aria-live="polite"></div>
+</section>
+
+<!-- 4. 2027 PAPERLESS FILE NAMING LAB -->
+<section class="panel" id="file-naming">
+  <div class="sec-header">
+    <h2>04. 2027 Paperless Saving — Grade 9 File Naming &amp; Extension Lab</h2>
+    <span class="ko">2027 인쇄 폐지 대비 · RTF 변환 · PDF 내보내기 · 증거 문서 파일명 연습</span>
+  </div>
+  <div class="fn-list" id="fnContainer"></div>
+</section>
+
+<!-- 5. SPEC AUDIT QUIZ -->
+<section class="panel" id="quiz">
+  <div class="sec-header">
+    <h2>05. Document Production Formatting &amp; Spec Audit Quiz (10 Questions)</h2>
+    <span class="ko">문서 작성 실기 10문제 점검</span>
+  </div>
+  <div class="quiz-list" id="quizList"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  Grade 9 Document Production &amp; Practical AO Quest · Mr. Joshua's ICT · Weihai Zhongshi Foreign School · Cambridge IGCSE ICT 0417 (2026–2028) aligned.
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var savedTheme = localStorage.getItem("wzfs-theme");
+  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("wzfs-theme", next); } catch (e) {}
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".tab-pane").forEach(function (p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  var STORAGE_KEY = "wzfs-g9-practical-quest-v1";
+  var state = { aoCorrect: 0, fnDone: {}, quizDone: {} };
+  try {
+    var loaded = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (loaded) state = Object.assign(state, loaded);
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateStats();
+  }
+  function updateStats() {
+    document.getElementById("statAo").textContent = state.aoCorrect + " / 15";
+    document.getElementById("statFn").textContent = Object.keys(state.fnDone).length + " / 8";
+    var qRight = Object.keys(state.quizDone).filter(function (k) { return state.quizDone[k]; }).length;
+    document.getElementById("statQ").textContent = qRight + " / 10";
+  }
+
+  // Interactive MSREVIEW Inspector
+  var SPECS = {
+    header: {
+      title: "Header & Automated Fields (Unit 13.3)",
+      body: "Candidate Name, Centre Number and Candidate Number are aligned to the right margin; an automated File Name field sits on the left. Never type static page numbers by hand.",
+      rows: [["Alignment", "Tab stops aligned to exact 2 cm left/right margins"], ["Evidence", "Visible on every page of your saved .docx / .pdf"]]
+    },
+    title: {
+      title: "Named Title Style: MS-title (Unit 14)",
+      body: "Always create/modify a named paragraph style rather than manually highlighting text, and screenshot the Modify Style dialog into your Evidence Document.",
+      rows: [["Font & Size", "Serif (e.g. Times New Roman), 18 pt"], ["Enhancement & Align", "Bold, Italic, Centre aligned, single line spacing"]]
+    },
+    subhead: {
+      title: "Named Subheading Style: MS-subhead (Unit 14)",
+      body: "Subheadings contrast cleanly with serif body text and keep consistent spacing after each heading so paragraphs never look cramped.",
+      rows: [["Font & Size", "Sans-serif (e.g. Arial), 18 pt, Bold, Underline"], ["Paragraph Spacing", "0 pt before, 9 pt after, left aligned"]]
+    },
+    wrap: {
+      title: "Cropped & Wrapped Image (Units 12 & 13.1)",
+      body: "Crop away unwanted borders first, lock Aspect Ratio before setting exact width (4 cm), and wrap text cleanly (Square or Tight) aligned to the top-left of the paragraph.",
+      rows: [["Aspect Ratio", "Locked — never stretch or squash faces/objects"], ["Edited Copy", "Save edited source image in generic format (.jpg / .png)"]]
+    },
+    bullets: {
+      title: "Formatted Square Bullet List (Unit 17)",
+      body: "Apply the exact bullet character requested (square), set consistent indentation from the left margin, and keep the entire list together inside one column.",
+      rows: [["Bullet Style", "Square bullets, single spacing, 0 pt between items"], ["Proofing Check", "No split list across page or column breaks"]]
+    },
+    columns: {
+      title: "Two-Column Section Layout (Unit 17)",
+      body: "Insert a Continuous Section Break before the body text so the Title stays 1 column across the page while ONLY the body text splits into 2 columns with a 1 cm gap.",
+      rows: [["Columns & Gap", "2 equal columns, 1.0 cm spacing between columns"], ["Page Setup", "A4 Portrait, 2 cm margins all round"]]
+    },
+    chart: {
+      title: "Labelled Chart from Non-Contiguous Data (Unit 16)",
+      body: "Hold Ctrl to select non-contiguous columns, choose the most suitable chart type (vertical bar/column for comparisons), and include a clear title, axis titles and category labels.",
+      rows: [["Placement", "Fits cleanly within the column width — no overlapping text"], ["Integrity", "Accurate scale starting at 0 unless specified"]]
+    },
+    footer: {
+      title: "Footer with Automated Page Number & Date (Unit 13.3)",
+      body: "Use Insert > Field for Page X of Y and Date so multi-page documents update automatically when sections change.",
+      rows: [["Consistency", "Same margins as body text — no extra blank trailing page"], ["2027 Submission", "Export to .pdf and inspect every page before submitting"]]
+    }
+  };
+
+  document.querySelectorAll(".mock-zone").forEach(function (z) {
+    z.addEventListener("click", function () {
+      document.querySelectorAll(".mock-zone").forEach(function (el) { el.classList.remove("active"); });
+      z.classList.add("active");
+      var s = SPECS[z.dataset.spec];
+      document.getElementById("specTitle").textContent = s.title;
+      document.getElementById("specBody").textContent = s.body;
+      var tbody = document.getElementById("specRows");
+      tbody.innerHTML = "";
+      s.rows.forEach(function (r) {
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<td>" + r[0] + "</td><td>" + r[1] + "</td>";
+        tbody.appendChild(tr);
+      });
+    });
+  });
+
+  // AO1 / AO2 / AO3 Card Sort (15 Cards)
+  var AO_CARDS = [
+    { id: "n1", text: "Explain why generic file formats (such as .csv, .rtf and .pdf) are needed when sharing files.", cmd: "Unit 11 · Explain", ao: "AO1", why: "Explain uses PAR to recall why generic formats work across different software (AO1)." },
+    { id: "n2", text: "Open MSREVIEW.rtf and immediately save it as MSREVIEW.docx in native word-processing format.", cmd: "Unit 11/17 · Save As", ao: "AO2", why: "Converting and saving files with exact extensions is practical AO2." },
+    { id: "n3", text: "Compare validation with verification when entering customer orders into a system.", cmd: "Unit 15 · Compare", ao: "AO3", why: "Compare contrasts both concepts using 'whereas' (AO3)." },
+    { id: "n4", text: "State two reasons why a file folder is compressed into a .zip archive before emailing.", cmd: "Unit 11.2 · State", ao: "AO1", why: "State asks for two direct factual recall points (AO1)." },
+    { id: "n5", text: "Crop a white border off beach.jpg, reflect it horizontally, resize to 4 cm wide keeping aspect ratio, and save as BEACH_EDIT.jpg.", cmd: "Unit 12 · Edit / Save", ao: "AO2", why: "Performing image edits and saving digitally is practical AO2." },
+    { id: "n6", text: "Justify why a line chart is more suitable than a pie chart for showing monthly sales growth over 12 months.", cmd: "Unit 16 · Justify", ao: "AO3", why: "Justify defends a chart choice with clear reasoning (AO3)." },
+    { id: "n7", text: "Create a paragraph style named MS-subhead (sans-serif, 18pt, bold, underline, 9pt after) and screenshot the Modify Style dialog.", cmd: "Unit 14 · Create / Evidence", ao: "AO2", why: "Creating styles and capturing Evidence screenshots is practical AO2." },
+    { id: "n8", text: "Explain why a corporate house style is used across all letters, posters and reports in a company.", cmd: "Unit 14 · Explain", ao: "AO1", why: "Explain recalls purpose/benefits of house styles (consistency, brand identity) (AO1)." },
+    { id: "n9", text: "Evaluate the reliability of an anonymous blog post found during online research.", cmd: "Unit 10.2 · Evaluate", ao: "AO3", why: "Evaluate weighs bias, author credibility, date and draws a judgement (AO3)." },
+    { id: "n10", text: "Insert a continuous section break and format the body text into 2 equal columns with a 1 cm gap.", cmd: "Unit 17 · Format Layout", ao: "AO2", why: "Applying multi-column layout settings accurately is AO2." },
+    { id: "n11", text: "Describe what a widow and an orphan are in a word-processed document.", cmd: "Unit 15.2 · Describe", ao: "AO1", why: "Describe asks for clear definitions/features of widows and orphans (AO1)." },
+    { id: "n12", text: "Insert automated Page Number and File Name fields into the footer aligned to the page margins.", cmd: "Unit 13.3 · Insert", ao: "AO2", why: "Configuring automated header/footer fields is practical AO2." },
+    { id: "n13", text: "Discuss the trade-off between reducing image resolution to lower file size and maintaining visual quality.", cmd: "Unit 12 · Discuss", ao: "AO3", why: "Discuss analyses two competing factors (speed/size vs sharpness) (AO3)." },
+    { id: "n14", text: "Explain why a spell checker alone cannot guarantee a document is completely error-free.", cmd: "Unit 15.1 · Explain", ao: "AO1", why: "Explain recalls spell-checker limits (homophones like their/there, proper nouns) (AO1)." },
+    { id: "n15", text: "Format a table in Unit 13.2 by merging the top row, shading it light grey, and ensuring it never splits across a page break.", cmd: "Unit 13.2 · Format Table", ao: "AO2", why: "Formatting tables to exact exam specifications is AO2." }
+  ];
+
+  var selectedCardId = null;
+  function renderAoDeck() {
+    var deck = document.getElementById("aoDeck");
+    deck.innerHTML = "";
+    ["AO1", "AO2", "AO3"].forEach(function (z) { document.getElementById("zone-" + z).innerHTML = ""; });
+    AO_CARDS.forEach(function (item) {
+      var el = document.createElement("div");
+      el.className = "sort-card"; el.draggable = true; el.dataset.id = item.id;
+      el.innerHTML =
+        '<div class="card-q">' + item.text + '</div>' +
+        '<div class="card-cmd">' + item.cmd + '</div>' +
+        '<div class="quick-move"><button type="button" data-move="AO1">→ AO1</button><button type="button" data-move="AO2">→ AO2</button><button type="button" data-move="AO3">→ AO3</button></div>' +
+        '<div class="card-fb"></div>';
+      el.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", item.id); selectedCardId = item.id; });
+      el.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-move]");
+        if (btn) { moveCardToZone(item.id, btn.dataset.move); return; }
+        document.querySelectorAll(".sort-card.selected").forEach(function (c) { c.classList.remove("selected"); });
+        selectedCardId = item.id; el.classList.add("selected");
+      });
+      deck.appendChild(el);
+    });
+    updateAoDeckCount();
+    document.getElementById("aoSummary").textContent = "";
+  }
+  function moveCardToZone(cardId, zoneName) {
+    var el = document.querySelector('.sort-card[data-id="' + cardId + '"]');
+    if (!el) return;
+    el.classList.remove("selected", "correct", "wrong");
+    el.querySelector(".card-fb").textContent = "";
+    var target = zoneName === "deck" ? document.getElementById("aoDeck") : document.getElementById("zone-" + zoneName);
+    target.appendChild(el);
+    selectedCardId = null;
+    updateAoDeckCount();
+  }
+  function updateAoDeckCount() {
+    var left = document.getElementById("aoDeck").querySelectorAll(".sort-card").length;
+    document.getElementById("aoStatus").textContent = left === 0 ? "All 15 cards sorted — click Check All Cards" : left + " card" + (left === 1 ? "" : "s") + " remaining in deck";
+  }
+  document.querySelectorAll(".ao-zone, #aoDeck").forEach(function (zoneEl) {
+    zoneEl.addEventListener("dragover", function (e) { e.preventDefault(); zoneEl.classList.add("drag-over"); });
+    zoneEl.addEventListener("dragleave", function () { zoneEl.classList.remove("drag-over"); });
+    zoneEl.addEventListener("drop", function (e) {
+      e.preventDefault(); zoneEl.classList.remove("drag-over");
+      var cid = e.dataTransfer.getData("text/plain") || selectedCardId;
+      if (cid) moveCardToZone(cid, zoneEl.dataset.zone);
+    });
+    zoneEl.addEventListener("click", function (e) {
+      if (selectedCardId && !e.target.closest(".sort-card")) moveCardToZone(selectedCardId, zoneEl.dataset.zone);
+    });
+  });
+  document.getElementById("checkAoBtn").addEventListener("click", function () {
+    var correct = 0, placed = 0;
+    AO_CARDS.forEach(function (item) {
+      var el = document.querySelector('.sort-card[data-id="' + item.id + '"]');
+      var parentZone = el.closest("[data-zone]").dataset.zone;
+      var fb = el.querySelector(".card-fb");
+      if (parentZone === "deck") { fb.textContent = "Not sorted yet."; return; }
+      placed++;
+      if (parentZone === item.ao) {
+        correct++; el.classList.add("correct"); el.classList.remove("wrong");
+        fb.textContent = "Correct (" + item.ao + ") — " + item.why;
+      } else {
+        el.classList.add("wrong"); el.classList.remove("correct");
+        fb.textContent = "Try again — this is " + item.ao + ". " + item.why;
+      }
+    });
+    state.aoCorrect = Math.max(state.aoCorrect, correct); saveState();
+    var sum = document.getElementById("aoSummary");
+    sum.style.color = correct === AO_CARDS.length ? "var(--good)" : "var(--navy)";
+    sum.textContent = "Result: " + correct + " / " + AO_CARDS.length + " correct (" + placed + " placed).";
+  });
+  document.getElementById("resetAoBtn").addEventListener("click", renderAoDeck);
+
+  // 2027 File Naming Lab (8 tasks)
+  var FN_TASKS = [
+    { id: "g9f1", prompt: "1. You opened 'n26review.rtf'. The exam asks you to save it as 'MSREVIEW' in native word-processing format:", placeholder: "MSREVIEW.docx", check: function (v) { return v === "MSREVIEW.docx"; }, okMsg: "Correct — saving immediately as MSREVIEW.docx preserves all styles, breaks and tables.", errMsg: "Must be exact requested name + native format: MSREVIEW.docx" },
+    { id: "g9f2", prompt: "2. Under the 2027 digital submission rule, export 'MSREVIEW' as a locked read-only digital document for marking:", placeholder: "MSREVIEW.pdf", check: function (v) { return v === "MSREVIEW.pdf"; }, okMsg: "Correct — .pdf locks margins, columns and fonts for paperless marking.", errMsg: "Export as MSREVIEW.pdf" },
+    { id: "g9f3", prompt: "3. Save your single Evidence Document for candidate 0214 as 'G9_Evidence_0214' in native format:", placeholder: "G9_Evidence_0214.docx", check: function (v) { return v === "G9_Evidence_0214.docx"; }, okMsg: "Correct — keep ALL screenshots in ONE properly named Evidence Document.", errMsg: "Exact filename is G9_Evidence_0214.docx" },
+    { id: "g9f4", prompt: "4. Save a cropped, horizontally flipped photo named 'BEACH_EDIT' as a compressed generic photo format:", placeholder: "BEACH_EDIT.jpg", check: function (v) { return v === "BEACH_EDIT.jpg" || v === "BEACH_EDIT.jpeg"; }, okMsg: "Correct — .jpg is the standard generic compressed format for photographs.", errMsg: "Save as BEACH_EDIT.jpg" },
+    { id: "g9f5", prompt: "5. A student left their edited document as 'MSREVIEW.rtf'. Which native extension should replace '.rtf'?", placeholder: ".docx", check: function (v) { return v.toLowerCase() === ".docx" || v.toLowerCase() === "docx"; }, okMsg: "Correct — .docx is the native word-processing format; leaving it as .rtf loses advanced formatting.", errMsg: "Type .docx" },
+    { id: "g9f6", prompt: "6. Compress your submission folder 'G9_Final_0214' into a single generic archive file:", placeholder: "G9_Final_0214.zip", check: function (v) { return v === "G9_Final_0214.zip" || v === "G9_Final_0214.rar"; }, okMsg: "Correct — .zip (or .rar) bundles all exam files into one archive.", errMsg: "Use G9_Final_0214.zip (or .rar)." },
+    { id: "g9f7", prompt: "7. Which Windows File Explorer view must you switch to before screenshotting your folder to prove file extensions and file sizes?", placeholder: "Details", check: function (v) { return /^details(\s+view)?$/i.test(v); }, okMsg: "Correct — Details view clearly shows Name, Type (extension) and Size for Evidence.", errMsg: "Switch to Details view." },
+    { id: "g9f8", prompt: "8. Export a plain-text copy of notes (no formatting at all) named 'SUMMARY' using a generic text extension:", placeholder: "SUMMARY.txt", check: function (v) { return v === "SUMMARY.txt"; }, okMsg: "Correct — .txt stores pure unformatted plain text.", errMsg: "Type SUMMARY.txt" }
+  ];
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderFileNaming() {
+    var box = document.getElementById("fnContainer");
+    box.innerHTML = "";
+    FN_TASKS.forEach(function (t) {
+      var div = document.createElement("div");
+      div.className = "fn-item";
+      div.innerHTML =
+        '<p>' + escHtml(t.prompt) + '</p>' +
+        '<div class="fn-row">' +
+          '<input type="text" id="in-' + t.id + '" placeholder="' + escHtml(t.placeholder) + '" value="' + escHtml(state.fnDone[t.id] || "") + '">' +
+          '<button type="button" class="btn sm accent" data-fn="' + t.id + '">Check</button>' +
+        '</div>' +
+        '<div class="fn-fb' + (state.fnDone[t.id] ? ' ok' : '') + '" id="fb-' + t.id + '">' + (state.fnDone[t.id] ? escHtml(t.okMsg) : '') + '</div>';
+      box.appendChild(div);
+    });
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-fn]");
+      if (!btn) return;
+      var task = FN_TASKS.find(function (x) { return x.id === btn.dataset.fn; });
+      var val = document.getElementById("in-" + task.id).value.trim();
+      var fb = document.getElementById("fb-" + task.id);
+      if (task.check(val)) {
+        fb.className = "fn-fb ok"; fb.textContent = task.okMsg;
+        state.fnDone[task.id] = val; saveState();
+      } else {
+        fb.className = "fn-fb err"; fb.textContent = task.errMsg;
+      }
+    });
+  }
+
+  // Spec Audit Quiz (10 Questions)
+  var QUIZ = [
+    { q: "1. In the Cambridge 0417 (2026–2028) syllabus, which syllabus section covers Tables and Headers/Footers?", opts: ["Section 17 Document Production", "Section 13 Layout (13.2 Tables & 13.3 Headers/Footers)", "Section 18 Databases", "Section 11 File Management"], ans: 1, exp: "Tables are 13.2 Layout and Headers/Footers are 13.3 Layout in the 2026–2028 syllabus." },
+    { q: "2. Why must you use a Continuous Section Break before splitting body text into 2 columns?", opts: ["So the title stays full-width (1 column) while only the body splits into 2 columns", "To double the font size", "To convert .rtf to .pdf", "To remove headers and footers"], ans: 0, exp: "Section breaks isolate column formatting to the body section without affecting the main title." },
+    { q: "3. What is a 'widow' in Unit 15 Proofing?", opts: ["A missing image caption", "The last single line of a paragraph stranded alone at the top of the next page/column", "A font without serifs", "An unmerged table header"], ans: 1, exp: "Widow = last line alone at top of next page/column; Orphan = first line alone at bottom." },
+    { q: "4. Which font family is a SANS-SERIF font suitable for MS-subhead?", opts: ["Times New Roman", "Georgia", "Arial", "Garamond"], ans: 2, exp: "Arial (and Calibri/Helvetica) have no decorative strokes (sans-serif); Times New Roman/Georgia are serif." },
+    { q: "5. A student resizes a portrait photo by setting width to 4 cm AND height to 4 cm with aspect ratio unlocked. What goes wrong?", opts: ["The image becomes stretched/distorted", "The image turns into a vector", "The file becomes a .csv", "Nothing changes"], ans: 0, exp: "Always lock Aspect Ratio and adjust only ONE dimension (width or height) unless instructed otherwise." },
+    { q: "6. Why should you insert an automated Page Number field instead of typing '1' in the footer?", opts: ["Typing '1' puts '1' on every page, whereas an automated field updates automatically on pages 2, 3, etc.", "Automated fields make the text bold", "Typed numbers cannot be saved as .pdf", "Automated fields compress images"], ans: 0, exp: "Automated fields dynamically update page counts, file names and dates across all pages." },
+    { q: "7. Which topic is EXCLUDED from the Cambridge 0417 (2026–2028) syllabus?", opts: ["Paragraph styles", "Mail merge", "Automated headers and footers", "Continuous section breaks"], ans: 1, exp: "Both mail merge and MICR are excluded from the 2026–2028 0417 syllabus." },
+    { q: "8. How do you select two non-adjacent columns in a spreadsheet to create a Unit 16 chart?", opts: ["Hold Shift while dragging", "Hold Ctrl (Cmd on Mac) while selecting the second range", "Double-click cell A1", "Press Alt + F4"], ans: 1, exp: "Holding Ctrl selects non-contiguous data ranges accurately." },
+    { q: "9. In a Paper 1 theory answer about Document Production, which phrasing earns full marks (no brand names)?", opts: ["Use Microsoft Word to save a file", "Use word processing software to create and apply consistent paragraph styles", "Use Photoshop to crop it", "Use Excel because it is easy"], ans: 1, exp: "Always use generic software terms (word processing software, image editing software) — never brand names." },
+    { q: "10. Before submitting your digital files in 2027, what must appear electronically on your Evidence Document?", opts: ["Handwritten name scanned later", "Name, Centre Number and Candidate Number in the header/footer on every page", "Only your first name on page 1", "Nothing — the filename is enough"], ans: 1, exp: "Candidate details must be typed electronically in the header/footer so they appear on every page." }
+  ];
+
+  function renderQuiz() {
+    var box = document.getElementById("quizList");
+    box.innerHTML = "";
+    QUIZ.forEach(function (item, idx) {
+      var card = document.createElement("div");
+      card.className = "q-card";
+      var html = '<p class="q-stem">' + escHtml(item.q) + '</p><div class="q-opts">';
+      item.opts.forEach(function (opt, oi) {
+        html += '<button type="button" class="q-opt" data-q="' + idx + '" data-o="' + oi + '">' + escHtml(opt) + '</button>';
+      });
+      html += '</div><div class="q-exp" id="qexp-' + idx + '"></div>';
+      card.innerHTML = html;
+      box.appendChild(card);
+    });
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button.q-opt");
+      if (!btn) return;
+      var qi = parseInt(btn.dataset.q, 10), oi = parseInt(btn.dataset.o, 10);
+      var item = QUIZ[qi];
+      btn.closest(".q-card").querySelectorAll(".q-opt").forEach(function (b, bi) {
+        b.classList.remove("correct", "wrong");
+        if (bi === item.ans) b.classList.add("correct");
+        else if (bi === oi) b.classList.add("wrong");
+      });
+      var exp = document.getElementById("qexp-" + qi);
+      exp.className = "q-exp show";
+      exp.textContent = (oi === item.ans ? "Correct — " : "Incorrect — ") + item.exp;
+      state.quizDone[qi] = (oi === item.ans);
+      saveState();
+    });
+  }
+
+  document.getElementById("downloadReportBtn").addEventListener("click", function () {
+    var name = (document.getElementById("studentName").value || "Grade9_Student").trim();
+    var qRight = Object.keys(state.quizDone).filter(function (k) { return state.quizDone[k]; }).length;
+    var lines = [
+      "WZFS ICT — GRADE 9 DOCUMENT PRODUCTION & PRACTICAL AO REPORT",
+      "============================================================",
+      "Student Name: " + name,
+      "Date: " + new Date().toLocaleString(),
+      "Fall Final: Thu 31 Dec · 8:15 am · 1 hr 30 min (Units 11-17)",
+      "",
+      "1. AO1 / AO2 / AO3 Card Sort: " + state.aoCorrect + " / 15",
+      "2. 2027 Paperless File-Naming Lab: " + Object.keys(state.fnDone).length + " / 8",
+      "3. Document Production Spec Audit Quiz: " + qRight + " / 10"
+    ];
+    var blob = new Blob([lines.join("\n")], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name.replace(/[^a-z0-9_-]/gi, "_") + "_G9_Practical_AO_Report.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  renderAoDeck();
+  renderFileNaming();
+  renderQuiz();
+  updateStats();
+})();
+</script>
+<script src="../assets/eal-bar.js" defer></script>
+</body>
+</html>
