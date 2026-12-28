@@ -190,14 +190,14 @@ textarea.code-box {
       <span>Full Paper 2 &amp; Paper 3 Readiness (Units 17–21)</span>
     </div>
     <h1>Grade 10 Unit 21 &amp; All-Practicals AO Quest</h1>
-    <p class="sub">Focused on your <strong>Fall Final Practical (Unit 21 Website Authoring)</strong> plus full-year readiness for Units 17–20 (Documents, Databases, Presentations, Spreadsheets). Includes 18-card AO1 / AO2 / AO3 drag-and-drop sort, 10-task 2027 Paperless File-Naming Lab, and 4 auto-checked Unit 21 HTML/CSS missions.</p>
+    <p class="sub">Focused on your <strong>Fall Final Practical (Unit 21 Website Authoring)</strong> plus full-year readiness for Units 17–20 (Documents, Databases, Presentations, Spreadsheets). Includes 18-card AO1 / AO2 / AO3 drag-and-drop sort, 10-task 2027 Paperless File-Naming Lab, and a full 14-mission auto-checked Unit 21 HTML &amp; CSS Live Lab (tables, images, links, bookmarks, media, CSS hex/fonts/classes/cascade &amp; Paper 3 build).</p>
     <div class="student-bar">
       <label for="studentName">Student Name:</label>
       <input id="studentName" type="text" placeholder="Enter your name (for report)">
       <div class="score-strip" aria-live="polite">
         <span>AO Sort: <strong id="statAo">0 / 18</strong></span>
         <span>2027 File Saving: <strong id="statFn">0 / 10</strong></span>
-        <span>Unit 21 Lab: <strong id="statM">0 / 4</strong></span>
+        <span>Unit 21 Lab: <strong id="statM">0 / 14</strong></span>
       </div>
     </div>
   </div>
@@ -354,41 +354,14 @@ textarea.code-box {
   <div class="fn-list" id="fnContainer"></div>
 </section>
 
-<!-- 4. LIVE UNIT 21 PAPER 3 HTML/CSS CHECKER -->
+<!-- 4. LIVE UNIT 21 PAPER 3 HTML/CSS CHECKER (14 MISSIONS) -->
 <section class="panel" id="unit21-lab">
   <div class="sec-header">
-    <h2>04. Live Unit 21 Paper 3 HTML &amp; CSS Code Checker (Fall Final Practical)</h2>
-    <span class="ko">가을 기말 실기 전용 · Unit 21 HTML/CSS 4대 핵심 미션 자동 채점</span>
+    <h2>04. Live Unit 21 Paper 3 HTML &amp; CSS Lab (14 Missions · Fall Final Practical)</h2>
+    <span class="ko">가을 기말 실기 전용 · Unit 21 HTML/CSS 14단계 전체 실전 미션 자동 채점</span>
   </div>
-  <p class="sec-intro">Practise the 4 highest-mark Cambridge Paper 3 Unit 21 coding skills with live preview and instant automated checking.</p>
-
-  <div class="mission-layout">
-    <div class="mission-list" id="missionList"></div>
-    <div class="m-workspace">
-      <div class="m-head">
-        <h3 id="mTitle">Mission 1</h3>
-        <span id="mTag" style="font-size:.82rem;color:var(--muted);font-family:var(--mono)">Unit 21.2</span>
-      </div>
-      <p id="mBrief" style="margin:0 0 14px"></p>
-      <div class="m-grid">
-        <div>
-          <label for="codeInput" style="display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px;font-weight:600">Paper 3 HTML / CSS Code</label>
-          <textarea id="codeInput" class="code-box" spellcheck="false"></textarea>
-        </div>
-        <div class="preview-box">
-          <div class="preview-bar">Live Browser Preview</div>
-          <iframe id="previewFrame" class="preview-frame" title="Unit 21 preview" sandbox=""></iframe>
-        </div>
-      </div>
-      <div class="m-actions">
-        <button type="button" class="btn accent" id="checkMissionBtn">Check Paper 3 Code</button>
-        <button type="button" class="btn" id="hintMissionBtn">Show Hint</button>
-        <button type="button" class="btn" id="resetMissionBtn">Reset Starter</button>
-      </div>
-      <div class="m-hint" id="mHint"></div>
-      <div class="m-feedback" id="mFeedback" aria-live="polite"></div>
-    </div>
-  </div>
+  <p class="sec-intro">Practise every Cambridge 0417 Unit 21 Paper 3 coding skill — meta tags, headings &amp; lists, relative images &amp; aspect ratio, clickable image links, bookmarks, <code>mailto:</code>, table widths, <code>colspan</code>/<code>rowspan</code>, HTML5 video/audio, RGB hex colours, font stacks, CSS tables, classes &amp; background images, stylesheet cascade, and a full Paper 3 exam build — with live preview and per-criterion mark-scheme checks.</p>
+  <div id="unit21LiveLab"></div>
 </section>
 
 </main>
@@ -397,6 +370,7 @@ textarea.code-box {
   Grade 10 Unit 21 &amp; All-Practicals AO Quest · Mr. Joshua's ICT · Weihai Zhongshi Foreign School · Cambridge IGCSE ICT 0417 (2026–2028) aligned.
 </footer>
 
+<script src="unit21-lab.js"></script>
 <script>
 (function () {
   var root = document.documentElement;
@@ -431,7 +405,9 @@ textarea.code-box {
   function updateStats() {
     document.getElementById("statAo").textContent = state.aoCorrect + " / 18";
     document.getElementById("statFn").textContent = Object.keys(state.fnDone).length + " / 10";
-    document.getElementById("statM").textContent = Object.keys(state.missionsDone).length + " / 4";
+    var mDone = window.Unit21Lab ? window.Unit21Lab.passedCount() : 0;
+    var mTotal = window.Unit21Lab ? window.Unit21Lab.count() : 14;
+    document.getElementById("statM").textContent = mDone + " / " + mTotal;
   }
 
   // 18-Card AO1 / AO2 / AO3 Sort (Units 17-21)
@@ -582,98 +558,18 @@ textarea.code-box {
     });
   }
 
-  // 4 Live Paper 3 Unit 21 HTML/CSS Missions
-  var MISSIONS = [
-    {
-      id: "u21m1", title: "1. Head Meta Tags & CSS Cascade", tag: "Unit 21.2 / 21.3",
-      brief: "Inside <head>: add charset=\"UTF-8\", a viewport meta tag, an author meta tag, and attach base.css BEFORE theme.css using relative paths (so theme.css has higher priority).",
-      starter: '<!DOCTYPE html>\n<html>\n<head>\n  <title>Paper 3 Web Task</title>\n  <!-- Add meta tags and 2 stylesheet links in correct cascade order -->\n</head>\n<body>\n  <h1>Coastal Conservation</h1>\n</body>\n</html>',
-      hint: '<meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta name="author" content="Candidate"> <link rel="stylesheet" href="base.css"> <link rel="stylesheet" href="theme.css">',
-      check: function (code) {
-        var iBase = code.toLowerCase().indexOf('href="base.css"');
-        var iTheme = code.toLowerCase().indexOf('href="theme.css"');
-        return /charset=["']?utf-8/i.test(code) && /name=["']viewport["']/i.test(code) && /name=["']author["']/i.test(code) && iBase !== -1 && iTheme !== -1 && iBase < iTheme && !/[a-z]:\\/i.test(code);
-      }
-    },
-    {
-      id: "u21m2", title: "2. Table with colspan, rowspan & % Width", tag: "Unit 21.2 Tables",
-      brief: "Create a table with style=\"width:85%\", a top header cell spanning 3 columns (colspan=\"3\"), and a left cell in row 2 spanning 2 rows (rowspan=\"2\").",
-      starter: '<style>table{border-collapse:collapse}td,th{border:1px solid #1F3864;padding:8px}</style>\n<table>\n  <tr><th>WZFS Marine Survey</th></tr>\n  <tr><td>Site A</td><td>Depth</td><td>14 m</td></tr>\n  <tr><td>Temp</td><td>18 C</td></tr>\n</table>',
-      hint: '<table style="width:85%">, <th colspan="3">..., <td rowspan="2">Site A</td>',
-      check: function (code) {
-        return /85%/.test(code) && /colspan=["']?3/i.test(code) && /rowspan=["']?2/i.test(code);
-      }
-    },
-    {
-      id: "u21m3", title: "3. External CSS Spec + Candidate Comment", tag: "Unit 21.3 CSS",
-      brief: "At the top of <style>, add a CSS comment /* Name, CN001, 0451 */. Centre the table with margin-left: auto; margin-right: auto;, collapse borders, and style h1 with #1F3864 and a sans-serif font fallback (Arial, Helvetica, sans-serif).",
-      starter: '<style>\n  /* Candidate comment */\n  table {\n    width: 80%;\n  }\n  td { border: 2px solid #0e7c86; padding: 8px; }\n  h1 {\n    /* Colour and font fallback */\n  }\n</style>\n<h1>Paper 3 Stylesheet</h1>\n<table><tr><td>Cell 1</td><td>Cell 2</td></tr></table>',
-      hint: '/* Name, CN001, 0451 */  table { margin-left: auto; margin-right: auto; border-collapse: collapse; }  h1 { color: #1F3864; font-family: Arial, Helvetica, sans-serif; }',
-      check: function (code) {
-        return /\/\*[\s\S]*0451[\s\S]*\*\//.test(code) && /margin-left\s*:\s*auto/i.test(code) && /margin-right\s*:\s*auto/i.test(code) && /border-collapse\s*:\s*collapse/i.test(code) && /#1f3864/i.test(code) && /sans-serif/i.test(code);
-      }
-    },
-    {
-      id: "u21m4", title: "4. HTML5 Video, Bookmark & Mailto Link", tag: "Unit 21.2 Media & Links",
-      brief: "Add: (1) a <video controls> tag with <source src=\"clip.mp4\" type=\"video/mp4\"> and fallback text, (2) a bookmark id=\"top\" on <h1> with an anchor href=\"#top\", and (3) a mailto: link.",
-      starter: '<h1>Ocean Watch</h1>\n<!-- Add video tag with controls, source and fallback text -->\n\n<p><a href="">Back to Top</a> | <a href="">Email Team</a></p>',
-      hint: '<h1 id="top">...</h1>, <video controls width="280"><source src="clip.mp4" type="video/mp4">Browser does not support video.</video>, <a href="#top"> and <a href="mailto:ict@wzfs.edu">',
-      check: function (code) {
-        return /<video[^>]*controls/i.test(code) && /<source[^>]*src=["']clip\.mp4["'][^>]*type=["']video\/mp4["']/i.test(code) && /id=["']top["']/i.test(code) && /href=["']#top["']/i.test(code) && /href=["']mailto:[^"']+/i.test(code);
-      }
-    }
-  ];
-
-  var activeMission = 0;
-  function renderMissionButtons() {
-    var list = document.getElementById("missionList");
-    list.innerHTML = "";
-    MISSIONS.forEach(function (m, idx) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "m-btn" + (idx === activeMission ? " active" : "");
-      btn.innerHTML = '<span>' + m.title + '</span><span class="m-state">' + (state.missionsDone[m.id] ? "PASS" : "") + '</span>';
-      btn.addEventListener("click", function () { selectMission(idx); });
-      list.appendChild(btn);
+  // Mount shared 14-Mission Unit 21 Live Lab
+  var labHost = document.getElementById("unit21LiveLab");
+  if (labHost && window.Unit21Lab) {
+    window.Unit21Lab.mount(labHost, {
+      onChange: function () { updateStats(); }
     });
   }
-  function updatePreview() {
-    var raw = document.getElementById("codeInput").value;
-    var doc = /<html/i.test(raw) ? raw : '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Segoe UI,sans-serif;padding:12px;margin:0;color:#1b2433}</style></head><body>' + raw + '</body></html>';
-    document.getElementById("previewFrame").srcdoc = doc;
-  }
-  function selectMission(idx) {
-    activeMission = idx;
-    var m = MISSIONS[idx];
-    document.getElementById("mTitle").textContent = m.title;
-    document.getElementById("mTag").textContent = m.tag;
-    document.getElementById("mBrief").textContent = m.brief;
-    document.getElementById("codeInput").value = state.missionsDone[m.id] || m.starter;
-    document.getElementById("mHint").textContent = "Hint: " + m.hint;
-    document.getElementById("mHint").classList.remove("show");
-    document.getElementById("mFeedback").className = "m-feedback";
-    renderMissionButtons();
-    updatePreview();
-  }
-  document.getElementById("codeInput").addEventListener("input", updatePreview);
-  document.getElementById("hintMissionBtn").addEventListener("click", function () { document.getElementById("mHint").classList.toggle("show"); });
-  document.getElementById("resetMissionBtn").addEventListener("click", function () { document.getElementById("codeInput").value = MISSIONS[activeMission].starter; updatePreview(); });
-  document.getElementById("checkMissionBtn").addEventListener("click", function () {
-    var m = MISSIONS[activeMission];
-    var code = document.getElementById("codeInput").value;
-    var fb = document.getElementById("mFeedback");
-    if (m.check(code)) {
-      fb.className = "m-feedback show ok";
-      fb.textContent = "Pass — Your Unit 21 Paper 3 code meets every mark-scheme check.";
-      state.missionsDone[m.id] = code; saveState(); renderMissionButtons();
-    } else {
-      fb.className = "m-feedback show err";
-      fb.textContent = "Not quite yet — review every requirement in the brief or click Show Hint.";
-    }
-  });
 
   document.getElementById("downloadReportBtn").addEventListener("click", function () {
     var name = (document.getElementById("studentName").value || "Grade10_Student").trim();
+    var mDone = window.Unit21Lab ? window.Unit21Lab.passedCount() : 0;
+    var mTotal = window.Unit21Lab ? window.Unit21Lab.count() : 14;
     var lines = [
       "WZFS ICT — GRADE 10 UNIT 21 & ALL-PRACTICALS AO REPORT",
       "======================================================",
@@ -683,7 +579,7 @@ textarea.code-box {
       "",
       "1. AO1 / AO2 / AO3 Card Sort (Units 17-21): " + state.aoCorrect + " / 18",
       "2. 2027 Paperless File-Naming Lab: " + Object.keys(state.fnDone).length + " / 10",
-      "3. Live Unit 21 Paper 3 Missions Passed: " + Object.keys(state.missionsDone).length + " / 4"
+      "3. Live Unit 21 Paper 3 Missions Passed: " + mDone + " / " + mTotal
     ];
     var blob = new Blob([lines.join("\n")], { type: "text/plain" });
     var a = document.createElement("a");
@@ -695,7 +591,6 @@ textarea.code-box {
 
   renderAoDeck();
   renderFileNaming();
-  selectMission(0);
   updateStats();
 })();
 </script>

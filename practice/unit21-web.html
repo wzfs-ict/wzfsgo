@@ -12,7 +12,7 @@
 
 <header class="banner">
   <div class="wrap">
-    <a class="home" href="../finals.html#g10">← Back to Fall 2026 Final Exams Hub</a>
+    <a class="home" href="../grade10.html">← Back to Grade 10 Hub</a>
     <div class="eyebrow" style="margin-top:10px">C A M B R I D G E &nbsp; 0 4 1 7 &nbsp; (2 0 2 6 – 2 8) &nbsp; · &nbsp; G R A D E &nbsp; 1 0 &nbsp; P R A C T I C A L &nbsp; F I N A L</div>
     <h1>Unit 21 — Website Authoring (HTML &amp; CSS)</h1>
     <div class="ko">10학년 기말고사 실기 (1시간 30분) — Unit 21 웹사이트 제작 전용 가이드</div>
@@ -31,7 +31,7 @@
     <a href="#html">21.2 HTML</a>
     <a href="#css">21.3 CSS</a>
     <a href="#evidence">Evidence Rules</a>
-    <a href="#lab">Live Web Lab</a>
+    <a href="#lab">Live Web Lab (14)</a>
     <a href="#s-quiz">Quiz (18)</a>
     <a href="#s-blanks">Code Blanks</a>
     <a href="#s-exam">Exam Qs</a>
@@ -199,92 +199,9 @@ th, td {
 
 <!-- ======================================================= LIVE WEB LAB -->
 <section class="block" id="lab">
-  <div class="sec-head"><span class="num">04</span><h2>Live Cambridge Unit 21 HTML &amp; CSS Lab</h2><span class="ko">실시간 HTML · CSS 시험 연습실</span></div>
-  <p class="lead">Practise Cambridge Paper 3 table layouts, <code>colspan</code>/<code>rowspan</code>, hex colours, borders, padding and CSS cascade live right here.</p>
-
-  <h3>Lab 1 — Cambridge Exam Table Layout (<code>colspan</code>, <code>rowspan</code>, <code>border-collapse</code>, Centred Table)</h3>
-  <div class="callout tip">
-    <strong>Practise these 4 exam instructions in Lab 1:</strong>
-    1. Change the table border colour to <code>#0e7c86</code> and width to <code>90%</code>.<br>
-    2. Centre the table horizontally using <code>margin-left: auto; margin-right: auto;</code>.<br>
-    3. Give the top banner cell (<code>colspan="2"</code>) a dark navy background <code>#1F3864</code> and white text.<br>
-    4. Add a class <code>.note</code> with <code>font-style: italic; color: #b42318;</code> and apply it to the bottom footer cell.
-  </div>
-  <div class="sandbox-host" data-kind="html" data-src="sb-u21-table"></div>
-  <script type="text/plain" id="sb-u21-table"><!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Marine Park</title>
-<style>
-  /* Candidate: Sample Student  CN001  0001 */
-  body { font-family: Arial, Helvetica, sans-serif; background-color: #f8fafc; padding: 14px; }
-  table {
-    width: 85%;
-    border-collapse: collapse;
-    border: 2px solid #1F3864;
-    background-color: #ffffff;
-  }
-  th, td {
-    border: 1px solid #94a3b8;
-    padding: 10px;
-    vertical-align: top;
-  }
-  h1 { margin: 0; font-size: 20px; text-align: center; }
-</style>
-</head>
-<body>
-  <table id="top">
-    <tr>
-      <th colspan="2"><h1>Weihai Marine Sanctuary</h1></th>
-    </tr>
-    <tr>
-      <td rowspan="2" style="width:35%; background-color:#e0f2fe;">
-        <strong>Quick Links</strong>
-        <ul>
-          <li><a href="#info">Conservation</a></li>
-          <li><a href="mailto:marine@example.org">Email Team</a></li>
-        </ul>
-      </td>
-      <td id="info">
-        <h3>Protect Our Coastline</h3>
-        <p>Use relative file paths for all local web pages, images and stylesheets.</p>
-      </td>
-    </tr>
-    <tr>
-      <td><a href="#top">Return to top of page ↑</a></td>
-    </tr>
-    <tr>
-      <td colspan="2" style="text-align:center;">Web page edited by Candidate Name, CN001, 0001</td>
-    </tr>
-  </table>
-</body>
-</html></script>
-
-  <h3 style="margin-top:24px">Lab 2 — CSS Cascade &amp; Colour Hex Code Drill</h3>
-  <div class="callout tip">
-    <strong>Test the cascade:</strong> Change the second <code>&lt;style&gt;</code> block (simulating a second attached stylesheet) and observe how it overrides the first block, while the inline <code>style="..."</code> on paragraph 3 still wins!
-  </div>
-  <div class="sandbox-host" data-kind="html" data-src="sb-u21-cascade"></div>
-  <script type="text/plain" id="sb-u21-cascade"><!DOCTYPE html>
-<html>
-<head>
-<style>
-  /* Stylesheet 1 (attached first) */
-  p { color: #0000ff; font-family: Georgia, serif; }
-  .promo { background-color: #fef3c7; padding: 8px; }
-</style>
-<style>
-  /* Stylesheet 2 (attached second — overrides Stylesheet 1!) */
-  p { color: #006600; }
-</style>
-</head>
-<body>
-  <p>1. Styled by Stylesheet 2 (green overrides blue!)</p>
-  <p class="promo">2. Styled by Stylesheet 2 + .promo class background.</p>
-  <p class="promo" style="color: #cc0000;">3. Inline style (#cc0000 red) beats both external stylesheets!</p>
-</body>
-</html></script>
+  <div class="sec-head"><span class="num">04</span><h2>Live Cambridge Unit 21 HTML &amp; CSS Lab (14 Missions)</h2><span class="ko">실시간 HTML · CSS 14단계 시험 연습실</span></div>
+  <p class="lead">Practise every single Cambridge 0417 Unit 21 skill live — <code>&lt;head&gt;</code> meta tags, lists, images with <code>alt</code> &amp; aspect ratio, clickable image links, bookmarks, <code>mailto:</code>, tables with <code>colspan</code>/<code>rowspan</code>, HTML5 video/audio, reordered RGB hex colours, font stacks, CSS table layout, classes, background images, stylesheet cascade, and a full Paper 3 exam build. Offline sample images render automatically inside the preview.</p>
+  <div id="unit21LiveLab"></div>
 </section>
 
 <!-- ======================================================= QUIZ -->
@@ -471,5 +388,12 @@ window.PRACTICE = {
 };
 </script>
 <script src="practice.js"></script>
+<script src="unit21-lab.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var labHost = document.getElementById("unit21LiveLab");
+  if (labHost && window.Unit21Lab) window.Unit21Lab.mount(labHost);
+});
+</script>
 </body>
 </html>
