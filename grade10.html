@@ -76,6 +76,28 @@
     white-space: nowrap;
   }
   .rm-links a:hover { border-color: var(--accent); color: var(--accent); }
+  .zone4-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 0; }
+  @media (max-width: 860px) { .zone4-grid { grid-template-columns: 1fr; } }
+  .z4-card {
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
+  }
+  .z4-card.p22 { border-top: 3px solid var(--gold); }
+  .z4-card.p32 { border-top: 3px solid var(--accent); }
+  .z4-card.p13 { border-top: 3px solid var(--navy); }
+  .z4-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .z4-code { font-family: var(--mono); font-size: .8rem; font-weight: 700; letter-spacing: .04em; color: var(--navy); }
+  .z4-card.p22 .z4-code { color: var(--gold); }
+  .z4-card.p32 .z4-code { color: var(--accent); }
+  .z4-card h3 { margin: 2px 0 0; font-size: 1.06rem; color: var(--navy); }
+  .z4-meta { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+  .z4-card p { margin: 2px 0 0; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .z4-links { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .z4-links a {
+    font-size: .79rem; font-weight: 600; text-decoration: none; padding: 4px 9px;
+    border-radius: 6px; border: 1px solid var(--border); color: var(--navy); background: var(--surface-2);
+  }
+  .z4-links a:hover { border-color: var(--accent); color: var(--accent); }
   @media (max-width: 720px) {
     .roadmap-row { grid-template-columns: 1fr; gap: 8px; }
   }
@@ -90,7 +112,7 @@
       <a href="middle.html">Grade 8</a>
       <a href="grade9.html">Grade 9</a>
       <a href="grade10.html" class="current" aria-current="page">Grade 10</a>
-      <a href="finals.html#g10">Grade 10 Finals</a>
+      <a href="finals.html#g10">Exams Hub</a>
     </nav>
     <div class="eal-controls" role="group" aria-label="Language support">
       <span class="eal-label">EAL Support:</span>
@@ -103,37 +125,200 @@
 
 <header class="banner">
   <div class="wrap">
-    <div class="eyebrow">GRADE 10 PATHWAY &nbsp;·&nbsp; CAMBRIDGE IGCSE ICT 0417 (YEAR 2) &nbsp;·&nbsp; AY 2026–27</div>
+    <div class="eyebrow">GRADE 10 PATHWAY &nbsp;·&nbsp; CAMBRIDGE IGCSE ICT 0417 &nbsp;·&nbsp; ZONE 4 (PAPERS 13, 22, 32) &nbsp;·&nbsp; AY 2026–27</div>
     <h1>Grade 10 IGCSE ICT</h1>
-    <div class="ko">10학년 케임브리지 IGCSE ICT (2년 차) 전용 학습 경로</div>
+    <div class="ko">10학년 케임브리지 IGCSE ICT (2년 차 · Zone 4: Paper 13, 22, 32) 전용 학습 경로</div>
     <p class="meta-line">
-      Fall Finals (Mon 4 Jan): Theory 1h 30m + Unit 21 Practical 1h 30m &nbsp;·&nbsp;
-      Cambridge Board Exams: 16–22 Apr (Papers 2 &amp; 3) &amp; Before 8 May (Paper 1)
+      Cambridge Zone 4 Assessments: Papers 0417/22 &amp; 0417/32 Practicals (April 2027 · Paperless) &nbsp;·&nbsp;
+      Paper 0417/13 Theory (May 2027) &nbsp;·&nbsp;
+      Fall Finals: Mon 4 Jan (Theory + Unit 21)
     </p>
+    <div class="term-bar term-bar-dark noprint">
+      <div class="term-bar-label" data-term-status></div>
+      <div data-term-switcher></div>
+    </div>
   </div>
 </header>
 
 <nav class="topnav" aria-label="Grade 10 sections">
   <div class="wrap">
-    <a href="#finals">01 · Fall Finals (4 Jan · 2 Exams)</a>
-    <a href="#fall-roadmap">02 · Fall Units (1–5 + P2)</a>
-    <a href="#spring-roadmap">03 · Spring &amp; Cambridge Exams</a>
-    <a href="#eal-support">04 · EAL Exam Writing Toolkit</a>
+    <a href="#zone4">Zone 4 (0417/13, 22, 32)</a>
+    <a href="#spring-roadmap">Spring Roadmap</a>
+    <a href="#finals">Fall Finals (4 Jan)</a>
+    <a href="#fall-roadmap">Fall Units (1–5 + P2)</a>
+    <a href="#eal-support">EAL Exam Toolkit</a>
     <span class="sep"></span>
-    <a class="prac" href="study-guides/grade10-theory.html">Theory Final Guide</a>
-    <a class="prac" href="practice/g10-practical-quest.html">Unit 21 AO Quest</a>
+    <a class="prac" href="practice/paper2-simulator.html">Paper 2 Sim (Set D)</a>
+    <a class="prac" href="study-guides/grade10-theory.html">Paper 13 Mock</a>
+    <a class="prac" href="practice/unit21-web.html">Unit 21 Studio</a>
     <a class="prac" href="past-papers.html">Past Papers</a>
   </div>
 </nav>
 
 <main>
 
-<!-- ======================================================= 01 FALL FINALS (2 EXAMS) -->
+<div data-term-container>
+
+<!-- ======================================================= SPRING & ZONE 4 BLOCK -->
+<div data-term-priority="spring">
+
+<section class="block" id="zone4">
+  <div class="sec-head">
+    <span class="num">Z4</span>
+    <h2>Cambridge IGCSE ICT 0417 — Administrative Zone 4 (April–May 2027)</h2>
+    <span class="ko">케임브리지 공식 시험 Zone 4 (0417/22 · 0417/32 · 0417/13) 대비 허브</span>
+  </div>
+
+  <div class="term-archive-banner" data-archive-for="spring">
+    <strong>Upcoming Spring Focus:</strong> Starting 5 January 2027, this Cambridge Zone 4 (0417/13, 22, 32) hub automatically moves to the top of the page. Use the switcher in the header to preview Spring mode anytime.
+  </div>
+
+  <div class="zone4-grid">
+    <div class="z4-card p22">
+      <div class="z4-top">
+        <span class="z4-code">0417 / 22 · PAPER 22</span>
+        <span class="term-countdown" data-exam-date="2027-04-16" data-exam-end="2027-04-22">April 2027</span>
+      </div>
+      <h3>Practical — Docs, Databases &amp; Slides</h3>
+      <div class="z4-meta">April 2027 Window (Mock: 6 Apr) · 2 hr 15 min · 70 marks (30%)</div>
+      <p>Covers <strong>Unit 17</strong> Document Production (no mail merge), <strong>Unit 18</strong> Databases, <strong>Unit 19</strong> Presentations + Core Practicals (Units 11–16). <strong>2027 Paperless Rule:</strong> submit exact <code>.docx</code>, <code>.accdb</code>, <code>.pptx</code>, <code>.pdf</code> &amp; Evidence files.</p>
+      <span class="ko-sub">4월 실기 시험(0417/22): 문서·데이터베이스·프레젠테이션 · 무인쇄 디지털 파일 제출</span>
+      <div class="z4-links">
+        <a href="practice/paper2-simulator.html"><strong>Built-in P2 Sim (Set D)</strong></a>
+        <a href="study-guides/units11-17.html">U11–17 Docs</a>
+        <a href="practice/databases.html">U18 Databases</a>
+        <a href="study-guides/units19-20.html">U19 Slides</a>
+        <a href="study-guides/checklists.html#p2">P22 Checklist</a>
+        <a href="https://www.igcse360.com/practice/ict-practicals/index.html" target="_blank" rel="noopener noreferrer">IGCSE360 P2 Sim &nearr;</a>
+      </div>
+    </div>
+
+    <div class="z4-card p32">
+      <div class="z4-top">
+        <span class="z4-code">0417 / 32 · PAPER 32</span>
+        <span class="term-countdown" data-exam-date="2027-04-16" data-exam-end="2027-04-22">April 2027</span>
+      </div>
+      <h3>Practical — Spreadsheets &amp; Web</h3>
+      <div class="z4-meta">April 2027 Window (Mock: 8 Apr) · 2 hr 15 min · 70 marks (30%)</div>
+      <p>Covers <strong>Unit 20</strong> Spreadsheets &amp; <strong>Unit 21</strong> Website Authoring (HTML &amp; External CSS) + Core Practicals (Units 11–16). <strong>2027 Paperless Rule:</strong> exact <code>.xlsx</code>, <code>.htm</code>, <code>.css</code>, <code>_Formulae.pdf</code>, <code>_Values.pdf</code> &amp; Evidence files.</p>
+      <span class="ko-sub">4월 실기 시험(0417/32): 스프레드시트·웹사이트 제작 · 수식/값 PDF 및 상대 경로 필수</span>
+      <div class="z4-links">
+        <a href="practice/paper3-simulator.html"><strong>Built-in P3 Sim (Set A)</strong></a>
+        <a href="study-guides/units19-20.html">U20 Sheets</a>
+        <a href="practice/paper3.html">Formula Lab</a>
+        <a href="practice/unit21-web.html">U21 14-Mission Lab</a>
+        <a href="study-guides/checklists.html#p3-web">P32 Checklist</a>
+        <a href="https://www.igcse360.com/practice/ict-practicals/index.html" target="_blank" rel="noopener noreferrer">IGCSE360 P3 Sim &nearr;</a>
+      </div>
+    </div>
+
+    <div class="z4-card p13">
+      <div class="z4-top">
+        <span class="z4-code">0417 / 13 · PAPER 13</span>
+        <span class="term-countdown" data-exam-date="2027-05-04" data-exam-end="2027-05-08">May 2027</span>
+      </div>
+      <h3>Theory — All Syllabus Units 1–21</h3>
+      <div class="z4-meta">May 2027 (Mock: 28 Apr) · 1 hr 30 min · 80 marks (40%)</div>
+      <p>Written compulsory paper testing <strong>Units 1–10</strong> (including Spring <strong>Unit 7 SLC</strong> &amp; <strong>Unit 8.3 Security</strong>) plus practical theory from Units 11–21. Remember: no MICR, no mail merge, and never write commercial brand names.</p>
+      <span class="ko-sub">5월 이론 시험(0417/13): 전체 1–21단원 (봄학기 단원 7·8.3 포함) · 상표명 금지</span>
+      <div class="z4-links">
+        <a href="study-guides/grade10-theory.html">Theory Hub</a>
+        <a href="study-guides/units7-10.html">Units 7–10</a>
+        <a href="study-guides/exam-techniques.html">Exam Technique</a>
+        <a href="past-papers.html">Past Papers</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <strong>Zone 4 Official Timetable &amp; 2027 Paperless Reminder</strong>
+    WZFS enters Grade 10 candidates under <strong>Cambridge International Administrative Zone 4</strong> for <strong>0417/13</strong> (Paper 13 Theory), <strong>0417/22</strong> (Paper 22 Practical), and <strong>0417/32</strong> (Paper 32 Practical). Always confirm your exact sitting dates and morning/afternoon sessions on your official <em>Candidate Statement of Entry</em>. From 2027, there is <strong>no paper printing</strong> in Papers 22 and 32 — every output is collected digitally as named files.
+    <span class="ko-sub">본교 10학년은 케임브리지 Zone 4(0417/13, 0417/22, 0417/32)로 응시합니다. 정확한 시험 날짜와 시간은 공식 수험표(Statement of Entry)를 반드시 확인하세요.</span>
+  </div>
+</section>
+
+<section class="block" id="spring-roadmap">
+  <div class="sec-head">
+    <span class="num">SP</span>
+    <h2>Spring Semester Roadmap — Units 6–8, April Mocks &amp; Zone 4 Exams</h2>
+    <span class="ko">봄 학기 진도표 (단원 6–8 · 4월 모의고사 · 케임브리지 Zone 4 본시험)</span>
+  </div>
+
+  <div class="roadmap-list">
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 1–3<br>1–19 Mar</div>
+      <div class="rm-body">
+        <strong>Unit 6 — ICT Applications + Paper 32 Spreadsheet Refresh (Unit 20)</strong>
+        <span>Communication, modelling, computer control, school/booking/banking/medicine, expert systems, retail, recognition (no MICR) &amp; GPS/GIS + Unit 20 refresh.</span>
+        <span class="ko-sub">단원 6 ICT 응용 분야 전체 + Paper 32 스프레드시트 복습</span>
+      </div>
+      <div class="rm-links">
+        <a href="study-guides/unit6-visuals.html">Unit 6 Visuals</a>
+        <a href="study-guides/units19-20.html">Unit 20</a>
+        <a href="practice/functions.html">Functions</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 4–6<br>22 Mar–9 Apr</div>
+      <div class="rm-body">
+        <strong>Unit 7 — Systems Life Cycle · Unit 8.3 — Security + Practical Mocks (6 &amp; 8 Apr)</strong>
+        <span>Analysis, design, testing (normal/abnormal/extreme), changeover methods, full 8.3 security threats &amp; prevention + Paper 22 Mock (6 Apr) &amp; Paper 32 Mock (8 Apr).</span>
+        <span class="ko-sub">단원 7 시스템 생명주기 · 단원 8.3 보안 위협 + 4월 실기 모의고사 (22 / 32)</span>
+      </div>
+      <div class="rm-links">
+        <a href="practice/paper2-simulator.html">Paper 2 Sim (Set D)</a>
+        <a href="practice/paper3-simulator.html">Paper 3 Sim (Set A)</a>
+        <a href="study-guides/units7-10.html">Units 7–8</a>
+        <a href="practice/unit21-web.html#ao-quest">AO Quest</a>
+        <a href="study-guides/checklists.html">P22 &amp; P32 Checklists</a>
+        <a href="https://www.igcse360.com/practice/ict-practicals/index.html" target="_blank" rel="noopener noreferrer">IGCSE360 Simulators &nearr;</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 7–10<br>12 Apr–7 May</div>
+      <div class="rm-body">
+        <strong>Cambridge Zone 4 Board Examinations — 0417/22, 0417/32 &amp; 0417/13</strong>
+        <span>April Window (16–22 Apr): Zone 4 Practicals <strong>0417/22</strong> &amp; <strong>0417/32</strong> (2027 Paperless) · 28 Apr: Paper 13 Theory Mock · May (before 8 May): Zone 4 <strong>0417/13</strong> Theory.</span>
+        <span class="ko-sub">케임브리지 Zone 4 본시험: 4월 실기(0417/22, 0417/32) · 4월 28일 모의 · 5월 이론(0417/13)</span>
+      </div>
+      <div class="rm-links">
+        <a href="past-papers.html">Past Papers</a>
+        <a href="study-guides/exam-techniques.html">Paper 13 Technique</a>
+        <a href="finals.html#g10">Zone 4 Checklists</a>
+      </div>
+    </div>
+
+    <div class="roadmap-row">
+      <div class="rm-wk">Weeks 11–18<br>10 May–Jun</div>
+      <div class="rm-body">
+        <strong>Board Candidates: Grade 11 Bridging Project · Non-Board: Targeted Revision &amp; Finals</strong>
+        <span>Board candidates build a full SLC client solution (database, spreadsheet, website); non-board students complete Paper 1, 2 &amp; 3 revision &amp; school finals.</span>
+        <span class="ko-sub">응시생: 11학년 연계 프로젝트 · 비응시생: 집중 복습 및 학교 기말고사</span>
+      </div>
+      <div class="rm-links">
+        <a href="IGCSE_ICT.html">All 21 Units</a>
+        <a href="practice/index.html">Practice Labs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /spring priority -->
+
+<!-- ======================================================= FALL FINALS & FALL ROADMAP BLOCK -->
+<div data-term-priority="fall">
+
 <section class="block" id="finals">
   <div class="sec-head">
-    <span class="num">01</span>
+    <span class="num">FA</span>
     <h2>Fall Final Exams — Monday, 4 January (2 Separate Exams)</h2>
-    <span class="ko">10학년 기말고사 · 1월 4일 (월) 2개 시험 (이론 1시간 30분 · 실기 1시간 30분)</span>
+    <span class="ko">10학년 가을 기말고사 · 1월 4일 (월) 2개 시험 (이론 1시간 30분 · 실기 1시간 30분)</span>
+  </div>
+
+  <div class="term-archive-banner" data-archive-for="fall">
+    <strong>Fall Finals Archive:</strong> The Monday 4 January Fall Finals have finished, so Cambridge Zone 4 (0417/13, 22, 32) and Spring units are now prioritized above. Every Fall revision pack and Unit 21 Live Lab below remains open for Paper 13 &amp; Paper 32 revision.
   </div>
 
   <div class="dual-exams">
@@ -210,46 +395,62 @@
     </a>
 
     <a class="path-card theory" href="practice/grade10.html">
-      <div class="path-kicker">Question Bank</div>
-      <h3>Units 1–3 &amp; Paper 2 Question Bank</h3>
+      <div class="path-kicker">Question Bank · Paper 13 &amp; 22</div>
+      <h3>Grade 10 — Paper 13 &amp; Paper 22 Question Bank</h3>
       <p>32 structured mark-schemed exam questions, MCQs and step-by-step EAL Answer Toolkit.</p>
-      <span class="ko-sub">단원 1–3 서술형 문제 은행 및 EAL 답변 구성 도구</span>
+      <span class="ko-sub">10학년 서술형 문제 은행 및 EAL 답변 구성 도구</span>
       <span class="path-cta">Open Question Bank →</span>
     </a>
   </div>
 
-  <h3>Exam 2: Practical Revision Pathway (Afternoon · 1 hr 30 min · Unit 21 ONLY) <span class="ko-line">오후 실기 시험 복습 순서 (단원 21 전용)</span></h3>
+  <h3>Exam 2: Practical Revision Pathway (Paper 32 Unit 21 &amp; Paper 22 Simulator) <span class="ko-line">실기 시험 복습 순서 (단원 21 웹 제작 · Paper 22 시뮬레이터)</span></h3>
   <div class="pathway-grid">
-    <a class="path-card practical" href="practice/g10-practical-quest.html">
-      <div class="path-kicker">Step 1 · Interactive AO Quest</div>
-      <h3>Unit 21 &amp; All-Practicals AO Quest</h3>
-      <p>18-card AO1/AO2/AO3 sort, 10-task 2027 paperless file-naming lab and 4 live auto-checked Paper 3 HTML/CSS coding missions.</p>
-      <span class="ko-sub">1단계: AO1/AO2/AO3 카드 분류, 2027 파일 저장 연습 및 Paper 3 실시간 코딩 미션</span>
-      <span class="path-cta">Start Unit 21 Quest →</span>
+    <a class="path-card practical" href="practice/unit21-web.html">
+      <div class="path-kicker">Step 1 · Canonical Unit 21 Studio</div>
+      <h3>Unit 21 Website Authoring Studio + AO Quest</h3>
+      <p>21.1–21.3 HTML &amp; CSS notes, 14-mission live HTML &amp; CSS lab, 18 MCQs, plus integrated AO1/AO2/AO3 card sort &amp; 2027 file-naming lab.</p>
+      <span class="ko-sub">1단계: 단원 21 핵심 정리, 14개 실시간 코딩 실습실, AO 카드 분류 및 2027 파일 저장 연습</span>
+      <span class="path-cta">Open Unit 21 Studio →</span>
     </a>
 
-    <a class="path-card practical" href="practice/unit21-web.html">
-      <div class="path-kicker">Step 2 · Dedicated Unit 21 Hub</div>
-      <h3>Unit 21 Website Authoring Guide</h3>
-      <p>21.1–21.3 HTML &amp; CSS notes, metatags, relative paths, tables (colspan/rowspan), HTML5 video, CSS cascade, 2 live labs &amp; 18 MCQs.</p>
-      <span class="ko-sub">2단계: 단원 21 핵심 정리, 2개 실시간 코딩 실습실 및 객관식 문제</span>
-      <span class="path-cta">Open Unit 21 Guide →</span>
+    <a class="path-card practical" href="practice/paper2-simulator.html">
+      <div class="path-kicker">Step 2 · Built-in Offline Simulator (70 Marks)</div>
+      <h3>Paper 2 Practical Simulator — Set D (Winter Resort)</h3>
+      <p>Full offline 70-mark Paper 22 simulation: Word document production, Access database queries/reports, PowerPoint master slides &amp; Evidence.</p>
+      <span class="ko-sub">2단계: 오프라인 Paper 22 70점 실기 시뮬레이터 (문서·데이터베이스·프레젠테이션·증빙)</span>
+      <span class="path-cta">Launch Paper 2 Simulator →</span>
+    </a>
+
+    <a class="path-card practical" href="practice/paper3-simulator.html">
+      <div class="path-kicker">Step 3 · Built-in Offline Simulator (70 Marks)</div>
+      <h3>Paper 3 Practical Simulator — Set A (Coral Coast)</h3>
+      <p>Full offline 70-mark Paper 32 simulation: Excel live formula engine (VLOOKUP, IF, SUMIF, COUNTIF), HTML/CSS Web Studio &amp; Evidence.</p>
+      <span class="ko-sub">3단계: 오프라인 Paper 32 70점 실기 시뮬레이터 (엑셀 수식·HTML/CSS 웹 제작·증빙)</span>
+      <span class="path-cta">Launch Paper 3 Simulator →</span>
     </a>
 
     <a class="path-card practical" href="study-guides/checklists.html#p3-web">
-      <div class="path-kicker">Step 3 · 2027 Submission Checklist</div>
+      <div class="path-kicker">Step 4 · 2027 Submission Checklist</div>
       <h3>Paper 3 Website &amp; Digital Saving Checklist</h3>
       <p>Unit 21 exam checklist, HTML5 <code>&lt;video&gt;</code> syntax, CSS candidate comment rule and zero-tolerance 2027 digital saving checks.</p>
-      <span class="ko-sub">3단계: 단원 21 시험 직전 체크리스트 및 2027 무인쇄 제출 점검</span>
+      <span class="ko-sub">4단계: 단원 21 시험 직전 체크리스트 및 2027 무인쇄 제출 점검</span>
       <span class="path-cta">Open Unit 21 Checklist →</span>
     </a>
 
     <a class="path-card practical" href="practice/paper3.html#web">
-      <div class="path-kicker">Step 4 · Extra Web Drills</div>
-      <h3>Paper 3 Extra Web Authoring Drills</h3>
-      <p>Additional HTML/CSS debugging exercises and Paper 3 troubleshooting tasks.</p>
-      <span class="ko-sub">4단계: 추가 HTML/CSS 오류 수정 및 실전 연습</span>
-      <span class="path-cta">Open Web Drills →</span>
+      <div class="path-kicker">Step 5 · Paper 32 Spreadsheets &amp; Web Lab</div>
+      <h3>Paper 3 Spreadsheets &amp; Weihai Cycle Hire Lab</h3>
+      <p>Unit 20 live Formula Lab (VLOOKUP/XLOOKUP/SUMIFS) plus Paper 32 live HTML/CSS troubleshooting lab.</p>
+      <span class="ko-sub">5단계: 단원 20 수식 실습실 및 Paper 32 웹 제작 오류 수정 연습</span>
+      <span class="path-cta">Open Paper 3 Lab →</span>
+    </a>
+
+    <a class="path-card practical" href="https://www.igcse360.com/practice/ict-practicals/index.html" target="_blank" rel="noopener noreferrer">
+      <div class="path-kicker">External Simulator · IGCSE360 (New Tab)</div>
+      <h3>IGCSE360 — Full Paper 2 &amp; Paper 3 Practical Simulator</h3>
+      <p>External 70-mark Paper 2 (Docs, Databases, Slides) &amp; Paper 3 (Spreadsheets, HTML/CSS) mock sets plus Chapters 11–21 Practical Quest Lab.</p>
+      <span class="ko-sub">외부 실습(새 탭): Paper 2·Paper 3 70점 실기 모의고사 시뮬레이터 및 단원 11–21 실습 랩</span>
+      <span class="path-cta">Open IGCSE360 Practicals ↗</span>
     </a>
   </div>
 </section>
@@ -257,9 +458,9 @@
 <!-- ======================================================= 02 FALL ROADMAP -->
 <section class="block" id="fall-roadmap">
   <div class="sec-head">
-    <span class="num">02</span>
-    <h2>Fall Semester Curriculum Roadmap — Units 1–5 + Paper 2</h2>
-    <span class="ko">가을 학기 진도표 (단원 1–5 이론 + Paper 2 문서·프레젠테이션·데이터베이스)</span>
+    <span class="num">U1–5</span>
+    <h2>Fall Semester Curriculum Roadmap — Units 1–5 + Paper 22 (Units 17–19)</h2>
+    <span class="ko">가을 학기 진도표 (단원 1–5 이론 + Paper 22 문서·프레젠테이션·데이터베이스)</span>
   </div>
 
   <div class="roadmap-list">
@@ -330,73 +531,13 @@
   </div>
 </section>
 
-<!-- ======================================================= 03 SPRING & CAMBRIDGE -->
-<section class="block" id="spring-roadmap">
-  <div class="sec-head">
-    <span class="num">03</span>
-    <h2>Spring Semester &amp; Cambridge 0417 Board Exams</h2>
-    <span class="ko">봄 학기 진도 및 케임브리지 공식 시험 일정</span>
-  </div>
+</div><!-- /fall priority -->
+</div><!-- /data-term-container -->
 
-  <div class="roadmap-list">
-    <div class="roadmap-row">
-      <div class="rm-wk">Weeks 1–3<br>1–19 Mar</div>
-      <div class="rm-body">
-        <strong>Unit 6 — ICT Applications + Paper 3 Spreadsheet Refresh</strong>
-        <span>Communication, modelling, computer control, school/booking/banking/medicine, expert systems, retail, recognition &amp; GPS/GIS + Unit 20 refresh.</span>
-        <span class="ko-sub">단원 6 ICT 응용 분야 전체 + Paper 3 스프레드시트 복습</span>
-      </div>
-      <div class="rm-links">
-        <a href="study-guides/unit6-visuals.html">Unit 6 Visuals</a>
-        <a href="study-guides/units19-20.html">Unit 20</a>
-      </div>
-    </div>
-
-    <div class="roadmap-row">
-      <div class="rm-wk">Weeks 4–6<br>22 Mar–9 Apr</div>
-      <div class="rm-body">
-        <strong>Unit 7 — Systems Life Cycle · Unit 8 — Safety &amp; Security + Practical Mocks</strong>
-        <span>Analysis, design, testing (normal/abnormal/extreme), changeover methods, full 8.3 security threats + Paper 2 (6 Apr) &amp; Paper 3 (8 Apr) mocks.</span>
-        <span class="ko-sub">단원 7 시스템 생명주기 · 단원 8 보안 위협 + 실기 모의고사</span>
-      </div>
-      <div class="rm-links">
-        <a href="study-guides/units7-10.html">Units 7–8</a>
-        <a href="study-guides/checklists.html">P2 &amp; P3 Checklists</a>
-      </div>
-    </div>
-
-    <div class="roadmap-row">
-      <div class="rm-wk">Weeks 7–10<br>12 Apr–7 May</div>
-      <div class="rm-body">
-        <strong>Cambridge IGCSE ICT Board Examinations</strong>
-        <span>16–22 April: Cambridge Practical Exams (Papers 2 &amp; 3) · 28 April: Theory Mock · Before 8 May: Cambridge Paper 1 (Theory).</span>
-        <span class="ko-sub">케임브리지 공식 시험: 실기(4월 16–22일) · 이론(5월 8일 이전)</span>
-      </div>
-      <div class="rm-links">
-        <a href="past-papers.html">Past Papers</a>
-        <a href="study-guides/exam-techniques.html">Paper 1 Technique</a>
-      </div>
-    </div>
-
-    <div class="roadmap-row">
-      <div class="rm-wk">Weeks 11–18<br>10 May–Jun</div>
-      <div class="rm-body">
-        <strong>Board Students: Grade 11 Bridging Project · Non-Board: Targeted Revision &amp; Finals</strong>
-        <span>Board candidates build a full SLC client solution (database, spreadsheet, website); non-board students complete Paper 1, 2 &amp; 3 revision &amp; school finals.</span>
-        <span class="ko-sub">응시생: 11학년 연계 프로젝트 · 비응시생: 집중 복습 및 학교 기말고사</span>
-      </div>
-      <div class="rm-links">
-        <a href="IGCSE_ICT.html">All 21 Units</a>
-        <a href="practice/index.html">Practice Labs</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================================================= 04 EAL EXAM TOOLKIT -->
+<!-- ======================================================= EAL EXAM TOOLKIT -->
 <section class="block" id="eal-support">
   <div class="sec-head">
-    <span class="num">04</span>
+    <span class="num">EAL</span>
     <h2>Grade 10 EAL Exam-Writing Toolkit</h2>
     <span class="ko">10학년 EAL 이론·실기 고득점 작성 도구</span>
   </div>
@@ -455,5 +596,7 @@
   } catch (e) {}
 })();
 </script>
+<script src="assets/term-mode.js"></script>
+<script src="assets/site-nav.js"></script>
 </body>
 </html>

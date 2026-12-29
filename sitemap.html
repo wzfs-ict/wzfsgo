@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Sitemap Mind Map — Mr. Joshua's ICT | WZFS</title>
+<meta name="description" content="Visual interactive mind map and structured sitemap of all canonical pages across Primary ICT, Grade 8, Grade 9, Grade 10 Cambridge IGCSE ICT 0417, Study Guides, and Paper 2 & Paper 3 Practical Simulators.">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #dbe3ee;
+    --border-strong: #bcc8d8;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --navy: #14365d;
+    --font: "Plus Jakarta Sans", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "Consolas", monospace;
+    --c-primary: #d97706;
+    --c-g8: #0e7c86;
+    --c-g9: #b45309;
+    --c-g10: #1d4ed8;
+    --c-guides: #6d28d9;
+    --c-exams: #15803d;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 2px solid var(--c-g10);
+    outline-offset: 2px;
+  }
+
+  /* Top Navigation Bar (3-zone contract) */
+  .grade-bar {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-bottom: 1px solid #1e293b;
+    flex-shrink: 0;
+  }
+  .grade-bar .wrap {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 9px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-mark {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pathway-tabs {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .pathway-tabs a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .pathway-tabs a:hover { color: #ffffff; border-bottom-color: #64748b; }
+  .pathway-tabs a.current { color: #fbbf24; border-bottom-color: #fbbf24; }
+  .eal-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  /* Workspace Toolbar */
+  .toolbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+    flex-shrink: 0;
+  }
+  .toolbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .title-block .sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-box input {
+    width: 230px;
+    padding: 6px 10px 6px 30px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .search-box svg {
+    position: absolute;
+    left: 9px;
+    pointer-events: none;
+    color: var(--muted);
+  }
+  .seg {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+  .tool-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+  .tool-btn:hover { background: var(--surface-2); color: var(--ink); }
+
+  /* Branch Filter Strip */
+  .filter-strip {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 18px;
+    flex-shrink: 0;
+  }
+  .filter-strip-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .branch-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .bf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .bf-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .bf-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+  .bf-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .map-hint {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Main Split Stage */
+  .stage-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    min-height: 580px;
+    position: relative;
+  }
+  @media (max-width: 1024px) {
+    .stage-layout { grid-template-columns: 1fr; }
+    .inspector { border-left: 0; border-top: 1px solid var(--border); }
+  }
+
+  /* Mind Map Canvas */
+  .canvas-wrap {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 1px 1px, #dce4ef 1px, transparent 0) 0 0 / 24px 24px,
+      #f8fafc;
+    cursor: grab;
+    min-height: 620px;
+  }
+  .canvas-wrap.dragging { cursor: grabbing; }
+  .canvas-wrap[hidden] { display: none !important; }
+  #mindmap-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+  }
+  .zoom-controls {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  }
+  .zoom-controls button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 5px;
+    min-width: 30px;
+  }
+  .zoom-controls button:hover { background: var(--surface-2); color: var(--ink); }
+  .zoom-pct {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 0 6px;
+    min-width: 44px;
+    text-align: center;
+  }
+
+  /* SVG Mind Map Node Styling */
+  .mm-link {
+    fill: none;
+    stroke-linecap: round;
+    transition: opacity 0.18s;
+  }
+  .mm-node {
+    cursor: pointer;
+    transition: opacity 0.18s;
+  }
+  .mm-node.dimmed, .mm-link.dimmed { opacity: 0.16; }
+  .mm-node rect.node-box {
+    transition: stroke-width 0.15s, filter 0.15s;
+  }
+  .mm-node:hover rect.node-box {
+    filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+  }
+  .mm-node.is-selected rect.node-box {
+    stroke-width: 2.5px;
+    filter: drop-shadow(0 4px 12px rgba(29, 78, 216, 0.22));
+  }
+  .mm-node.is-match rect.node-box {
+    stroke: #f59e0b !important;
+    stroke-width: 2.6px;
+  }
+
+  /* Structured Tree View */
+  .tree-wrap {
+    overflow-y: auto;
+    padding: 24px 24px 48px;
+    background: var(--bg);
+  }
+  .tree-wrap[hidden] { display: none !important; }
+  .tree-grid {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .tree-branch {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .tree-branch-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tree-branch-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .tree-branch-head span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .tree-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tree-list a {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    padding: 7px 9px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+  }
+  .tree-list a:hover {
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+  .tree-list strong { font-size: 13px; color: var(--ink); }
+  .tree-list small { font-size: 11.5px; color: var(--muted); }
+  .tree-list .sub-tabs {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #0e7c86;
+    margin-top: 2px;
+  }
+
+  /* Right Inspector Panel */
+  .inspector {
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+  }
+  .insp-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .insp-title {
+    margin: 4px 0 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .insp-path {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--c-g10);
+    background: var(--surface-2);
+    padding: 5px 8px;
+    border-radius: 6px;
+    word-break: break-all;
+  }
+  .insp-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .insp-tabs-box {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .insp-tabs-box h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .insp-tab-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .insp-tab-links a {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy);
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .insp-tab-links a:hover { background: #e2ecf7; border-color: var(--navy); }
+  .insp-open-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--navy);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--navy);
+  }
+  .insp-open-btn:hover { background: #0f294a; }
+  .insp-stats {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .insp-stat strong {
+    display: block;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  @media print {
+    .grade-bar, .toolbar, .filter-strip, .zoom-controls, .inspector { display: none !important; }
+    .stage-layout { display: block; }
+    .canvas-wrap { display: none !important; }
+    .tree-wrap { display: block !important; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grade-bar noprint">
+  <div class="wrap">
+    <a class="brand-mark" href="index.html">Mr. Joshua's ICT</a>
+    <nav class="pathway-tabs" aria-label="Grade pathways">
+      <a href="index.html">Home</a>
+      <a href="primary.html">Primary</a>
+      <a href="middle.html">Grade 8</a>
+      <a href="grade9.html">Grade 9</a>
+      <a href="grade10.html">Grade 10</a>
+      <a href="finals.html">Exams Hub</a>
+      <a href="sitemap.html" class="current" aria-current="page">Mind Map</a>
+    </nav>
+    <div class="eal-controls"></div>
+  </div>
+</div>
+
+<div class="toolbar noprint">
+  <div class="toolbar-inner">
+    <div class="title-block">
+      <h1>Website Sitemap Mind Map</h1>
+      <div class="sub">All 36 canonical pages across Primary ICT, Grades 8–10, Study Guides, and Paper 2 &amp; Paper 3 Practical Simulators</div>
+    </div>
+    <div class="controls-row">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="mm-search" type="search" placeholder="Highlight topic, unit or paper..." aria-label="Search mind map">
+      </div>
+      <div class="seg" role="group" aria-label="View mode">
+        <button type="button" id="btn-view-map" class="active">Mind Map</button>
+        <button type="button" id="btn-view-tree">Directory Tree</button>
+      </div>
+      <button type="button" class="tool-btn" id="btn-expand-all">Expand all</button>
+      <button type="button" class="tool-btn" id="btn-collapse-all">Collapse</button>
+      <button type="button" class="tool-btn" onclick="window.print()">Print Map</button>
+    </div>
+  </div>
+</div>
+
+<div class="filter-strip noprint">
+  <div class="filter-strip-inner">
+    <div class="branch-filters" id="branch-filters" role="group" aria-label="Filter branches">
+      <button type="button" class="bf-btn active" data-branch="all">All Branches</button>
+      <button type="button" class="bf-btn" data-branch="primary"><span class="bf-swatch" style="background:var(--c-primary)"></span>Primary (G2–5)</button>
+      <button type="button" class="bf-btn" data-branch="g8"><span class="bf-swatch" style="background:var(--c-g8)"></span>Grade 8</button>
+      <button type="button" class="bf-btn" data-branch="g9"><span class="bf-swatch" style="background:var(--c-g9)"></span>Grade 9</button>
+      <button type="button" class="bf-btn" data-branch="g10"><span class="bf-swatch" style="background:var(--c-g10)"></span>Grade 10 (Zone 4)</button>
+      <button type="button" class="bf-btn" data-branch="guides"><span class="bf-swatch" style="background:var(--c-guides)"></span>Study Guides</button>
+      <button type="button" class="bf-btn" data-branch="exams"><span class="bf-swatch" style="background:var(--c-exams)"></span>Simulators &amp; Exams</button>
+    </div>
+    <div class="map-hint">Click any node to inspect · Double-click to open page · Drag to pan · Scroll to zoom</div>
+  </div>
+</div>
+
+<main class="stage-layout">
+  <div class="canvas-wrap" id="canvas-wrap">
+    <svg id="mindmap-svg" role="img" aria-label="Interactive Sitemap Mind Map">
+      <g id="mm-viewport"></g>
+    </svg>
+    <div class="zoom-controls" aria-label="Zoom controls">
+      <button type="button" id="zoom-out" title="Zoom out">−</button>
+      <span class="zoom-pct" id="zoom-pct">100%</span>
+      <button type="button" id="zoom-in" title="Zoom in">+</button>
+      <button type="button" id="zoom-fit" title="Fit to screen">Fit</button>
+    </div>
+  </div>
+
+  <div class="tree-wrap" id="tree-wrap" hidden>
+    <div class="tree-grid" id="tree-grid"></div>
+  </div>
+
+  <aside class="inspector" id="inspector" aria-live="polite">
+    <div class="insp-kicker" id="insp-kicker">CENTRAL PORTAL · AY 2026–27</div>
+    <h2 class="insp-title" id="insp-title">Mr. Joshua's ICT — WZFS</h2>
+    <div class="insp-path" id="insp-path">index.html</div>
+    <p class="insp-desc" id="insp-desc">Select any node on the mind map to inspect its contents, integrated studio tabs, and direct link. Double-click any node to open the page immediately.</p>
+    <a class="insp-open-btn" id="insp-open" href="index.html">Open Page &rarr;</a>
+    <div class="insp-tabs-box" id="insp-tabs-box" hidden>
+      <h3>Integrated Studio Tabs</h3>
+      <div class="insp-tab-links" id="insp-tab-links"></div>
+    </div>
+    <div class="insp-stats">
+      <div class="insp-stat"><strong>36</strong>Canonical Pages</div>
+      <div class="insp-stat"><strong>6</strong>Learning Branches</div>
+      <div class="insp-stat"><strong>2</strong>Offline 70-Mark Sims</div>
+      <div class="insp-stat"><strong>9</strong>Legacy Redirects</div>
+    </div>
+  </aside>
+</main>
+
+<script src="assets/site-nav.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var MINDMAP = {
+    id: "root",
+    label: "Mr. Joshua's ICT",
+    sub: "WZFS · AY 2026–27",
+    href: "index.html",
+    desc: "Main landing portal separating Primary ICT (Grades 2–5), Grade 8 IGCSE Foundation, Grade 9 (Year 1), and Grade 10 (Year 2 · Cambridge Zone 4) with shared EAL bilingual controls.",
+    branches: [
+      /* LEFT SIDE BRANCHES (3) */
+      {
+        id: "primary",
+        side: "left",
+        color: "#d97706",
+        soft: "#fef3c7",
+        label: "Primary ICT (G2–5)",
+        sub: "6 Pages · Scratch & Core Skills",
+        href: "primary.html",
+        desc: "Structured 36-week Primary ICT curriculum for Grades 2–5 covering keyboarding, digital citizenship, Scratch coding, and weekly classroom routines.",
+        children: [
+          { id: "p-hub", label: "Primary ICT Hub", sub: "Overview & Progression", href: "primary.html", desc: "Overview of Primary ICT pathways from Grade 2 to Grade 5 at WZFS." },
+          { id: "p-g2", label: "Grade 2 ICT", sub: "36-Week Plan", href: "primary/grade2.html", desc: "Foundational mouse/keyboard fluency, safe web exploration, and creative media." },
+          { id: "p-g3", label: "Grade 3 ICT", sub: "36-Week Plan", href: "primary/grade3.html", desc: "Document basics, logical sequencing, and introductory Scratch projects." },
+          { id: "p-g4", label: "Grade 4 ICT", sub: "36-Week Plan", href: "primary/grade4.html", desc: "Structured documents, data tables, branching algorithms, and animations." },
+          { id: "p-g5", label: "Grade 5 ICT", sub: "36-Week Plan", href: "primary/grade5.html", desc: "Pre-Middle transition: presentations, multi-scene coding, and digital safety." },
+          { id: "p-how", label: "How Every Week Runs", sub: "Classroom Routine", href: "primary/how-we-learn.html", desc: "Weekly ICT teaching routine and expectation guide for Primary classes." }
+        ]
+      },
+      {
+        id: "g8",
+        side: "left",
+        color: "#0e7c86",
+        soft: "#e0f2fe",
+        label: "Grade 8 Foundation",
+        sub: "4 Pages · 3 Canonical Studios",
+        href: "middle.html",
+        desc: "Grade 8 IGCSE Foundation pathway uniting HTML/CSS/JavaScript, Inkscape Vector Graphics, and Spring Spreadsheets & Python inside three canonical tabbed studios.",
+        children: [
+          { id: "g8-hub", label: "Grade 8 Pathway Hub", sub: "Term Roadmap", href: "middle.html", desc: "Central hub for Grade 8 Fall (Web 70% · Vector 30%) and Spring (Spreadsheets & Python) pathways." },
+          {
+            id: "g8-web", label: "Web Development Studio", sub: "HTML · CSS · JS + Quests", href: "practice/grade8-web.html",
+            desc: "Canonical studio uniting full HTML/CSS/JS study notes, 2 live sandboxes, 13 HTML/CSS coding missions, and 10 JavaScript DOM missions.",
+            tabs: [
+              { label: "Study Guide & Sandboxes", href: "practice/grade8-web.html" },
+              { label: "HTML & CSS Quest (13 Missions)", href: "practice/grade8-web.html#html-css-quest" },
+              { label: "JavaScript Quest & DOM Lab", href: "practice/grade8-web.html#js-quest" }
+            ]
+          },
+          {
+            id: "g8-vec", label: "Vector Graphics Studio", sub: "Inkscape · SVG · Mock", href: "practice/grade8.html",
+            desc: "Unit 12 foundation studio combining Inkscape tools, live SVG XML editor, Weekly Task Cards, AO1/AO2/AO3 Lab, and Timed Mock Test.",
+            tabs: [
+              { label: "Vector Graphics Guide", href: "practice/grade8.html" },
+              { label: "Weekly Inkscape Tasks", href: "practice/grade8.html#tasks" },
+              { label: "SVG & AO1/AO2/AO3 Lab", href: "practice/grade8.html#ao-lab" },
+              { label: "Timed Mock Test", href: "practice/grade8.html#mock" }
+            ]
+          },
+          {
+            id: "g8-spr", label: "Spreadsheets & Python Studio", sub: "Spring Lab + PAR/AO", href: "practice/g8-spring-lab.html",
+            desc: "Topic 20 preview (BIDMAS, SUM/IF/VLOOKUP), Python loops/lists/CSV, live Code-Trace Predictor, and Normal/Abnormal/Extreme testing.",
+            tabs: [
+              { label: "Spring Lab (Sheets & Python)", href: "practice/g8-spring-lab.html" },
+              { label: "Testing, PAR & File-Naming Lab", href: "practice/g8-spring-lab.html#ao-lab" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "g9",
+        side: "left",
+        color: "#b45309",
+        soft: "#ffedd5",
+        label: "Grade 9 (IGCSE Year 1)",
+        sub: "4 Core Pages · U9–17 & U20–21",
+        href: "grade9.html",
+        desc: "Cambridge IGCSE ICT 0417 Year 1 pathway: Fall Document Production mastery (Units 9–17) and Spring Paper 3 Spreadsheets & Website Authoring (Units 20–21).",
+        children: [
+          { id: "g9-hub", label: "Grade 9 Pathway Hub", sub: "Year 1 Roadmap", href: "grade9.html", desc: "Main Grade 9 hub linking Fall Document Production, Spring Paper 3, and both offline practical simulators." },
+          {
+            id: "g9-u11", label: "Units 11–17 Complete Guide", sub: "Incl. U12 & U13–16 Packs", href: "study-guides/units11-17.html",
+            desc: "Unified Document Production mastery guide covering File Management, Unit 12 Images, Units 13–16 Layout/Styles/Proofing/Charts, and Unit 17.",
+            tabs: [
+              { label: "Units 11–17 Mastery Guide", href: "study-guides/units11-17.html" },
+              { label: "Unit 12 Images AO Pack", href: "study-guides/units11-17.html#unit12" },
+              { label: "Units 13–16 Layout/Styles Pack", href: "study-guides/units11-17.html#units13-16" }
+            ]
+          },
+          {
+            id: "g9-prac", label: "Grade 9 Practice Studio", sub: "Drills + MSREVIEW AO Quest", href: "practice/grade9.html",
+            desc: "Units 9–17 practice bank, aspect-ratio checks, 16 mark-schemed exam questions, plus the integrated MSREVIEW layout inspector & AO Quest.",
+            tabs: [
+              { label: "Grade 9 Practice Bank", href: "practice/grade9.html" },
+              { label: "AO1/AO2/AO3 Quest & MSREVIEW", href: "practice/grade9.html#ao-quest" }
+            ]
+          },
+          { id: "g9-fn", label: "Spreadsheet Functions Glossary", sub: "Unit 20 Live Sandbox", href: "practice/functions.html", desc: "Interactive Cambridge 0417 Section 20 function reference with live editable cells." }
+        ]
+      },
+
+      /* RIGHT SIDE BRANCHES (3) */
+      {
+        id: "g10",
+        side: "right",
+        color: "#1d4ed8",
+        soft: "#dbeafe",
+        label: "Grade 10 (Zone 4 · 0417)",
+        sub: "6 Pages · Papers 13, 22 & 32",
+        href: "grade10.html",
+        desc: "Cambridge IGCSE ICT 0417 Year 2 & Administrative Zone 4 preparation: April Practicals (0417/22 & 0417/32 · Paperless) and May Theory (0417/13).",
+        children: [
+          { id: "g10-hub", label: "Grade 10 Pathway Hub", sub: "Zone 4 Schedule & Links", href: "grade10.html", desc: "Master dashboard for Cambridge Zone 4 April practicals, May Paper 13 theory, and full curriculum roadmap." },
+          { id: "g10-th", label: "Paper 13 Theory Mock", sub: "Units 1–10 · 20 MCQs + Cards", href: "study-guides/grade10-theory.html", desc: "Timed Paper 13 theory revision linking canonical Units 1–10 study guides with 20 MCQs, 14 blanks, 8 exam Qs, and 28 flashcards." },
+          { id: "g10-qb", label: "Grade 10 Question Bank", sub: "Paper 13 & 22 · 32 Qs", href: "practice/grade10.html", desc: "32 mark-schemed structured questions, MCQs, and EAL Answer Toolkit across Grade 10 syllabus." },
+          { id: "g10-db", label: "Unit 18 Databases Lab", sub: "Paper 22 · Queries & Keys", href: "practice/databases.html", desc: "Interactive relational database lab covering CSV import, keys, 1-to-many relationships, calculated queries, and reports." },
+          { id: "g10-p3", label: "Paper 32 Formula & Web Lab", sub: "Unit 20 + Weihai Cycle Hire", href: "practice/paper3.html", desc: "Live Unit 20 Formula Lab (VLOOKUP/XLOOKUP/SUMIFS/COUNTIFS), test tables, and Weihai Cycle Hire HTML/CSS lab." },
+          {
+            id: "g10-u21", label: "Unit 21 Web Authoring Studio", sub: "14-Mission Lab + AO Quest", href: "practice/unit21-web.html",
+            desc: "Canonical Paper 32 Unit 21 studio with full 21.1–21.3 HTML/CSS notes, 14 auto-checked coding missions, 18 MCQs, and integrated AO Quest.",
+            tabs: [
+              { label: "Unit 21 Guide & 14-Mission Lab", href: "practice/unit21-web.html" },
+              { label: "Unit 21 AO Sort & 2027 File Lab", href: "practice/unit21-web.html#ao-quest" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "guides",
+        side: "right",
+        color: "#6d28d9",
+        soft: "#ede9fe",
+        label: "Study Guides (U1–21)",
+        sub: "9 Pages · Bilingual Glossaries",
+        href: "study-guides/index.html",
+        desc: "Complete Cambridge 0417 (2026–2028) study packs with NAME·SAY·TIE model answers, PAR frames, SVG diagrams, and EN/한국어 glossaries.",
+        children: [
+          { id: "sg-idx", label: "Study Guides Directory", sub: "Filter by Grade", href: "study-guides/index.html", desc: "Grade-filtered index of all study guides across Grades 8, 9, and 10." },
+          { id: "sg-u1", label: "Unit 1 — Computer Systems", sub: "Hardware · OS · AI/XR", href: "study-guides/unit1.html", desc: "Hardware, software, ADC/DAC, RAM vs ROM, OS interfaces, emerging technologies & 33-term glossary." },
+          { id: "sg-u2", label: "Unit 2 — I/O & DDE (No MICR)", sub: "Devices · Pros/Cons", href: "study-guides/unit2.html", desc: "Every input, direct data entry (excluding MICR), and output device with scenario tables & 41-term glossary." },
+          { id: "sg-u35", label: "Units 3–5 — Storage, Net & IT", sub: "AO3 Scenario Matcher", href: "study-guides/units3-5.html", desc: "Magnetic/optical/SSD storage, routers/switches/Wi-Fi/Bluetooth/cloud, smart devices, and health effects." },
+          { id: "sg-u6", label: "Unit 6 — Visual Diagrams", sub: "7 Offline SVGs + Card Sort", href: "study-guides/unit6-visuals.html", desc: "7 crisp offline SVG diagrams (Control Loop, Booking Lock, Expert System, POS, Recognition, GPS/GIS) + 12-card sort." },
+          { id: "sg-u710", label: "Units 7–10 — SLC, Safety & Comms", sub: "Full U7 & U8.3 Security", href: "study-guides/units7-10.html", desc: "Systems Life Cycle (Unit 7), Physical/eSafety & 8.3 Security, Audience & Copyright (Unit 9), and Communication (Unit 10)." },
+          { id: "sg-u1920", label: "Units 19–20 — Slides & Sheets", sub: "Formula Checker + Cards", href: "study-guides/units19-20.html", desc: "Master slides, handouts/notes PDF exports, absolute references, VLOOKUP/XLOOKUP, and nested IF." },
+          { id: "sg-tech", label: "Paper 13 Exam Techniques", sub: "Connectives & Zero-Mark Traps", href: "study-guides/exam-techniques.html", desc: "Command words, connectives, 4 banned zero-mark words, and keyword-to-mark mapping drills." },
+          { id: "sg-chk", label: "Paper 22 & 32 Checklists", sub: "2027 Paperless · EN/KR", href: "study-guides/checklists.html", desc: "Interactive bilingual checklists for Paper 22 Documents/Databases/Slides and Paper 32 Spreadsheets/Web." }
+        ]
+      },
+      {
+        id: "exams",
+        side: "right",
+        color: "#15803d",
+        soft: "#dcfce7",
+        label: "Simulators & Exams Hub",
+        sub: "6 Pages · Offline 70-Mark Labs",
+        href: "finals.html",
+        desc: "Built-in offline 70-mark desktop practical simulators for Paper 2 and Paper 3, plus the Assessments Hub, 21-Unit Syllabus Map, and Past Papers archive.",
+        children: [
+          { id: "ex-p2", label: "Paper 2 Practical Simulator", sub: "Set D — Winter Resort · 70 Marks", href: "practice/paper2-simulator.html", desc: "Offline 70-mark Paper 22 virtual desktop: Word Document Production (30), Access Database (20), PowerPoint Slides (20) & Evidence." },
+          { id: "ex-p3", label: "Paper 3 Practical Simulator", sub: "Set A — Coral Coast · 70 Marks", href: "practice/paper3-simulator.html", desc: "Offline 70-mark Paper 32 virtual desktop: Excel Data Analysis with live formula engine (35), HTML/CSS Web Studio (35) & Evidence." },
+          { id: "ex-fin", label: "Exams & Assessments Hub", sub: "Zone 4 · Spring & Fall", href: "finals.html", desc: "Timetable, live countdowns, grade filter, and exam-day golden rules for Grades 8, 9, and 10." },
+          { id: "ex-syl", label: "0417 Complete 21-Unit Map", sub: "Syllabus 2026–2028", href: "IGCSE_ICT.html", desc: "All 21 Cambridge 0417 units mapped directly to study guides, interactive labs, and simulators." },
+          { id: "ex-pp", label: "Past Papers Archive", sub: "2018–2024 · QP / MS / SF", href: "past-papers.html", desc: "Searchable archive of Cambridge 0417 past question papers, mark schemes, source files, and bulk download script." },
+          { id: "ex-pi", label: "Practice Labs Directory", sub: "All Canonical Studios", href: "practice/index.html", desc: "Clean cross-grade directory listing every canonical practice studio and both practical simulators." }
+        ]
+      }
+    ]
+  };
+
+  /* State */
+  var collapsed = {};
+  var activeBranch = "all";
+  var searchQuery = "";
+  var selectedId = "root";
+  var pan = { x: 0, y: 0 };
+  var zoom = 1;
+  var dragging = false;
+  var dragStart = { x: 0, y: 0 };
+  var nodeLookup = {};
+
+  var svgEl = document.getElementById("mindmap-svg");
+  var vpEl = document.getElementById("mm-viewport");
+  var canvasWrap = document.getElementById("canvas-wrap");
+  var treeWrap = document.getElementById("tree-wrap");
+  var treeGrid = document.getElementById("tree-grid");
+  var zoomPctEl = document.getElementById("zoom-pct");
+
+  function ns(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) { el.setAttribute(k, String(attrs[k])); });
+    }
+    return el;
+  }
+
+  function matchesSearch(item) {
+    if (!searchQuery) return false;
+    var hay = (item.label + " " + (item.sub || "") + " " + (item.desc || "") + " " + (item.href || "")).toLowerCase();
+    return hay.indexOf(searchQuery) !== -1;
+  }
+
+  function selectNode(node, branchMeta) {
+    selectedId = node.id;
+    document.getElementById("insp-kicker").textContent = branchMeta ? branchMeta.label.toUpperCase() : "CENTRAL PORTAL · AY 2026–27";
+    document.getElementById("insp-title").textContent = node.label;
+    document.getElementById("insp-path").textContent = node.href || "index.html";
+    document.getElementById("insp-desc").textContent = node.desc || "";
+    var openBtn = document.getElementById("insp-open");
+    openBtn.href = node.href || "index.html";
+
+    var tabsBox = document.getElementById("insp-tabs-box");
+    var tabsLinks = document.getElementById("insp-tab-links");
+    if (node.tabs && node.tabs.length) {
+      tabsBox.hidden = false;
+      tabsLinks.innerHTML = node.tabs.map(function (t) {
+        return '<a href="' + t.href + '">' + t.label + ' &rarr;</a>';
+      }).join("");
+    } else if (node.children && node.children.length) {
+      tabsBox.hidden = false;
+      tabsBox.querySelector("h3").textContent = "Pages in this Branch (" + node.children.length + ")";
+      tabsLinks.innerHTML = node.children.map(function (c) {
+        return '<a href="' + c.href + '">' + c.label + ' &rarr;</a>';
+      }).join("");
+    } else {
+      tabsBox.hidden = true;
+      tabsLinks.innerHTML = "";
+    }
+    if (node.tabs && node.tabs.length) {
+      tabsBox.querySelector("h3").textContent = "Integrated Studio Tabs";
+    }
+    renderMindMap();
+  }
+
+  function computeLayout() {
+    var CX = 0, CY = 0;
+    var BRANCH_X = 275;
+    var LEAF_X = 560;
+    var LEAF_H = 54;
+    var BRANCH_GAP = 32;
+
+    var nodes = [];
+    var links = [];
+    nodeLookup = {};
+
+    var rootNode = {
+      id: "root", type: "root", x: CX, y: CY, w: 204, h: 68,
+      data: MINDMAP, branch: null
+    };
+    nodes.push(rootNode);
+    nodeLookup.root = rootNode;
+
+    ["left", "right"].forEach(function (side) {
+      var dir = side === "left" ? -1 : 1;
+      var sideBranches = MINDMAP.branches.filter(function (b) { return b.side === side; });
+
+      var branchBlocks = sideBranches.map(function (b) {
+        var isCollapsed = !!collapsed[b.id];
+        var count = isCollapsed ? 1 : Math.max(1, b.children.length);
+        var height = count * LEAF_H;
+        return { b: b, height: height, isCollapsed: isCollapsed };
+      });
+
+      var totalH = branchBlocks.reduce(function (s, blk) { return s + blk.height; }, 0) +
+                   Math.max(0, branchBlocks.length - 1) * BRANCH_GAP;
+      var cursorY = CY - totalH / 2;
+
+      branchBlocks.forEach(function (blk) {
+        var b = blk.b;
+        var by = cursorY + blk.height / 2;
+        var bx = CX + dir * BRANCH_X;
+        var bNode = {
+          id: b.id, type: "branch", side: side, x: bx, y: by, w: 214, h: 52,
+          color: b.color, soft: b.soft, data: b, branch: b, isCollapsed: blk.isCollapsed
+        };
+        nodes.push(bNode);
+        nodeLookup[b.id] = bNode;
+
+        links.push({
+          from: { x: CX + dir * (rootNode.w / 2), y: CY },
+          to: { x: bx - dir * (bNode.w / 2), y: by },
+          color: b.color, width: 3, branchId: b.id, leafId: null
+        });
+
+        if (!blk.isCollapsed) {
+          b.children.forEach(function (c, idx) {
+            var ly = cursorY + idx * LEAF_H + LEAF_H / 2;
+            var lx = CX + dir * LEAF_X;
+            var lNode = {
+              id: c.id, type: "leaf", side: side, x: lx, y: ly, w: 236, h: 42,
+              color: b.color, soft: b.soft, data: c, branch: b
+            };
+            nodes.push(lNode);
+            nodeLookup[c.id] = lNode;
+
+            links.push({
+              from: { x: bx + dir * (bNode.w / 2), y: by },
+              to: { x: lx - dir * (lNode.w / 2), y: ly },
+              color: b.color, width: 1.8, branchId: b.id, leafId: c.id
+            });
+          });
+        }
+
+        cursorY += blk.height + BRANCH_GAP;
+      });
+    });
+
+    return { nodes: nodes, links: links };
+  }
+
+  function applyTransform() {
+    vpEl.setAttribute("transform", "translate(" + pan.x + "," + pan.y + ") scale(" + zoom + ")");
+    zoomPctEl.textContent = Math.round(zoom * 100) + "%";
+  }
+
+  function fitToView() {
+    var rect = canvasWrap.getBoundingClientRect();
+    var w = rect.width || 1000;
+    var h = rect.height || 640;
+    var layout = computeLayout();
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    layout.nodes.forEach(function (n) {
+      minX = Math.min(minX, n.x - n.w / 2);
+      maxX = Math.max(maxX, n.x + n.w / 2);
+      minY = Math.min(minY, n.y - n.h / 2);
+      maxY = Math.max(maxY, n.y + n.h / 2);
+    });
+    var pad = 42;
+    var contentW = (maxX - minX) + pad * 2;
+    var contentH = (maxY - minY) + pad * 2;
+    zoom = Math.min(1.05, Math.max(0.45, Math.min(w / contentW, h / contentH)));
+    var midX = (minX + maxX) / 2;
+    var midY = (minY + maxY) / 2;
+    pan.x = w / 2 - midX * zoom;
+    pan.y = h / 2 - midY * zoom;
+    applyTransform();
+  }
+
+  function renderMindMap() {
+    var layout = computeLayout();
+    vpEl.innerHTML = "";
+
+    var hasSearch = searchQuery.length > 0;
+    var matchingIds = {};
+    if (hasSearch) {
+      layout.nodes.forEach(function (n) {
+        if (matchesSearch(n.data)) {
+          matchingIds[n.id] = true;
+          if (n.branch) matchingIds[n.branch.id] = true;
+          matchingIds.root = true;
+        }
+      });
+    }
+
+    /* Draw curved bezier connectors */
+    layout.links.forEach(function (l) {
+      var dx = (l.to.x - l.from.x) * 0.52;
+      var d = "M " + l.from.x + " " + l.from.y +
+              " C " + (l.from.x + dx) + " " + l.from.y + ", " +
+                      (l.to.x - dx) + " " + l.to.y + ", " +
+                      l.to.x + " " + l.to.y;
+      var dimmed = (activeBranch !== "all" && l.branchId !== activeBranch) ||
+                   (hasSearch && !matchingIds[l.leafId || l.branchId]);
+      var path = ns("path", {
+        d: d,
+        stroke: l.color,
+        "stroke-width": l.width,
+        "stroke-opacity": dimmed ? 0.16 : 0.72,
+        class: "mm-link" + (dimmed ? " dimmed" : "")
+      });
+      vpEl.appendChild(path);
+    });
+
+    /* Draw nodes */
+    layout.nodes.forEach(function (n) {
+      var isBranchFiltered = activeBranch !== "all" && n.type !== "root" && n.branch && n.branch.id !== activeBranch;
+      var isSearchDimmed = hasSearch && !matchingIds[n.id];
+      var isMatch = hasSearch && matchesSearch(n.data);
+      var cls = "mm-node" +
+        (isBranchFiltered || isSearchDimmed ? " dimmed" : "") +
+        (selectedId === n.id ? " is-selected" : "") +
+        (isMatch ? " is-match" : "");
+
+      var g = ns("g", { class: cls, transform: "translate(" + (n.x - n.w / 2) + "," + (n.y - n.h / 2) + ")" });
+
+      if (n.type === "root") {
+        g.appendChild(ns("rect", {
+          class: "node-box", x: 0, y: 0, width: n.w, height: n.h, rx: 12,
+          fill: "#0f172a", stroke: "#fbbf24", "stroke-width": 2.2
+        }));
+        var t1 = ns("text", { x: n.w / 2, y: 29, "text-anchor": "middle", fill: "#ffffff", "font-size": 15, "font-weight": 700 });
+        t1.textContent = n.data.label;
+        var t2 = ns("text", { x: n.w / 2, y: 49, "text-anchor": "middle", fill: "#fbbf24", "font-size": 11.5, "font-weight": 600 });
+        t2.textContent = n.data.sub;
+        g.appendChild(t1);
+        g.appendChild(t2);
+      } else if (n.type === "branch") {
+        g.appendChild(ns("rect", {
+          class: "node-box", x: 0, y: 0, width: n.w, height: n.h, rx: 10,
+          fill: n.soft, stroke: n.color, "stroke-width": 1.8
+        }));
+        var bt1 = ns("text", { x: 14, y: 22, fill: "#0f172a", "font-size": 13, "font-weight": 700 });
+        bt1.textContent = n.data.label;
+        var bt2 = ns("text", { x: 14, y: 39, fill: "#475569", "font-size": 11 });
+        bt2.textContent = n.data.sub;
+        g.appendChild(bt1);
+        g.appendChild(bt2);
+
+        /* Collapse/Expand +/- toggle circle */
+        var cx = n.side === "right" ? n.w - 14 : 14;
+        var tog = ns("g", { transform: "translate(" + (n.side === "right" ? n.w - 16 : n.w - 16) + "," + (n.h / 2) + ")" });
+        tog.appendChild(ns("circle", { r: 9, fill: "#ffffff", stroke: n.color, "stroke-width": 1.4 }));
+        var sign = ns("text", { x: 0, y: 4, "text-anchor": "middle", fill: n.color, "font-size": 13, "font-weight": 700 });
+        sign.textContent = n.isCollapsed ? "+" : "−";
+        tog.appendChild(sign);
+        tog.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          collapsed[n.id] = !collapsed[n.id];
+          renderMindMap();
+        });
+        g.appendChild(tog);
+      } else {
+        g.appendChild(ns("rect", {
+          class: "node-box", x: 0, y: 0, width: n.w, height: n.h, rx: 8,
+          fill: "#ffffff", stroke: selectedId === n.id ? n.color : "#cbd5e1", "stroke-width": 1.3
+        }));
+        /* Subtle top color accent dot on leading edge */
+        g.appendChild(ns("rect", {
+          x: n.side === "right" ? 0 : n.w - 4, y: 8, width: 4, height: n.h - 16, rx: 2, fill: n.color
+        }));
+        var lt1 = ns("text", { x: 13, y: 18, fill: "#0f172a", "font-size": 12.2, "font-weight": 700 });
+        lt1.textContent = n.data.label;
+        var lt2 = ns("text", { x: 13, y: 33, fill: "#64748b", "font-size": 10.6 });
+        lt2.textContent = n.data.sub + (n.data.tabs ? " · " + n.data.tabs.length + " tabs" : "");
+        g.appendChild(lt1);
+        g.appendChild(lt2);
+      }
+
+      g.addEventListener("click", function () {
+        selectNode(n.data, n.branch);
+      });
+      g.addEventListener("dblclick", function () {
+        if (n.data.href) window.location.href = n.data.href;
+      });
+      vpEl.appendChild(g);
+    });
+  }
+
+  function renderTree() {
+    var html = [];
+    MINDMAP.branches.forEach(function (b) {
+      if (activeBranch !== "all" && b.id !== activeBranch) return;
+      var items = b.children.filter(function (c) {
+        return !searchQuery || matchesSearch(c) || matchesSearch(b);
+      });
+      if (!items.length) return;
+      html.push(
+        '<div class="tree-branch" style="border-top: 3px solid ' + b.color + '">' +
+          '<div class="tree-branch-head">' +
+            '<h2>' + b.label + '</h2>' +
+            '<span>' + items.length + ' pages</span>' +
+          '</div>' +
+          '<ul class="tree-list">' +
+            items.map(function (c) {
+              var tabLine = c.tabs ? '<span class="sub-tabs">Tabs: ' + c.tabs.map(function (t) { return t.label; }).join(" · ") + '</span>' : "";
+              return '<li><a href="' + c.href + '"><strong>' + c.label + '</strong><small>' + c.sub + ' — ' + c.href + '</small>' + tabLine + '</a></li>';
+            }).join("") +
+          '</ul>' +
+        '</div>'
+      );
+    });
+    treeGrid.innerHTML = html.join("") || '<p style="color:#64748b">No pages match your filter.</p>';
+  }
+
+  /* Pan & Zoom interactions */
+  canvasWrap.addEventListener("mousedown", function (e) {
+    if (e.target.closest(".mm-node") || e.target.closest(".zoom-controls")) return;
+    dragging = true;
+    canvasWrap.classList.add("dragging");
+    dragStart = { x: e.clientX - pan.x, y: e.clientY - pan.y };
+  });
+  window.addEventListener("mousemove", function (e) {
+    if (!dragging) return;
+    pan.x = e.clientX - dragStart.x;
+    pan.y = e.clientY - dragStart.y;
+    applyTransform();
+  });
+  window.addEventListener("mouseup", function () {
+    dragging = false;
+    canvasWrap.classList.remove("dragging");
+  });
+  canvasWrap.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var rect = canvasWrap.getBoundingClientRect();
+    var mx = e.clientX - rect.left;
+    var my = e.clientY - rect.top;
+    var prevZoom = zoom;
+    var factor = e.deltaY < 0 ? 1.12 : 0.89;
+    zoom = Math.min(2.0, Math.max(0.4, zoom * factor));
+    pan.x = mx - (mx - pan.x) * (zoom / prevZoom);
+    pan.y = my - (my - pan.y) * (zoom / prevZoom);
+    applyTransform();
+  }, { passive: false });
+
+  document.getElementById("zoom-in").addEventListener("click", function () {
+    zoom = Math.min(2.0, zoom * 1.18);
+    applyTransform();
+  });
+  document.getElementById("zoom-out").addEventListener("click", function () {
+    zoom = Math.max(0.4, zoom * 0.85);
+    applyTransform();
+  });
+  document.getElementById("zoom-fit").addEventListener("click", fitToView);
+
+  /* View Mode & Branch Controls */
+  var btnMap = document.getElementById("btn-view-map");
+  var btnTree = document.getElementById("btn-view-tree");
+  btnMap.addEventListener("click", function () {
+    btnMap.classList.add("active");
+    btnTree.classList.remove("active");
+    canvasWrap.hidden = false;
+    treeWrap.hidden = true;
+    fitToView();
+  });
+  btnTree.addEventListener("click", function () {
+    btnTree.classList.add("active");
+    btnMap.classList.remove("active");
+    canvasWrap.hidden = true;
+    treeWrap.hidden = false;
+    renderTree();
+  });
+
+  document.getElementById("btn-expand-all").addEventListener("click", function () {
+    collapsed = {};
+    renderMindMap();
+    fitToView();
+  });
+  document.getElementById("btn-collapse-all").addEventListener("click", function () {
+    MINDMAP.branches.forEach(function (b) { collapsed[b.id] = true; });
+    renderMindMap();
+    fitToView();
+  });
+
+  document.querySelectorAll("#branch-filters .bf-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#branch-filters .bf-btn").forEach(function (x) { x.classList.remove("active"); });
+      btn.classList.add("active");
+      activeBranch = btn.getAttribute("data-branch");
+      renderMindMap();
+      renderTree();
+    });
+  });
+
+  document.getElementById("mm-search").addEventListener("input", function (e) {
+    searchQuery = e.target.value.trim().toLowerCase();
+    if (searchQuery) collapsed = {};
+    renderMindMap();
+    renderTree();
+  });
+
+  window.addEventListener("resize", function () {
+    if (!canvasWrap.hidden) fitToView();
+  });
+
+  renderMindMap();
+  renderTree();
+  setTimeout(fitToView, 20);
+})();
+</script>
+</body>
+</html>

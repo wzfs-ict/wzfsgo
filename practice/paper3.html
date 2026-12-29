@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paper 3 Practice</title>
-<meta name="description" content="Cambridge IGCSE ICT 0417 Paper 3 study and exam practice: Spreadsheets (Unit 20) and Website Authoring (Unit 21), with Cambridge-style questions and mark schemes.">
+<title>Paper 32 (0417/32) Practice — Unit 20 Spreadsheets &amp; Unit 21 Web Link | Mr. Joshua's ICT</title>
+<meta name="description" content="Cambridge IGCSE ICT 0417/32 Paper 3 practice: Unit 20 Spreadsheets (Formula Lab, Test Data Tables, Validation, 2027 PDF Exports) plus direct link to the canonical Unit 21 Website Authoring Studio.">
 <link rel="stylesheet" href="practice.css">
 <style>
   /* spreadsheet look for the case-study data */
@@ -23,14 +23,14 @@
 
 <header class="banner">
   <div class="wrap">
-    <a class="home" href="../IGCSE_ICT.html">← IGCSE ICT hub</a>
-    <div class="eyebrow" style="margin-top:10px">P A P E R &nbsp; 3 &nbsp; · &nbsp; R E V I S I O N</div>
-    <h1>Spreadsheets &amp; Website Authoring — Exam Practice</h1>
-    <div class="ko">스프레드시트 &amp; 웹사이트 제작 — 시험 대비 연습</div>
+    <a class="home" href="../grade10.html">&larr; Grade 10 Pathway</a>
+    <div class="eyebrow" style="margin-top:10px">P A P E R &nbsp; 3 2 &nbsp; (0 4 1 7 / 3 2) &nbsp; · &nbsp; S P R E A D S H E E T S &nbsp; &amp; &nbsp; W E B &nbsp; L A B</div>
+    <h1>Paper 32 Practice — Spreadsheets (Unit 20) &amp; Web Tasks</h1>
+    <div class="ko">Paper 32 (0417/32) — Unit 20 스프레드시트 핵심 실습 &amp; Unit 21 웹사이트 제작 연계</div>
     <div class="meta">
-      <span class="chip">Cambridge IGCSE ICT 0417</span>
-      <span class="chip">Unit 20 Spreadsheets</span>
-      <span class="chip">Unit 21 Website Authoring</span>
+      <span class="chip">Cambridge Zone 4 · Paper 32 (0417/32)</span>
+      <span class="chip">Canonical Unit 20 Formula Lab &amp; Test Tables</span>
+      <span class="chip">Unit 21 Notes &rarr; Unit 21 Web Studio</span>
       <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
     </div>
   </div>
@@ -44,12 +44,12 @@
     <a href="#ss-func">Functions</a>
     <a href="#ss-data">Sort · Search · Print</a>
     <a href="#ss-testing">Test tables</a>
-    <a href="#web">Website Authoring</a>
-    <a href="#css">CSS</a>
+    <a href="#web">Unit 21 Checklist</a>
     <span class="sep"></span>
     <a class="prac" href="#p-blanks">Recall</a>
     <a class="prac" href="#case">Formula lab</a>
     <a class="prac" href="functions.html">ƒ Glossary</a>
+    <a class="prac" href="unit21-web.html">Unit 21 Studio</a>
     <a class="prac" href="../study-guides/checklists.html#p3-formulas">P3 Checklist</a>
     <a class="prac" href="#p-exam">Exam questions</a>
     <a class="prac" href="#p-web">Web lab</a>
@@ -326,109 +326,21 @@
   </div>
 </section>
 
-<!-- ======================================================= WEB -->
+<!-- ======================================================= WEB (CANONICAL UNIT 21 LINK) -->
 <section class="block" id="web">
-  <div class="sec-head"><span class="num">05</span><h2>Website Authoring — HTML</h2><span class="ko">웹사이트 제작 — HTML</span></div>
-
-  <h3>The three layers of a web page</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Layer</th><th>Made with</th><th>Job</th></tr></thead>
-    <tbody>
-      <tr><th>Content 콘텐츠 층</th><td>HTML</td><td>The structure and content — text, images, tables, links</td></tr>
-      <tr><th>Presentation 표현 층</th><td>CSS</td><td>How it looks — fonts, colours, spacing, layout</td></tr>
-      <tr><th>Behaviour 동작 층</th><td>Scripts (e.g. JavaScript)</td><td>Interactivity — what happens when the user clicks or types</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>The head section — what goes where</h3>
-<pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;meta name="description" content="Bike hire in Weihai"&gt;
-  &lt;meta name="keywords" content="bike, hire, Weihai, cycling"&gt;
-  &lt;meta name="author" content="Candidate Name"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-  &lt;title&gt;Weihai Cycle Hire&lt;/title&gt;
-  &lt;link rel="stylesheet" href="cycle.css"&gt;
-  &lt;base target="_blank"&gt;
-&lt;/head&gt;</code></pre>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Element</th><th>Purpose</th></tr></thead>
-    <tbody>
-      <tr><th><code>&lt;title&gt;</code></th><td>Text shown in the browser tab / bookmarks. <strong>Not</strong> shown on the page itself.</td></tr>
-      <tr><th><code>meta charset</code></th><td>The character set (UTF-8) so all characters display correctly.</td></tr>
-      <tr><th><code>meta name="description"</code></th><td>Summary of the page used by search engines.</td></tr>
-      <tr><th><code>meta name="keywords"</code></th><td>Words that help search engines match the page.</td></tr>
-      <tr><th><code>meta name="author"</code></th><td>Who wrote the page.</td></tr>
-      <tr><th><code>meta name="viewport"</code></th><td>Makes the page scale correctly on all devices (phones, tablets).</td></tr>
-      <tr><th><code>&lt;link rel="stylesheet"&gt;</code></th><td>Attaches an external CSS file.</td></tr>
-      <tr><th><code>&lt;base target="_blank"&gt;</code></th><td>Sets a default — all links open in a new window/tab.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Body elements you must write from memory</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Need</th><th>Code</th></tr></thead>
-    <tbody>
-      <tr><th>Headings / paragraph</th><td><code>&lt;h1&gt;…&lt;/h1&gt;</code> to <code>&lt;h6&gt;</code>, <code>&lt;p&gt;…&lt;/p&gt;</code></td></tr>
-      <tr><th>Bulleted list</th><td><code>&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
-      <tr><th>Numbered list</th><td><code>&lt;ol&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ol&gt;</code></td></tr>
-      <tr><th>Image</th><td><code>&lt;img src="bike.jpg" alt="Red mountain bike" width="300"&gt;</code> — set <em>only</em> width (or height) to keep the aspect ratio</td></tr>
-      <tr><th>External link, new window</th><td><code>&lt;a href="https://www.example.com" target="_blank"&gt;Visit&lt;/a&gt;</code></td></tr>
-      <tr><th>Email link</th><td><code>&lt;a href="mailto:info@example.com"&gt;Email us&lt;/a&gt;</code></td></tr>
-      <tr><th>Bookmark (anchor) on the same page</th><td>Target: <code>&lt;h2 id="prices"&gt;</code> · Link: <code>&lt;a href="#prices"&gt;Prices&lt;/a&gt;</code></td></tr>
-      <tr><th>Link to another local page</th><td><code>&lt;a href="contact.html"&gt;Contact&lt;/a&gt;</code> (relative path)</td></tr>
-      <tr><th>Table</th><td><code>&lt;table&gt;&lt;tr&gt;&lt;th&gt;Head&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Data&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></td></tr>
-      <tr><th>Merge cells</th><td><code>&lt;td colspan="2"&gt;</code> (across) · <code>&lt;td rowspan="2"&gt;</code> (down)</td></tr>
-      <tr><th>Video / audio</th><td><code>&lt;video width="100%" controls&gt;&lt;source src="ride.mp4" type="video/mp4"&gt;Fallback text&lt;/video&gt;</code> · <code>&lt;audio src="bell.mp3" controls&gt;&lt;/audio&gt;</code></td></tr>
-      <tr><th>Apply a class / id</th><td><code>&lt;p class="note"&gt;</code> · <code>&lt;div id="footer"&gt;</code></td></tr>
-    </tbody>
-  </table></div>
-  <div class="callout tip"><strong>HTML5 <code>&lt;video&gt;</code> attributes &amp; preview tip</strong>
-    Key attributes: <code>controls</code> (play/pause/volume), <code>autoplay</code>, <code>loop</code>, <code>muted</code>, plus fallback text inside the tag for unsupported browsers. Older editors may show a grey box in Design View — always save and test in Chrome or Edge.</div>
-  <div class="callout warn"><strong>Relative vs absolute file paths</strong>
-    Use <strong>relative</strong> paths (<code>images/bike.jpg</code>, <code>cycle.css</code>). An <strong>absolute</strong> path like <code>C:\Users\Kim\Desktop\bike.jpg</code> only works on your computer — once the site is uploaded to a web server, the file cannot be found and the image/stylesheet breaks.</div>
-</section>
-
-<!-- ======================================================= CSS -->
-<section class="block" id="css">
-  <div class="sec-head"><span class="num">06</span><h2>Website Authoring — CSS</h2><span class="ko">CSS 스타일시트</span></div>
-<pre><code>/* cycle.css — external stylesheet: no &lt;style&gt; tags in this file */
-body   { background-color: #F0F8FF; font-family: Arial, Helvetica, sans-serif; }
-h1     { color: #1F3864; font-size: 32px; text-align: center; }
-p      { font-size: 14px; line-height: 1.5; }
-table  { border-collapse: collapse; width: 80%; }
-th, td { border: 1px solid #333333; padding: 6px; }
-.note  { font-style: italic; color: #B42318; }      /* class: any element */
-#footer { font-size: 10px; text-align: right; }    /* id: one element */
-ul     { list-style-type: square; }</code></pre>
-
-  <div class="grid two">
-    <div class="card">
-      <h3 style="margin-top:0">Rules to remember</h3>
-      <ul class="points">
-        <li>Rule = <code>selector { property: value; }</code> — colon after the property, <span class="mark">semicolon</span> after each value.</li>
-        <li><code>.name</code> = <span class="mark">class</span> (can be used many times) · <code>#name</code> = <span class="mark">id</span> (once per page).</li>
-        <li>Colours as <span class="mark">hex</span>: <code>#RRGGBB</code>, e.g. <code>#FF0000</code> = red.</li>
-        <li>Always end a font list with a <span class="mark">generic family</span> (<code>serif</code>, <code>sans-serif</code>, <code>monospace</code>) — used if the named fonts are not installed.</li>
-        <li>Sizes need units: <code>14px</code>, <code>1.2em</code>, <code>80%</code>. <code>14</code> alone is wrong.</li>
-        <li>An external <code>.css</code> file contains <strong>no HTML</strong> — no <code>&lt;style&gt;</code> tags.</li>
-        <li>Always place your candidate details as a CSS comment at the top or bottom of your <code>.css</code> file: <code>/* Name, Centre, Cand No */</code>.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3 style="margin-top:0">Three places to put CSS — and which wins</h3>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Where</th><th>Example</th><th>Priority</th></tr></thead>
-        <tbody>
-          <tr><th>Inline</th><td><code>&lt;p style="color:red"&gt;</code></td><td>Highest</td></tr>
-          <tr><th>Internal</th><td><code>&lt;style&gt;…&lt;/style&gt;</code> in the head</td><td>Middle*</td></tr>
-          <tr><th>External</th><td><code>&lt;link rel="stylesheet" href="…"&gt;</code></td><td>Lowest*</td></tr>
-        </tbody>
-      </table></div>
-      <p class="ko-line">*Strictly, between internal and external the one that appears <strong>later</strong> in the head wins (the cascade). Inline always beats both.</p>
-      <p><strong>Why external stylesheets?</strong> One file styles every page → <span class="mark">consistent</span> look, change once to update the whole site, smaller page files.</p>
+  <div class="sec-head"><span class="num">05</span><h2>Website Authoring (Unit 21) — Paper 32 Quick Checklist</h2><span class="ko">웹사이트 제작 (Unit 21) 핵심 점검 및 전용 학습실</span></div>
+  <div class="card">
+    <p style="margin-top:0">All full Unit 21 HTML &amp; CSS notes, the three web layers, <code>&lt;head&gt;</code>/<code>&lt;video&gt;</code>/table syntax, CSS cascade rules, <strong>14 Live HTML &amp; CSS Missions</strong>, and the <strong>18-Card Practical AO Quest</strong> now live in one canonical studio so there is no duplication:</p>
+    <ul class="points" id="css">
+      <li><strong>Relative paths only:</strong> use <code>images/bike.jpg</code> and <code>cycle.css</code> — never <code>C:\Users\...</code>.</li>
+      <li><strong>CSS external file:</strong> zero HTML tags inside <code>.css</code>; include candidate details as a comment (<code>/* Name, Centre, Cand No */</code>).</li>
+      <li><strong>Cascade priority:</strong> inline overrides internal/external; later linked stylesheets override earlier ones.</li>
+      <li><strong>Images &amp; video:</strong> always add descriptive <code>alt="..."</code>, set only width <em>or</em> height to preserve aspect ratio, and include fallback text inside <code>&lt;video&gt;</code>.</li>
+    </ul>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+      <a class="btn primary" href="unit21-web.html">Open Canonical Unit 21 Web Studio (14 Missions) &rarr;</a>
+      <a class="btn" href="unit21-web.html#ao-quest">Open All-Practicals AO Sort &amp; 2027 Naming Lab</a>
+      <a class="btn" href="#p-web">Jump to Weihai Cycle Hire Web Lab below</a>
     </div>
   </div>
 </section>
@@ -477,6 +389,7 @@ ul     { list-style-type: square; }</code></pre>
   <p class="note">All bikes must be returned by 18:00.</p>
   <img src="bike.jpg" width="200">
   <a href="www.example.com" target="blank">Book online</a>
+<script src="../assets/site-nav.js"></script>
 </body>
 </html>
 </script>

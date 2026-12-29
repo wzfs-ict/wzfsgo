@@ -1,0 +1,3069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE ICT 0417 Practical Lab — Paper 3 Simulator (Set A — Coral Coast Eco-Tours)</title>
+<meta name="description" content="Interactive offline Cambridge IGCSE ICT 0417 Paper 32 Practical Simulator (Set A — Coral Coast Eco-Tours): Unit 20 Data Analysis Spreadsheets, Unit 21 Website Authoring HTML & CSS, mock source files, live 70-mark checking, and 2027 paperless Evidence capture.">
+<style>
+  :root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --border: #d8e0ea;
+    --border-strong: #bcc8d6;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --navy: #14365d;
+    --navy-dark: #0d2440;
+    --excel: #107c41;
+    --excel-soft: #e6f4ec;
+    --web: #0e7c86;
+    --web-soft: #e6f5f6;
+    --explorer: #b7791f;
+    --evidence: #1d4ed8;
+    --good: #15803d;
+    --good-soft: #eaf8ef;
+    --warn: #b45309;
+    --warn-soft: #fef6e7;
+    --bad: #b91c1c;
+    --bad-soft: #fef2f2;
+    --dock-bg: #121c2b;
+    --dock-hover: #1e2d44;
+    --dock-active: #27446d;
+    --font: "Segoe UI", "Plus Jakarta Sans", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+    --radius: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+    outline: 2px solid var(--web);
+    outline-offset: 1px;
+  }
+  .tabular { font-variant-numeric: tabular-nums; font-family: var(--mono); }
+
+  /* ======================== 1. TOP EXAM BAR ======================== */
+  .exam-header {
+    background: var(--navy-dark);
+    color: #f1f5f9;
+    border-bottom: 1px solid #1e3a5f;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+  .exam-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-back:hover { background: rgba(255, 255, 255, 0.16); }
+  .brand-titles { min-width: 0; }
+  .brand-titles h1 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .brand-titles .subtitle {
+    font-size: 11.5px;
+    color: #9fb7d4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .btn-ghost-dark {
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: transparent;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .btn-submit {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid #34d399;
+    background: #059669;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .btn-submit:hover { background: #047857; }
+
+  /* Metadata Strip */
+  .meta-strip {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 6px 14px;
+    background: #102b4c;
+    font-size: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #cbd5e1;
+  }
+  .meta-k {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #88a4c7;
+  }
+  .meta-v { font-weight: 700; color: #ffffff; }
+  .mode-btn {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .mode-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .prog-track {
+    width: 110px;
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: #34d399;
+    width: 4%;
+    transition: width 0.2s ease;
+  }
+  .meta-sep {
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+  }
+
+  /* ======================== 2. MAIN WORKSPACE SHELL ======================== */
+  .workspace-shell {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* LEFT SIDEBAR: QUESTION PAPER & GUIDED HINTS */
+  .sidebar {
+    width: 365px;
+    min-width: 300px;
+    max-width: 420px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+  .sidebar-head {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    flex-shrink: 0;
+  }
+  .cand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .cand-edit-btn {
+    border: 0;
+    background: transparent;
+    color: var(--web);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 0;
+  }
+  .cand-edit-btn:hover { text-decoration: underline; }
+  .sidebar-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .sidebar-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .sidebar-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px 16px;
+  }
+
+  /* Section accordions */
+  .sec-block {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .sec-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 0;
+    background: var(--surface-2);
+    text-align: left;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-trigger.collapsed { border-bottom: 0; }
+  .sec-score {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .sec-score.full { color: var(--good); }
+  .task-list { padding: 4px 0; }
+  .task-list[hidden] { display: none; }
+  .task-item {
+    padding: 8px 11px;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .task-item:last-child { border-bottom: 0; }
+  .task-item.done { background: #f4fbf7; }
+  .task-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .task-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 11px;
+    font-weight: 800;
+    color: transparent;
+    background: #fff;
+  }
+  .task-item.done .task-check {
+    border-color: var(--good);
+    background: var(--good);
+    color: #fff;
+  }
+  .task-body { flex: 1; min-width: 0; }
+  .task-head-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .task-code {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .task-marks {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .task-text {
+    margin: 2px 0 5px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+  .task-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hint-toggle, .jump-app-btn {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--web);
+  }
+  .hint-toggle:hover, .jump-app-btn:hover { text-decoration: underline; }
+  .hint-box {
+    margin-top: 7px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .hint-box[hidden] { display: none; }
+  .hint-meta { font-size: 11.5px; color: var(--navy); font-weight: 700; margin-bottom: 4px; }
+  .hint-box ol { margin: 4px 0 0; padding-left: 17px; }
+  .hint-box li { margin: 2px 0; }
+  .hint-box code {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: #e2e8f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  .sidebar-foot {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .btn-side {
+    flex: 1;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .btn-side:hover { background: var(--surface-3); }
+  .btn-side.primary {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .btn-side.primary:hover { background: var(--navy-dark); }
+
+  /* ======================== 3. RIGHT DESKTOP WORKSPACE ======================== */
+  .desktop-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .desktop-main {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Vertical App Dock */
+  .app-dock {
+    width: 72px;
+    background: var(--dock-bg);
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 6px;
+    gap: 6px;
+    flex-shrink: 0;
+    border-right: 1px solid #0b1220;
+  }
+  .dock-btn {
+    width: 60px;
+    padding: 8px 4px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .dock-btn:hover { background: var(--dock-hover); color: #fff; }
+  .dock-btn.active {
+    background: var(--dock-active);
+    border-color: #4b74aa;
+    color: #fff;
+  }
+  .dock-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* Active App Window */
+  .app-stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .app-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .app-panel[hidden] { display: none !important; }
+
+  /* Bottom Utility Strip */
+  .desktop-foot {
+    height: 36px;
+    background: #162235;
+    color: #cbd5e1;
+    border-top: 1px solid #0b1220;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .foot-group { display: flex; align-items: center; gap: 6px; }
+  .foot-btn {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .foot-btn:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+  .toast-msg {
+    font-size: 12px;
+    color: #86efac;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ======================== APP A: EXCEL SIMULATOR ======================== */
+  .excel-titlebar {
+    background: var(--excel);
+    color: #ffffff;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .excel-ribbon-tabs {
+    background: #f3f6f4;
+    border-bottom: 1px solid var(--border);
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .ribbon-tab {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .ribbon-tab.active {
+    color: var(--excel);
+    border-bottom-color: var(--excel);
+    background: #ffffff;
+  }
+  .excel-ribbon-bar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 7px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .rib-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-right: 10px;
+    border-right: 1px solid var(--border);
+  }
+  .rib-group:last-child { border-right: 0; padding-right: 0; }
+  .rib-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 5px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .rib-btn:hover { background: var(--excel-soft); border-color: var(--excel); }
+  .rib-btn.on { background: var(--excel); color: #fff; border-color: var(--excel); }
+  .rib-input {
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-size: 11.5px;
+    background: #fff;
+  }
+
+  .formula-bar {
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .cell-ref-box {
+    width: 64px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: #fff;
+  }
+  .fx-label {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--excel);
+    font-size: 13px;
+  }
+  .formula-input {
+    flex: 1;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  .sheet-scroll {
+    flex: 1;
+    overflow: auto;
+    padding: 12px;
+    background: #e9eff5;
+  }
+  .sheet-paper {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+    padding: 14px;
+    min-width: 960px;
+    display: inline-block;
+  }
+  .sheet-hf {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 3px 4px;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 8px;
+  }
+  .sheet-hf.footer {
+    border-bottom: 0;
+    border-top: 1px dashed var(--border);
+    margin-bottom: 0;
+    margin-top: 8px;
+  }
+  .xl-grid {
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .xl-grid th {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 4px 6px;
+    text-align: center;
+    user-select: none;
+  }
+  .xl-grid td {
+    border: 1px solid #d5dde7;
+    padding: 4px 7px;
+    min-width: 78px;
+    height: 26px;
+    white-space: nowrap;
+    cursor: cell;
+    position: relative;
+  }
+  .xl-grid.no-gridlines td { border-color: #f1f5f9; }
+  .xl-grid td.selected {
+    outline: 2px solid var(--excel);
+    outline-offset: -2px;
+    background: #f2fbf6;
+  }
+  .xl-grid td.num { text-align: right; font-family: var(--mono); font-size: 11.5px; }
+  .xl-grid td.formula-show { font-family: var(--mono); font-size: 11px; color: #0f4c5c; text-align: left; }
+  .xl-grid td.err { color: var(--bad); font-weight: 700; }
+  .xl-grid td.banner-styled {
+    background: #0f4c5c !important;
+    color: #ffffff !important;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px;
+  }
+  .xl-grid td.tbl-head {
+    background: #e2e8f0;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .xl-grid td.lookup-head {
+    background: #dcfce7;
+    font-weight: 700;
+    color: #14532d;
+  }
+  .xl-grid td.summary-lbl {
+    background: #f8fafc;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .sheet-tabs-bar {
+    background: #f1f5f9;
+    border-top: 1px solid var(--border);
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11.5px;
+    flex-shrink: 0;
+  }
+  .sheet-tab-btn {
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--excel);
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 5px 5px 0 0;
+  }
+
+  /* ======================== APP B: WEB STUDIO (HTML/CSS) ======================== */
+  .web-titlebar {
+    background: var(--web);
+    color: #ffffff;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .web-toolbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 6px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .file-tab-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    border-radius: 5px;
+    padding: 4px 11px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .file-tab-btn.active {
+    background: var(--web);
+    color: #ffffff;
+    border-color: var(--web);
+  }
+  .web-split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+    overflow: hidden;
+  }
+  @media (max-width: 1150px) {
+    .web-split { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  }
+  .code-pane {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    background: #0f172a;
+    min-height: 0;
+  }
+  .code-pane-head {
+    padding: 5px 10px;
+    background: #1e293b;
+    color: #cbd5e1;
+    font-family: var(--mono);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .code-editor {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    resize: none;
+    padding: 12px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    tab-size: 2;
+    outline: none;
+  }
+  .web-lint-bar {
+    padding: 6px 10px;
+    background: #162033;
+    border-top: 1px solid #2a374d;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .lint-ok { color: #86efac; font-weight: 600; }
+  .lint-warn { color: #fca5a5; font-weight: 600; }
+
+  .preview-pane {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    min-height: 0;
+  }
+  .browser-chrome {
+    background: #e2e8f0;
+    border-bottom: 1px solid var(--border-strong);
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .address-bar {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .preview-frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #ffffff;
+  }
+
+  /* ======================== APP C: SOURCE FILES EXPLORER ======================== */
+  .explorer-wrap, .paper-wrap, .evidence-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--bg);
+  }
+  .win-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .win-card-head {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .file-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .file-table th, .file-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eef2f6;
+    text-align: left;
+  }
+  .file-table th {
+    background: #f8fafc;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .file-table tr:hover td { background: #f8fafc; }
+  .file-preview-pre {
+    margin: 0;
+    padding: 12px 14px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: var(--mono);
+    font-size: 12px;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+
+  /* ======================== APP D: EVIDENCE DOCUMENT ======================== */
+  .ev-slot {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .ev-slot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ev-status { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .ev-status.captured { color: var(--good); }
+  .ev-pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    max-height: 210px;
+    overflow: auto;
+    white-space: pre-wrap;
+    margin: 0;
+  }
+
+  /* ======================== MODALS ======================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop[hidden] { display: none !important; }
+  .modal-card {
+    width: 100%;
+    max-width: 720px;
+    max-height: 86vh;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 12px 16px;
+    background: var(--navy-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 15px; }
+  .modal-body {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .modal-foot {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .score-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .score-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+  }
+  .score-box small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+  .score-box strong { font-family: var(--mono); font-size: 20px; color: var(--ink); }
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .rubric-table th, .rubric-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #eef2f6;
+    text-align: left;
+  }
+  .rubric-table th { background: #f8fafc; font-size: 11px; color: var(--muted); }
+  .pass-txt { color: var(--good); font-weight: 700; }
+  .miss-txt { color: var(--bad); font-weight: 700; }
+
+  @media (max-width: 960px) {
+    body { overflow: auto; }
+    .workspace-shell { flex-direction: column; overflow: visible; }
+    .sidebar { width: 100%; max-width: none; height: 420px; border-right: 0; border-bottom: 1px solid var(--border); }
+    .desktop-main { min-height: 620px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== 1. TOP EXAM BAR ======================== -->
+<header class="exam-header">
+  <div class="exam-top-row">
+    <div class="brand-left">
+      <a class="btn-back" href="../grade10.html">&larr; Back</a>
+      <div class="brand-titles">
+        <h1>IGCSE ICT 0417 Practical Lab</h1>
+        <div class="subtitle">Paper 3 (0417/32) &middot; Data Analysis (Spreadsheets) &amp; Website Authoring</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn-ghost-dark" id="btn-restart">Restart</button>
+      <button type="button" class="btn-submit" id="btn-submit">Submit paper</button>
+    </div>
+  </div>
+  <div class="meta-strip">
+    <div class="meta-item"><span class="meta-k">PAPER</span> <span class="meta-v">Set A &mdash; Coral Coast Eco-Tours</span></div>
+    <span class="meta-sep"></span>
+    <div class="meta-item"><span class="meta-k">MODE</span> <button type="button" class="mode-btn" id="btn-mode">Practice</button></div>
+    <span class="meta-sep"></span>
+    <div class="meta-item">
+      <span class="meta-k">COMPLETION</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      <span class="meta-v tabular" id="prog-pct">6%</span>
+    </div>
+    <span class="meta-sep"></span>
+    <div class="meta-item"><span class="meta-k">SCORE</span> <span class="meta-v tabular" id="score-readout">2 / 70</span></div>
+    <span class="meta-sep"></span>
+    <div class="meta-item"><span class="meta-k">TIME REMAINING</span> <span class="meta-v tabular" id="timer-readout">02:15:00</span></div>
+  </div>
+</header>
+
+<!-- ======================== 2. WORKSPACE SHELL ======================== -->
+<div class="workspace-shell">
+
+  <!-- LEFT SIDEBAR: QUESTION PAPER & GUIDED HINTS -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="cand-row">
+        <span id="cand-display">Glen &middot; Centre CN565 &middot; Candidate 1223</span>
+        <button type="button" class="cand-edit-btn" id="btn-edit-cand">Edit candidate</button>
+      </div>
+      <h2>Coral Coast Eco-Tours &mdash; Paper 32</h2>
+      <div class="sidebar-sub">2027 Paperless Rule: digital deliverables only (70 marks total)</div>
+    </div>
+
+    <div class="sidebar-scroll" id="sidebar-tasks"></div>
+
+    <div class="sidebar-foot">
+      <button type="button" class="btn-side" id="btn-next-hint">Show guided hint</button>
+      <button type="button" class="btn-side primary" id="btn-check-section">Check current section</button>
+    </div>
+  </aside>
+
+  <!-- RIGHT WORKSPACE: VIRTUAL DESKTOP -->
+  <div class="desktop-area">
+    <div class="desktop-main">
+      <!-- Vertical App Dock -->
+      <nav class="app-dock" aria-label="Virtual desktop applications">
+        <button type="button" class="dock-btn" data-app="explorer">
+          <span class="dock-icon" style="background:var(--explorer)">FS</span>
+          <span>Source Files</span>
+        </button>
+        <button type="button" class="dock-btn" data-app="paper">
+          <span class="dock-icon" style="background:var(--navy)">QP</span>
+          <span>Question Paper</span>
+        </button>
+        <button type="button" class="dock-btn active" data-app="excel">
+          <span class="dock-icon" style="background:var(--excel)">XL</span>
+          <span>Excel</span>
+        </button>
+        <button type="button" class="dock-btn" data-app="web">
+          <span class="dock-icon" style="background:var(--web)">&lt;/&gt;</span>
+          <span>Web Studio</span>
+        </button>
+        <button type="button" class="dock-btn" data-app="evidence">
+          <span class="dock-icon" style="background:var(--evidence)">EV</span>
+          <span>Evidence</span>
+        </button>
+      </nav>
+
+      <!-- Active App Stage -->
+      <div class="app-stage">
+
+        <!-- APP 1: MICROSOFT EXCEL (UNIT 20 DATA ANALYSIS) -->
+        <section class="app-panel" id="app-excel">
+          <div class="excel-titlebar">
+            <span id="xl-filename">coral_tours.csv &mdash; Microsoft Excel (Unit 20 Data Analysis)</span>
+            <span class="tabular" id="xl-mode-badge">Values View &middot; Unsaved CSV</span>
+          </div>
+
+          <div class="excel-ribbon-tabs" role="tablist">
+            <button type="button" class="ribbon-tab active" data-xtab="home">Home</button>
+            <button type="button" class="ribbon-tab" data-xtab="formulas">Formulas</button>
+            <button type="button" class="ribbon-tab" data-xtab="data">Data</button>
+            <button type="button" class="ribbon-tab" data-xtab="layout">Page Layout &amp; Export</button>
+          </div>
+
+          <div class="excel-ribbon-bar" id="xl-ribbon-home">
+            <div class="rib-group">
+              <button type="button" class="rib-btn" id="xl-format-banner">Format Title Banner (A1:H1)</button>
+              <button type="button" class="rib-btn" id="xl-currency">Currency $ (2 d.p.)</button>
+            </div>
+            <div class="rib-group">
+              <button type="button" class="rib-btn" id="xl-save-xlsx">Save as P3_CoralTours.xlsx</button>
+              <button type="button" class="rib-btn" id="xl-cap-ev">Capture Excel Evidence</button>
+            </div>
+          </div>
+
+          <div class="excel-ribbon-bar" id="xl-ribbon-formulas" hidden>
+            <div class="rib-group">
+              <button type="button" class="rib-btn" id="xl-toggle-formulas">Show Formulas</button>
+            </div>
+            <div class="rib-group">
+              <button type="button" class="rib-btn" id="xl-fill-vlookup">Fill D5:D12 VLOOKUP</button>
+              <button type="button" class="rib-btn" id="xl-fill-gross">Fill F5:F12 Gross</button>
+              <button type="button" class="rib-btn" id="xl-fill-disc">Fill G5:H12 Discount &amp; Net</button>
+              <button type="button" class="rib-btn" id="xl-fill-summary">Fill H14:H17 Summary</button>
+            </div>
+          </div>
+
+          <div class="excel-ribbon-bar" id="xl-ribbon-data" hidden>
+            <div class="rib-group">
+              <button type="button" class="rib-btn" id="xl-sort-net">Sort by Net Total (Desc)</button>
+              <button type="button" class="rib-btn" id="xl-filter-groups">Filter: Guests &gt;= 6</button>
+              <button type="button" class="rib-btn" id="xl-reset-rows">Clear Sort / Filter</button>
+            </div>
+          </div>
+
+          <div class="excel-ribbon-bar" id="xl-ribbon-layout" hidden>
+            <div class="rib-group">
+              <label style="font-size:11.5px;font-weight:600">Header:
+                <input type="text" class="rib-input" id="xl-header-inp" style="width:155px" placeholder="Coral Coast Eco-Tours">
+              </label>
+              <label style="font-size:11.5px;font-weight:600">Footer:
+                <input type="text" class="rib-input" id="xl-footer-inp" style="width:185px" placeholder="Glen CN565 1223">
+              </label>
+            </div>
+            <div class="rib-group">
+              <button type="button" class="rib-btn" id="xl-toggle-grid">Gridlines &amp; Headings: ON</button>
+              <button type="button" class="rib-btn" id="xl-toggle-land">Landscape &amp; Fit 1 Page</button>
+            </div>
+            <div class="rib-group">
+              <button type="button" class="rib-btn" id="xl-exp-form">Export P3_Formulae.pdf</button>
+              <button type="button" class="rib-btn" id="xl-exp-val">Export P3_Values.pdf</button>
+            </div>
+          </div>
+
+          <div class="formula-bar">
+            <input type="text" class="cell-ref-box" id="xl-cell-ref" value="D5" readonly aria-label="Selected cell">
+            <span class="fx-label">fx</span>
+            <input type="text" class="formula-input" id="xl-formula-input" placeholder="Click any editable cell (D5:D12, F5:H12, H14:H17) and type a formula starting with =" aria-label="Formula bar">
+            <button type="button" class="rib-btn" id="xl-apply-formula">Apply</button>
+          </div>
+
+          <div class="sheet-scroll">
+            <div class="sheet-paper">
+              <div class="sheet-hf" id="xl-preview-header">
+                <span>Header: <em>(not set)</em></span>
+                <span id="xl-page-meta">Portrait &middot; Gridlines ON</span>
+              </div>
+              <table class="xl-grid" id="xl-table"></table>
+              <div class="sheet-hf footer" id="xl-preview-footer">
+                <span>Footer: <em>(not set)</em></span>
+                <span>Sheet 1: Bookings (with Packages Lookup in K1:M6)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-tabs-bar">
+            <div><span class="sheet-tab-btn">Bookings + Packages</span></div>
+            <div style="color:var(--muted)">Tip: Use exact lookup <code>FALSE</code> and absolute refs <code>$K$2:$M$6</code> &amp; <code>$B$2</code>. Press Enter to commit formulas.</div>
+          </div>
+        </section>
+
+        <!-- APP 2: WEB AUTHORING STUDIO (UNIT 21 HTML & CSS) -->
+        <section class="app-panel" id="app-web" hidden>
+          <div class="web-titlebar">
+            <span id="web-title-status">Web Authoring Studio &mdash; index.htm &amp; coral.css (Unit 21)</span>
+            <span class="tabular" id="web-save-badge">Unsaved edits</span>
+          </div>
+
+          <div class="web-toolbar">
+            <button type="button" class="file-tab-btn active" data-wfile="html">index.htm</button>
+            <button type="button" class="file-tab-btn" data-wfile="css">coral.css</button>
+            <span style="width:1px;height:18px;background:var(--border);margin:0 4px"></span>
+            <button type="button" class="rib-btn" id="web-ins-meta">+ Head Meta</button>
+            <button type="button" class="rib-btn" id="web-ins-table">+ 3-Col Table</button>
+            <button type="button" class="rib-btn" id="web-ins-media">+ Image &amp; Video</button>
+            <button type="button" class="rib-btn" id="web-ins-links">+ Bookmark &amp; Links</button>
+            <button type="button" class="rib-btn" id="web-ins-css">+ Starter CSS</button>
+            <span style="margin-left:auto"></span>
+            <button type="button" class="rib-btn" id="web-save-files">Save HTML &amp; CSS</button>
+            <button type="button" class="rib-btn" id="web-cap-ev">Capture Web Evidence</button>
+          </div>
+
+          <div class="web-split">
+            <div class="code-pane">
+              <div class="code-pane-head">
+                <span id="code-pane-label">coral_work/index.htm</span>
+                <span>Relative paths only &middot; UTF-8</span>
+              </div>
+              <textarea class="code-editor" id="web-editor" spellcheck="false" aria-label="HTML and CSS code editor"></textarea>
+              <div class="web-lint-bar" id="web-lint-bar"></div>
+            </div>
+
+            <div class="preview-pane">
+              <div class="browser-chrome">
+                <span style="font-weight:700;color:#475569">Browser Preview</span>
+                <div class="address-bar">file:///C:/coral_work/index.htm</div>
+                <button type="button" class="rib-btn" id="web-refresh">Refresh</button>
+              </div>
+              <iframe class="preview-frame" id="web-preview" title="Live rendered HTML and CSS preview" sandbox="allow-same-origin"></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- APP 3: SOURCE FILES EXPLORER -->
+        <section class="app-panel" id="app-explorer" hidden>
+          <div class="explorer-wrap">
+            <div class="win-card">
+              <div class="win-card-head">
+                <span>Working Folder &mdash; C:\coral_work\ (Mock Source Files &amp; Deliverables)</span>
+                <button type="button" class="rib-btn" id="btn-dl-all-csv">Download coral_tours.csv</button>
+              </div>
+              <table class="file-table">
+                <thead>
+                  <tr><th>Filename</th><th>Type</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="explorer-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="win-card" id="explorer-preview-card">
+              <div class="win-card-head">
+                <span id="exp-prev-title">File Preview &mdash; coral_tours.csv</span>
+                <button type="button" class="rib-btn" id="exp-prev-dl">Download File</button>
+              </div>
+              <div id="exp-prev-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APP 4: QUESTION PAPER VIEW -->
+        <section class="app-panel" id="app-paper" hidden>
+          <div class="paper-wrap">
+            <div class="win-card">
+              <div class="win-card-head">
+                <span>Cambridge IGCSE ICT 0417/32 &mdash; Mock Practical Paper 3 (Set A)</span>
+                <span class="tabular">2 hours 15 minutes &middot; 70 marks</span>
+              </div>
+              <div style="padding:16px 18px;line-height:1.6;color:var(--ink-2)">
+                <p style="margin-top:0"><strong>Scenario:</strong> You work for <em>Coral Coast Eco-Tours</em>, a marine ecotourism operator. You are required to build a spreadsheet model to calculate tour group revenue and eco-group discounts (Unit 20), and create a standards-compliant webpage styled with an external stylesheet (Unit 21).</p>
+                <p><strong>2027 Paperless Rule (No Printing):</strong> Do not print any work. Every deliverable must be saved in the exact requested filename and generic/native file format (<code>P3_CoralTours.xlsx</code>, <code>P3_Formulae.pdf</code>, <code>P3_Values.pdf</code>, <code>index.htm</code>, <code>coral.css</code>, and <code>Evidence_P3.docx</code>) with your Name, Centre Number, and Candidate Number typed electronically in every header/footer and at line 1 of your CSS file.</p>
+
+                <h3 style="margin:14px 0 6px;color:var(--excel)">Section A &mdash; Data Analysis: Spreadsheets (35 Marks)</h3>
+                <ol style="margin:0 0 14px;padding-left:20px">
+                  <li>Open <code>coral_tours.csv</code> in spreadsheet software and inspect the <code>Packages</code> lookup table in <code>K1:M6</code> (<code>packages.csv</code>).</li>
+                  <li>Merge and format banner <code>A1:H1</code> (18 pt bold, <code>#0f4c5c</code> fill, white text). Place <code>Coral Coast Eco-Tours</code> in the header and your Name, Centre Number &amp; Candidate Number in the footer.</li>
+                  <li>In <code>D5:D12</code>, use <code>VLOOKUP</code> with absolute cell references to look up each booking's <strong>Tour Name</strong> from <code>$K$2:$M$6</code>.</li>
+                  <li>In <code>F5:F12</code>, calculate <strong>Gross Cost</strong> by multiplying <code>Guests</code> (column E) by the looked-up <strong>PricePerGuest</strong> (column 3 of <code>$K$2:$M$6</code>).</li>
+                  <li>In <code>G5:G12</code>, use an <code>IF</code> function to award a 10% discount (cell <code>$B$2</code>) when <code>Guests &gt;= 6</code>, otherwise <code>0</code>. In <code>H5:H12</code>, calculate <strong>Net Total</strong> (<code>=F5-G5</code>).</li>
+                  <li>In <code>H14:H17</code>, use <code>SUM</code>, <code>AVERAGE</code>, <code>COUNTIF</code> (<code>&gt;=6</code> guests), and <code>SUMIF</code> (code <code>"RF"</code>) to summarise revenue.</li>
+                  <li>Format all currency cells in USD <code>$</code> to 2 decimal places and check for truncation.</li>
+                  <li>Sort bookings by <code>Net Total</code> descending (or filter <code>Guests &gt;= 6</code>), verify formulas in <strong>Show Formulas</strong> mode with Gridlines &amp; Row/Column headings visible.</li>
+                  <li>Save <code>P3_CoralTours.xlsx</code>, export <code>P3_Formulae.pdf</code> and <code>P3_Values.pdf</code> (Landscape, fit 1 page wide), and capture spreadsheet evidence in <code>Evidence_P3.docx</code>.</li>
+                </ol>
+
+                <h3 style="margin:14px 0 6px;color:var(--web)">Section B &mdash; Website Authoring: HTML &amp; External CSS (35 Marks)</h3>
+                <ol style="margin:0;padding-left:20px">
+                  <li>Open <code>index.htm</code> and <code>coral.css</code> in the Web Authoring Studio.</li>
+                  <li>Complete <code>&lt;head&gt;</code> metadata: UTF-8 charset, viewport, author (your candidate details), description, title <code>Coral Coast Eco-Tours</code>, and attach <code>coral.css</code> using a relative path.</li>
+                  <li>Create a 3-column HTML table with a top row spanning 3 columns (<code>colspan="3"</code>) and a featured tour cell spanning 2 rows (<code>rowspan="2"</code>).</li>
+                  <li>Insert <code>reef.svg</code> using a relative path with descriptive <code>alt</code> text and <code>width="320"</code>.</li>
+                  <li>Embed an HTML5 <code>&lt;video controls&gt;</code> element playing <code>reef_tour.mp4</code> with a text fallback message.</li>
+                  <li>Add an internal page bookmark (<code>id="contact"</code> + <code>href="#contact"</code>), a <code>mailto:</code> hyperlink, and an external link opening in a new tab (<code>target="_blank"</code>).</li>
+                  <li>In <code>coral.css</code>, place your candidate comment on line 1 (<code>/* Name, Centre, Candidate */</code>), set <code>body</code> background <code>#f0f7fa</code>, <code>h1</code> colour <code>#0f4c5c</code>, sans-serif font stack, centred collapsed table, and table cell borders/padding.</li>
+                  <li>Add a <code>.highlight</code> class and <code>a:hover</code> rule, apply <code>class="highlight"</code> in <code>index.htm</code>, and verify zero absolute paths in the live preview.</li>
+                  <li>Save <code>index.htm</code> &amp; <code>coral.css</code>, capture Browser View and HTML/CSS Source Code evidence into <code>Evidence_P3.docx</code>, and save <code>Evidence_P3.docx</code>.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APP 5: EVIDENCE DOCUMENT -->
+        <section class="app-panel" id="app-evidence" hidden>
+          <div class="evidence-wrap">
+            <div class="win-card">
+              <div class="win-card-head">
+                <span>Evidence_P3.docx &mdash; Digital Evidence Document (2027 Paperless)</span>
+                <div style="display:flex;gap:6px">
+                  <button type="button" class="rib-btn" id="ev-cap-all-excel">Capture Excel Formulae</button>
+                  <button type="button" class="rib-btn" id="ev-cap-all-web">Capture Web Browser &amp; Code</button>
+                  <button type="button" class="rib-btn on" id="ev-save-doc">Save Evidence_P3.docx</button>
+                </div>
+              </div>
+              <div style="padding:14px">
+                <div style="font-size:12px;color:var(--muted);margin-bottom:12px" id="ev-cand-header">
+                  Header: Glen &middot; Centre CN565 &middot; Candidate 1223 &middot; File: Evidence_P3.docx
+                </div>
+
+                <div class="ev-slot">
+                  <div class="ev-slot-head">
+                    <strong>Evidence 1 &mdash; Spreadsheet Formulae &amp; Export Settings (Unit 20)</strong>
+                    <span class="ev-status" id="ev1-status">Not captured</span>
+                  </div>
+                  <pre class="ev-pre" id="ev1-body">Capture your Excel formulas and PDF export configuration from Excel or click "Capture Excel Formulae" above.</pre>
+                </div>
+
+                <div class="ev-slot">
+                  <div class="ev-slot-head">
+                    <strong>Evidence 2 &mdash; Webpage Browser Preview (with Address Bar)</strong>
+                    <span class="ev-status" id="ev2-status">Not captured</span>
+                  </div>
+                  <pre class="ev-pre" id="ev2-body">Capture your rendered webpage summary (URL, table structure, relative image &amp; HTML5 video) from Web Studio.</pre>
+                </div>
+
+                <div class="ev-slot">
+                  <div class="ev-slot-head">
+                    <strong>Evidence 3 &mdash; HTML (index.htm) &amp; CSS (coral.css) Source Code</strong>
+                    <span class="ev-status" id="ev3-status">Not captured</span>
+                  </div>
+                  <pre class="ev-pre" id="ev3-body">Capture your complete HTML and external CSS source code (including candidate comment on line 1).</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- BOTTOM DESKTOP UTILITY STRIP -->
+    <div class="desktop-foot">
+      <div class="foot-group">
+        <button type="button" class="foot-btn" id="foot-save">Save Active</button>
+        <button type="button" class="foot-btn" id="foot-undo">Undo</button>
+        <button type="button" class="foot-btn" id="foot-redo">Redo</button>
+        <button type="button" class="foot-btn" data-jump="excel">Excel</button>
+        <button type="button" class="foot-btn" data-jump="web">Web Studio</button>
+        <button type="button" class="foot-btn" data-jump="evidence">Evidence</button>
+      </div>
+      <div class="toast-msg" id="toast-msg">Workspace ready &mdash; coral_tours.csv loaded in Excel.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SUBMIT / MARKING BREAKDOWN MODAL ======================== -->
+<div class="modal-backdrop" id="modal-submit" hidden role="dialog" aria-modal="true" aria-label="Paper 3 Marking Breakdown">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Paper 3 (0417/32) Marking Breakdown &mdash; Set A</h3>
+      <button type="button" class="btn-ghost-dark" id="close-submit">Close</button>
+    </div>
+    <div class="modal-body" id="submit-modal-body"></div>
+    <div class="modal-foot">
+      <button type="button" class="rib-btn" id="modal-continue">Keep Working</button>
+      <button type="button" class="rib-btn on" id="modal-print-report" onclick="window.print()">Print Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CANDIDATE DETAILS MODAL ======================== -->
+<div class="modal-backdrop" id="modal-cand" hidden role="dialog" aria-modal="true" aria-label="Edit candidate details">
+  <div class="modal-card" style="max-width:440px">
+    <div class="modal-head">
+      <h3>Candidate Details</h3>
+      <button type="button" class="btn-ghost-dark" id="close-cand">Close</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:10px">
+      <label style="font-size:12.5px;font-weight:600">Candidate Name
+        <input type="text" id="inp-cand-name" class="rib-input" style="width:100%;margin-top:4px;padding:6px 8px">
+      </label>
+      <label style="font-size:12.5px;font-weight:600">Centre Number
+        <input type="text" id="inp-cand-centre" class="rib-input" style="width:100%;margin-top:4px;padding:6px 8px">
+      </label>
+      <label style="font-size:12.5px;font-weight:600">Candidate Number
+        <input type="text" id="inp-cand-num" class="rib-input" style="width:100%;margin-top:4px;padding:6px 8px">
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="rib-btn" id="cancel-cand">Cancel</button>
+      <button type="button" class="rib-btn on" id="save-cand">Save Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== RESTART CONFIRM MODAL ======================== -->
+<div class="modal-backdrop" id="modal-restart" hidden role="dialog" aria-modal="true" aria-label="Restart Paper 3 simulator">
+  <div class="modal-card" style="max-width:420px">
+    <div class="modal-head">
+      <h3>Restart Paper 3 Simulator?</h3>
+      <button type="button" class="btn-ghost-dark" id="close-restart">Close</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0;color:var(--ink-2)">This will reset all Excel formulas, HTML/CSS code, Evidence captures, and the countdown timer back to the fresh starter files.</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="rib-btn" id="cancel-restart">Cancel</button>
+      <button type="button" class="rib-btn" style="background:var(--bad);color:#fff;border-color:var(--bad)" id="confirm-restart">Reset Everything</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/site-nav.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "wzfs_p3_sim_v1";
+
+  /* ==================== MOCK SOURCE FILES (0417/32 ALIGNED) ==================== */
+  var PACKAGES = [
+    { code: "RF", name: "Reef Snorkel", price: 65 },
+    { code: "KY", name: "Mangrove Kayak", price: 50 },
+    { code: "DL", name: "Dolphin Watch", price: 80 },
+    { code: "SD", name: "Sunset Sail", price: 95 },
+    { code: "TL", name: "Turtle Sanctuary", price: 55 }
+  ];
+
+  var BASE_BOOKINGS = [
+    { id: "B101", code: "RF", date: "14-Apr-2027", guests: 8 },
+    { id: "B102", code: "KY", date: "14-Apr-2027", guests: 4 },
+    { id: "B103", code: "DL", date: "15-Apr-2027", guests: 6 },
+    { id: "B104", code: "RF", date: "15-Apr-2027", guests: 5 },
+    { id: "B105", code: "SD", date: "16-Apr-2027", guests: 10 },
+    { id: "B106", code: "TL", date: "16-Apr-2027", guests: 3 },
+    { id: "B107", code: "RF", date: "17-Apr-2027", guests: 7 },
+    { id: "B108", code: "KY", date: "17-Apr-2027", guests: 6 }
+  ];
+
+  var REEF_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200">' +
+    '<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0f4c5c"/></linearGradient></defs>' +
+    '<rect width="360" height="200" fill="url(#sea)"/>' +
+    '<circle cx="295" cy="42" r="24" fill="#fde68a" opacity="0.85"/>' +
+    '<path d="M0 155 Q70 120 140 150 T280 142 T360 156 L360 200 L0 200 Z" fill="#0d9488"/>' +
+    '<path d="M40 170 C50 130 70 130 76 168 M90 175 C98 135 122 140 124 176 M220 165 C234 125 258 130 262 172" stroke="#fb923c" stroke-width="8" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="165" cy="96" rx="22" ry="11" fill="#facc15"/><polygon points="187,96 202,86 202,106" fill="#f59e0b"/>' +
+    '<circle cx="155" cy="94" r="2.5" fill="#0f172a"/>' +
+    '<text x="16" y="30" fill="#ffffff" font-family="Arial,sans-serif" font-size="14" font-weight="700">Coral Coast Marine Reserve (reef.svg)</text>' +
+    '</svg>';
+
+  var KAYAK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200">' +
+    '<rect width="360" height="200" fill="#e0f2fe"/>' +
+    '<rect y="110" width="360" height="90" fill="#0e7c86"/>' +
+    '<path d="M75 132 Q180 156 285 132 Q180 122 75 132 Z" fill="#f59e0b"/>' +
+    '<line x1="120" y1="95" x2="240" y2="148" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>' +
+    '<text x="16" y="30" fill="#0f4c5c" font-family="Arial,sans-serif" font-size="14" font-weight="700">Mangrove Kayak Trail (kayak.svg)</text>' +
+    '</svg>';
+
+  var STARTER_HTML = [
+    '<!DOCTYPE html>',
+    '<html lang="en">',
+    '<head>',
+    '  <title>Untitled Page</title>',
+    '  <!-- Add UTF-8 charset, viewport, author, description & link coral.css -->',
+    '</head>',
+    '<body>',
+    '  <header>',
+    '    <h1>Coral Coast Eco-Tours</h1>',
+    '    <p>Protected reef snorkeling, mangrove kayaking, and marine conservation tours.</p>',
+    '  </header>',
+    '',
+    '  <main>',
+    '    <h2>2027 Eco-Tour Packages</h2>',
+    '    <!-- Insert 3-column table with colspan="3" banner and rowspan="2" featured cell -->',
+    '',
+    '    <!-- Insert relative image reef.svg (width="320", descriptive alt) -->',
+    '',
+    '    <!-- Insert HTML5 video controls for reef_tour.mp4 with fallback text -->',
+    '',
+    '    <section id="info">',
+    '      <h2>Booking &amp; Enquiries</h2>',
+    '      <p>Groups of 6 or more guests receive an automatic 10% Eco-Group discount.</p>',
+    '    </section>',
+    '  </main>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  var STARTER_CSS = [
+    '/* Replace with Candidate Name, Centre Number, Candidate Number */',
+    '',
+    'body {',
+    '  margin: 0;',
+    '  padding: 20px;',
+    '}'
+  ].join('\n');
+
+  function buildToursCsv() {
+    var rows = [
+      'Coral Coast Eco-Tours — April 2027 Bookings,,,,,,,',
+      'Eco-Group Discount,0.10,,,,,,',
+      ',,,,,,,',
+      'BookingID,Code,TourDate,TourName,Guests,GrossCost,Discount,NetTotal'
+    ];
+    BASE_BOOKINGS.forEach(function (b) {
+      rows.push([b.id, b.code, b.date, '', b.guests, '', '', ''].join(','));
+    });
+    return rows.join('\n');
+  }
+
+  function buildPackagesCsv() {
+    var rows = ['Code,TourName,PricePerGuest'];
+    PACKAGES.forEach(function (p) {
+      rows.push([p.code, p.name, p.price].join(','));
+    });
+    return rows.join('\n');
+  }
+
+  /* ==================== DEFAULT SESSION STATE ==================== */
+  function createDefaultState() {
+    var cells = {
+      "A1": "Coral Coast Eco-Tours — April 2027 Bookings",
+      "A2": "Eco-Group Discount",
+      "B2": "0.1",
+      "A4": "BookingID", "B4": "Code", "C4": "TourDate", "D4": "TourName",
+      "E4": "Guests", "F4": "GrossCost", "G4": "Discount", "H4": "NetTotal",
+      "K1": "Code", "L1": "TourName", "M1": "PricePerGuest",
+      "G14": "Total Net Revenue", "H14": "",
+      "G15": "Average Booking", "H15": "",
+      "G16": "Eco-Groups (>=6)", "H16": "",
+      "G17": "Reef Snorkel (RF) Rev", "H17": ""
+    };
+    PACKAGES.forEach(function (p, i) {
+      var r = i + 2;
+      cells["K" + r] = p.code;
+      cells["L" + r] = p.name;
+      cells["M" + r] = String(p.price);
+    });
+    BASE_BOOKINGS.forEach(function (b, i) {
+      var r = i + 5;
+      cells["A" + r] = b.id;
+      cells["B" + r] = b.code;
+      cells["C" + r] = b.date;
+      cells["D" + r] = "";
+      cells["E" + r] = String(b.guests);
+      cells["F" + r] = "";
+      cells["G" + r] = "";
+      cells["H" + r] = "";
+    });
+
+    return {
+      candidate: { name: "Glen", centre: "CN565", number: "1223" },
+      mode: "Practice",
+      activeApp: "excel",
+      secondsLeft: 2 * 3600 + 15 * 60, // 02:15:00
+      collapsedSections: { A: false, B: false },
+      openHints: {},
+      excel: {
+        openedCsv: true,
+        cells: cells,
+        selectedCell: "D5",
+        bannerFormatted: false,
+        currencyFormatted: false,
+        showFormulas: false,
+        gridlinesOn: true,
+        landscapeFit: false,
+        headerText: "",
+        footerText: "",
+        sortedDesc: false,
+        filteredGroups: false,
+        savedXlsx: false,
+        exportedFormulaePdf: false,
+        exportedValuesPdf: false
+      },
+      web: {
+        openedFiles: false,
+        activeFile: "html",
+        html: STARTER_HTML,
+        css: STARTER_CSS,
+        savedFiles: false
+      },
+      evidence: {
+        excelCaptured: "",
+        webPreviewCaptured: "",
+        webCodeCaptured: "",
+        savedDoc: false
+      }
+    };
+  }
+
+  var state = loadState();
+  var undoStack = [];
+  var redoStack = [];
+  var activeExplorerFile = "coral_tours.csv";
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDefaultState();
+      var parsed = JSON.parse(raw);
+      var def = createDefaultState();
+      parsed.candidate = Object.assign(def.candidate, parsed.candidate || {});
+      parsed.excel = Object.assign(def.excel, parsed.excel || {});
+      parsed.excel.cells = Object.assign(def.excel.cells, (parsed.excel && parsed.excel.cells) || {});
+      parsed.web = Object.assign(def.web, parsed.web || {});
+      parsed.evidence = Object.assign(def.evidence, parsed.evidence || {});
+      return Object.assign(def, parsed);
+    } catch (e) {
+      return createDefaultState();
+    }
+  }
+
+  function persistState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function pushUndo() {
+    undoStack.push(JSON.stringify({ excel: state.excel, web: state.web, evidence: state.evidence }));
+    if (undoStack.length > 30) undoStack.shift();
+    redoStack = [];
+  }
+
+  function toast(msg) {
+    document.getElementById("toast-msg").textContent = msg;
+  }
+
+  /* ==================== LIVE SPREADSHEET FORMULA ENGINE ==================== */
+  function colToIndex(col) {
+    return col.toUpperCase().charCodeAt(0) - 65;
+  }
+  function indexToCol(idx) {
+    return String.fromCharCode(65 + idx);
+  }
+  function parseRef(ref) {
+    var m = /^\$?([A-M])\$?(\d+)$/i.exec(ref.trim());
+    if (!m) return null;
+    return { col: m[1].toUpperCase(), row: parseInt(m[2], 10) };
+  }
+  function expandRange(rangeStr) {
+    var parts = rangeStr.split(":");
+    if (parts.length !== 2) return [];
+    var a = parseRef(parts[0]);
+    var b = parseRef(parts[1]);
+    if (!a || !b) return [];
+    var out = [];
+    var c1 = Math.min(colToIndex(a.col), colToIndex(b.col));
+    var c2 = Math.max(colToIndex(a.col), colToIndex(b.col));
+    var r1 = Math.min(a.row, b.row);
+    var r2 = Math.max(a.row, b.row);
+    for (var r = r1; r <= r2; r++) {
+      var rowRefs = [];
+      for (var c = c1; c <= c2; c++) rowRefs.push(indexToCol(c) + r);
+      out.push(rowRefs);
+    }
+    return out;
+  }
+
+  function splitTopArgs(str) {
+    var args = [];
+    var cur = "";
+    var depth = 0;
+    var inStr = false;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str[i];
+      if (ch === '"') inStr = !inStr;
+      if (!inStr) {
+        if (ch === "(") depth++;
+        else if (ch === ")") depth--;
+        else if (ch === "," && depth === 0) {
+          args.push(cur.trim());
+          cur = "";
+          continue;
+        }
+      }
+      cur += ch;
+    }
+    if (cur.trim() !== "") args.push(cur.trim());
+    return args;
+  }
+
+  function evalCell(ref, cells, depth) {
+    depth = depth || 0;
+    if (depth > 15) return "#REF!";
+    var key = ref.replace(/\$/g, "").toUpperCase();
+    var raw = cells[key];
+    if (raw === undefined || raw === null || raw === "") return "";
+    var s = String(raw).trim();
+    if (!s.startsWith("=")) {
+      if (/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+      return s;
+    }
+    try {
+      return evalExpr(s.slice(1).trim(), cells, depth + 1);
+    } catch (e) {
+      return "#ERR!";
+    }
+  }
+
+  function evalCriteria(val, critRaw) {
+    var crit = String(critRaw).replace(/^"(.*)"$/, "$1").trim();
+    var numVal = typeof val === "number" ? val : parseFloat(val);
+    var m = /^(>=|<=|<>|>|<|=)?(.*)$/.exec(crit);
+    var op = m[1] || "=";
+    var rhs = m[2].trim();
+    var numRhs = parseFloat(rhs);
+    if (!isNaN(numVal) && !isNaN(numRhs) && rhs !== "") {
+      if (op === ">=") return numVal >= numRhs;
+      if (op === "<=") return numVal <= numRhs;
+      if (op === ">") return numVal > numRhs;
+      if (op === "<") return numVal < numRhs;
+      if (op === "<>") return numVal !== numRhs;
+      return numVal === numRhs;
+    }
+    var a = String(val).toUpperCase();
+    var b = rhs.toUpperCase();
+    if (op === "<>") return a !== b;
+    return a === b;
+  }
+
+  function evalExpr(expr, cells, depth) {
+    expr = expr.trim();
+    /* Strip outer matching parens */
+    while (expr.startsWith("(") && expr.endsWith(")")) {
+      var d = 0, wraps = true, inS = false;
+      for (var i = 0; i < expr.length - 1; i++) {
+        if (expr[i] === '"') inS = !inS;
+        if (!inS) {
+          if (expr[i] === "(") d++;
+          else if (expr[i] === ")") d--;
+          if (d === 0) { wraps = false; break; }
+        }
+      }
+      if (wraps) expr = expr.slice(1, -1).trim();
+      else break;
+    }
+
+    /* Literal string */
+    if (/^"[^"]*"$/.test(expr)) return expr.slice(1, -1);
+    /* Literal number */
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return parseFloat(expr);
+    /* Boolean */
+    if (/^TRUE$/i.test(expr)) return true;
+    if (/^FALSE$/i.test(expr)) return false;
+
+    /* Function calls: NAME(...) if the whole expr is a single function call */
+    var fnMatch = /^([A-Z0-9_]+)\(([\s\S]*)\)$/i.exec(expr);
+    if (fnMatch) {
+      /* Verify the opening paren matches the very last char */
+      var fnName = fnMatch[1].toUpperCase();
+      var inside = fnMatch[2];
+      var bal = 0, closedEarly = false, inQ = false;
+      for (var j = 0; j < inside.length; j++) {
+        if (inside[j] === '"') inQ = !inQ;
+        if (!inQ) {
+          if (inside[j] === "(") bal++;
+          else if (inside[j] === ")") {
+            bal--;
+            if (bal < 0) { closedEarly = true; break; }
+          }
+        }
+      }
+      if (!closedEarly && bal === 0) {
+        var args = splitTopArgs(inside);
+        if (fnName === "VLOOKUP") {
+          var keyVal = String(evalExpr(args[0], cells, depth + 1)).toUpperCase();
+          var grid = expandRange(args[1]);
+          var colIdx = parseInt(evalExpr(args[2], cells, depth + 1), 10) - 1;
+          for (var r = 0; r < grid.length; r++) {
+            var first = String(evalCell(grid[r][0], cells, depth + 1)).toUpperCase();
+            if (first === keyVal) {
+              var targetRef = grid[r][colIdx];
+              return targetRef ? evalCell(targetRef, cells, depth + 1) : "#REF!";
+            }
+          }
+          return "#N/A";
+        }
+        if (fnName === "IF") {
+          var cond = evalCondition(args[0], cells, depth + 1);
+          return cond ? evalExpr(args[1], cells, depth + 1) : evalExpr(args[2] || "0", cells, depth + 1);
+        }
+        if (fnName === "SUM" || fnName === "AVERAGE" || fnName === "MAX" || fnName === "MIN") {
+          var nums = [];
+          args.forEach(function (a) {
+            if (a.indexOf(":") !== -1) {
+              expandRange(a).forEach(function (row) {
+                row.forEach(function (ref) {
+                  var v = evalCell(ref, cells, depth + 1);
+                  if (typeof v === "number" && !isNaN(v)) nums.push(v);
+                });
+              });
+            } else {
+              var v2 = evalExpr(a, cells, depth + 1);
+              if (typeof v2 === "number" && !isNaN(v2)) nums.push(v2);
+            }
+          });
+          if (!nums.length) return 0;
+          if (fnName === "SUM") return nums.reduce(function (a, b) { return a + b; }, 0);
+          if (fnName === "AVERAGE") return nums.reduce(function (a, b) { return a + b; }, 0) / nums.length;
+          if (fnName === "MAX") return Math.max.apply(null, nums);
+          if (fnName === "MIN") return Math.min.apply(null, nums);
+        }
+        if (fnName === "COUNTIF") {
+          var cGrid = expandRange(args[0]);
+          var crit = evalExpr(args[1], cells, depth + 1);
+          var count = 0;
+          cGrid.forEach(function (row) {
+            row.forEach(function (ref) {
+              if (evalCriteria(evalCell(ref, cells, depth + 1), crit)) count++;
+            });
+          });
+          return count;
+        }
+        if (fnName === "SUMIF") {
+          var sGrid = expandRange(args[0]);
+          var sCrit = evalExpr(args[1], cells, depth + 1);
+          var sumGrid = args[2] ? expandRange(args[2]) : sGrid;
+          var total = 0;
+          for (var sr = 0; sr < sGrid.length; sr++) {
+            for (var sc = 0; sc < sGrid[sr].length; sc++) {
+              if (evalCriteria(evalCell(sGrid[sr][sc], cells, depth + 1), sCrit)) {
+                var sv = evalCell(sumGrid[sr][sc], cells, depth + 1);
+                if (typeof sv === "number" && !isNaN(sv)) total += sv;
+              }
+            }
+          }
+          return total;
+        }
+      }
+    }
+
+    /* Binary arithmetic (+, -, *, /) at top level (right-to-left scan for left-associative precedence) */
+    var opGroups = [["+", "-"], ["*", "/"]];
+    for (var g = 0; g < opGroups.length; g++) {
+      var ops = opGroups[g];
+      var dep = 0, inQuote = false;
+      for (var k = expr.length - 1; k >= 0; k--) {
+        var c = expr[k];
+        if (c === '"') inQuote = !inQuote;
+        if (inQuote) continue;
+        if (c === ")") dep++;
+        else if (c === "(") dep--;
+        else if (dep === 0 && ops.indexOf(c) !== -1 && k > 0) {
+          var prev = expr.slice(0, k).trim();
+          if (/[+\-*/,(<>]$/.test(prev)) continue;
+          var left = Number(evalExpr(prev, cells, depth + 1));
+          var right = Number(evalExpr(expr.slice(k + 1), cells, depth + 1));
+          if (isNaN(left) || isNaN(right)) return "#VALUE!";
+          if (c === "+") return left + right;
+          if (c === "-") return left - right;
+          if (c === "*") return left * right;
+          if (c === "/") return right === 0 ? "#DIV/0!" : left / right;
+        }
+      }
+    }
+
+    /* Single cell reference */
+    if (/^\$?[A-M]\$?\d+$/i.test(expr)) {
+      return evalCell(expr, cells, depth + 1);
+    }
+
+    return "#NAME?";
+  }
+
+  function evalCondition(condStr, cells, depth) {
+    var m = /^([\s\S]+?)(>=|<=|<>|=|>|<)([\s\S]+)$/.exec(condStr);
+    if (!m) return Boolean(evalExpr(condStr, cells, depth + 1));
+    var l = evalExpr(m[1], cells, depth + 1);
+    var r = evalExpr(m[3], cells, depth + 1);
+    var op = m[2];
+    if (op === ">=") return l >= r;
+    if (op === "<=") return l <= r;
+    if (op === ">") return l > r;
+    if (op === "<") return l < r;
+    if (op === "<>") return l != r;
+    return l == r;
+  }
+
+  /* ==================== 70-MARK CAMBRIDGE 0417/32 RUBRIC (18 TASKS) ==================== */
+  var SECTIONS = [
+    {
+      id: "A",
+      title: "Section A — Data Analysis (Spreadsheets)",
+      marks: 35,
+      tasks: [
+        {
+          id: "A1", marks: 2, app: "excel",
+          text: "Open coral_tours.csv into Microsoft Excel and inspect the Packages lookup table (K1:M6).",
+          workIn: "Source Files / Excel",
+          goal: "Load coral_tours.csv into Excel so bookings B101–B108 are ready to model.",
+          steps: ["Open Source Files or Excel.", "Verify coral_tours.csv bookings (rows 5–12) and Packages table (K1:M6) are loaded."],
+          check: function () { return !!state.excel.openedCsv; }
+        },
+        {
+          id: "A2", marks: 3, app: "excel",
+          text: "Format title banner A1:H1 (merged, bold 18 pt, #0f4c5c fill, white text) and add header \"Coral Coast Eco-Tours\" plus footer with your Name, Centre & Candidate Number.",
+          workIn: "Excel (Home & Page Layout tabs)",
+          goal: "Apply banner styling and electronic 2027 candidate header/footer details.",
+          steps: ["In Home tab, click Format Title Banner (A1:H1).", "Open Page Layout & Export tab.", "Set Header to Coral Coast Eco-Tours and Footer to include your Name, Centre Number & Candidate Number."],
+          check: function () {
+            var h = (state.excel.headerText || "").toLowerCase();
+            var f = (state.excel.footerText || "").toLowerCase();
+            var nm = state.candidate.name.toLowerCase();
+            var ct = state.candidate.centre.toLowerCase();
+            var no = state.candidate.number.toLowerCase();
+            return state.excel.bannerFormatted && h.indexOf("coral coast") !== -1 && f.indexOf(nm) !== -1 && f.indexOf(ct) !== -1 && f.indexOf(no) !== -1;
+          }
+        },
+        {
+          id: "A3", marks: 4, app: "excel",
+          text: "In D5:D12, enter a VLOOKUP formula with absolute references ($K$2:$M$6) to look up each booking's Tour Name.",
+          workIn: "Excel (Formulas tab / Formula bar)",
+          goal: "Every row D5:D12 uses =VLOOKUP(..., $K$2:$M$6, 2, FALSE) and evaluates to the correct tour name.",
+          steps: ["Select cell D5 and type =VLOOKUP(B5,$K$2:$M$6,2,FALSE) (or use Formulas -> Fill D5:D12 VLOOKUP).", "Check that D5 shows Reef Snorkel and D6 shows Mangrove Kayak."],
+          check: function () {
+            var expected = ["Reef Snorkel", "Mangrove Kayak", "Dolphin Watch", "Reef Snorkel", "Sunset Sail", "Turtle Sanctuary", "Reef Snorkel", "Mangrove Kayak"];
+            for (var i = 0; i < 8; i++) {
+              var ref = "D" + (i + 5);
+              var raw = (state.excel.cells[ref] || "").toUpperCase();
+              if (!raw.includes("VLOOKUP") || !raw.includes("$")) return false;
+              if (evalCell(ref, state.excel.cells) !== expected[i]) return false;
+            }
+            return true;
+          }
+        },
+        {
+          id: "A4", marks: 4, app: "excel",
+          text: "In F5:F12, calculate Gross Cost = Guests * looked-up PricePerGuest using VLOOKUP with absolute references.",
+          workIn: "Excel (Formulas tab / Formula bar)",
+          goal: "Every row F5:F12 computes PricePerGuest * Guests via VLOOKUP.",
+          steps: ["Select F5 and enter =VLOOKUP(B5,$K$2:$M$6,3,FALSE)*E5 (or use Formulas -> Fill F5:F12 Gross).", "Confirm F5 evaluates to 520 (8 * 65)."],
+          check: function () {
+            var expected = [520, 200, 480, 325, 950, 165, 455, 300];
+            for (var i = 0; i < 8; i++) {
+              var ref = "F" + (i + 5);
+              var raw = (state.excel.cells[ref] || "").toUpperCase();
+              if (!raw.includes("VLOOKUP") || !raw.includes("$")) return false;
+              if (Math.abs(Number(evalCell(ref, state.excel.cells)) - expected[i]) > 0.01) return false;
+            }
+            return true;
+          }
+        },
+        {
+          id: "A5", marks: 5, app: "excel",
+          text: "In G5:G12, use IF to apply the 10% discount ($B$2) when Guests >= 6, else 0; in H5:H12 calculate Net Total (=F5-G5).",
+          workIn: "Excel (Formulas tab / Formula bar)",
+          goal: "G5:G12 uses =IF(E5>=6,F5*$B$2,0) and H5:H12 uses =F5-G5.",
+          steps: ["In G5 enter =IF(E5>=6,F5*$B$2,0) and replicate down to G12.", "In H5 enter =F5-G5 and replicate down to H12 (or click Fill G5:H12 Discount & Net)."],
+          check: function () {
+            var expG = [52, 0, 48, 0, 95, 0, 45.5, 30];
+            var expH = [468, 200, 432, 325, 855, 165, 409.5, 270];
+            for (var i = 0; i < 8; i++) {
+              var rg = "G" + (i + 5), rh = "H" + (i + 5);
+              var rawG = (state.excel.cells[rg] || "").toUpperCase();
+              var rawH = (state.excel.cells[rh] || "").toUpperCase();
+              if (!rawG.includes("IF(") || !rawH.startsWith("=")) return false;
+              if (Math.abs(Number(evalCell(rg, state.excel.cells)) - expG[i]) > 0.01) return false;
+              if (Math.abs(Number(evalCell(rh, state.excel.cells)) - expH[i]) > 0.01) return false;
+            }
+            return true;
+          }
+        },
+        {
+          id: "A6", marks: 4, app: "excel",
+          text: "In H14:H17, enter SUM (Total Net Revenue), AVERAGE (Average Booking), COUNTIF (Guests >= 6), and SUMIF (Code \"RF\" revenue).",
+          workIn: "Excel (Formulas tab / Formula bar)",
+          goal: "H14=3124.50, H15=390.56, H16=5, H17=1202.50 using standard 0417 functions.",
+          steps: ["H14: =SUM(H5:H12)", "H15: =AVERAGE(H5:H12)", "H16: =COUNTIF(E5:E12,\">=6\")", "H17: =SUMIF(B5:B12,\"RF\",H5:H12)"],
+          check: function () {
+            var f14 = (state.excel.cells.H14 || "").toUpperCase();
+            var f15 = (state.excel.cells.H15 || "").toUpperCase();
+            var f16 = (state.excel.cells.H16 || "").toUpperCase();
+            var f17 = (state.excel.cells.H17 || "").toUpperCase();
+            if (!f14.includes("SUM(") || !f15.includes("AVERAGE(") || !f16.includes("COUNTIF(") || !f17.includes("SUMIF(")) return false;
+            return Math.abs(Number(evalCell("H14", state.excel.cells)) - 3124.5) < 0.05 &&
+                   Math.abs(Number(evalCell("H15", state.excel.cells)) - 390.5625) < 0.05 &&
+                   Math.abs(Number(evalCell("H16", state.excel.cells)) - 5) < 0.01 &&
+                   Math.abs(Number(evalCell("H17", state.excel.cells)) - 1202.5) < 0.05;
+          }
+        },
+        {
+          id: "A7", marks: 3, app: "excel",
+          text: "Format all monetary columns (F5:H12, H14, H15, H17) as Currency ($) to 2 decimal places.",
+          workIn: "Excel (Home tab)",
+          goal: "Display clean USD $ currency formatting with 2 d.p. and zero #### truncation.",
+          steps: ["In Excel Home tab, click Currency $ (2 d.p.)."],
+          check: function () { return !!state.excel.currencyFormatted; }
+        },
+        {
+          id: "A8", marks: 4, app: "excel",
+          text: "Sort bookings by Net Total descending OR filter Eco-Groups (Guests >= 6), and enable Gridlines, Row/Column headings & Landscape Fit-to-1-Page.",
+          workIn: "Excel (Data & Page Layout tabs)",
+          goal: "Prepare exact Cambridge 0417 data selection and formula print/PDF settings.",
+          steps: ["In Data tab, sort by Net Total (Desc) or filter Guests >= 6.", "In Page Layout & Export tab, ensure Gridlines & Headings are ON and click Landscape & Fit 1 Page."],
+          check: function () {
+            return (state.excel.sortedDesc || state.excel.filteredGroups) && state.excel.gridlinesOn && state.excel.landscapeFit;
+          }
+        },
+        {
+          id: "A9", marks: 6, app: "excel",
+          text: "Save native P3_CoralTours.xlsx, export P3_Formulae.pdf & P3_Values.pdf, and capture Excel Formulae evidence into Evidence_P3.docx.",
+          workIn: "Excel (Home & Page Layout tabs) + Evidence",
+          goal: "Complete all 2027 Paperless Unit 20 deliverables.",
+          steps: ["Click Save as P3_CoralTours.xlsx.", "In Page Layout & Export, click Export P3_Formulae.pdf and Export P3_Values.pdf.", "Click Capture Excel Evidence."],
+          check: function () {
+            return state.excel.savedXlsx && state.excel.exportedFormulaePdf && state.excel.exportedValuesPdf && !!state.evidence.excelCaptured;
+          }
+        }
+      ]
+    },
+    {
+      id: "B",
+      title: "Section B — Website Authoring (HTML & CSS)",
+      marks: 35,
+      tasks: [
+        {
+          id: "B1", marks: 2, app: "web",
+          text: "Open index.htm and coral.css in the Web Authoring Studio and inspect available media files.",
+          workIn: "Web Studio",
+          goal: "Switch to Web Studio to inspect starter HTML and CSS files.",
+          steps: ["Click Web Studio in the left dock (or click Go to app)."],
+          check: function () { return !!state.web.openedFiles; }
+        },
+        {
+          id: "B2", marks: 4, app: "web",
+          text: "Complete <head> in index.htm: UTF-8 charset, viewport, author (your candidate details), description, title \"Coral Coast Eco-Tours\", and relative link to coral.css.",
+          workIn: "Web Studio (index.htm)",
+          goal: "Valid HTML5 head metadata and relative stylesheet link.",
+          steps: ["Add <meta charset=\"UTF-8\">, <meta name=\"viewport\" ...>, <meta name=\"author\" content=\"Glen CN565 1223\">, and <meta name=\"description\" ...>.", "Set <title>Coral Coast Eco-Tours</title> and add <link rel=\"stylesheet\" href=\"coral.css\">."],
+          check: function () {
+            var h = state.web.html.toLowerCase();
+            return /charset=["']?utf-8["']?/.test(h) &&
+                   /name=["']viewport["']/.test(h) &&
+                   /name=["']author["']/.test(h) &&
+                   /name=["']description["']/.test(h) &&
+                   /<title>[^<]*coral coast[^<]*<\/title>/.test(h) &&
+                   /<link[^>]+href=["']coral\.css["']/.test(h);
+          }
+        },
+        {
+          id: "B3", marks: 4, app: "web",
+          text: "Build a 3-column HTML table in index.htm with colspan=\"3\" for the top banner row and rowspan=\"2\" for a featured tour cell.",
+          workIn: "Web Studio (index.htm)",
+          goal: "Structured <table> using <tr>, <th>, <td>, colspan=\"3\" and rowspan=\"2\".",
+          steps: ["Insert a <table> with a top row <th colspan=\"3\">.", "Include a cell with rowspan=\"2\" alongside Tour Code, Tour Name, and Price rows."],
+          check: function () {
+            var h = state.web.html.toLowerCase();
+            return /<table\b/.test(h) && /colspan=["']?3["']?/.test(h) && /rowspan=["']?2["']?/.test(h) && /<td\b/.test(h);
+          }
+        },
+        {
+          id: "B4", marks: 4, app: "web",
+          text: "Insert reef.svg using a relative path only (no C:\\ or file://), descriptive alt text, and width=\"320\".",
+          workIn: "Web Studio (index.htm)",
+          goal: "Accessible relative-path image with clean aspect-ratio sizing.",
+          steps: ["Add <img src=\"reef.svg\" alt=\"Coral Coast marine reserve reef\" width=\"320\">.", "Never write C:\\ or file:/// inside src."],
+          check: function () {
+            var h = state.web.html;
+            var m = /<img\b[^>]*>/i.exec(h);
+            if (!m) return false;
+            var tag = m[0];
+            var hasSrc = /src=["']reef\.svg["']/i.test(tag);
+            var hasAlt = /alt=["'][^"']{5,}["']/i.test(tag);
+            var hasW = /width=["']?320["']?/i.test(tag);
+            var badPath = /(c:\\|file:\/\/)/i.test(tag);
+            return hasSrc && hasAlt && hasW && !badPath;
+          }
+        },
+        {
+          id: "B5", marks: 4, app: "web",
+          text: "Embed an HTML5 <video controls> element referencing reef_tour.mp4 with fallback text for unsupported browsers.",
+          workIn: "Web Studio (index.htm)",
+          goal: "Valid Cambridge 0417 Unit 21 HTML5 video block with <source> and fallback text.",
+          steps: ["Add <video controls width=\"360\"><source src=\"reef_tour.mp4\" type=\"video/mp4\">Your browser does not support HTML5 video.</video>."],
+          check: function () {
+            var h = state.web.html.toLowerCase();
+            var m = /<video\b[^>]*controls[^>]*>([\s\S]*?)<\/video>/.exec(h);
+            if (!m) return false;
+            var body = m[1];
+            var hasSource = /<source[^>]+src=["']reef_tour\.mp4["']/.test(body);
+            var textOnly = body.replace(/<[^>]+>/g, "").trim();
+            return hasSource && textOnly.length >= 10;
+          }
+        },
+        {
+          id: "B6", marks: 4, app: "web",
+          text: "Add an internal bookmark (id=\"contact\" + href=\"#contact\"), a mailto: link, and an external link opening in a new tab (target=\"_blank\").",
+          workIn: "Web Studio (index.htm)",
+          goal: "All 3 Cambridge 0417 anchor types working correctly.",
+          steps: ["Add id=\"contact\" to a section and <a href=\"#contact\">Jump to Contact</a>.", "Add <a href=\"mailto:bookings@coralcoast.example?subject=Tour%20Enquiry\">Email Bookings</a>.", "Add <a href=\"https://www.coralcoast.example\" target=\"_blank\" rel=\"noopener\">Coral Coast Portal</a>."],
+          check: function () {
+            var h = state.web.html.toLowerCase();
+            return /id=["']contact["']/.test(h) &&
+                   /href=["']#contact["']/.test(h) &&
+                   /href=["']mailto:[^"']+["']/.test(h) &&
+                   /<a[^>]+href=["']https:\/\/[^"']+["'][^>]*target=["']_blank["']|<a[^>]+target=["']_blank["'][^>]*href=["']https:\/\/[^"']+["']/.test(h);
+          }
+        },
+        {
+          id: "B7", marks: 5, app: "web",
+          text: "In coral.css, add candidate comment on line 1, set body background #f0f7fa, h1 #0f4c5c, Arial/sans-serif font stack, centred collapsed table, and cell borders/padding.",
+          workIn: "Web Studio (coral.css)",
+          goal: "Clean external CSS meeting every Cambridge 0417 Unit 21 presentation requirement.",
+          steps: ["Line 1: /* Glen, CN565, 1223 */", "Style body with background-color: #f0f7fa; font-family: Arial, Helvetica, sans-serif;", "Style h1 { color: #0f4c5c; }", "Style table { border-collapse: collapse; margin-left: auto; margin-right: auto; } and th, td { border: 1px solid #0f4c5c; padding: 8px; }."],
+          check: function () {
+            var c = state.web.css;
+            var firstLine = (c.split("\n")[0] || "").toLowerCase();
+            var hasCandComment = firstLine.indexOf("/*") !== -1 && firstLine.indexOf(state.candidate.name.toLowerCase()) !== -1 && firstLine.indexOf(state.candidate.centre.toLowerCase()) !== -1;
+            var cl = c.toLowerCase();
+            return hasCandComment &&
+                   /#f0f7fa/.test(cl) &&
+                   /#0f4c5c/.test(cl) &&
+                   /font-family\s*:[^;]*sans-serif/.test(cl) &&
+                   /border-collapse\s*:\s*collapse/.test(cl) &&
+                   (/margin-left\s*:\s*auto/.test(cl) && /margin-right\s*:\s*auto/.test(cl) || /margin\s*:\s*[^;]*auto/.test(cl)) &&
+                   /border\s*:/.test(cl) && /padding\s*:/.test(cl);
+          }
+        },
+        {
+          id: "B8", marks: 4, app: "web",
+          text: "Define a .highlight class and a:hover rule in coral.css, apply class=\"highlight\" in index.htm, and verify zero absolute paths.",
+          workIn: "Web Studio (coral.css & index.htm)",
+          goal: "Use reusable CSS class selectors and interactive link styling cleanly.",
+          steps: ["In coral.css add .highlight { background-color: #e0f2fe; font-weight: bold; } and a:hover { color: #0e7c86; }.", "Add class=\"highlight\" to a row or callout in index.htm."],
+          check: function () {
+            var cl = state.web.css.toLowerCase();
+            var hl = state.web.html.toLowerCase();
+            var noAbs = !/(c:\\|file:\/\/)/i.test(state.web.html) && !/(c:\\|file:\/\/)/i.test(state.web.css);
+            return /\.highlight\s*\{/.test(cl) && /a:hover\s*\{/.test(cl) && /class=["'][^"']*highlight/.test(hl) && noAbs;
+          }
+        },
+        {
+          id: "B9", marks: 4, app: "web",
+          text: "Save index.htm & coral.css, capture Browser View + Source Code evidence into Evidence_P3.docx, and save Evidence_P3.docx.",
+          workIn: "Web Studio + Evidence",
+          goal: "Finalise all 2027 Paperless Website Authoring deliverables.",
+          steps: ["In Web Studio click Save HTML & CSS, then Capture Web Evidence.", "Open Evidence and click Save Evidence_P3.docx."],
+          check: function () {
+            return state.web.savedFiles && !!state.evidence.webPreviewCaptured && !!state.evidence.webCodeCaptured && state.evidence.savedDoc;
+          }
+        }
+      ]
+    }
+  ];
+
+  function evaluateAll() {
+    var totalScore = 0;
+    var doneCount = 0;
+    var totalTasks = 0;
+    var sectionResults = {};
+    var taskResults = {};
+
+    SECTIONS.forEach(function (sec) {
+      var sScore = 0;
+      sec.tasks.forEach(function (t) {
+        totalTasks++;
+        var ok = false;
+        try { ok = !!t.check(); } catch (e) { ok = false; }
+        taskResults[t.id] = ok;
+        if (ok) {
+          sScore += t.marks;
+          totalScore += t.marks;
+          doneCount++;
+        }
+      });
+      sectionResults[sec.id] = { score: sScore, max: sec.marks };
+    });
+
+    return {
+      totalScore: totalScore,
+      maxScore: 70,
+      doneCount: doneCount,
+      totalTasks: totalTasks,
+      pct: Math.round((doneCount / totalTasks) * 100),
+      sections: sectionResults,
+      tasks: taskResults
+    };
+  }
+
+  /* ==================== RENDER SIDEBAR & HEADER ==================== */
+  function renderHeaderAndSidebar() {
+    var ev = evaluateAll();
+    document.getElementById("score-readout").textContent = ev.totalScore + " / " + ev.maxScore;
+    document.getElementById("prog-pct").textContent = ev.pct + "%";
+    document.getElementById("prog-fill").style.width = Math.max(4, ev.pct) + "%";
+    document.getElementById("btn-mode").textContent = state.mode;
+
+    var cStr = state.candidate.name + " · Centre " + state.candidate.centre + " · Candidate " + state.candidate.number;
+    document.getElementById("cand-display").textContent = cStr;
+    document.getElementById("ev-cand-header").textContent = "Header: " + cStr + " · File: Evidence_P3.docx";
+
+    var container = document.getElementById("sidebar-tasks");
+    var html = [];
+    SECTIONS.forEach(function (sec) {
+      var collapsed = !!state.collapsedSections[sec.id];
+      var sRes = ev.sections[sec.id];
+      var fullCls = sRes.score === sRes.max ? " full" : "";
+      html.push('<div class="sec-block">');
+      html.push(
+        '<button type="button" class="sec-trigger' + (collapsed ? ' collapsed' : '') + '" data-sec="' + sec.id + '">' +
+          '<span>' + sec.title + '</span>' +
+          '<span class="sec-score' + fullCls + '">' + sRes.score + ' / ' + sRes.max + '</span>' +
+        '</button>'
+      );
+      html.push('<div class="task-list"' + (collapsed ? ' hidden' : '') + '>');
+      sec.tasks.forEach(function (t) {
+        var ok = ev.tasks[t.id];
+        var hintOpen = state.mode === "Practice" && !!state.openHints[t.id];
+        html.push(
+          '<div class="task-item' + (ok ? ' done' : '') + '">' +
+            '<div class="task-top">' +
+              '<span class="task-check" aria-hidden="true">' + (ok ? '✓' : '') + '</span>' +
+              '<div class="task-body">' +
+                '<div class="task-head-line">' +
+                  '<span class="task-code">' + t.id + '</span>' +
+                  '<span class="task-marks">' + (ok ? t.marks : 0) + ' / ' + t.marks + ' marks</span>' +
+                '</div>' +
+                '<div class="task-text">' + escapeHtml(t.text) + '</div>' +
+                '<div class="task-actions">' +
+                  (state.mode === "Practice"
+                    ? '<button type="button" class="hint-toggle" data-hint="' + t.id + '">' + (hintOpen ? 'Hide hint' : 'Hint') + '</button>'
+                    : '<span style="font-size:11px;color:var(--muted)">Exam mode (hints hidden)</span>') +
+                  '<button type="button" class="jump-app-btn" data-open-app="' + t.app + '">Open ' + (t.app === 'excel' ? 'Excel' : 'Web Studio') + ' &rarr;</button>' +
+                '</div>' +
+                '<div class="hint-box"' + (hintOpen ? '' : ' hidden') + '>' +
+                  '<div class="hint-meta">Work in: ' + escapeHtml(t.workIn) + '</div>' +
+                  '<div><strong>Goal:</strong> ' + escapeHtml(t.goal) + '</div>' +
+                  '<ol>' + t.steps.map(function (st) { return '<li>' + escapeHtml(st) + '</li>'; }).join('') + '</ol>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      });
+      html.push('</div></div>');
+    });
+    container.innerHTML = html.join("");
+
+    container.querySelectorAll(".sec-trigger").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-sec");
+        state.collapsedSections[id] = !state.collapsedSections[id];
+        persistState();
+        renderHeaderAndSidebar();
+      });
+    });
+    container.querySelectorAll(".hint-toggle").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-hint");
+        state.openHints[id] = !state.openHints[id];
+        persistState();
+        renderHeaderAndSidebar();
+      });
+    });
+    container.querySelectorAll("[data-open-app]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        switchApp(b.getAttribute("data-open-app"));
+      });
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  /* ==================== APP SWITCHER ==================== */
+  function switchApp(appName) {
+    state.activeApp = appName;
+    if (appName === "web") state.web.openedFiles = true;
+    if (appName === "excel") state.excel.openedCsv = true;
+    persistState();
+
+    document.querySelectorAll(".dock-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-app") === appName);
+    });
+    ["excel", "web", "explorer", "paper", "evidence"].forEach(function (name) {
+      var el = document.getElementById("app-" + name);
+      if (el) el.hidden = name !== appName;
+    });
+
+    if (appName === "excel") renderExcel();
+    if (appName === "web") renderWeb();
+    if (appName === "explorer") renderExplorer();
+    if (appName === "evidence") renderEvidence();
+    renderHeaderAndSidebar();
+  }
+
+  /* ==================== RENDER EXCEL ==================== */
+  var COLS = ["A","B","C","D","E","F","G","H","I","J","K","L","M"];
+  var CURRENCY_CELLS = new Set([
+    "F5","F6","F7","F8","F9","F10","F11","F12",
+    "G5","G6","G7","G8","G9","G10","G11","G12",
+    "H5","H6","H7","H8","H9","H10","H11","H12",
+    "H14","H15","H17","M2","M3","M4","M5","M6"
+  ]);
+
+  function formatDisplayValue(ref, val) {
+    if (val === "" || val === null || val === undefined) return "";
+    if (typeof val === "number" && !isNaN(val)) {
+      if (ref === "B2") return Math.round(val * 100) + "%";
+      if (state.excel.currencyFormatted && CURRENCY_CELLS.has(ref)) {
+        return "$" + val.toFixed(2);
+      }
+      return Number.isInteger(val) ? String(val) : val.toFixed(2);
+    }
+    return String(val);
+  }
+
+  function getVisibleBookingRows() {
+    var rows = [5, 6, 7, 8, 9, 10, 11, 12];
+    if (state.excel.filteredGroups) {
+      rows = rows.filter(function (r) {
+        return Number(evalCell("E" + r, state.excel.cells)) >= 6;
+      });
+    }
+    if (state.excel.sortedDesc) {
+      rows = rows.slice().sort(function (a, b) {
+        var va = Number(evalCell("H" + a, state.excel.cells)) || 0;
+        var vb = Number(evalCell("H" + b, state.excel.cells)) || 0;
+        return vb - va;
+      });
+    }
+    return rows;
+  }
+
+  function renderExcel() {
+    var ex = state.excel;
+    document.getElementById("xl-filename").textContent =
+      (ex.savedXlsx ? "P3_CoralTours.xlsx" : "coral_tours.csv") + " — Microsoft Excel (Unit 20 Data Analysis)";
+    document.getElementById("xl-mode-badge").textContent =
+      (ex.showFormulas ? "Show Formulas" : "Values View") + " · " + (ex.savedXlsx ? "Saved .xlsx" : "Unsaved CSV");
+
+    document.getElementById("xl-header-inp").value = ex.headerText || "";
+    document.getElementById("xl-footer-inp").value = ex.footerText || "";
+    document.getElementById("xl-preview-header").innerHTML =
+      '<span>Header: <strong>' + (ex.headerText ? escapeHtml(ex.headerText) : '<em>(not set)</em>') + '</strong></span>' +
+      '<span>' + (ex.landscapeFit ? 'Landscape · Fit 1 Page Wide' : 'Portrait') + ' · Gridlines ' + (ex.gridlinesOn ? 'ON' : 'OFF') + '</span>';
+    document.getElementById("xl-preview-footer").innerHTML =
+      '<span>Footer: <strong>' + (ex.footerText ? escapeHtml(ex.footerText) : '<em>(not set)</em>') + '</strong></span>' +
+      '<span>' + (ex.filteredGroups ? 'Filtered: Guests >= 6 · ' : '') + (ex.sortedDesc ? 'Sorted: Net Total Desc · ' : '') + 'Packages Lookup in K1:M6</span>';
+
+    document.getElementById("xl-toggle-formulas").classList.toggle("on", ex.showFormulas);
+    document.getElementById("xl-currency").classList.toggle("on", ex.currencyFormatted);
+    document.getElementById("xl-format-banner").classList.toggle("on", ex.bannerFormatted);
+    document.getElementById("xl-toggle-grid").textContent = "Gridlines & Headings: " + (ex.gridlinesOn ? "ON" : "OFF");
+    document.getElementById("xl-toggle-grid").classList.toggle("on", ex.gridlinesOn);
+    document.getElementById("xl-toggle-land").classList.toggle("on", ex.landscapeFit);
+    document.getElementById("xl-sort-net").classList.toggle("on", ex.sortedDesc);
+    document.getElementById("xl-filter-groups").classList.toggle("on", ex.filteredGroups);
+
+    var sel = ex.selectedCell || "D5";
+    document.getElementById("xl-cell-ref").value = sel;
+    document.getElementById("xl-formula-input").value = ex.cells[sel] !== undefined ? ex.cells[sel] : "";
+
+    var table = document.getElementById("xl-table");
+    table.classList.toggle("no-gridlines", !ex.gridlinesOn);
+
+    var bookingRows = getVisibleBookingRows();
+    var allRows = [1, 2, 3, 4].concat(bookingRows).concat([13, 14, 15, 16, 17]);
+
+    var html = [];
+    html.push('<thead><tr><th style="width:32px"></th>');
+    COLS.forEach(function (c) {
+      var w = (c === "I" || c === "J") ? ' style="width:22px;min-width:22px"' : "";
+      html.push('<th' + w + '>' + c + '</th>');
+    });
+    html.push('</tr></thead><tbody>');
+
+    allRows.forEach(function (r) {
+      html.push('<tr><th>' + r + '</th>');
+      for (var ci = 0; ci < COLS.length; ci++) {
+        var c = COLS[ci];
+        var ref = c + r;
+        if (r === 1 && ex.bannerFormatted && ci >= 1 && ci <= 7) continue;
+
+        var raw = ex.cells[ref] || "";
+        var val = evalCell(ref, ex.cells);
+        var display = ex.showFormulas && String(raw).startsWith("=") ? raw : formatDisplayValue(ref, val);
+
+        var classes = [];
+        if (sel === ref) classes.push("selected");
+        if (r === 1 && c === "A" && ex.bannerFormatted) classes.push("banner-styled");
+        if (r === 4 && ci <= 7) classes.push("tbl-head");
+        if (r === 1 && ci >= 10) classes.push("lookup-head");
+        if (r >= 14 && c === "G") classes.push("summary-lbl");
+        if (ex.showFormulas && String(raw).startsWith("=")) classes.push("formula-show");
+        else if (typeof val === "number") classes.push("num");
+        if (typeof val === "string" && val.startsWith("#")) classes.push("err");
+
+        var extra = "";
+        if (r === 1 && c === "A" && ex.bannerFormatted) extra = ' colspan="8"';
+        if (c === "I" || c === "J") extra += ' style="min-width:22px;background:#f8fafc"';
+
+        html.push('<td data-ref="' + ref + '" class="' + classes.join(" ") + '"' + extra + '>' + escapeHtml(display) + '</td>');
+      }
+      html.push('</tr>');
+    });
+
+    html.push('</tbody>');
+    table.innerHTML = html.join("");
+
+    table.querySelectorAll("td[data-ref]").forEach(function (td) {
+      td.addEventListener("click", function () {
+        state.excel.selectedCell = td.getAttribute("data-ref");
+        renderExcel();
+        document.getElementById("xl-formula-input").focus();
+      });
+    });
+  }
+
+  function commitFormulaInput() {
+    var ref = state.excel.selectedCell;
+    if (!ref) return;
+    pushUndo();
+    state.excel.cells[ref] = document.getElementById("xl-formula-input").value.trim();
+    persistState();
+    renderExcel();
+    renderHeaderAndSidebar();
+    toast("Updated cell " + ref);
+  }
+
+  /* ==================== RENDER WEB STUDIO ==================== */
+  function buildLiveSrcdoc() {
+    var reefUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(REEF_SVG);
+    var kayakUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(KAYAK_SVG);
+    var html = state.web.html || "";
+
+    /* Replace relative reef.svg / kayak.svg with embedded offline SVGs so preview renders crisply */
+    html = html.replace(/src=(["'])reef\.svg\1/gi, 'src="' + reefUrl + '"');
+    html = html.replace(/src=(["'])kayak\.svg\1/gi, 'src="' + kayakUrl + '"');
+
+    /* Inject linked coral.css inline if <link rel="stylesheet" href="coral.css"> is present */
+    if (/<link[^>]+href=["']coral\.css["'][^>]*>/i.test(html)) {
+      html = html.replace(/<link[^>]+href=["']coral\.css["'][^>]*>/i, '<style>\n' + (state.web.css || '') + '\n</style>');
+    }
+    /* Style <video> cleanly so students see an interactive mock video frame offline */
+    var videoStubCss = '<style>video{background:#0f172a;border-radius:8px;min-height:140px;max-width:100%;display:block;margin:10px 0;}</style>';
+    html = html.replace(/<\/head>/i, videoStubCss + '</head>');
+    return html;
+  }
+
+  function renderWeb() {
+    var w = state.web;
+    document.querySelectorAll(".file-tab-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-wfile") === w.activeFile);
+    });
+    document.getElementById("code-pane-label").textContent =
+      w.activeFile === "html" ? "coral_work/index.htm" : "coral_work/coral.css";
+    document.getElementById("web-save-badge").textContent = w.savedFiles ? "Saved index.htm & coral.css" : "Unsaved edits";
+
+    var ed = document.getElementById("web-editor");
+    var val = w.activeFile === "html" ? w.html : w.css;
+    if (ed.value !== val) ed.value = val;
+
+    document.getElementById("web-preview").srcdoc = buildLiveSrcdoc();
+
+    /* Live Cambridge Unit 21 Validator */
+    var issues = [];
+    if (/(c:\\|file:\/\/)/i.test(w.html + w.css)) issues.push("Absolute path detected (use relative path only)");
+    if (!/<link[^>]+href=["']coral\.css["']/i.test(w.html)) issues.push("coral.css not linked in <head>");
+    if (!/^\/\*[\s\S]*?\*\//.test((w.css || "").trim())) issues.push("Add candidate comment on line 1 of coral.css");
+    if (/<img\b/i.test(w.html) && !/<img[^>]+alt=["'][^"']+["']/i.test(w.html)) issues.push("Missing alt attribute on <img>");
+
+    var lintBar = document.getElementById("web-lint-bar");
+    if (!issues.length) {
+      lintBar.innerHTML = '<span class="lint-ok">Unit 21 Checks: Relative paths clean · coral.css linked · Candidate comment detected</span>';
+    } else {
+      lintBar.innerHTML = issues.map(function (i) { return '<span class="lint-warn">' + escapeHtml(i) + '</span>'; }).join(" · ");
+    }
+  }
+
+  /* ==================== RENDER SOURCE FILES EXPLORER ==================== */
+  function getFilesList() {
+    var files = [
+      { name: "coral_tours.csv", type: "Source CSV (Unit 20)", status: "Provided", content: buildToursCsv(), openApp: "excel" },
+      { name: "packages.csv", type: "Source Lookup CSV (Unit 20)", status: "Provided", content: buildPackagesCsv(), openApp: "excel" },
+      { name: "index.htm", type: "HTML Webpage (Unit 21)", status: state.web.savedFiles ? "Saved" : "Starter", content: state.web.html, openApp: "web" },
+      { name: "coral.css", type: "External Stylesheet (Unit 21)", status: state.web.savedFiles ? "Saved" : "Starter", content: state.web.css, openApp: "web" },
+      { name: "reef.svg", type: "Vector Graphic (Unit 21)", status: "Provided", content: REEF_SVG, isSvg: true },
+      { name: "kayak.svg", type: "Vector Graphic (Unit 21)", status: "Provided", content: KAYAK_SVG, isSvg: true },
+      { name: "reef_tour.mp4", type: "HTML5 Video Asset (Unit 21)", status: "Provided (Mock 4.2 MB)", content: "[Mock MP4 video file: Coral Coast Marine Reserve 1080p clip — reference via relative path src=\"reef_tour.mp4\" inside <video controls>]" }
+    ];
+    if (state.excel.savedXlsx) files.push({ name: "P3_CoralTours.xlsx", type: "Excel Workbook", status: "Saved Deliverable", content: "Saved workbook with live VLOOKUP, IF, SUM, AVERAGE, COUNTIF, SUMIF formulas." });
+    if (state.excel.exportedFormulaePdf) files.push({ name: "P3_Formulae.pdf", type: "PDF Export (Formulae)", status: "Exported Deliverable", content: "Landscape, Fit 1 Page Wide, Gridlines + Row/Col Headings ON." });
+    if (state.excel.exportedValuesPdf) files.push({ name: "P3_Values.pdf", type: "PDF Export (Values)", status: "Exported Deliverable", content: "Formatted Currency ($) Values View, no truncation." });
+    if (state.evidence.savedDoc) files.push({ name: "Evidence_P3.docx", type: "Evidence Document", status: "Saved Deliverable", content: (state.evidence.excelCaptured || "") + "\n\n" + (state.evidence.webCodeCaptured || "") });
+    return files;
+  }
+
+  function downloadTextFile(filename, content) {
+    var blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 100);
+  }
+
+  function renderExplorer() {
+    var list = getFilesList();
+    var tbody = document.getElementById("explorer-tbody");
+    tbody.innerHTML = list.map(function (f) {
+      return '<tr>' +
+        '<td class="tabular"><strong>' + escapeHtml(f.name) + '</strong></td>' +
+        '<td>' + escapeHtml(f.type) + '</td>' +
+        '<td>' + escapeHtml(f.status) + '</td>' +
+        '<td style="display:flex;gap:6px">' +
+          '<button type="button" class="rib-btn" data-prev="' + escapeHtml(f.name) + '">Preview</button>' +
+          (f.openApp ? '<button type="button" class="rib-btn" data-launch="' + f.openApp + '">Open in App</button>' : '') +
+        '</td>' +
+      '</tr>';
+    }).join("");
+
+    tbody.querySelectorAll("[data-prev]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        activeExplorerFile = b.getAttribute("data-prev");
+        renderExplorerPreview();
+      });
+    });
+    tbody.querySelectorAll("[data-launch]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        switchApp(b.getAttribute("data-launch"));
+      });
+    });
+    renderExplorerPreview();
+  }
+
+  function renderExplorerPreview() {
+    var list = getFilesList();
+    var file = list.find(function (f) { return f.name === activeExplorerFile; }) || list[0];
+    document.getElementById("exp-prev-title").textContent = "File Preview — " + file.name;
+    var body = document.getElementById("exp-prev-body");
+    if (file.isSvg) {
+      body.innerHTML = '<div style="padding:14px;background:#f8fafc;text-align:center">' + file.content + '</div>';
+    } else {
+      body.innerHTML = '<pre class="file-preview-pre">' + escapeHtml(file.content) + '</pre>';
+    }
+    document.getElementById("exp-prev-dl").onclick = function () {
+      downloadTextFile(file.name, file.content);
+      toast("Downloaded mock file " + file.name);
+    };
+  }
+
+  /* ==================== RENDER EVIDENCE ==================== */
+  function captureExcelEvidence() {
+    var lines = [
+      "Candidate: " + state.candidate.name + " | Centre: " + state.candidate.centre + " | Candidate No: " + state.candidate.number,
+      "File: " + (state.excel.savedXlsx ? "P3_CoralTours.xlsx" : "coral_tours.csv (unsaved)"),
+      "Header: " + (state.excel.headerText || "(none)") + " | Footer: " + (state.excel.footerText || "(none)"),
+      "Page Setup: " + (state.excel.landscapeFit ? "Landscape, Fit 1 page wide" : "Portrait") + " | Gridlines & Headings: " + (state.excel.gridlinesOn ? "ON" : "OFF"),
+      "PDF Exports: Formulae=" + (state.excel.exportedFormulaePdf ? "P3_Formulae.pdf" : "Missing") + ", Values=" + (state.excel.exportedValuesPdf ? "P3_Values.pdf" : "Missing"),
+      "--- Key Formulas Captured ---",
+      "D5: " + (state.excel.cells.D5 || "(empty)"),
+      "F5: " + (state.excel.cells.F5 || "(empty)"),
+      "G5: " + (state.excel.cells.G5 || "(empty)"),
+      "H5: " + (state.excel.cells.H5 || "(empty)"),
+      "H14 (SUM): " + (state.excel.cells.H14 || "(empty)") + " -> " + evalCell("H14", state.excel.cells),
+      "H15 (AVERAGE): " + (state.excel.cells.H15 || "(empty)") + " -> " + evalCell("H15", state.excel.cells),
+      "H16 (COUNTIF): " + (state.excel.cells.H16 || "(empty)") + " -> " + evalCell("H16", state.excel.cells),
+      "H17 (SUMIF): " + (state.excel.cells.H17 || "(empty)") + " -> " + evalCell("H17", state.excel.cells)
+    ];
+    state.evidence.excelCaptured = lines.join("\n");
+    persistState();
+    renderEvidence();
+    renderHeaderAndSidebar();
+    toast("Captured Excel Formulae & Export Evidence into Evidence_P3.docx");
+  }
+
+  function captureWebEvidence() {
+    var previewSummary = [
+      "Address Bar: file:///C:/coral_work/index.htm",
+      "Candidate: " + state.candidate.name + " | Centre: " + state.candidate.centre + " | Candidate No: " + state.candidate.number,
+      "Stylesheet Attached: " + (/<link[^>]+href=["']coral\.css["']/i.test(state.web.html) ? "coral.css (relative)" : "Missing"),
+      "Table Structure: colspan=3 (" + (/colspan=["']?3["']?/i.test(state.web.html) ? "Yes" : "No") + "), rowspan=2 (" + (/rowspan=["']?2["']?/i.test(state.web.html) ? "Yes" : "No") + ")",
+      "Media Check: reef.svg (" + (/src=["']reef\.svg["']/i.test(state.web.html) ? "Relative OK" : "Missing") + "), HTML5 video (" + (/<video[^>]*controls/i.test(state.web.html) ? "Present" : "Missing") + ")",
+      "Links Check: #contact bookmark, mailto:, target=_blank external link verified."
+    ].join("\n");
+
+    var codeSnap = "=== index.htm ===\n" + state.web.html + "\n\n=== coral.css ===\n" + state.web.css;
+    state.evidence.webPreviewCaptured = previewSummary;
+    state.evidence.webCodeCaptured = codeSnap;
+    persistState();
+    renderEvidence();
+    renderHeaderAndSidebar();
+    toast("Captured Browser View & HTML/CSS Source Code into Evidence_P3.docx");
+  }
+
+  function renderEvidence() {
+    var ev = state.evidence;
+    var s1 = document.getElementById("ev1-status");
+    var s2 = document.getElementById("ev2-status");
+    var s3 = document.getElementById("ev3-status");
+    s1.textContent = ev.excelCaptured ? "Captured" : "Not captured";
+    s1.classList.toggle("captured", !!ev.excelCaptured);
+    document.getElementById("ev1-body").textContent = ev.excelCaptured || "Capture your Excel formulas and PDF export configuration from Excel.";
+
+    s2.textContent = ev.webPreviewCaptured ? "Captured" : "Not captured";
+    s2.classList.toggle("captured", !!ev.webPreviewCaptured);
+    document.getElementById("ev2-body").textContent = ev.webPreviewCaptured || "Capture your rendered webpage summary from Web Studio.";
+
+    s3.textContent = ev.webCodeCaptured ? "Captured" : "Not captured";
+    s3.classList.toggle("captured", !!ev.webCodeCaptured);
+    document.getElementById("ev3-body").textContent = ev.webCodeCaptured || "Capture your complete HTML and external CSS source code.";
+
+    document.getElementById("ev-save-doc").textContent = ev.savedDoc ? "Evidence_P3.docx Saved" : "Save Evidence_P3.docx";
+  }
+
+  /* ==================== SUBMIT MODAL ==================== */
+  function openSubmitModal() {
+    var res = evaluateAll();
+    var body = document.getElementById("submit-modal-body");
+    var rows = [];
+    SECTIONS.forEach(function (sec) {
+      sec.tasks.forEach(function (t) {
+        var ok = res.tasks[t.id];
+        rows.push(
+          '<tr>' +
+            '<td class="tabular"><strong>' + t.id + '</strong></td>' +
+            '<td>' + escapeHtml(t.text) + '</td>' +
+            '<td class="' + (ok ? 'pass-txt' : 'miss-txt') + '">' + (ok ? 'Passed' : 'Incomplete') + '</td>' +
+            '<td class="tabular">' + (ok ? t.marks : 0) + ' / ' + t.marks + '</td>' +
+          '</tr>'
+        );
+      });
+    });
+
+    body.innerHTML =
+      '<div class="score-summary-grid">' +
+        '<div class="score-box"><small>TOTAL SCORE</small><strong>' + res.totalScore + ' / 70</strong></div>' +
+        '<div class="score-box"><small>SECTION A (SPREADSHEETS)</small><strong>' + res.sections.A.score + ' / 35</strong></div>' +
+        '<div class="score-box"><small>SECTION B (WEBSITE)</small><strong>' + res.sections.B.score + ' / 35</strong></div>' +
+      '</div>' +
+      '<table class="rubric-table">' +
+        '<thead><tr><th>Task</th><th>Criterion (0417/32)</th><th>Status</th><th>Marks</th></tr></thead>' +
+        '<tbody>' + rows.join("") + '</tbody>' +
+      '</table>';
+
+    document.getElementById("modal-submit").hidden = false;
+  }
+
+  /* ==================== EVENT BINDINGS ==================== */
+  /* Dock & Footer Switchers */
+  document.querySelectorAll(".dock-btn").forEach(function (b) {
+    b.addEventListener("click", function () { switchApp(b.getAttribute("data-app")); });
+  });
+  document.querySelectorAll("[data-jump]").forEach(function (b) {
+    b.addEventListener("click", function () { switchApp(b.getAttribute("data-jump")); });
+  });
+
+  /* Excel Ribbon Tabs */
+  document.querySelectorAll(".ribbon-tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      var tab = t.getAttribute("data-xtab");
+      document.querySelectorAll(".ribbon-tab").forEach(function (x) { x.classList.toggle("active", x === t); });
+      ["home", "formulas", "data", "layout"].forEach(function (id) {
+        document.getElementById("xl-ribbon-" + id).hidden = id !== tab;
+      });
+    });
+  });
+
+  /* Excel Controls */
+  document.getElementById("xl-apply-formula").addEventListener("click", commitFormulaInput);
+  document.getElementById("xl-formula-input").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); commitFormulaInput(); }
+  });
+  document.getElementById("xl-format-banner").addEventListener("click", function () {
+    pushUndo();
+    state.excel.bannerFormatted = !state.excel.bannerFormatted;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Title banner A1:H1 formatting updated.");
+  });
+  document.getElementById("xl-currency").addEventListener("click", function () {
+    pushUndo();
+    state.excel.currencyFormatted = !state.excel.currencyFormatted;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Applied Currency $ (2 d.p.) formatting to monetary cells.");
+  });
+  document.getElementById("xl-toggle-formulas").addEventListener("click", function () {
+    state.excel.showFormulas = !state.excel.showFormulas;
+    persistState(); renderExcel();
+    toast(state.excel.showFormulas ? "Show Formulas mode ON." : "Values View ON.");
+  });
+  document.getElementById("xl-fill-vlookup").addEventListener("click", function () {
+    pushUndo();
+    for (var r = 5; r <= 12; r++) state.excel.cells["D" + r] = "=VLOOKUP(B" + r + ",$K$2:$M$6,2,FALSE)";
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Entered VLOOKUP Tour Name formulas into D5:D12.");
+  });
+  document.getElementById("xl-fill-gross").addEventListener("click", function () {
+    pushUndo();
+    for (var r = 5; r <= 12; r++) state.excel.cells["F" + r] = "=VLOOKUP(B" + r + ",$K$2:$M$6,3,FALSE)*E" + r;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Entered Gross Cost VLOOKUP formulas into F5:F12.");
+  });
+  document.getElementById("xl-fill-disc").addEventListener("click", function () {
+    pushUndo();
+    for (var r = 5; r <= 12; r++) {
+      state.excel.cells["G" + r] = "=IF(E" + r + ">=6,F" + r + "*$B$2,0)";
+      state.excel.cells["H" + r] = "=F" + r + "-G" + r;
+    }
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Entered IF Discount & Net Total formulas into G5:H12.");
+  });
+  document.getElementById("xl-fill-summary").addEventListener("click", function () {
+    pushUndo();
+    state.excel.cells.H14 = "=SUM(H5:H12)";
+    state.excel.cells.H15 = "=AVERAGE(H5:H12)";
+    state.excel.cells.H16 = '=COUNTIF(E5:E12,">=6")';
+    state.excel.cells.H17 = '=SUMIF(B5:B12,"RF",H5:H12)';
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Entered SUM, AVERAGE, COUNTIF & SUMIF formulas into H14:H17.");
+  });
+  document.getElementById("xl-sort-net").addEventListener("click", function () {
+    pushUndo();
+    state.excel.sortedDesc = !state.excel.sortedDesc;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast(state.excel.sortedDesc ? "Sorted bookings by Net Total descending." : "Cleared Net Total sort.");
+  });
+  document.getElementById("xl-filter-groups").addEventListener("click", function () {
+    pushUndo();
+    state.excel.filteredGroups = !state.excel.filteredGroups;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast(state.excel.filteredGroups ? "Filtered bookings where Guests >= 6." : "Cleared Guests filter.");
+  });
+  document.getElementById("xl-reset-rows").addEventListener("click", function () {
+    pushUndo();
+    state.excel.sortedDesc = false;
+    state.excel.filteredGroups = false;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Cleared sort & filter.");
+  });
+  document.getElementById("xl-header-inp").addEventListener("input", function (e) {
+    state.excel.headerText = e.target.value;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+  });
+  document.getElementById("xl-footer-inp").addEventListener("input", function (e) {
+    state.excel.footerText = e.target.value;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+  });
+  document.getElementById("xl-toggle-grid").addEventListener("click", function () {
+    state.excel.gridlinesOn = !state.excel.gridlinesOn;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+  });
+  document.getElementById("xl-toggle-land").addEventListener("click", function () {
+    state.excel.landscapeFit = !state.excel.landscapeFit;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast(state.excel.landscapeFit ? "Page setup set to Landscape, Fit 1 Page Wide." : "Page setup reset to Portrait.");
+  });
+  document.getElementById("xl-save-xlsx").addEventListener("click", function () {
+    state.excel.savedXlsx = true;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Saved native workbook as P3_CoralTours.xlsx.");
+  });
+  document.getElementById("xl-exp-form").addEventListener("click", function () {
+    state.excel.exportedFormulaePdf = true;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Exported P3_Formulae.pdf (Landscape, Gridlines & Row/Column Headings).");
+  });
+  document.getElementById("xl-exp-val").addEventListener("click", function () {
+    state.excel.exportedValuesPdf = true;
+    persistState(); renderExcel(); renderHeaderAndSidebar();
+    toast("Exported P3_Values.pdf (Formatted Values View).");
+  });
+  document.getElementById("xl-cap-ev").addEventListener("click", captureExcelEvidence);
+
+  /* Web Studio Controls */
+  document.querySelectorAll(".file-tab-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.web.activeFile = b.getAttribute("data-wfile");
+      persistState(); renderWeb();
+    });
+  });
+  document.getElementById("web-editor").addEventListener("input", function (e) {
+    if (state.web.activeFile === "html") state.web.html = e.target.value;
+    else state.web.css = e.target.value;
+    state.web.savedFiles = false;
+    persistState();
+    renderWeb();
+    renderHeaderAndSidebar();
+  });
+  document.getElementById("web-refresh").addEventListener("click", renderWeb);
+  document.getElementById("web-save-files").addEventListener("click", function () {
+    state.web.savedFiles = true;
+    persistState(); renderWeb(); renderHeaderAndSidebar();
+    toast("Saved index.htm and coral.css.");
+  });
+  document.getElementById("web-cap-ev").addEventListener("click", captureWebEvidence);
+
+  /* Guided EAL Quick-Insert Snippets in Web Studio */
+  document.getElementById("web-ins-meta").addEventListener("click", function () {
+    pushUndo();
+    state.web.activeFile = "html";
+    var headBlock = [
+      '<head>',
+      '  <meta charset="UTF-8">',
+      '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+      '  <meta name="author" content="' + state.candidate.name + ' ' + state.candidate.centre + ' ' + state.candidate.number + '">',
+      '  <meta name="description" content="Coral Coast Eco-Tours marine conservation snorkeling and kayak packages.">',
+      '  <title>Coral Coast Eco-Tours</title>',
+      '  <link rel="stylesheet" href="coral.css">',
+      '</head>'
+    ].join('\n');
+    state.web.html = state.web.html.replace(/<head>[\s\S]*?<\/head>/i, headBlock);
+    persistState(); renderWeb(); renderHeaderAndSidebar();
+    toast("Inserted UTF-8, viewport, author, description & coral.css into <head>.");
+  });
+  document.getElementById("web-ins-table").addEventListener("click", function () {
+    pushUndo();
+    state.web.activeFile = "html";
+    var tbl = [
+      '    <table>',
+      '      <tr><th colspan="3">Coral Coast 2027 Eco-Tour Prices</th></tr>',
+      '      <tr><th>Code</th><th>Tour Package</th><th>Price (USD)</th></tr>',
+      '      <tr class="highlight"><td rowspan="2">Featured</td><td>Reef Snorkel (RF)</td><td>$65.00</td></tr>',
+      '      <tr><td>Dolphin Watch (DL)</td><td>$80.00</td></tr>',
+      '      <tr><td>KY</td><td>Mangrove Kayak</td><td>$50.00</td></tr>',
+      '    </table>'
+    ].join('\n');
+    if (state.web.html.includes('<!-- Insert 3-column table')) {
+      state.web.html = state.web.html.replace(/<!-- Insert 3-column table[\s\S]*?-->/, tbl);
+    } else {
+      state.web.html = state.web.html.replace(/<\/main>/i, tbl + '\n  </main>');
+    }
+    persistState(); renderWeb(); renderHeaderAndSidebar();
+    toast("Inserted 3-column table with colspan=3 and rowspan=2.");
+  });
+  document.getElementById("web-ins-media").addEventListener("click", function () {
+    pushUndo();
+    state.web.activeFile = "html";
+    var media = [
+      '    <figure>',
+      '      <img src="reef.svg" alt="Coral Coast marine reserve reef illustration" width="320">',
+      '    </figure>',
+      '    <video controls width="360">',
+      '      <source src="reef_tour.mp4" type="video/mp4">',
+      '      Your browser does not support HTML5 video playback.',
+      '    </video>'
+    ].join('\n');
+    if (state.web.html.includes('<!-- Insert relative image')) {
+      state.web.html = state.web.html.replace(/<!-- Insert relative image[\s\S]*?fallback text -->/, media);
+    } else {
+      state.web.html = state.web.html.replace(/<\/main>/i, media + '\n  </main>');
+    }
+    persistState(); renderWeb(); renderHeaderAndSidebar();
+    toast("Inserted relative reef.svg image and HTML5 video block.");
+  });
+  document.getElementById("web-ins-links").addEventListener("click", function () {
+    pushUndo();
+    state.web.activeFile = "html";
+    var links = [
+      '    <p><a href="#contact">Jump to Booking Contact</a></p>',
+      '    <section id="contact">',
+      '      <h2>Contact Coral Coast Eco-Tours</h2>',
+      '      <p><a href="mailto:bookings@coralcoast.example?subject=Tour%20Enquiry">Email Bookings Team</a> &middot; ',
+      '      <a href="https://www.coralcoast.example" target="_blank" rel="noopener">Visit Official Marine Guide</a></p>',
+      '    </section>'
+    ].join('\n');
+    state.web.html = state.web.html.replace(/<\/main>/i, links + '\n  </main>');
+    persistState(); renderWeb(); renderHeaderAndSidebar();
+    toast("Inserted #contact bookmark, mailto: link, and new-tab external link.");
+  });
+  document.getElementById("web-ins-css").addEventListener("click", function () {
+    pushUndo();
+    state.web.activeFile = "css";
+    state.web.css = [
+      '/* ' + state.candidate.name + ', ' + state.candidate.centre + ', ' + state.candidate.number + ' */',
+      'body {',
+      '  background-color: #f0f7fa;',
+      '  font-family: Arial, Helvetica, sans-serif;',
+      '  color: #0f172a;',
+      '  margin: 0;',
+      '  padding: 24px;',
+      '}',
+      'h1 {',
+      '  color: #0f4c5c;',
+      '}',
+      'table {',
+      '  border-collapse: collapse;',
+      '  margin-left: auto;',
+      '  margin-right: auto;',
+      '  width: 88%;',
+      '  background-color: #ffffff;',
+      '}',
+      'th, td {',
+      '  border: 1px solid #0f4c5c;',
+      '  padding: 8px 12px;',
+      '  text-align: left;',
+      '}',
+      'th {',
+      '  background-color: #0f4c5c;',
+      '  color: #ffffff;',
+      '}',
+      '.highlight {',
+      '  background-color: #e0f2fe;',
+      '  font-weight: bold;',
+      '}',
+      'a:hover {',
+      '  color: #0e7c86;',
+      '}'
+    ].join('\n');
+    persistState(); renderWeb(); renderHeaderAndSidebar();
+    toast("Applied external CSS template with candidate comment on line 1.");
+  });
+
+  /* Evidence Controls */
+  document.getElementById("ev-cap-all-excel").addEventListener("click", captureExcelEvidence);
+  document.getElementById("ev-cap-all-web").addEventListener("click", captureWebEvidence);
+  document.getElementById("ev-save-doc").addEventListener("click", function () {
+    state.evidence.savedDoc = true;
+    persistState(); renderEvidence(); renderHeaderAndSidebar();
+    toast("Saved Evidence_P3.docx.");
+  });
+
+  /* Explorer Quick Download */
+  document.getElementById("btn-dl-all-csv").addEventListener("click", function () {
+    downloadTextFile("coral_tours.csv", buildToursCsv());
+    toast("Downloaded coral_tours.csv.");
+  });
+
+  /* Footer Utility Strip */
+  document.getElementById("foot-save").addEventListener("click", function () {
+    if (state.activeApp === "excel") { state.excel.savedXlsx = true; renderExcel(); toast("Saved P3_CoralTours.xlsx."); }
+    else if (state.activeApp === "web") { state.web.savedFiles = true; renderWeb(); toast("Saved index.htm & coral.css."); }
+    else if (state.activeApp === "evidence") { state.evidence.savedDoc = true; renderEvidence(); toast("Saved Evidence_P3.docx."); }
+    persistState(); renderHeaderAndSidebar();
+  });
+  document.getElementById("foot-undo").addEventListener("click", function () {
+    if (!undoStack.length) { toast("Nothing to undo."); return; }
+    redoStack.push(JSON.stringify({ excel: state.excel, web: state.web, evidence: state.evidence }));
+    var prev = JSON.parse(undoStack.pop());
+    state.excel = prev.excel; state.web = prev.web; state.evidence = prev.evidence;
+    persistState(); switchApp(state.activeApp);
+    toast("Undid last change.");
+  });
+  document.getElementById("foot-redo").addEventListener("click", function () {
+    if (!redoStack.length) { toast("Nothing to redo."); return; }
+    undoStack.push(JSON.stringify({ excel: state.excel, web: state.web, evidence: state.evidence }));
+    var next = JSON.parse(redoStack.pop());
+    state.excel = next.excel; state.web = next.web; state.evidence = next.evidence;
+    persistState(); switchApp(state.activeApp);
+    toast("Redid change.");
+  });
+
+  /* Sidebar Bottom Actions */
+  document.getElementById("btn-next-hint").addEventListener("click", function () {
+    if (state.mode !== "Practice") {
+      state.mode = "Practice";
+    }
+    var ev = evaluateAll();
+    var found = null;
+    for (var s = 0; s < SECTIONS.length && !found; s++) {
+      for (var t = 0; t < SECTIONS[s].tasks.length; t++) {
+        var task = SECTIONS[s].tasks[t];
+        if (!ev.tasks[task.id]) { found = task; state.collapsedSections[SECTIONS[s].id] = false; break; }
+      }
+    }
+    if (found) {
+      state.openHints[found.id] = true;
+      persistState();
+      renderHeaderAndSidebar();
+      toast("Guided hint opened for next task: " + found.id);
+    } else {
+      toast("All 18 tasks completed! Ready to submit paper.");
+    }
+  });
+
+  document.getElementById("btn-check-section").addEventListener("click", function () {
+    var ev = evaluateAll();
+    var secId = state.activeApp === "web" ? "B" : "A";
+    var secRes = ev.sections[secId];
+    renderHeaderAndSidebar();
+    toast("Checked Section " + secId + ": " + secRes.score + " / " + secRes.max + " marks (Total " + ev.totalScore + " / 70).");
+  });
+
+  /* Header Actions & Modals */
+  document.getElementById("btn-mode").addEventListener("click", function () {
+    state.mode = state.mode === "Practice" ? "Exam" : "Practice";
+    persistState(); renderHeaderAndSidebar();
+    toast("Switched to " + state.mode + " mode.");
+  });
+  document.getElementById("btn-submit").addEventListener("click", openSubmitModal);
+  document.getElementById("close-submit").addEventListener("click", function () { document.getElementById("modal-submit").hidden = true; });
+  document.getElementById("modal-continue").addEventListener("click", function () { document.getElementById("modal-submit").hidden = true; });
+
+  document.getElementById("btn-edit-cand").addEventListener("click", function () {
+    document.getElementById("inp-cand-name").value = state.candidate.name;
+    document.getElementById("inp-cand-centre").value = state.candidate.centre;
+    document.getElementById("inp-cand-num").value = state.candidate.number;
+    document.getElementById("modal-cand").hidden = false;
+  });
+  document.getElementById("close-cand").addEventListener("click", function () { document.getElementById("modal-cand").hidden = true; });
+  document.getElementById("cancel-cand").addEventListener("click", function () { document.getElementById("modal-cand").hidden = true; });
+  document.getElementById("save-cand").addEventListener("click", function () {
+    state.candidate.name = document.getElementById("inp-cand-name").value.trim() || "Glen";
+    state.candidate.centre = document.getElementById("inp-cand-centre").value.trim() || "CN565";
+    state.candidate.number = document.getElementById("inp-cand-num").value.trim() || "1223";
+    document.getElementById("modal-cand").hidden = true;
+    persistState(); renderHeaderAndSidebar(); renderEvidence();
+    toast("Updated candidate details.");
+  });
+
+  document.getElementById("btn-restart").addEventListener("click", function () {
+    document.getElementById("modal-restart").hidden = false;
+  });
+  document.getElementById("close-restart").addEventListener("click", function () { document.getElementById("modal-restart").hidden = true; });
+  document.getElementById("cancel-restart").addEventListener("click", function () { document.getElementById("modal-restart").hidden = true; });
+  document.getElementById("confirm-restart").addEventListener("click", function () {
+    state = createDefaultState();
+    undoStack = []; redoStack = [];
+    persistState();
+    document.getElementById("modal-restart").hidden = true;
+    switchApp("excel");
+    toast("Paper 3 Simulator reset to fresh starter files.");
+  });
+
+  /* Live Countdown Timer */
+  function renderTimer() {
+    var s = Math.max(0, state.secondsLeft);
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    document.getElementById("timer-readout").textContent =
+      String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+  }
+  setInterval(function () {
+    if (state.secondsLeft > 0) {
+      state.secondsLeft--;
+      renderTimer();
+      if (state.secondsLeft % 15 === 0) persistState();
+    }
+  }, 1000);
+
+  /* Boot */
+  renderTimer();
+  switchApp(state.activeApp || "excel");
+})();
+</script>
+</body>
+</html>

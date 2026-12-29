@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fall 2026 Final Exams — Study &amp; Revision Hub | Mr. Joshua's ICT</title>
-<meta name="description" content="Fall 2026 ICT Final Exam timetable, separate Grade 8, Grade 9 and Grade 10 study pathways, checklists and bilingual EAL support at WZFS.">
+<title>Exams &amp; Assessments Hub (AY 2026–27) — Cambridge Zone 4 &amp; School Finals | Mr. Joshua's ICT</title>
+<meta name="description" content="AY 2026–27 ICT Exams and Revision Hub at WZFS: Cambridge IGCSE ICT 0417 Zone 4 (0417/13, 22, 32), Spring Semester assessments, Fall Finals archive and bilingual EAL support.">
 <link rel="stylesheet" href="practice/practice.css">
 <link rel="stylesheet" href="study-guides/study-guides.css">
 <style>
@@ -34,10 +34,10 @@
   .grade-picker .btn.active { background: #1F3864; color: #fff; border-color: #1F3864; }
   .exam-strip { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 14px 0; }
   .exam-slot { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
-  .exam-slot .when { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: var(--accent); }
-  .exam-slot h3 { margin: 0; font-size: 1.05rem; }
-  .exam-slot .dur { font-size: .88rem; color: var(--muted); }
-  .exam-slot .cd { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--gold); }
+  .exam-slot .when { font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--accent); }
+  .exam-slot h3 { margin: 0; font-size: 1.04rem; }
+  .exam-slot .dur { font-size: .87rem; color: var(--muted); }
+  .exam-slot .cd { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: .78rem; font-weight: 700; color: var(--gold); }
   .link-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 12px 0; }
   .link-card {
     display: block; text-decoration: none; color: inherit;
@@ -53,8 +53,9 @@
   .step-tag { font-family: var(--mono); font-size: .76rem; font-weight: 700; color: var(--navy); background: var(--surface-2); padding: 2px 7px; border-radius: 5px; margin-right: 6px; }
   .grade-hub-link { font-size: .86rem; font-weight: 700; text-decoration: none; margin-left: auto; color: var(--accent); }
   .grade-hub-link:hover { text-decoration: underline; }
+  .term-subblock + .term-subblock { margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--border); }
   @media print {
-    .grade-picker, .grade-bar { display: none !important; }
+    .grade-picker, .grade-bar, .term-bar { display: none !important; }
     .link-card { border: 1px solid #999; break-inside: avoid; }
   }
 </style>
@@ -68,7 +69,7 @@
       <a href="middle.html">Grade 8</a>
       <a href="grade9.html">Grade 9</a>
       <a href="grade10.html">Grade 10</a>
-      <a href="finals.html" class="current" aria-current="page">Fall Finals</a>
+      <a href="finals.html" class="current" aria-current="page">Exams Hub</a>
     </nav>
     <div class="eal-controls" role="group" aria-label="Language support">
       <span class="eal-label">EAL Support:</span>
@@ -81,23 +82,31 @@
 
 <header class="banner">
   <div class="wrap">
-    <div class="eyebrow">FALL 2026 &nbsp;·&nbsp; FINAL EXAMS &nbsp;·&nbsp; WEIHAI ZHONGSHI FOREIGN SCHOOL</div>
-    <h1>Final Exams — Study &amp; Revision Hub</h1>
-    <div class="ko">가을 학기 기말고사 학습 및 복습 허브 (8학년 · 9학년 · 10학년 분리 안내)</div>
-    <p style="margin:10px 0 0;font-size:.88rem;opacity:.9">
-      Grade 9: Thu 31 Dec · 8:15 am &nbsp;·&nbsp;
-      Grade 8: Mon 4 Jan · 8:15 am &nbsp;·&nbsp;
-      Grade 10: Mon 4 Jan (Theory 8:15 am · Unit 21 Practical Afternoon)
+    <div class="eyebrow">AY 2026–27 &nbsp;·&nbsp; EXAMS &amp; ASSESSMENTS HUB &nbsp;·&nbsp; CAMBRIDGE 0417 ZONE 4 (PAPERS 13, 22, 32)</div>
+    <h1>Exams &amp; Revision Hub</h1>
+    <div class="ko">2026–27학년도 ICT 시험 및 복습 허브 (케임브리지 Zone 4 · 봄/가을 학기 평가)</div>
+    <p class="term-only-spring" style="margin:10px 0 0;font-size:.88rem;opacity:.92">
+      Grade 10 Cambridge Zone 4: 0417/22 &amp; 0417/32 Practicals (April 2027 · Paperless) &amp; 0417/13 Theory (May 2027) &nbsp;·&nbsp;
+      Grade 9: Paper 3 (Units 20–21) &nbsp;·&nbsp; Grade 8: Spreadsheets, Python &amp; App
     </p>
+    <p class="term-only-fall" style="margin:10px 0 0;font-size:.88rem;opacity:.92">
+      Fall Finals: Grade 9 Thu 31 Dec (8:15 am) &nbsp;·&nbsp;
+      Grade 8 Mon 4 Jan (8:15 am) &nbsp;·&nbsp;
+      Grade 10 Mon 4 Jan (Theory 8:15 am · Unit 21 Practical Afternoon)
+    </p>
+    <div class="term-bar term-bar-dark noprint">
+      <div class="term-bar-label" data-term-status></div>
+      <div data-term-switcher></div>
+    </div>
   </div>
 </header>
 
 <nav class="topnav" aria-label="Sections">
   <div class="wrap">
     <a href="#schedule">Timetable</a>
-    <a href="#g8" data-jump="g8">Grade 8 (4 Jan)</a>
-    <a href="#g9" data-jump="g9">Grade 9 (31 Dec)</a>
-    <a href="#g10" data-jump="g10">Grade 10 (4 Jan · 2 Exams)</a>
+    <a href="#g8" data-jump="g8">Grade 8</a>
+    <a href="#g9" data-jump="g9">Grade 9</a>
+    <a href="#g10" data-jump="g10">Grade 10 (Zone 4)</a>
     <a href="#rules">Exam Rules</a>
     <span class="sep"></span>
     <a class="prac" href="study-guides/index.html">Study Guides</a>
@@ -110,40 +119,69 @@
 
 <!-- ======================================================= TIMETABLE & GRADE PICKER -->
 <section class="block" id="schedule">
-  <div class="sec-head"><span class="num">00</span><h2>Final exam timetable — choose your grade</h2><span class="ko">기말고사 일정 · 본인 학년 선택</span></div>
-  <p class="lead">Select your grade below to show <strong>only your exam dates, exact topics, practice links and revision checklist</strong>. Your checklist ticks save automatically in this browser.</p>
+  <div class="sec-head"><span class="num">00</span><h2>Assessment Timetable — Choose Your Grade</h2><span class="ko">시험 일정 · 본인 학년 선택</span></div>
+  <p class="lead">Select your grade below to show <strong>only your exam schedule, exact topics, practice links and revision checklist</strong>. Your checklist ticks save automatically in this browser.</p>
 
   <div class="grade-picker noprint" role="group" aria-label="Filter by grade">
-    <button type="button" class="btn" data-grade="g8">Grade 8 · Mon 4 Jan</button>
-    <button type="button" class="btn" data-grade="g9">Grade 9 · Thu 31 Dec</button>
-    <button type="button" class="btn" data-grade="g10">Grade 10 · Mon 4 Jan (2 Exams)</button>
+    <button type="button" class="btn" data-grade="g8">Grade 8</button>
+    <button type="button" class="btn" data-grade="g9">Grade 9</button>
+    <button type="button" class="btn" data-grade="g10">Grade 10 (Zone 4)</button>
     <button type="button" class="btn active" data-grade="all">Show all grades</button>
   </div>
 
-  <div class="exam-strip">
+  <!-- SPRING & CAMBRIDGE ZONE 4 TIMETABLE -->
+  <div class="exam-strip term-only-spring">
+    <div class="exam-slot">
+      <div class="when">APRIL 2027 WINDOW · MOCK: 6 APR</div>
+      <h3>Grade 10 — 0417/22 (Paper 22)</h3>
+      <div class="dur"><strong>2 hr 15 min · 30%</strong> · Docs (U17), Databases (U18), Slides (U19) · 2027 Paperless</div>
+      <div class="cd"><span class="term-countdown" data-exam-date="2027-04-16" data-exam-end="2027-04-22">April 2027</span></div>
+    </div>
+    <div class="exam-slot">
+      <div class="when">APRIL 2027 WINDOW · MOCK: 8 APR</div>
+      <h3>Grade 10 — 0417/32 (Paper 32)</h3>
+      <div class="dur"><strong>2 hr 15 min · 30%</strong> · Spreadsheets (U20) &amp; Web Authoring (U21) · 2027 Paperless</div>
+      <div class="cd"><span class="term-countdown" data-exam-date="2027-04-16" data-exam-end="2027-04-22">April 2027</span></div>
+    </div>
+    <div class="exam-slot">
+      <div class="when">MAY 2027 · MOCK: 28 APR</div>
+      <h3>Grade 10 — 0417/13 (Paper 13)</h3>
+      <div class="dur"><strong>1 hr 30 min · 40%</strong> · Written Theory across all Units 1–21 (Zone 4)</div>
+      <div class="cd"><span class="term-countdown" data-exam-date="2027-05-04" data-exam-end="2027-05-08">May 2027</span></div>
+    </div>
+    <div class="exam-slot">
+      <div class="when">SPRING SEMESTER · WEEKS 1–18</div>
+      <h3>Grade 8 &amp; Grade 9 Spring Assessments</h3>
+      <div class="dur"><strong>G8:</strong> Spreadsheets, Python &amp; App · <strong>G9:</strong> Paper 3 Units 20 &amp; 21</div>
+      <div class="cd"><span class="term-countdown is-live">Active Term</span></div>
+    </div>
+  </div>
+
+  <!-- FALL FINALS TIMETABLE -->
+  <div class="exam-strip term-only-fall">
     <div class="exam-slot">
       <div class="when">MON 4 JAN 2027 · 8:15 AM (PERIOD 1)</div>
-      <h3>Grade 8 ICT Final</h3>
+      <h3>Grade 8 ICT Fall Final</h3>
       <div class="dur"><strong>70% HTML, CSS &amp; JavaScript</strong> · 30% Vector Graphics (Inkscape)</div>
-      <div class="cd" data-exam-date="2027-01-04T08:15:00"></div>
+      <div class="cd"><span class="term-countdown" data-exam-date="2027-01-04" data-exam-term="fall">Mon 4 Jan</span></div>
     </div>
     <div class="exam-slot">
       <div class="when">THU 31 DEC 2026 · 8:15 AM (PERIOD 1)</div>
-      <h3>Grade 9 ICT Final</h3>
+      <h3>Grade 9 ICT Fall Final</h3>
       <div class="dur"><strong>1 hr 30 min</strong> · Document Production Practical (Units 11–17)</div>
-      <div class="cd" data-exam-date="2026-12-31T08:15:00"></div>
+      <div class="cd"><span class="term-countdown" data-exam-date="2026-12-31" data-exam-term="fall">Thu 31 Dec</span></div>
     </div>
     <div class="exam-slot">
       <div class="when">MON 4 JAN 2027 · 8:15 AM (PERIOD 1)</div>
-      <h3>Grade 10 — Exam 1: Theory</h3>
+      <h3>Grade 10 — Fall Exam 1: Theory</h3>
       <div class="dur"><strong>1 hr 30 min</strong> · Units 1–6, Unit 8 (8.1 &amp; 8.2), Unit 10</div>
-      <div class="cd" data-exam-date="2027-01-04T08:15:00"></div>
+      <div class="cd"><span class="term-countdown" data-exam-date="2027-01-04" data-exam-term="fall">Mon 4 Jan</span></div>
     </div>
     <div class="exam-slot">
       <div class="when">MON 4 JAN 2027 · AFTERNOON (AFTER LUNCH)</div>
-      <h3>Grade 10 — Exam 2: Practical</h3>
+      <h3>Grade 10 — Fall Exam 2: Practical</h3>
       <div class="dur"><strong>1 hr 30 min</strong> · Unit 21 Website Authoring ONLY (HTML &amp; CSS)</div>
-      <div class="cd" data-exam-date="2027-01-04T13:30:00"></div>
+      <div class="cd"><span class="term-countdown" data-exam-date="2027-01-04" data-exam-term="fall">Mon 4 Jan</span></div>
     </div>
   </div>
 
@@ -154,48 +192,74 @@
 <section class="block grade-section" id="g8" data-grade-panel="g8">
   <div class="sec-head">
     <span class="num">G8</span>
-    <h2>Grade 8 Final Exam — Monday, 4 January · 8:15 am (Period 1)</h2>
-    <span class="ko">8학년 기말고사 · 1월 4일 (월) 1교시 오전 8:15</span>
+    <h2>Grade 8 ICT — Assessments &amp; Revision Checklists</h2>
+    <span class="ko">8학년 ICT 평가 및 복습 체크리스트</span>
     <a class="grade-hub-link" href="middle.html">Open Grade 8 Hub &rarr;</a>
   </div>
 
-  <div class="callout tip">
-    <strong>Exam focus: 70% HTML, CSS &amp; JavaScript · 30% Vector Graphics (Inkscape)</strong>
-    <strong>70% of your Grade 8 ICT Final Exam</strong> tests <strong>HTML, CSS and JavaScript</strong> (structure tags, links/images/lists/tables, CSS selectors/box model/styling, JS variables, DOM updates, button click events and <code>if / else</code> logic). The remaining <strong>30%</strong> covers Vector Graphics in Inkscape (Vector vs Bitmap, SVG/XML code and Inkscape tools).
-    <span class="ko-sub">기말고사 범위: 70% HTML·CSS·JavaScript, 30% 벡터 그래픽(Inkscape).</span>
+  <div data-term-container>
+  <div class="term-subblock" data-term-priority="spring">
+    <h3>Spring Semester Assessments — Spreadsheets, Python &amp; App Project <span class="ko-line">8학년 봄학기 평가 (스프레드시트 · 파이썬 · 앱 프로젝트)</span></h3>
+    <div class="link-grid">
+      <a class="link-card" href="practice/g8-spring-lab.html">
+        <div class="kicker">Spring Core Lab · Weeks 1–18</div>
+        <strong>Grade 8 Spring — Spreadsheets &amp; Python Lab</strong>
+        <span>BIDMAS, SUM/AVERAGE/IF/COUNTIF/VLOOKUP, charts, Python variables/loops/lists/CSV, live Code-Trace Predictor &amp; 20 flashcards.</span>
+      </a>
+      <a class="link-card" href="practice/functions.html">
+        <div class="kicker">Topic 20 Preview</div>
+        <strong>Spreadsheet Functions Glossary &amp; Simulator</strong>
+        <span>Test every core formula live in an offline spreadsheet sandbox before your Spring practical.</span>
+      </a>
+      <a class="link-card" href="practice/g8-spring-lab.html#ao-lab">
+        <div class="kicker">Testing &amp; PAR Evaluation</div>
+        <strong>Normal / Abnormal / Extreme Testing &amp; File-Naming Lab</strong>
+        <span>Practise 2027 paperless file naming (<code>.xlsx</code>, <code>.pdf</code>, <code>.py</code>, <code>.csv</code>), test-table design and PAR project evaluation.</span>
+      </a>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Grade 8 Spring Assessment Checklist <span class="ko-line">8학년 봄학기 점검표</span></h4>
+      <ul class="checklist" data-key="spring-g8">
+        <li><span class="step-tag">Sheets</span> Use absolute (<code>$B$1</code>) vs relative references, BIDMAS, <code>SUM</code>, <code>AVERAGE</code>, <code>MAX</code>, <code>MIN</code>, <code>IF</code>, <code>COUNTIF</code> and <code>VLOOKUP</code>.</li>
+        <li><span class="step-tag">Python</span> Write working Python scripts using <code>input()</code>, <code>int()</code>/<code>float()</code>, <code>if/elif/else</code>, <code>for</code>/<code>while</code> loops, lists and CSV files.</li>
+        <li><span class="step-tag">Testing</span> Design Normal, Abnormal and Extreme test cases and write a clear PAR evaluation of your App Product.</li>
+        <li><span class="step-tag">2027 Files</span> Export Formulae &amp; Values PDFs and save clean lowercase <code>.xlsx</code>, <code>.py</code>, <code>.csv</code> and Evidence files.</li>
+      </ul>
+    </div>
   </div>
+
+  <div class="term-subblock" data-term-priority="fall">
+    <div class="term-archive-banner" data-archive-for="fall">
+      <strong>Fall Final Archive (Mon 4 Jan):</strong> Completed — kept below for revision reference.
+    </div>
+    <h3>Fall Final Exam — Monday, 4 January · 8:15 am (70% Web · 30% Vector) <span class="ko-line">8학년 가을 기말고사 (웹 70% · 벡터 30%)</span></h3>
+    <div class="callout tip">
+      <strong>Exam focus: 70% HTML, CSS &amp; JavaScript · 30% Vector Graphics (Inkscape)</strong>
+      <strong>70% of the Fall Final</strong> tests <strong>HTML, CSS and JavaScript</strong> (structure tags, links/images/lists/tables, CSS selectors/box model/styling, JS variables, DOM updates, button click events and <code>if / else</code> logic). The remaining <strong>30%</strong> covers Vector Graphics in Inkscape (Vector vs Bitmap, SVG/XML code and Inkscape tools).
+      <span class="ko-sub">기말고사 범위: 70% HTML·CSS·JavaScript, 30% 벡터 그래픽(Inkscape).</span>
+    </div>
 
   <h3>Grade 8 revision pathway <span class="ko-line">8학년 복습 순서</span></h3>
   <div class="link-grid">
-    <a class="link-card" href="practice/g8-html-css-quest.html">
-      <div class="kicker">Step 1 · Interactive Quest (HTML &amp; CSS)</div>
-      <strong>Grade 8 HTML &amp; CSS Quest + AO Sort</strong>
-      <span>13 live auto-checked HTML/CSS coding missions (including Unit 21 Paper 3 bridge), 12-card AO1/AO2/AO3 sort, 2027 file-naming lab &amp; quiz.</span>
-    </a>
-    <a class="link-card" href="practice/g8-js-quest.html">
-      <div class="kicker">Step 2 · Interactive Quest (JavaScript)</div>
-      <strong>Grade 8 JavaScript Quest &amp; DOM Lab</strong>
-      <span>6 live "Make It React" interactive demos, 10 sandboxed JS missions (variables, DOM, events, if/else), 12-card AO sort &amp; 2027 file-naming lab.</span>
-    </a>
     <a class="link-card" href="practice/grade8-web.html">
-      <div class="kicker">Step 3 · Full Study Guide (70% of Exam)</div>
-      <strong>Grade 8 HTML, CSS &amp; JavaScript Guide</strong>
-      <span>Complete HTML/CSS/JS notes, 2 live code sandboxes, 20 MCQs, 14 code blanks, debugging exam Qs and EN/한국어 flashcards.</span>
+      <div class="kicker">Step 1 · Canonical Web Studio (70% of Exam)</div>
+      <strong>Grade 8 HTML, CSS &amp; JavaScript Studio</strong>
+      <span>Complete study guide, 2 live sandboxes, 13 HTML/CSS missions, 10 JS DOM missions, AO1/AO2/AO3 sorts, MCQs &amp; EN/한국어 flashcards.</span>
     </a>
-    <a class="link-card" href="practice/g8-practical-ao-lab.html">
-      <div class="kicker">Step 4 · Vector (30%) + AO Lab</div>
-      <strong>Grade 8 Vector SVG, Spreadsheets &amp; AO Lab</strong>
-      <span>Live SVG XML editor, 15-card AO1/AO2/AO3 sort, 8-task 2027 file-naming lab (<code>.svg</code>/<code>.png</code>/<code>.xlsx</code>/<code>.py</code>), PAR writing frame &amp; quiz.</span>
+    <a class="link-card" href="practice/grade8-web.html#js-quest">
+      <div class="kicker">Step 2 · JavaScript &amp; DOM Tab</div>
+      <strong>Grade 8 JavaScript Quest &amp; Live DOM Lab</strong>
+      <span>Jump straight to the 6 interactive DOM demos, 10 sandboxed JS missions (variables, events, if/else) &amp; 2027 file-naming checks.</span>
     </a>
     <a class="link-card" href="practice/grade8.html">
-      <div class="kicker">Step 5 · Vector Graphics (30% of Exam)</div>
-      <strong>Grade 8 Vector Graphics (Inkscape) Guide</strong>
-      <span>Vector vs Bitmap, SVG/XML live code lab, Inkscape tools, Align/Distribute, Union/Difference, Bezier curves and flashcards.</span>
+      <div class="kicker">Step 3 · Canonical Vector Studio (30% of Exam)</div>
+      <strong>Grade 8 Vector Graphics (Inkscape) Studio</strong>
+      <span>Vector vs Bitmap, SVG/XML live editor, Inkscape tools, Align/Distribute, Path operations, Task Cards &amp; AO1/AO2/AO3 Lab.</span>
     </a>
-    <a class="link-card" href="practice/grade8-mock.html">
-      <div class="kicker">Step 6 · Timed Rehearsal</div>
+    <a class="link-card" href="practice/grade8.html#mock">
+      <div class="kicker">Step 4 · Timed Rehearsal Tab</div>
       <strong>Grade 8 Inkscape Timed Mock Test</strong>
-      <span>Timed Vector Graphics theory + practical rehearsal with instant grading to sharpen your 30% Inkscape exam skills.</span>
+      <span>Timed Vector Graphics theory + practical rehearsal with instant grading inside the Vector Graphics Studio.</span>
     </a>
   </div>
 
@@ -210,54 +274,102 @@
       <li><span class="step-tag">Vector (30%)</span> Compare <strong>Bitmap vs Vector</strong>, read basic SVG tags (<code>&lt;rect&gt;</code>, <code>&lt;circle&gt;</code>), and review Align/Distribute, Union/Difference, Nodes/Bezier and Text on Path.</li>
     </ul>
   </div>
+  </div><!-- /fall subblock -->
+  </div><!-- /data-term-container -->
 </section>
 
 <!-- ======================================================= GRADE 9 -->
 <section class="block grade-section" id="g9" data-grade-panel="g9">
   <div class="sec-head">
     <span class="num">G9</span>
-    <h2>Grade 9 Final Exam — Thursday, 31 December · 8:15 am</h2>
-    <span class="ko">9학년 기말고사 · 12월 31일 (목) 오전 8:15</span>
+    <h2>Grade 9 IGCSE ICT — Assessments &amp; Revision Checklists</h2>
+    <span class="ko">9학년 IGCSE ICT 평가 및 복습 체크리스트</span>
     <a class="grade-hub-link" href="grade9.html">Open Grade 9 Hub &rarr;</a>
   </div>
 
-  <div class="callout gold">
-    <strong>Exam format: 1 hour 30 minutes · Document Production Practical · 2027 Paperless Rule (No Printing)</strong>
-    You will complete a <strong>Document Production practical assessment</strong> on the computer (Cambridge 0417 Unit 17 plus supporting skills from Units 11–16: File Management, Images, Layout, Styles, Proofing and Charts). Remember: mail merge is <strong>not</strong> in the 2026–2028 syllabus. <strong>No more paper printing</strong> — save every document in the exact requested format (<code>.docx</code> and exported <code>.pdf</code>) with exact filenames/extensions, and type your <strong>Name, Centre Number &amp; Candidate Number</strong> electronically in every header/footer before saving.
-    <span class="ko-sub">문서 제작 실기 시험(1시간 30분, 단원 11–17). 2027 무인쇄 규칙에 따라 정확한 파일명·확장자(.docx, .pdf)로 저장하세요.</span>
+  <div data-term-container>
+  <div class="term-subblock" data-term-priority="spring">
+    <h3>Spring Semester Assessments — Paper 3 Mastery (Units 20 &amp; 21) <span class="ko-line">9학년 봄학기 평가 (Paper 3: 단원 20 스프레드시트 · 단원 21 웹 제작)</span></h3>
+    <div class="link-grid">
+      <a class="link-card" href="study-guides/units19-20.html">
+        <div class="kicker">Unit 20 · Spreadsheets</div>
+        <strong>Spreadsheets Study Guide &amp; Formula Checker</strong>
+        <span>Data models, absolute references, VLOOKUP/XLOOKUP, nested IF, sorting/filtering and 2027 Formulae/Values PDF exports.</span>
+      </a>
+      <a class="link-card" href="practice/paper3.html">
+        <div class="kicker">Interactive Formula Lab</div>
+        <strong>Paper 3 Live Formula Lab &amp; Drills</strong>
+        <span>Practise SUMIFS, COUNTIFS, AVERAGEIFS, LOOKUP and test-table scenarios in an offline simulator.</span>
+      </a>
+      <a class="link-card" href="practice/unit21-web.html">
+        <div class="kicker">Unit 21 · 14-Mission Live Lab</div>
+        <strong>Website Authoring Practical Guide &amp; Live Lab</strong>
+        <span>21.1–21.3 HTML &amp; external CSS notes, tables (colspan/rowspan), HTML5 video, relative paths &amp; 14 auto-checked coding missions.</span>
+      </a>
+      <a class="link-card" href="study-guides/checklists.html#p3-web">
+        <div class="kicker">2027 Digital Saving Checklist</div>
+        <strong>Paper 3 Spreadsheets &amp; Web Checklist</strong>
+        <span>Verify exact <code>.xlsx</code>, <code>_Formulae.pdf</code>, <code>_Values.pdf</code>, <code>.htm</code>, <code>.css</code> and Evidence exports.</span>
+      </a>
+      <a class="link-card" href="practice/paper2-simulator.html">
+        <div class="kicker">Built-in Offline Simulator · 70 Marks</div>
+        <strong>Paper 2 Practical Simulator — Set D (Winter Resort)</strong>
+        <span>Full offline desktop simulator: Document Production (Word), Databases (Access), Presentations (PowerPoint) &amp; Evidence with live auto-marking.</span>
+      </a>
+      <a class="link-card" href="practice/paper3-simulator.html">
+        <div class="kicker">Built-in Offline Simulator · 70 Marks</div>
+        <strong>Paper 3 Practical Simulator — Set A (Coral Coast)</strong>
+        <span>Full offline Paper 32 simulator: Excel live formula engine (VLOOKUP, IF, SUMIF, COUNTIF), HTML/CSS Web Studio &amp; mock source files.</span>
+      </a>
+      <a class="link-card" href="https://www.igcse360.com/practice/ict-practicals/index.html" target="_blank" rel="noopener noreferrer">
+        <div class="kicker">External Simulator · IGCSE360 (New Tab)</div>
+        <strong>IGCSE360 — Ch 11–21 &amp; Paper 3 Simulator ↗</strong>
+        <span>External browser-based hands-on practical labs (Chapters 11–21) and additional Paper 2 &amp; Paper 3 exam simulations.</span>
+      </a>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Grade 9 Spring Paper 3 Checklist (Units 20 &amp; 21) <span class="ko-line">9학년 봄학기 Paper 3 점검표</span></h4>
+      <ul class="checklist" data-key="spring-g9">
+        <li><span class="step-tag">Unit 20</span> Build accurate formulas with absolute (<code>$</code>) references, <code>VLOOKUP</code>/<code>XLOOKUP</code>, <code>IF</code>/nested <code>IF</code>, <code>SUMIF</code>/<code>COUNTIF</code> and named ranges.</li>
+        <li><span class="step-tag">Unit 20 PDF</span> Export separate Formulae PDF (gridlines + row/col headings, full formula visible) and Values PDF (formatted currency/dp, no <code>####</code>).</li>
+        <li><span class="step-tag">Unit 21 HTML</span> Code valid HTML5 pages with head metatags, tables (<code>colspan</code>/<code>rowspan</code>), relative paths only, bookmarks and HTML5 media.</li>
+        <li><span class="step-tag">Unit 21 CSS</span> Write external CSS with top candidate comment (<code>/* Name, Centre, Cand */</code>), <code>#RRGGBB</code> hex, collapsed borders and cascade awareness.</li>
+      </ul>
+    </div>
   </div>
+
+  <div class="term-subblock" data-term-priority="fall">
+    <div class="term-archive-banner" data-archive-for="fall">
+      <strong>Fall Final Archive (Thu 31 Dec):</strong> Completed — all Units 11–17 Document Production guides remain open below for Paper 22 foundation revision.
+    </div>
+    <h3>Fall Final Exam — Thursday, 31 December · 8:15 am (Units 11–17) <span class="ko-line">9학년 가을 기말고사 · 문서 제작 실기 (단원 11–17)</span></h3>
+    <div class="callout gold">
+      <strong>Exam format: 1 hour 30 minutes · Document Production Practical · 2027 Paperless Rule (No Printing)</strong>
+      Document Production practical assessment (Cambridge 0417 Unit 17 plus supporting skills from Units 11–16: File Management, Images, Layout, Styles, Proofing and Charts). Mail merge is <strong>not</strong> in the 2026–2028 syllabus. <strong>No paper printing</strong> — save every document in the exact requested format (<code>.docx</code> and exported <code>.pdf</code>) with exact filenames/extensions, and type your <strong>Name, Centre Number &amp; Candidate Number</strong> electronically in every header/footer before saving.
+      <span class="ko-sub">문서 제작 실기 시험(1시간 30분, 단원 11–17). 2027 무인쇄 규칙에 따라 정확한 파일명·확장자(.docx, .pdf)로 저장하세요.</span>
+    </div>
 
   <h3>Grade 9 revision pathway <span class="ko-line">9학년 복습 순서</span></h3>
   <div class="link-grid">
-    <a class="link-card" href="practice/g9-practical-quest.html">
-      <div class="kicker">Step 1 · Interactive AO Quest</div>
-      <strong>Grade 9 Practical AO1/AO2/AO3 Quest &amp; Layout Lab</strong>
-      <span>Interactive MSREVIEW layout inspector, 15-card AO1/AO2/AO3 drag-and-drop sort, 2027 paperless file-naming lab, spec audit quiz &amp; report.</span>
-    </a>
     <a class="link-card" href="study-guides/units11-17.html">
-      <div class="kicker">Step 2 · Core Study Guide</div>
-      <strong>Units 11–17 Mastery Study Guide</strong>
-      <span>Complete 2026–2028 practical guide covering File Management, Images, Layout (tables &amp; headers), Styles, Proofing, Charts &amp; Document Production.</span>
+      <div class="kicker">Step 1 · Complete Study Guide + AO Packs</div>
+      <strong>Units 11–17 Mastery Guide (incl. U12 &amp; U13–16 Packs)</strong>
+      <span>One unified guide for File Management, Unit 12 Images, Units 13–16 Layout/Styles/Proofing/Charts &amp; Unit 17 Document Production.</span>
+    </a>
+    <a class="link-card" href="practice/grade9.html#ao-quest">
+      <div class="kicker">Step 2 · Interactive Practice Studio + AO Quest</div>
+      <strong>Grade 9 Practice Studio &amp; AO1/AO2/AO3 Quest</strong>
+      <span>MSREVIEW layout inspector, 15-card AO sort, 2027 paperless file-naming lab, 16 mark-schemed exam questions &amp; EN/한국어 flashcards.</span>
+    </a>
+    <a class="link-card" href="practice/paper2-simulator.html">
+      <div class="kicker">Step 3 · Built-in Offline Simulator (70 Marks)</div>
+      <strong>Paper 2 Practical Simulator — Set D (Winter Resort)</strong>
+      <span>Rehearse Section A Document Production (30 marks) plus full Paper 2 Databases &amp; Slides inside an offline desktop simulator.</span>
     </a>
     <a class="link-card" href="study-guides/checklists.html#p2">
-      <div class="kicker">Step 3 · Bilingual Checklist (EN / 한국어)</div>
+      <div class="kicker">Step 4 · Bilingual Checklist (EN / 한국어)</div>
       <strong>Document Production &amp; 2027 Saving Checklist</strong>
-      <span>Tick off styles, margins, columns, section breaks, headers/footers, automated fields and digital Evidence saving rules — switchable to Korean.</span>
-    </a>
-    <a class="link-card" href="study-guides/units13-16.html">
-      <div class="kicker">Step 4 · Layout, Styles &amp; Proofing</div>
-      <strong>Units 13–16 Study Pack</strong>
-      <span>Tables, headers/footers, corporate house styles, widows/orphans, proofing and choosing the right chart + 60-term EN/한국어 glossary.</span>
-    </a>
-    <a class="link-card" href="study-guides/unit12.html">
-      <div class="kicker">Step 5 · Images Skills</div>
-      <strong>Unit 12 — Images Study Guide</strong>
-      <span>Aspect ratio, cropping, rotating, reflecting, brightness/contrast, grouping and wrapping text around images.</span>
-    </a>
-    <a class="link-card" href="practice/grade9.html">
-      <div class="kicker">Step 6 · Interactive Practice</div>
-      <strong>Grade 9 Full AY Practice (Units 9–17)</strong>
-      <span>Interactive quizzes, aspect-ratio checks, compression calculations, Units 9–10 &amp; 14–17 essentials, practical tasks and EN/한국어 flashcards.</span>
+      <span>Tick off styles, margins, columns, section breaks, headers/footers, automated fields and digital Evidence saving rules.</span>
     </a>
   </div>
 
@@ -273,36 +385,121 @@
       <li><span class="step-tag">2027 Files</span> Export final documents and Evidence Document digitally (<code>.docx</code> / <code>.pdf</code>) with Name, Centre &amp; Candidate Number in every header/footer and verify every file extension before submission.</li>
     </ul>
   </div>
+  </div><!-- /fall subblock -->
+  </div><!-- /data-term-container -->
 </section>
 
 <!-- ======================================================= GRADE 10 -->
 <section class="block grade-section" id="g10" data-grade-panel="g10">
   <div class="sec-head">
     <span class="num">G10</span>
-    <h2>Grade 10 Final Exams (2 Exams) — Monday, 4 January</h2>
-    <span class="ko">10학년 기말고사 (2개 시험) · 1월 4일 (월)</span>
+    <h2>Grade 10 IGCSE ICT — Cambridge Zone 4 (0417/13, 22, 32) &amp; Finals</h2>
+    <span class="ko">10학년 케임브리지 Zone 4 (0417/13, 22, 32) 및 학교 기말고사</span>
     <a class="grade-hub-link" href="grade10.html">Open Grade 10 Hub &rarr;</a>
   </div>
 
-  <div class="split-exams">
-    <div class="callout tip" style="margin:0">
-      <strong>Exam 1 — ICT Theory (Paper 1) · 8:15 am (Period 1) · 1 hour 30 minutes</strong>
-      Written theory paper covering <strong>Units 1–5</strong>, <strong>Unit 6</strong>, <strong>Unit 8 (8.1 Physical safety &amp; 8.2 eSafety / Data Protection up to vishing)</strong> and <strong>Unit 10 (Communication)</strong>. <em>Not tested in Fall Final:</em> Unit 7, Unit 8.3 (covered in Spring), and Unit 9. Never write brand names (and MICR is excluded).
-      <span class="ko-sub">오전 이론 시험(1시간 30분): 단원 1–6, 단원 8(8.1–8.2), 단원 10.</span>
+  <div data-term-container>
+  <!-- GRADE 10 CAMBRIDGE ZONE 4 (SPRING / BOARD EXAMS) -->
+  <div class="term-subblock" data-term-priority="spring">
+    <h3>Cambridge International Zone 4 Assessments — 0417/22, 0417/32 &amp; 0417/13 (April–May 2027) <span class="ko-line">케임브리지 공식 시험 Zone 4 (4월 실기 22/32 · 5월 이론 13)</span></h3>
+
+    <div class="callout gold">
+      <strong>Administrative Zone 4 · Papers 0417/22 &amp; 0417/32 (April 2027 · Paperless) + Paper 0417/13 (May 2027)</strong>
+      School Mocks: <strong>Paper 22 Mock (6 Apr)</strong>, <strong>Paper 32 Mock (8 Apr)</strong>, <strong>Paper 13 Theory Mock (28 Apr)</strong>. Official Zone 4 Practicals take place in the <strong>April 2027 window (16–22 Apr)</strong> under the 2027 Paperless Rule (no printing — digital file submission only), followed by <strong>Paper 13 Theory in May 2027</strong>. Always verify exact sitting dates/times on your official <em>Candidate Statement of Entry</em>.
+      <span class="ko-sub">학교 모의고사: 4월 6일(Paper 22), 4월 8일(Paper 32), 4월 28일(Paper 13). 공식 Zone 4 시험 일정은 수험표(Statement of Entry)에서 반드시 확인하세요.</span>
     </div>
-    <div class="callout warn" style="margin:0">
-      <strong>Exam 2 — ICT Practical · Afternoon (after lunch) · 1 hour 30 minutes · 2027 Paperless Rule</strong>
-      Practical exam covering <strong>Unit 21 Website Authoring ONLY</strong> (21.1–21.3 HTML, external CSS, tables, metatags, relative paths, HTML5 media &amp; bookmarks). <strong>No printing of papers in 2027</strong> — every deliverable is submitted digitally as files (<code>.htm</code>, <code>.css</code>, Evidence <code>.docx</code>/<code>.pdf</code>), so exact filenames, extensions &amp; relative paths are critical.
-      <span class="ko-sub">오후 실기 시험(1시간 30분): 단원 21 웹사이트 제작 전용 (2027 무인쇄 규칙 적용).</span>
+
+    <div class="link-grid">
+      <a class="link-card" href="study-guides/units11-17.html">
+        <div class="kicker">0417/22 · Paper 22 (Docs)</div>
+        <strong>Units 11–17 Document Production Guide</strong>
+        <span>File management, images, tables, headers/footers, styles, proofing, charts &amp; integrated document builds (no mail merge).</span>
+      </a>
+      <a class="link-card" href="practice/databases.html">
+        <div class="kicker">0417/22 · Paper 22 (Databases)</div>
+        <strong>Unit 18 Databases Lab &amp; SQL/Query Drills</strong>
+        <span>CSV import, primary/foreign keys, 1-to-many relationships, forms, calculated queries, reports &amp; digital PDF export.</span>
+      </a>
+      <a class="link-card" href="study-guides/units19-20.html">
+        <div class="kicker">0417/22 &amp; 0417/32 · Slides &amp; Sheets</div>
+        <strong>Units 19 &amp; 20 — Presentations &amp; Spreadsheets</strong>
+        <span>Master slides, presenter notes, handouts (U19) + VLOOKUP/XLOOKUP, nested IF, Formulae/Values PDF exports (U20).</span>
+      </a>
+      <a class="link-card" href="practice/unit21-web.html">
+        <div class="kicker">0417/32 · Paper 32 (14-Mission Lab)</div>
+        <strong>Unit 21 Website Authoring &amp; 14-Mission Live Lab</strong>
+        <span>Full 14-mission interactive HTML &amp; CSS live lab with instant mark-scheme feedback, tables, images, video &amp; CSS cascade.</span>
+      </a>
+      <a class="link-card" href="study-guides/units7-10.html">
+        <div class="kicker">0417/13 · Spring Theory (U7 &amp; U8.3)</div>
+        <strong>Units 7–10 — SLC, Full Security, Audience &amp; Comms</strong>
+        <span>Covers the Spring-taught Unit 7 Systems Life Cycle and Unit 8.3 Security threats/prevention required for Paper 13.</span>
+      </a>
+      <a class="link-card" href="past-papers.html">
+        <div class="kicker">0417/13, 22, 32 · Timed Rehearsal</div>
+        <strong>IGCSE ICT Past Papers Archive</strong>
+        <span>Timed Cambridge 0417 Paper 1, Paper 2 &amp; Paper 3 past papers, mark schemes and source files.</span>
+      </a>
+      <a class="link-card" href="study-guides/exam-techniques.html">
+        <div class="kicker">0417/13 · Theory Technique</div>
+        <strong>Paper 13 Exam Techniques &amp; Connectives</strong>
+        <span>NAME · SAY · TIE, PAR frames, 4 zero-mark words to avoid and keyword-to-mark mapping drills.</span>
+      </a>
+      <a class="link-card" href="practice/paper2-simulator.html">
+        <div class="kicker">0417/22 · Built-in Offline Simulator (70 Marks)</div>
+        <strong>Paper 2 Practical Simulator — Set D (Winter Resort)</strong>
+        <span>Full offline 70-mark Paper 22 simulation: Word document production, Access database queries/reports, PowerPoint master slides &amp; Evidence.</span>
+      </a>
+      <a class="link-card" href="practice/paper3-simulator.html">
+        <div class="kicker">0417/32 · Built-in Offline Simulator (70 Marks)</div>
+        <strong>Paper 3 Practical Simulator — Set A (Coral Coast)</strong>
+        <span>Full offline 70-mark Paper 32 simulation: Excel Data Analysis with live formula evaluation (35m), HTML/CSS Web Studio (35m) &amp; Evidence.</span>
+      </a>
+      <a class="link-card" href="https://www.igcse360.com/practice/ict-practicals/index.html" target="_blank" rel="noopener noreferrer">
+        <div class="kicker">0417/22 &amp; 0417/32 · IGCSE360 (New Tab)</div>
+        <strong>IGCSE360 — Paper 2 &amp; Paper 3 Practical Simulator ↗</strong>
+        <span>External 70-mark desktop-style practical mock sets for Paper 2 (Docs, DB, Slides) &amp; Paper 3 (Sheets, Web) plus Chapters 11–21 Quest Lab.</span>
+      </a>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-top:0">Grade 10 Cambridge Zone 4 Readiness Checklist (0417/22 · 0417/32 · 0417/13) <span class="ko-line">10학년 케임브리지 Zone 4 최종 점검표</span></h4>
+      <ul class="checklist" data-key="zone4-g10">
+        <li><span class="step-tag">0417/22 Docs</span> Master Units 11–17 (styles, columns, section breaks, headers/footers, charts, no mail merge) and export clean digital <code>.docx</code> + <code>.pdf</code> files.</li>
+        <li><span class="step-tag">0417/22 DB+PPT</span> Build Unit 18 tables, relationships, queries &amp; reports (<code>.accdb</code> + PDFs) and Unit 19 Master Slide presentations (<code>.pptx</code> + Handout/Notes PDFs).</li>
+        <li><span class="step-tag">0417/32 Sheets</span> Complete Unit 20 timed models (VLOOKUP/XLOOKUP, SUMIFS/COUNTIFS, nested IF) and export separate <code>_Formulae.pdf</code> &amp; <code>_Values.pdf</code>.</li>
+        <li><span class="step-tag">0417/32 Web</span> Complete all 14 missions in the Unit 21 Live Lab (tables, images, relative paths, HTML5 video, CSS comment &amp; cascade) and verify <code>.htm</code>/<code>.css</code>/Evidence files.</li>
+        <li><span class="step-tag">0417/13 Theory</span> Revise all Units 1–10 (including Spring <strong>Unit 7 SLC</strong> &amp; <strong>Unit 8.3 Security</strong>) + Units 11–21 practical theory (no MICR, no brand names).</li>
+        <li><span class="step-tag">Zone 4 Dates</span> Complete April mocks (6 Apr P22 · 8 Apr P32 · 28 Apr P13) and confirm official Zone 4 exam dates/sessions on your <em>Candidate Statement of Entry</em>.</li>
+      </ul>
     </div>
   </div>
+
+  <!-- GRADE 10 FALL FINALS -->
+  <div class="term-subblock" data-term-priority="fall">
+    <div class="term-archive-banner" data-archive-for="fall">
+      <strong>Fall Finals Archive (Mon 4 Jan):</strong> Completed — all Theory (Units 1–6, 8.1–8.2, 10) and Unit 21 revision packs remain open below for Paper 13 and Paper 32 preparation.
+    </div>
+    <h3>Fall Final Exams (2 Exams) — Monday, 4 January <span class="ko-line">10학년 가을 기말고사 (오전 이론 · 오후 Unit 21 실기)</span></h3>
+    <div class="split-exams">
+      <div class="callout tip" style="margin:0">
+        <strong>Exam 1 — ICT Theory (Paper 1) · 8:15 am (Period 1) · 1 hour 30 minutes</strong>
+        Written theory paper covering <strong>Units 1–5</strong>, <strong>Unit 6</strong>, <strong>Unit 8 (8.1 Physical safety &amp; 8.2 eSafety / Data Protection up to vishing)</strong> and <strong>Unit 10 (Communication)</strong>. <em>Not tested in Fall Final:</em> Unit 7, Unit 8.3 (covered in Spring), and Unit 9. Never write brand names (and MICR is excluded).
+        <span class="ko-sub">오전 이론 시험(1시간 30분): 단원 1–6, 단원 8(8.1–8.2), 단원 10.</span>
+      </div>
+      <div class="callout warn" style="margin:0">
+        <strong>Exam 2 — ICT Practical · Afternoon (after lunch) · 1 hour 30 minutes · 2027 Paperless Rule</strong>
+        Practical exam covering <strong>Unit 21 Website Authoring ONLY</strong> (21.1–21.3 HTML, external CSS, tables, metatags, relative paths, HTML5 media &amp; bookmarks). <strong>No printing of papers in 2027</strong> — every deliverable is submitted digitally as files (<code>.htm</code>, <code>.css</code>, Evidence <code>.docx</code>/<code>.pdf</code>), so exact filenames, extensions &amp; relative paths are critical.
+        <span class="ko-sub">오후 실기 시험(1시간 30분): 단원 21 웹사이트 제작 전용 (2027 무인쇄 규칙 적용).</span>
+      </div>
+    </div>
 
   <h3>Exam 1: Theory revision links (8:15 am · 1 hr 30 min) <span class="ko-line">오전 이론 시험 자료 (1시간 30분)</span></h3>
   <div class="link-grid">
     <a class="link-card" href="study-guides/grade10-theory.html">
-      <div class="kicker">Primary Hub · Full Final Scope</div>
-      <strong>Grade 10 Theory Final — Units 1–6, 8 (8.1–8.2) &amp; 10</strong>
-      <span>Complete notes &amp; tables for Units 1–6, Unit 8 (8.1–8.2) &amp; Unit 10 + 20 MCQs, 14 blanks, 8 mark-schemed exam Qs &amp; 28 flashcards.</span>
+      <div class="kicker">Paper 13 · Timed Theory Mock</div>
+      <strong>Paper 13 Theory Revision &amp; Timed Mock</strong>
+      <span>Canonical Units 1–10 roadmap plus 20 MCQs, 14 blanks, 8 mark-schemed exam questions &amp; 28 EN/한국어 flashcards.</span>
     </a>
     <a class="link-card" href="study-guides/units3-5.html">
       <div class="kicker">Deep Pack · Units 3, 4 &amp; 5</div>
@@ -335,23 +532,23 @@
       <span>Every input, direct data entry (no MICR) and output device — scenario table, pros/cons &amp; 41-term glossary.</span>
     </a>
     <a class="link-card" href="practice/grade10.html">
-      <div class="kicker">Question Bank · Units 1–3</div>
-      <strong>Grade 10 — Units 1–3 &amp; Paper 2 Question Bank</strong>
-      <span>32 structured mark-schemed exam questions, MCQs and EAL Answer Toolkit for Units 1–3 &amp; Paper 2.</span>
+      <div class="kicker">Question Bank · Paper 13 &amp; 22</div>
+      <strong>Grade 10 — Paper 13 &amp; Paper 22 Question Bank</strong>
+      <span>32 structured mark-schemed exam questions, MCQs and EAL Answer Toolkit across Grade 10 theory and practical topics.</span>
     </a>
   </div>
 
-  <h3>Exam 2: Practical revision links (Afternoon · 1 hr 30 min · Unit 21 ONLY) <span class="ko-line">오후 실기 시험 자료 (1시간 30분 · Unit 21 전용)</span></h3>
+  <h3>Exam 2: Practical revision links (Unit 21 Studio &amp; Paper 22/32 Labs) <span class="ko-line">실기 시험 자료 (단원 21 스튜디오 · Paper 22/32 실습)</span></h3>
   <div class="link-grid">
-    <a class="link-card" href="practice/g10-practical-quest.html">
-      <div class="kicker">Interactive AO Quest · 2027 Paperless</div>
-      <strong>Grade 10 Unit 21 &amp; All-Practicals AO Quest</strong>
-      <span>Unit 21 (Fall Final) + Units 17–20 revision, 18-card AO1/AO2/AO3 drag-and-drop sort, 10-task 2027 file-naming lab &amp; 4 auto-checked Paper 3 HTML/CSS missions.</span>
-    </a>
     <a class="link-card" href="practice/unit21-web.html">
-      <div class="kicker">Primary Hub · Unit 21 ONLY</div>
-      <strong>Unit 21 — Website Authoring Practical Guide</strong>
-      <span>Focused 90-minute practical guide: 21.1–21.3 HTML &amp; CSS, metatags, relative paths, tables (colspan/rowspan), HTML5 video, CSS cascade, 2 live labs &amp; 18 MCQs.</span>
+      <div class="kicker">Canonical Hub · Unit 21 + AO Quest</div>
+      <strong>Unit 21 — Website Authoring Studio &amp; 14-Mission Lab</strong>
+      <span>21.1–21.3 HTML &amp; CSS guide, 14-mission live lab, 18 MCQs, plus integrated AO1/AO2/AO3 card sort &amp; 2027 file-naming lab tab.</span>
+    </a>
+    <a class="link-card" href="practice/paper2-simulator.html">
+      <div class="kicker">Built-in Offline Simulator · 70 Marks</div>
+      <strong>Paper 2 Practical Simulator — Set D (Winter Resort)</strong>
+      <span>Full offline 70-mark Paper 22 exam environment: Word document production, Access database, PowerPoint slides &amp; Evidence.</span>
     </a>
     <a class="link-card" href="study-guides/checklists.html#p3-web">
       <div class="kicker">Digital Submission Checklist</div>
@@ -359,9 +556,9 @@
       <span>Unit 21 checklist, HTML5 &lt;video&gt; syntax, CSS candidate comment format and zero-tolerance 2027 paperless digital file saving rules.</span>
     </a>
     <a class="link-card" href="practice/paper3.html#web">
-      <div class="kicker">Extra Web Practice</div>
-      <strong>Paper 3 — Extra Web Authoring Drills</strong>
-      <span>Additional HTML/CSS practice tasks and troubleshooting exercises.</span>
+      <div class="kicker">Paper 32 · Spreadsheets &amp; Web</div>
+      <strong>Paper 3 — Formula Lab &amp; Weihai Cycle Hire Web Lab</strong>
+      <span>Unit 20 live Formula Lab plus additional HTML/CSS debugging and troubleshooting exercises.</span>
     </a>
   </div>
 
@@ -378,6 +575,8 @@
       <li><span class="step-tag">2027 Files</span> No paper printing — save all HTML (<code>.htm</code>), CSS (<code>.css</code>) and Evidence Document (<code>.docx</code> / <code>.pdf</code>) with exact filenames/extensions, electronic candidate details in every header/footer, browser view (with address bar) &amp; readable source code.</li>
     </ul>
   </div>
+  </div><!-- /fall subblock -->
+  </div><!-- /data-term-container -->
 </section>
 
 <!-- ======================================================= EXAM DAY ESSENTIALS -->
@@ -407,10 +606,11 @@
 
 </main>
 
-<footer class="foot">Fall 2026 Final Exams Hub · Mr. Joshua's ICT · Weihai Zhongshi Foreign School · Checklist progress is saved in this browser.</footer>
+<footer class="foot">AY 2026–27 Exams &amp; Assessments Hub · Cambridge 0417 Zone 4 (0417/13, 22, 32) · Mr. Joshua's ICT · WZFS</footer>
 
-<script>window.PRACTICE = { id: "fall-2026-finals" };</script>
+<script>window.PRACTICE = { id: "ay-2026-27-exams" };</script>
 <script src="practice/practice.js"></script>
+<script src="assets/term-mode.js"></script>
 <script>
 (function () {
   var btns = document.querySelectorAll(".grade-picker .btn");
@@ -458,24 +658,8 @@
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "en" || savedLang === "both") applyLang(savedLang, true);
   } catch (e) {}
-
-  // Live countdown
-  var now = new Date();
-  document.querySelectorAll("[data-exam-date]").forEach(function (el) {
-    var target = new Date(el.getAttribute("data-exam-date"));
-    var diffMs = target.getTime() - now.getTime();
-    var days = Math.ceil(diffMs / 86400000);
-    if (diffMs < -10800000) {
-      el.textContent = "Exam completed";
-    } else if (days <= 0) {
-      el.textContent = "Exam day — good luck!";
-    } else if (days === 1) {
-      el.textContent = "Tomorrow";
-    } else {
-      el.textContent = days + " days remaining";
-    }
-  });
 })();
 </script>
+<script src="assets/site-nav.js"></script>
 </body>
 </html>

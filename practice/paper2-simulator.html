@@ -1,0 +1,3346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE360 ICT Practical Lab — Paper 2 Simulator (Set D — Winter Resort)</title>
+<meta name="description" content="Interactive Cambridge IGCSE ICT 0417 Paper 2 Practical Simulator (Set D — Winter Resort): Document Production, Databases, Presentations, live 70-mark checking and Evidence capture.">
+<style>
+  :root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --border: #d8e0ea;
+    --border-strong: #bcc8d6;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --navy: #14365d;
+    --navy-dark: #0d2440;
+    --word: #185abd;
+    --word-soft: #e8f1fb;
+    --access: #a4373a;
+    --access-soft: #fbecec;
+    --ppt: #c43e1c;
+    --ppt-soft: #fdf0ec;
+    --explorer: #b7791f;
+    --evidence: #0f766e;
+    --good: #15803d;
+    --good-soft: #eaf8ef;
+    --warn: #b45309;
+    --warn-soft: #fef6e7;
+    --bad: #b91c1c;
+    --bad-soft: #fef2f2;
+    --dock-bg: #121c2b;
+    --dock-hover: #1e2d44;
+    --dock-active: #27446d;
+    --font: "Segoe UI", "Plus Jakarta Sans", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+    --radius: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+    outline: 2px solid var(--word);
+    outline-offset: 1px;
+  }
+  .tabular { font-variant-numeric: tabular-nums; font-family: var(--mono); }
+
+  /* ======================== 1. TOP EXAM BAR ======================== */
+  .exam-header {
+    background: var(--navy-dark);
+    color: #f1f5f9;
+    border-bottom: 1px solid #1e3a5f;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+  .exam-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-back:hover { background: rgba(255, 255, 255, 0.16); }
+  .brand-titles { min-width: 0; }
+  .brand-titles h1 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .brand-titles .subtitle {
+    font-size: 11.5px;
+    color: #9fb7d4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .btn-ghost-dark {
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: transparent;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .btn-submit {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid #38bdf8;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .btn-submit:hover { background: #0369a1; }
+
+  /* Metadata Strip */
+  .meta-strip {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 6px 14px;
+    background: #102b4c;
+    font-size: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #cbd5e1;
+  }
+  .meta-k {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #88a4c7;
+  }
+  .meta-v {
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .mode-btn {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .mode-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .prog-track {
+    width: 110px;
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: #38bdf8;
+    width: 4%;
+    transition: width 0.2s ease;
+  }
+  .meta-sep {
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+  }
+  .score-val { color: #7dd3fc; font-weight: 700; }
+  .timer-val { color: #fde68a; font-weight: 700; }
+  .timer-btn {
+    border: 0;
+    background: transparent;
+    color: #9fb7d4;
+    font-size: 11px;
+    padding: 0 4px;
+    text-decoration: underline;
+  }
+  .timer-btn:hover { color: #fff; }
+
+  /* ======================== 2. MAIN SHELL ======================== */
+  .shell {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 356px 1fr;
+    overflow: hidden;
+  }
+
+  /* LEFT SIDEBAR: QUESTION PAPER */
+  .qp-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .qp-header {
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    flex-shrink: 0;
+  }
+  .cand-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .cand-meta strong { color: var(--ink); font-weight: 700; }
+  .qp-header h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .qp-sec-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .qp-sec-tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .qp-sec-tab.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .qp-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px 12px 14px;
+  }
+  .qp-section {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .qp-sec-head {
+    width: 100%;
+    border: 0;
+    background: var(--surface-2);
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .qp-sec-head:hover { background: var(--surface-3); }
+  .qp-sec-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .qp-sec-score {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .qp-sec-body { padding: 6px; }
+  .qp-section.collapsed .qp-sec-body { display: none; }
+  .qp-section.collapsed .qp-sec-head { border-bottom: 0; }
+
+  .task-item {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 9px;
+    margin-bottom: 6px;
+    background: var(--surface);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .task-item:last-child { margin-bottom: 0; }
+  .task-item.done {
+    border-color: #a7dfba;
+    background: var(--good-soft);
+  }
+  .task-item.highlight {
+    border-color: var(--word);
+    box-shadow: 0 0 0 2px rgba(24, 90, 189, 0.14);
+  }
+  .task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .task-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    background: #fff;
+    color: transparent;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .task-item.done .task-check {
+    background: var(--good);
+    border-color: var(--good);
+    color: #fff;
+  }
+  .task-content { flex: 1; min-width: 0; }
+  .task-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .task-id {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .task-marks {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .task-desc {
+    font-size: 12.2px;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .task-item.done .task-desc { color: #14532d; }
+  .task-actions {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .btn-hint-toggle {
+    border: 0;
+    background: transparent;
+    color: var(--word);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 0;
+  }
+  .btn-hint-toggle:hover { text-decoration: underline; }
+  .task-status-txt {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .task-item.done .task-status-txt { color: var(--good); }
+
+  .hint-box {
+    margin-top: 7px;
+    padding: 8px 9px;
+    border-radius: 5px;
+    background: #f5f8fc;
+    border: 1px solid #cbd9ec;
+    font-size: 11.8px;
+    color: var(--ink-2);
+  }
+  .hint-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 11.2px;
+    color: var(--navy);
+  }
+  .hint-box ol {
+    margin: 4px 0 0 16px;
+    padding: 0;
+  }
+  .hint-box li { margin-bottom: 3px; }
+  .hint-jump {
+    margin-top: 6px;
+    border: 1px solid #b6cce8;
+    background: #fff;
+    color: var(--word);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .hint-jump:hover { background: var(--word-soft); }
+
+  .qp-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    padding: 9px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .btn-sec {
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .btn-sec:hover { background: var(--surface-3); }
+  .btn-pri {
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .btn-pri:hover { background: #1c4a7d; }
+
+  /* ======================== 3. RIGHT WORKSPACE: VIRTUAL DESKTOP ======================== */
+  .desktop-shell {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    background: #dce3ec;
+    overflow: hidden;
+  }
+
+  /* Left Vertical App Dock */
+  .app-dock {
+    width: 68px;
+    background: var(--dock-bg);
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 6px;
+    gap: 6px;
+    flex-shrink: 0;
+    border-right: 1px solid #0b121c;
+    overflow-y: auto;
+  }
+  .dock-btn {
+    width: 56px;
+    min-height: 54px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 2px;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.15;
+    position: relative;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .dock-btn:hover { background: var(--dock-hover); color: #fff; }
+  .dock-btn.active {
+    background: var(--dock-active);
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  .dock-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+    color: #fff;
+  }
+  .ic-exp { background: var(--explorer); }
+  .ic-qp { background: #334155; }
+  .ic-word { background: var(--word); }
+  .ic-acc { background: var(--access); }
+  .ic-ppt { background: var(--ppt); }
+  .ic-ev { background: var(--evidence); }
+  .dock-count {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: #0ea5e9;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* App Window Container */
+  .desktop-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .app-view {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .app-view.active { display: flex; }
+
+  /* Office Window Titlebar */
+  .win-bar {
+    height: 32px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .win-bar.word { background: var(--word); }
+  .win-bar.access { background: var(--access); }
+  .win-bar.ppt { background: var(--ppt); }
+  .win-bar.explorer { background: #2c3e55; }
+  .win-bar.evidence { background: var(--evidence); }
+  .win-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .win-doc-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .win-status { font-size: 11px; opacity: 0.88; white-space: nowrap; }
+
+  /* Ribbon */
+  .ribbon-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: #f3f6fa;
+    border-bottom: 1px solid var(--border);
+    padding: 4px 10px 0;
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+  .rtab {
+    border: 1px solid transparent;
+    border-bottom: 0;
+    background: transparent;
+    color: var(--ink-2);
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 5px 5px 0 0;
+    white-space: nowrap;
+  }
+  .rtab:hover { background: rgba(0, 0, 0, 0.04); color: var(--ink); }
+  .rtab.active {
+    background: #ffffff;
+    border-color: var(--border);
+    color: var(--word);
+    font-weight: 700;
+    margin-bottom: -1px;
+    padding-bottom: 6px;
+  }
+  .access-theme .rtab.active { color: var(--access); }
+  .ppt-theme .rtab.active { color: var(--ppt); }
+
+  .ribbon-panel {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+    min-height: 46px;
+  }
+  .rgroup {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-right: 10px;
+    border-right: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .rgroup:last-child { border-right: 0; padding-right: 0; }
+  .rlabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .rbtn {
+    padding: 4px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 11.8px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .rbtn:hover { background: #e8eef6; border-color: var(--border-strong); }
+  .rbtn.active {
+    background: var(--word-soft);
+    border-color: var(--word);
+    color: var(--word);
+  }
+  .rbtn.pri {
+    background: var(--word);
+    border-color: var(--word);
+    color: #fff;
+  }
+  .rbtn.pri:hover { background: #134a9e; }
+  .rbtn.acc-pri { background: var(--access); border-color: var(--access); color: #fff; }
+  .rbtn.ppt-pri { background: var(--ppt); border-color: var(--ppt); color: #fff; }
+  .rinput, .rselect {
+    padding: 3px 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: #fff;
+    font-size: 11.8px;
+    height: 27px;
+  }
+  .rinput.sm { width: 58px; }
+  .rinput.md { width: 135px; }
+
+  /* ======================== WORD WORKSPACE ======================== */
+  .word-body {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    overflow: hidden;
+  }
+  .word-stage {
+    background: #d8dfe8;
+    overflow: auto;
+    padding: 18px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .word-ruler {
+    width: 100%;
+    max-width: 680px;
+    height: 18px;
+    background: #f8fafc;
+    border: 1px solid var(--border-strong);
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+  }
+  .a4-page {
+    width: 100%;
+    max-width: 680px;
+    min-height: 780px;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+    border: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease;
+    transform-origin: top center;
+  }
+  .a4-page.landscape { max-width: 820px; min-height: 540px; }
+  .page-hf {
+    font-size: 11px;
+    color: #475569;
+    padding: 8px 24px;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .page-header-bar { border-bottom: 1px dashed #e2e8f0; }
+  .page-footer-bar { border-top: 1px dashed #e2e8f0; margin-top: auto; }
+  .page-content-pad {
+    flex: 1;
+    padding: 24px 30px;
+  }
+  .page-content-pad.margins-guide {
+    outline: 1px dashed #93c5fd;
+    outline-offset: -12px;
+  }
+  .doc-title-block {
+    margin: 0 0 10px;
+    line-height: 1.18;
+    font-weight: 700;
+    cursor: text;
+  }
+  .doc-columns {
+    column-count: 1;
+    column-gap: 16px;
+  }
+  .doc-columns.cols-2 {
+    column-count: 2;
+  }
+  .doc-columns.cols-3 {
+    column-count: 3;
+  }
+  .doc-body-edit {
+    outline: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .doc-body-edit p { margin: 0 0 9px; }
+  .typo-mark {
+    text-decoration: underline wavy #dc2626;
+    text-underline-offset: 2px;
+  }
+  .doc-img-wrap {
+    margin: 8px 0 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #eef6fc;
+    break-inside: avoid;
+  }
+  .doc-img-wrap.wrap-tight {
+    float: right;
+    margin: 2px 0 8px 12px;
+  }
+  .doc-img-cap {
+    font-size: 10px;
+    color: #475569;
+    padding: 3px 6px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    font-family: var(--mono);
+  }
+  .doc-table-wrap {
+    margin: 12px 0;
+    column-span: all;
+    break-inside: avoid;
+  }
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    background: #fff;
+  }
+  .doc-table th, .doc-table td {
+    padding: 5px 7px;
+    text-align: left;
+  }
+  .doc-table.bordered th, .doc-table.bordered td {
+    border: 1px solid #475569;
+  }
+  .doc-table th {
+    background: #e8f1fb;
+    color: #14365d;
+    font-weight: 700;
+  }
+  .doc-chart-wrap {
+    margin: 12px 0;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #fff;
+    column-span: all;
+    break-inside: avoid;
+  }
+
+  /* Right-hand Document State Inspector */
+  .inspector {
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .inspector-head {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .inspector-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px;
+  }
+  .ins-row {
+    padding: 6px 0;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 11.8px;
+  }
+  .ins-row:last-child { border-bottom: 0; }
+  .ins-k {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .ins-v {
+    color: var(--ink);
+    font-weight: 600;
+    word-break: break-word;
+  }
+  .ins-v.ok { color: var(--good); }
+  .ins-v.warn { color: var(--warn); }
+  .inspector-foot {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    display: grid;
+    gap: 6px;
+  }
+
+  /* ======================== EXPLORER / ACCESS / PPT / EVIDENCE VIEWS ======================== */
+  .split-app {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 205px 1fr;
+    overflow: hidden;
+  }
+  .app-nav {
+    background: var(--surface-2);
+    border-right: 1px solid var(--border);
+    padding: 10px;
+    overflow-y: auto;
+  }
+  .app-nav-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 8px 6px 5px;
+  }
+  .app-nav-title:first-child { margin-top: 2px; }
+  .nav-item {
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 12.2px;
+    font-weight: 600;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover { background: #e8eef5; color: var(--ink); }
+  .nav-item.active {
+    background: #fff;
+    border-color: var(--border-strong);
+    color: var(--navy);
+  }
+  .app-pane {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 14px 16px;
+    background: #fff;
+  }
+
+  /* Data tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .data-table th, .data-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .data-table th {
+    background: var(--surface-2);
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .data-table tr:hover td { background: #f8fbff; }
+
+  /* Access Relationship Diagram */
+  .rel-canvas {
+    display: flex;
+    align-items: flex-start;
+    gap: 36px;
+    flex-wrap: wrap;
+    padding: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  .rel-box {
+    width: 210px;
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .rel-box-h {
+    background: var(--access);
+    color: #fff;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .rel-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 11.8px;
+  }
+  .rel-box li { padding: 3px 0; display: flex; justify-content: space-between; }
+  .rel-link-card {
+    align-self: center;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px dashed var(--border-strong);
+    background: #fff;
+    text-align: center;
+    font-size: 12px;
+  }
+  .rel-link-card.linked {
+    border-style: solid;
+    border-color: var(--good);
+    background: var(--good-soft);
+    color: #14532d;
+  }
+
+  /* PowerPoint Stage */
+  .ppt-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    overflow: hidden;
+  }
+  .slide-list {
+    background: var(--surface-2);
+    border-right: 1px solid var(--border);
+    padding: 10px;
+    overflow-y: auto;
+  }
+  .slide-thumb {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    padding: 7px 8px;
+    margin-bottom: 7px;
+    font-size: 11px;
+  }
+  .slide-thumb.active {
+    border-color: var(--ppt);
+    box-shadow: 0 0 0 2px rgba(196, 62, 28, 0.14);
+  }
+  .slide-thumb-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .slide-thumb-title {
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ppt-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: #dfe5ed;
+    overflow: auto;
+    padding: 16px;
+    gap: 12px;
+  }
+  .slide-canvas {
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #b8c4d4;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    padding: 24px 28px 16px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: opacity 0.35s ease;
+  }
+  .slide-canvas.fade-anim { animation: slideFade 0.55s ease; }
+  @keyframes slideFade { from { opacity: 0.15; } to { opacity: 1; } }
+  .slide-bullets li.fly-anim { animation: flyIn 0.45s ease both; }
+  @keyframes flyIn { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: translateX(0); } }
+  .slide-title-edit {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    outline: none;
+  }
+  .slide-body-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: start;
+    min-height: 0;
+  }
+  .slide-bullets {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: #1e293b;
+  }
+  .slide-bullets li { margin-bottom: 6px; }
+  .slide-link-box {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--word);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+  .slide-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(15, 23, 42, 0.12);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #475569;
+  }
+  .notes-box {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .notes-box label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .notes-box textarea {
+    width: 100%;
+    min-height: 54px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    resize: vertical;
+  }
+
+  /* Evidence Cards */
+  .ev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .ev-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .ev-card-h {
+    background: var(--navy);
+    color: #fff;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ev-card-b {
+    padding: 10px;
+    font-size: 11.8px;
+    color: var(--ink-2);
+  }
+  .ev-card-b pre {
+    margin: 6px 0 0;
+    padding: 7px 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 10.8px;
+    white-space: pre-wrap;
+  }
+
+  /* Bottom Utility Taskbar */
+  .taskbar {
+    height: 36px;
+    background: #172334;
+    color: #cbd5e1;
+    border-top: 1px solid #0b121c;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    font-size: 11.5px;
+    overflow-x: auto;
+  }
+  .tb-group { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .tb-btn {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    border-radius: 4px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .tb-btn:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+  .tb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .tb-btn.active { background: #27446d; border-color: #60a5fa; color: #fff; }
+
+  /* Toast Banner */
+  .toast {
+    position: fixed;
+    right: 16px;
+    bottom: 46px;
+    max-width: 400px;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.2px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.3);
+    z-index: 60;
+    display: none;
+  }
+  .toast.show { display: block; }
+  .toast strong { color: #7dd3fc; display: block; margin-bottom: 2px; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 80;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 680px;
+    max-height: 86vh;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-h {
+    padding: 13px 16px;
+    background: var(--navy-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-h h3 { margin: 0; font-size: 15px; }
+  .modal-close {
+    border: 0;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .modal-b {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .modal-f {
+    padding: 11px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .score-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sum-box {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px;
+    background: var(--surface-2);
+  }
+  .sum-box .k { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .sum-box .v { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+  .card-box {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px;
+    background: var(--surface-2);
+    margin-bottom: 12px;
+  }
+  .card-box h4 { margin: 0 0 6px; font-size: 13px; color: var(--navy); }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    background: #fff;
+  }
+  .handout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: 560px;
+    margin: 10px auto;
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    padding: 14px;
+  }
+  .handout-row {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .handout-lines { display: grid; gap: 10px; }
+  .handout-lines span { display: block; height: 1px; background: #cbd5e1; }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .shell { grid-template-columns: 310px 1fr; }
+    .word-body { grid-template-columns: 1fr 205px; }
+  }
+  @media (max-width: 860px) {
+    body { overflow: auto; }
+    .shell {
+      display: block;
+      overflow: visible;
+    }
+    .qp-sidebar {
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+      max-height: 48vh;
+    }
+    .qp-sidebar.mobile-hidden { display: none; }
+    .desktop-shell { min-height: 76vh; }
+    .word-body { grid-template-columns: 1fr; }
+    .inspector { border-left: 0; border-top: 1px solid var(--border); max-height: 220px; }
+    .score-summary-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== 1. TOP EXAM BAR ======================== -->
+<header class="exam-header">
+  <div class="exam-top-row">
+    <div class="brand-left">
+      <a class="btn-back" href="../grade10.html" id="back-btn">&larr; Back</a>
+      <div class="brand-titles">
+        <h1>IGCSE360 ICT Practical Lab</h1>
+        <div class="subtitle">Paper 2 &bull; Document Production, Databases &amp; Presentations</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn-ghost-dark" id="btn-restart">Restart</button>
+      <button type="button" class="btn-submit" id="btn-submit">Submit paper</button>
+    </div>
+  </div>
+  <div class="meta-strip">
+    <div class="meta-item"><span class="meta-k">PAPER</span> <span class="meta-v">Set D &mdash; Winter Resort</span></div>
+    <span class="meta-sep"></span>
+    <div class="meta-item"><span class="meta-k">MODE</span> <button type="button" class="mode-btn" id="btn-mode" title="Toggle Practice or Exam mode">Practice</button></div>
+    <span class="meta-sep"></span>
+    <div class="meta-item">
+      <span class="meta-k">COMPLETION</span>
+      <div class="prog-track" aria-label="Completion progress"><div class="prog-fill" id="prog-fill"></div></div>
+      <span class="meta-v tabular" id="prog-pct">5%</span>
+    </div>
+    <span class="meta-sep"></span>
+    <div class="meta-item"><span class="meta-k">SCORE</span> <span class="score-val tabular" id="score-val">2 / 70</span></div>
+    <span class="meta-sep"></span>
+    <div class="meta-item">
+      <span class="meta-k">TIME REMAINING</span>
+      <span class="timer-val tabular" id="timer-val">02:11:41</span>
+      <button type="button" class="timer-btn" id="btn-timer-toggle">Pause</button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================== 2. MAIN WORKSPACE SHELL ======================== -->
+<div class="shell">
+
+  <!-- LEFT SIDEBAR: QUESTION PAPER & GUIDED HINTS -->
+  <aside class="qp-sidebar" id="qp-sidebar" aria-label="Question Paper">
+    <div class="qp-header">
+      <div class="cand-meta">
+        <span><strong>Glen</strong></span>
+        <span class="tabular">Centre CN565 &bull; Candidate 1223</span>
+      </div>
+      <h2>Winter resort information pack</h2>
+      <div class="qp-sec-tabs" role="tablist" aria-label="Active section">
+        <button type="button" class="qp-sec-tab active" data-sec="A">Sec A (30m)</button>
+        <button type="button" class="qp-sec-tab" data-sec="B">Sec B (20m)</button>
+        <button type="button" class="qp-sec-tab" data-sec="C">Sec C (20m)</button>
+      </div>
+    </div>
+
+    <div class="qp-scroll" id="qp-scroll"></div>
+
+    <div class="qp-footer">
+      <button type="button" class="btn-sec" id="btn-guided-hint">Show guided hint</button>
+      <button type="button" class="btn-pri" id="btn-check-section">Check current section</button>
+    </div>
+  </aside>
+
+  <!-- RIGHT WORKSPACE: VIRTUAL WINDOWS DESKTOP & APP DOCK -->
+  <section class="desktop-shell" aria-label="Virtual Windows Desktop">
+    <nav class="app-dock" aria-label="Desktop Applications">
+      <button type="button" class="dock-btn" data-app="explorer" title="Source Files (File Explorer)">
+        <span class="dock-icon ic-exp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h6l2 2h10v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6z"/></svg>
+        </span>
+        <span>Source Files</span>
+      </button>
+      <button type="button" class="dock-btn" data-app="qpaper" title="Toggle / Focus Question Paper">
+        <span class="dock-icon ic-qp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg>
+        </span>
+        <span>Question Paper</span>
+      </button>
+      <button type="button" class="dock-btn active" data-app="word" title="Microsoft Word">
+        <span class="dock-icon ic-word">W</span>
+        <span>Word</span>
+      </button>
+      <button type="button" class="dock-btn" data-app="access" title="Microsoft Access">
+        <span class="dock-icon ic-acc">A</span>
+        <span>Access</span>
+      </button>
+      <button type="button" class="dock-btn" data-app="ppt" title="PowerPoint">
+        <span class="dock-icon ic-ppt">P</span>
+        <span>PowerPoint</span>
+      </button>
+      <button type="button" class="dock-btn" data-app="evidence" title="Evidence Document">
+        <span class="dock-icon ic-ev">E</span>
+        <span>Evidence</span>
+        <span class="dock-count" id="dock-ev-count">0</span>
+      </button>
+    </nav>
+
+    <div class="desktop-main">
+
+      <!-- ================ APP 1: MICROSOFT WORD ================ -->
+      <div class="app-view active" id="view-word">
+        <div class="win-bar word">
+          <div class="win-bar-left">
+            <span class="win-doc-name" id="word-titlebar">winter_article.rtf &mdash; Microsoft Word</span>
+          </div>
+          <span class="win-status" id="word-save-status">Unsaved (.rtf source)</span>
+        </div>
+        <div class="ribbon-tabs" id="word-ribbon-tabs">
+          <button type="button" class="rtab" data-wtab="file">File</button>
+          <button type="button" class="rtab active" data-wtab="home">Home</button>
+          <button type="button" class="rtab" data-wtab="insert">Insert</button>
+          <button type="button" class="rtab" data-wtab="layout">Layout</button>
+          <button type="button" class="rtab" data-wtab="review">Review</button>
+          <button type="button" class="rtab" data-wtab="view">View</button>
+        </div>
+        <div class="ribbon-panel" id="word-ribbon-panel"></div>
+
+        <div class="word-body">
+          <div class="word-stage" id="word-stage">
+            <div class="word-ruler" id="word-ruler">
+              <span>0 cm</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21 cm</span>
+            </div>
+            <div class="a4-page" id="word-page">
+              <div class="page-hf page-header-bar">
+                <span id="canvas-header-left"></span>
+                <span style="font-size:10px;color:#94a3b8">Header</span>
+              </div>
+              <div class="page-content-pad" id="word-content-pad">
+                <div class="doc-title-block" id="doc-title" contenteditable="true" spellcheck="false">Winter Resort — Winter resort information pack</div>
+                <div class="doc-columns" id="doc-columns">
+                  <div id="doc-img-slot"></div>
+                  <div class="doc-body-edit" id="doc-body" contenteditable="true" spellcheck="false"></div>
+                </div>
+                <div id="doc-table-slot"></div>
+                <div id="doc-chart-slot"></div>
+              </div>
+              <div class="page-hf page-footer-bar">
+                <span id="canvas-footer-left"></span>
+                <span id="canvas-footer-right"></span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspector" aria-label="Document state inspector">
+            <div class="inspector-head">Document state</div>
+            <div class="inspector-list" id="word-inspector"></div>
+            <div class="inspector-foot">
+              <button type="button" class="rbtn pri" id="btn-word-capture" style="width:100%;padding:7px">Capture evidence</button>
+              <button type="button" class="rbtn" id="btn-word-quick-save" style="width:100%;padding:6px">Save as D_Winter.docx</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================ APP 2: FILE EXPLORER ================ -->
+      <div class="app-view" id="view-explorer">
+        <div class="win-bar explorer">
+          <div class="win-bar-left"><span class="win-doc-name">File Explorer &mdash; C:\Candidate\CN565_1223\</span></div>
+          <span class="win-status">Details View</span>
+        </div>
+        <div class="split-app">
+          <div class="app-nav">
+            <div class="app-nav-title">Quick Access</div>
+            <button type="button" class="nav-item active" data-folder="source"><span>Source Files</span><span class="tabular">6</span></button>
+            <button type="button" class="nav-item" data-folder="work"><span>Candidate Work</span><span class="tabular" id="exp-work-count">0</span></button>
+            <button type="button" class="nav-item" data-folder="evidence"><span>Evidence</span><span class="tabular" id="exp-ev-count">0</span></button>
+          </div>
+          <div class="app-pane" id="explorer-pane"></div>
+        </div>
+      </div>
+
+      <!-- ================ APP 3: MICROSOFT ACCESS ================ -->
+      <div class="app-view access-theme" id="view-access">
+        <div class="win-bar access">
+          <div class="win-bar-left"><span class="win-doc-name" id="acc-titlebar">Database1 &mdash; Microsoft Access</span></div>
+          <span class="win-status" id="acc-save-status">Unsaved</span>
+        </div>
+        <div class="ribbon-tabs" id="acc-ribbon-tabs">
+          <button type="button" class="rtab active" data-atab="import">External Data</button>
+          <button type="button" class="rtab" data-atab="design">Table Design</button>
+          <button type="button" class="rtab" data-atab="rel">Relationships</button>
+          <button type="button" class="rtab" data-atab="query">Query Design</button>
+          <button type="button" class="rtab" data-atab="report">Report</button>
+        </div>
+        <div class="ribbon-panel" id="acc-ribbon-panel"></div>
+        <div class="split-app">
+          <div class="app-nav" id="acc-nav"></div>
+          <div class="app-pane" id="acc-pane"></div>
+        </div>
+      </div>
+
+      <!-- ================ APP 4: POWERPOINT ================ -->
+      <div class="app-view ppt-theme" id="view-ppt">
+        <div class="win-bar ppt">
+          <div class="win-bar-left"><span class="win-doc-name" id="ppt-titlebar">Presentation1 &mdash; Microsoft PowerPoint</span></div>
+          <span class="win-status" id="ppt-save-status">Unsaved</span>
+        </div>
+        <div class="ribbon-tabs" id="ppt-ribbon-tabs">
+          <button type="button" class="rtab active" data-ptab="file">File / Slides</button>
+          <button type="button" class="rtab" data-ptab="master">Slide Master</button>
+          <button type="button" class="rtab" data-ptab="insert">Insert</button>
+          <button type="button" class="rtab" data-ptab="anim">Transitions &amp; Animations</button>
+          <button type="button" class="rtab" data-ptab="handout">Print / Handout</button>
+        </div>
+        <div class="ribbon-panel" id="ppt-ribbon-panel"></div>
+        <div class="ppt-layout" id="ppt-layout"></div>
+      </div>
+
+      <!-- ================ APP 5: EVIDENCE DOCUMENT ================ -->
+      <div class="app-view" id="view-evidence">
+        <div class="win-bar evidence">
+          <div class="win-bar-left"><span class="win-doc-name" id="ev-titlebar">Evidence.docx &mdash; Candidate Evidence Document</span></div>
+          <span class="win-status" id="ev-save-status">Not saved yet</span>
+        </div>
+        <div class="ribbon-panel">
+          <div class="rgroup">
+            <button type="button" class="rbtn pri" id="btn-ev-save">Save Evidence.docx</button>
+            <button type="button" class="rbtn" id="btn-ev-cap-word">+ Capture Word Evidence</button>
+            <button type="button" class="rbtn" id="btn-ev-cap-acc">+ Capture Access Query Evidence</button>
+            <button type="button" class="rbtn" id="btn-ev-cap-ppt">+ Capture PPT Transition/Anim Evidence</button>
+          </div>
+        </div>
+        <div class="app-pane" id="evidence-pane"></div>
+      </div>
+
+      <!-- BOTTOM QUICK UTILITY STRIP -->
+      <div class="taskbar">
+        <div class="tb-group">
+          <button type="button" class="tb-btn" id="tb-save">Save</button>
+          <button type="button" class="tb-btn" id="tb-undo">Undo</button>
+          <button type="button" class="tb-btn" id="tb-redo">Redo</button>
+        </div>
+        <div class="tb-group">
+          <button type="button" class="tb-btn" data-quick-app="explorer">Explorer</button>
+          <button type="button" class="tb-btn active" data-quick-app="word">Word</button>
+          <button type="button" class="tb-btn" data-quick-app="access">Access</button>
+          <button type="button" class="tb-btn" data-quick-app="ppt">PowerPoint</button>
+          <button type="button" class="tb-btn" data-quick-app="evidence">Evidence</button>
+        </div>
+        <div class="tb-group">
+          <span id="tb-status">Autosaved locally</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- SUBMIT / MARKING BREAKDOWN MODAL -->
+<div class="modal-backdrop" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+  <div class="modal">
+    <div class="modal-h">
+      <h3 id="submit-modal-title">Paper 2 Marking Breakdown &mdash; Set D (Winter Resort)</h3>
+      <button type="button" class="modal-close" data-close-modal="submit-modal">Close</button>
+    </div>
+    <div class="modal-b" id="submit-modal-body"></div>
+    <div class="modal-f">
+      <button type="button" class="btn-sec" onclick="window.print()">Print Report</button>
+      <button type="button" class="btn-pri" data-close-modal="submit-modal">Continue Working</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESTART CONFIRM MODAL -->
+<div class="modal-backdrop" id="restart-modal" role="dialog" aria-modal="true" aria-labelledby="restart-modal-title">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-h">
+      <h3 id="restart-modal-title">Restart Set D — Winter Resort?</h3>
+      <button type="button" class="modal-close" data-close-modal="restart-modal">Cancel</button>
+    </div>
+    <div class="modal-b">
+      <p style="margin:0 0 8px">This resets your Word document, Access database, PowerPoint slides, Evidence captures, timer (<code>02:11:41</code>), and score back to the starting state (<code>2 / 70</code>).</p>
+      <p style="margin:0;font-size:12px;color:var(--muted)">Saved browser progress for this simulator will be cleared.</p>
+    </div>
+    <div class="modal-f">
+      <button type="button" class="btn-sec" data-close-modal="restart-modal">Keep Progress</button>
+      <button type="button" class="btn-pri" id="btn-confirm-restart" style="background:var(--bad);border-color:var(--bad)">Reset Everything</button>
+    </div>
+  </div>
+</div>
+
+<!-- SAVE AS MODAL -->
+<div class="modal-backdrop" id="saveas-modal" role="dialog" aria-modal="true" aria-labelledby="saveas-title">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-h">
+      <h3 id="saveas-title">Save As — Candidate Work</h3>
+      <button type="button" class="modal-close" data-close-modal="saveas-modal">Cancel</button>
+    </div>
+    <div class="modal-b">
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--ink-2)" id="saveas-desc">Enter the exact filename and file extension required by the question paper (2027 Paperless Rule).</p>
+      <div class="field">
+        <label for="saveas-input">Filename (with extension)</label>
+        <input type="text" id="saveas-input" autocomplete="off">
+      </div>
+    </div>
+    <div class="modal-f">
+      <button type="button" class="btn-sec" data-close-modal="saveas-modal">Cancel</button>
+      <button type="button" class="btn-pri" id="btn-confirm-saveas">Save File</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "igcse360_p2_setd_winter_v1";
+  var START_SECONDS = 2 * 3600 + 11 * 60 + 41; // 02:11:41
+
+  /* ======================== STATIC DATASETS ======================== */
+  var SNOW_SVG_DATA = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250">' +
+    '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#145c8a"/><stop offset="62%" stop-color="#7ec4e8"/><stop offset="100%" stop-color="#e8f4fc"/></linearGradient></defs>' +
+    '<rect width="420" height="250" fill="url(#sky)"/>' +
+    '<circle cx="348" cy="48" r="22" fill="#fff7d6" opacity="0.95"/>' +
+    '<polygon points="0,195 95,78 188,195" fill="#9fb9d1"/>' +
+    '<polygon points="95,78 68,118 96,110 120,122" fill="#ffffff"/>' +
+    '<polygon points="115,205 230,52 340,205" fill="#7c9db8"/>' +
+    '<polygon points="230,52 195,104 226,95 256,110" fill="#ffffff"/>' +
+    '<polygon points="255,210 355,88 420,185 420,210" fill="#8ea9c2"/>' +
+    '<polygon points="355,88 334,116 355,112 374,121" fill="#ffffff"/>' +
+    '<path d="M0 185 Q120 162 240 182 T420 176 L420 250 L0 250 Z" fill="#f3f8fc"/>' +
+    '<rect x="168" y="166" width="66" height="36" fill="#6d4c3d"/><polygon points="160,168 201,142 242,168" fill="#145c8a"/>' +
+    '<rect x="182" y="177" width="12" height="12" fill="#fde68a"/><rect x="208" y="177" width="12" height="12" fill="#fde68a"/>' +
+    '<polygon points="56,204 68,164 80,204" fill="#1e4d3b"/><polygon points="82,210 92,175 102,210" fill="#27634c"/>' +
+    '<polygon points="304,205 316,162 328,205" fill="#1e4d3b"/><polygon points="334,208 345,172 356,208" fill="#27634c"/>' +
+    '<text x="12" y="238" font-family="Arial,sans-serif" font-size="11" fill="#145c8a" font-weight="bold">snow.jpg — Alpine Winter Resort</text>' +
+    '</svg>'
+  );
+
+  var SNOWFALL_CSV = [
+    { month: "Oct", cm: 28 },
+    { month: "Nov", cm: 64 },
+    { month: "Dec", cm: 118 },
+    { month: "Jan", cm: 146 },
+    { month: "Feb", cm: 132 },
+    { month: "Mar", cm: 96 },
+    { month: "Apr", cm: 48 }
+  ];
+
+  var HOTELS_CSV = [
+    { HotelCode: "H01", HotelName: "Glacier Peak Lodge", Stars: 5, LiftDistanceM: 80 },
+    { HotelCode: "H02", HotelName: "Pine Valley Chalet", Stars: 4, LiftDistanceM: 220 },
+    { HotelCode: "H03", HotelName: "Snowcrest Inn", Stars: 3, LiftDistanceM: 410 },
+    { HotelCode: "H04", HotelName: "Alpine Grand Hotel", Stars: 5, LiftDistanceM: 45 }
+  ];
+
+  var GUESTS_CSV = [
+    { GuestID: "G101", GuestName: "Hannah Park", HotelCode: "H01", Nights: 7, Amount: 1680, Paid: "No" },
+    { GuestID: "G102", GuestName: "Daniel Cho", HotelCode: "H02", Nights: 4, Amount: 760, Paid: "Yes" },
+    { GuestID: "G103", GuestName: "Mei Lin", HotelCode: "H04", Nights: 6, Amount: 1920, Paid: "No" },
+    { GuestID: "G104", GuestName: "Oliver Reed", HotelCode: "H03", Nights: 5, Amount: 850, Paid: "No" },
+    { GuestID: "G105", GuestName: "Soo-Jin Kim", HotelCode: "H01", Nights: 8, Amount: 2150, Paid: "Yes" },
+    { GuestID: "G106", GuestName: "Lucas Meyer", HotelCode: "H02", Nights: 3, Amount: 570, Paid: "No" },
+    { GuestID: "G107", GuestName: "Amira Hassan", HotelCode: "H04", Nights: 9, Amount: 2880, Paid: "No" },
+    { GuestID: "G108", GuestName: "Noah Bennett", HotelCode: "H03", Nights: 6, Amount: 1020, Paid: "Yes" },
+    { GuestID: "G109", GuestName: "Eun-Bi Seo", HotelCode: "H01", Nights: 5, Amount: 1200, Paid: "No" },
+    { GuestID: "G110", GuestName: "Tomoko Sato", HotelCode: "H02", Nights: 2, Amount: 380, Paid: "Yes" }
+  ];
+
+  var DEFAULT_PARAGRAPHS = [
+    "Welcome to the Winter Resort alpine valley, home to 42 groomed runs, family ski schools and panoramic mountain lifts. Guests can book boutique lodge accomodation within walking distance of the base gondola.",
+    "Our mountain patrol updates daily snow depth and avalanch advisories at 07:00 every morning so skiers and snowboarders can plan safe routes across all upper ridges.",
+    "Average winter temprature stays crisp between -6 C and -1 C from December through February, keeping powder conditions consistent across beginner and black-diamond trails.",
+    "Full ski and snowboard equipement rental is available at the village centre, including helmets, boots and heated lockers for multi-day pass holders."
+  ];
+
+  var PROOFING_ERRORS = [
+    { wrong: "accomodation", right: "accommodation" },
+    { wrong: "avalanch", right: "avalanche" },
+    { wrong: "temprature", right: "temperature" },
+    { wrong: "equipement", right: "equipment" }
+  ];
+
+  var WINTER_SLIDES_DATA = [
+    { title: "Winter Resort — Winter Wonderland", bullets: ["High-altitude alpine skiing & family snowboarding", "42 groomed pistes from nursery slopes to glacier peaks", "Season runs October through April"], notes: "Welcome guests and introduce the Winter Resort season highlights.", hasImage: false, hasChart: false, hyperlink: "" },
+    { title: "Alpine Slopes & Ski Passes", bullets: ["Daily, 3-day and 7-day lift passes available", "Dedicated beginner zones with certified instructors", "Night skiing open Friday and Saturday until 21:00"], notes: "", hasImage: false, hasChart: false, hyperlink: "" },
+    { title: "Resort Accommodation", bullets: ["Glacier Peak Lodge (5-star ski-in / ski-out)", "Pine Valley Chalet & Snowcrest Inn family rooms", "Alpine Grand Hotel with heated spa and lockers"], notes: "", hasImage: false, hasChart: false, hyperlink: "" },
+    { title: "Monthly Snowfall Overview", bullets: ["Peak snowfall recorded in January (146 cm)", "Reliable snow cover across December–March", "Live weather telemetry updated every morning"], notes: "", hasImage: false, hasChart: false, hyperlink: "" },
+    { title: "Equipment & Mountain Safety", bullets: ["Modern ski and snowboard rental at base village", "Daily avalanche advisories issued at 07:00", "Helmets included with all youth rental packages"], notes: "", hasImage: false, hasChart: false, hyperlink: "" },
+    { title: "Dining & Après-Ski", bullets: ["Summit Panorama Café at 2,450 m altitude", "Traditional alpine fondue and warm village bakery", "Evening shuttle buses connect all four partner hotels"], notes: "", hasImage: false, hasChart: false, hyperlink: "" },
+    { title: "Plan Your Visit & Bookings", bullets: ["Book accommodation and passes online before arrival", "Group and school trip discounts for 5+ nights", "Visit our official portal for live lift status"], notes: "", hasImage: false, hasChart: false, hyperlink: "" }
+  ];
+
+  var DEFAULT_TABLE_DATA = [
+    ["Pass Type", "Adult ($)", "Junior ($)", "Includes"],
+    ["1-Day Lift", "68", "44", "All valley lifts"],
+    ["3-Day Alpine", "185", "120", "Lifts + night ski"],
+    ["5-Day Resort", "290", "188", "Lifts + locker"],
+    ["7-Day Full", "380", "245", "Lifts + shuttle"]
+  ];
+
+  /* ======================== TASKS & HINTS (70 MARKS) ======================== */
+  var SECTIONS = [
+    {
+      id: "A",
+      title: "Section A — Document Production",
+      marks: 30,
+      tasks: [
+        { id: "A1", marks: 2, app: "word", text: "Open winter_article.rtf from Source Files into Microsoft Word.", workIn: "File Explorer / Word", goal: "Load the starter RTF document so you can format and edit it.", steps: ["Open Source Files or Word → File.", "Open winter_article.rtf (preloaded in this session)."] },
+        { id: "A2", marks: 3, app: "word", text: "Set page to A4 portrait; margins Top 2 cm, Bottom 2 cm, Left 2.5 cm, Right 2.5 cm; format body as 2 columns with 1.3 cm spacing.", workIn: "Word → Layout tab", goal: "Apply exact Cambridge page setup and multi-column layout.", steps: ["Click the Layout ribbon tab in Word.", "Ensure Size = A4 and Orientation = Portrait.", "Set Margins to Top 2, Bottom 2, Left 2.5, Right 2.5 cm.", "Set Columns = 2 and Column spacing = 1.3 cm."] },
+        { id: "A3", marks: 3, app: "word", text: "Apply Title style (Arial, 28 pt, #145c8a) to the heading and Body style (Times New Roman, 11 pt) to body paragraphs.", workIn: "Word → Home tab", goal: "Configure corporate house styles accurately.", steps: ["Click the Home ribbon tab.", "Use the Title Style controls: Arial, 28 pt, colour #145c8a (or click Apply Title Style).", "Set Body Style to Times New Roman, 11 pt."] },
+        { id: "A4", marks: 3, app: "word", text: "Add header \"Winter Wonderland\" and footer with candidate name (Glen), Centre CN565, Candidate 1223 and automatic page number.", workIn: "Word → Insert tab", goal: "Add automated header and electronic candidate details.", steps: ["Open the Insert tab in Word.", "Set Header text to Winter Wonderland.", "Set Footer text to include Glen, CN565, 1223 and tick Auto Page Number."] },
+        { id: "A5", marks: 3, app: "word", text: "Insert snow.jpg, resize width to 6.5 cm (maintain aspect ratio), and set text wrap to Tight.", workIn: "Word → Insert tab", goal: "Place and format the resort photograph cleanly.", steps: ["Open the Insert tab in Word.", "Click Insert snow.jpg.", "Set image width to 6.5 cm and Text Wrap to Tight."] },
+        { id: "A6", marks: 3, app: "word", text: "Insert a 5×4 table with visible all-borders showing resort lift pass prices.", workIn: "Word → Insert tab", goal: "Present structured tabular data with clean grid borders.", steps: ["Open the Insert tab in Word.", "Click Insert 5×4 Table.", "Keep All Borders enabled."] },
+        { id: "A7", marks: 4, app: "word", text: "Create a 2-D Line chart from snowfall.csv titled \"Monthly snowfall\" with no legend.", workIn: "Word → Insert tab", goal: "Plot monthly snowfall accurately without redundant legend.", steps: ["Open the Insert tab in Word.", "Click Insert Chart (snowfall.csv).", "Set Chart Type = 2-D Line, Title = Monthly snowfall, and uncheck Show Legend."] },
+        { id: "A8", marks: 4, app: "word", text: "Proofread and fix all 4 spelling errors in the article (accomodation, avalanch, temprature, equipement).", workIn: "Word → Review tab (or Find & Replace)", goal: "Produce an error-free document.", steps: ["Open the Review tab in Word (or Home → Find & Replace).", "Fix accomodation → accommodation, avalanch → avalanche, temprature → temperature, equipement → equipment.", "Confirm Proofing shows 4 / 4 fixed in the right inspector."] },
+        { id: "A9", marks: 2, app: "word", text: "Save the finished document in native Word format as D_Winter.docx.", workIn: "Word → File tab or Save button", goal: "Follow 2027 paperless file-naming rules.", steps: ["Click Save as D_Winter.docx in the right inspector (or File → Save As).", "Confirm exact filename D_Winter.docx appears in Candidate Work."] },
+        { id: "A10", marks: 3, app: "word", text: "Capture Word layout, styles and file evidence into Evidence.docx.", workIn: "Word Inspector → Capture evidence", goal: "Record clear proof of formatting and file saving.", steps: ["Click Capture evidence at the bottom of the Word Document state inspector.", "Verify the Word snapshot appears in the Evidence app."] }
+      ]
+    },
+    {
+      id: "B",
+      title: "Section B — Database",
+      marks: 20,
+      tasks: [
+        { id: "B1", marks: 3, app: "access", text: "Import guests.csv as table Guests (and load hotels.csv as Hotels).", workIn: "Access → External Data tab", goal: "Import CSV source tables into the relational database.", steps: ["Open Microsoft Access from the dock.", "In External Data, click Import guests.csv → Guests (and Import hotels.csv → Hotels)."] },
+        { id: "B2", marks: 3, app: "access", text: "Set correct field data types (Nights = Number, Amount = Currency, Paid = Yes/No) and set GuestID as Primary Key.", workIn: "Access → Table Design tab", goal: "Ensure valid relational schema and primary key.", steps: ["Open Table Design in Access.", "Verify GuestID has Primary Key toggled ON.", "Set Nights = Number, Amount = Currency, Paid = Yes/No."] },
+        { id: "B3", marks: 3, app: "access", text: "Create a 1-to-many relationship between Hotels.HotelCode and Guests.HotelCode.", workIn: "Access → Relationships tab", goal: "Link partner hotels to guest bookings.", steps: ["Open the Relationships tab in Access.", "Click Create 1-to-Many Join (Hotels.HotelCode → Guests.HotelCode)."] },
+        { id: "B4", marks: 4, app: "access", text: "Create and run query UnpaidLongStay filtering Nights >= 5 AND Paid = No.", workIn: "Access → Query Design tab", goal: "Extract unpaid long-stay guests accurately.", steps: ["Open Query Design in Access.", "Name query UnpaidLongStay.", "Set Nights criteria to >= 5 and Paid criteria to No, then click Run Query."] },
+        { id: "B5", marks: 4, app: "access", text: "Create report titled \"Unpaid Long-Stay Guests\" sorted by Amount descending in Landscape orientation.", workIn: "Access → Report tab", goal: "Build a clean, landscape management report.", steps: ["Open the Report tab in Access.", "Set Title = Unpaid Long-Stay Guests, Sort = Amount Descending, Orientation = Landscape.", "Click Generate Report."] },
+        { id: "B6", marks: 3, app: "access", text: "Save the database as D_Guests.accdb and capture Query Design & Relationship evidence.", workIn: "Access → Ribbon / Evidence", goal: "Save final database file and record Query Design screenshot.", steps: ["Click Save D_Guests.accdb in Access.", "Click Capture Query Evidence so the query criteria & relationship are logged in Evidence.docx."] }
+      ]
+    },
+    {
+      id: "C",
+      title: "Section C — Presentation",
+      marks: 20,
+      tasks: [
+        { id: "C1", marks: 3, app: "ppt", text: "Open winter_slides.rtf into PowerPoint to create all 7 structured slides.", workIn: "PowerPoint → File / Slides tab", goal: "Import outline text into a 7-slide presentation.", steps: ["Open PowerPoint from the dock.", "Click Open winter_slides.rtf (7 slides) on the File / Slides ribbon."] },
+        { id: "C2", marks: 4, app: "ppt", text: "Configure Slide Master: pale blue background (#e8f4fc), dark blue Arial titles (#145c8a), and footer \"Winter Wonderland\".", workIn: "PowerPoint → Slide Master tab", goal: "Apply consistent master styling to all 7 slides.", steps: ["Open the Slide Master tab.", "Set Background = Pale Blue (#e8f4fc), Title Font = Arial, Title Colour = Dark Blue (#145c8a), Footer = Winter Wonderland.", "Click Apply Master to All Slides."] },
+        { id: "C3", marks: 3, app: "ppt", text: "Insert snow.jpg on a slide and insert the 2-D Line \"Monthly snowfall\" chart on Slide 4.", workIn: "PowerPoint → Insert tab", goal: "Combine visual media and snowfall data chart cleanly.", steps: ["Select Slide 1 or 2 and click Insert snow.jpg on the Insert tab.", "Select Slide 4 (Monthly Snowfall Overview) and click Insert Snowfall 2-D Line Chart."] },
+        { id: "C4", marks: 3, app: "ppt", text: "Add presenter notes and insert the hyperlink https://www.winter.example on a slide.", workIn: "PowerPoint → Insert tab & Notes pane", goal: "Provide speaker guidance and working web link.", steps: ["Type presenter notes in the Notes box below the slide (or edit Slide 1 notes).", "On the Insert tab, add hyperlink https://www.winter.example to the current slide."] },
+        { id: "C5", marks: 3, app: "ppt", text: "Apply Fade slide transitions to all slides and Fly In animation to bullet lists.", workIn: "PowerPoint → Transitions & Animations tab", goal: "Apply smooth, uniform slide transitions and bullet builds.", steps: ["Open Transitions & Animations.", "Set Transition = Fade and click Apply to All.", "Set Bullet Animation = Fly In and preview."] },
+        { id: "C6", marks: 4, app: "ppt", text: "Save D_Winter.pptx, configure 3-slides/page handout, capture transition/animation evidence, and save Evidence.docx.", workIn: "PowerPoint → Print / Handout & Evidence", goal: "Complete 2027 digital submission files and final Evidence.docx.", steps: ["Save presentation as D_Winter.pptx.", "In Print / Handout, select 3 slides per page and export D_Winter_Handout.pdf.", "Capture Transition/Animation evidence, then open Evidence and click Save Evidence.docx."] }
+      ]
+    }
+  ];
+
+  /* ======================== INITIAL STATE FACTORY ======================== */
+  function createDefaultState() {
+    return {
+      mode: "Practice",
+      secondsRemaining: START_SECONDS,
+      timerRunning: true,
+      activeApp: "word",
+      activeSection: "A",
+      openHints: {},
+      collapsedSections: { A: false, B: false, C: false },
+      explorerFolder: "source",
+      explorerPreviewFile: "winter_article.rtf",
+      wordTab: "home",
+      accTab: "import",
+      pptTab: "file",
+      word: {
+        sourceOpened: true,
+        sourceName: "winter_article.rtf",
+        savedAs: "",
+        pageSize: "A4",
+        orientation: "Portrait",
+        margins: { top: 2.54, bottom: 2.54, left: 2.54, right: 2.54 },
+        columns: 1,
+        colSpacing: 1.27,
+        titleText: "Winter Resort — Winter resort information pack",
+        titleFont: "Calibri",
+        titleSize: 20,
+        titleColor: "#1b2433",
+        bodyFont: "Calibri",
+        bodySize: 12,
+        bodyBold: false,
+        bodyItalic: false,
+        bodyUnderline: false,
+        bodyAlign: "left",
+        lineSpacing: 1.15,
+        formatPainter: false,
+        headerText: "",
+        footerText: "",
+        autoPageNumber: false,
+        paragraphs: DEFAULT_PARAGRAPHS.slice(),
+        imageInserted: false,
+        imageWidthCm: 8.5,
+        imageWrap: "Inline",
+        tableInserted: false,
+        tableRows: 5,
+        tableCols: 4,
+        tableBorders: true,
+        tableData: JSON.parse(JSON.stringify(DEFAULT_TABLE_DATA)),
+        chartInserted: false,
+        chartType: "2-D Line",
+        chartTitle: "Chart Title",
+        chartLegend: true,
+        zoom: 100,
+        showRuler: true,
+        showMarginGuides: false
+      },
+      access: {
+        savedAs: "",
+        guestsImported: false,
+        hotelsImported: false,
+        fields: [
+          { name: "GuestID", type: "Short Text", pk: false },
+          { name: "GuestName", type: "Short Text", pk: false },
+          { name: "HotelCode", type: "Short Text", pk: false },
+          { name: "Nights", type: "Short Text", pk: false },
+          { name: "Amount", type: "Short Text", pk: false },
+          { name: "Paid", type: "Short Text", pk: false }
+        ],
+        relationshipCreated: false,
+        queryName: "Query1",
+        queryNightsCrit: "",
+        queryPaidCrit: "",
+        queryRan: false,
+        reportTitle: "",
+        reportSort: "None",
+        reportOrientation: "Portrait",
+        reportGenerated: false
+      },
+      ppt: {
+        savedAs: "",
+        slidesImported: false,
+        slides: [],
+        activeSlide: 0,
+        masterBg: "#ffffff",
+        masterTitleFont: "Calibri",
+        masterTitleColor: "#1b2433",
+        masterFooter: "",
+        masterApplied: false,
+        transition: "None",
+        transitionAll: false,
+        bulletAnim: "None",
+        handoutLayout: "Full Page",
+        handoutExported: false
+      },
+      evidence: {
+        savedAs: "",
+        items: []
+      }
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDefaultState();
+      var parsed = JSON.parse(raw);
+      var base = createDefaultState();
+      return Object.assign(base, parsed, {
+        word: Object.assign(base.word, parsed.word || {}),
+        access: Object.assign(base.access, parsed.access || {}),
+        ppt: Object.assign(base.ppt, parsed.ppt || {}),
+        evidence: Object.assign(base.evidence, parsed.evidence || {})
+      });
+    } catch (e) {
+      return createDefaultState();
+    }
+  }
+
+  var state = loadState();
+  var undoStack = [];
+  var redoStack = [];
+  var pendingSaveTarget = null;
+  var toastTimer = null;
+
+  function persistState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      var el = document.getElementById("tb-status");
+      if (el) el.textContent = "Saved to browser";
+    } catch (e) {}
+  }
+
+  function pushUndo() {
+    undoStack.push(JSON.stringify({ word: state.word, access: state.access, ppt: state.ppt, evidence: state.evidence }));
+    if (undoStack.length > 25) undoStack.shift();
+    redoStack = [];
+    updateUndoButtons();
+  }
+
+  function updateUndoButtons() {
+    var u = document.getElementById("tb-undo");
+    var r = document.getElementById("tb-redo");
+    if (u) u.disabled = undoStack.length === 0;
+    if (r) r.disabled = redoStack.length === 0;
+  }
+
+  function showToast(title, msg) {
+    var t = document.getElementById("toast");
+    t.innerHTML = "<strong>" + escHtml(title) + "</strong>" + escHtml(msg);
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3400);
+  }
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ======================== RULE-BASED 70-MARK EVALUATION ======================== */
+  function countProofingFixed() {
+    var fullText = state.word.paragraphs.join(" ").toLowerCase();
+    var fixed = 0;
+    PROOFING_ERRORS.forEach(function (err) {
+      if (fullText.indexOf(err.wrong) === -1 && fullText.indexOf(err.right) !== -1) fixed++;
+    });
+    return fixed;
+  }
+
+  function evaluateTasks() {
+    var w = state.word;
+    var a = state.access;
+    var p = state.ppt;
+    var ev = state.evidence;
+
+    var hasEvWord = ev.items.some(function (i) { return i.kind === "word"; });
+    var hasEvAcc = ev.items.some(function (i) { return i.kind === "access"; });
+    var hasEvPpt = ev.items.some(function (i) { return i.kind === "ppt"; });
+
+    var footerLower = (w.footerText || "").toLowerCase();
+    var footerHasCand = footerLower.indexOf("glen") !== -1 && footerLower.indexOf("cn565") !== -1 && footerLower.indexOf("1223") !== -1;
+
+    var fieldMap = {};
+    a.fields.forEach(function (f) { fieldMap[f.name] = f; });
+    var b2Ok = a.guestsImported &&
+      fieldMap.GuestID && fieldMap.GuestID.pk &&
+      fieldMap.Nights && fieldMap.Nights.type === "Number" &&
+      fieldMap.Amount && fieldMap.Amount.type === "Currency" &&
+      fieldMap.Paid && fieldMap.Paid.type === "Yes/No";
+
+    var qNights = (a.queryNightsCrit || "").replace(/\s+/g, "");
+    var qPaid = (a.queryPaidCrit || "").trim().toLowerCase();
+    var b4Ok = a.guestsImported && a.queryRan &&
+      a.queryName.trim().toLowerCase() === "unpaidlongstay" &&
+      (qNights === ">=5" || qNights === ">4") &&
+      (qPaid === "no" || qPaid === "false" || qPaid === "0");
+
+    var b5Ok = a.reportGenerated &&
+      a.reportTitle.trim().toLowerCase() === "unpaid long-stay guests" &&
+      a.reportSort === "Amount DESC" &&
+      a.reportOrientation === "Landscape";
+
+    var anySlideImg = p.slides.some(function (s) { return s.hasImage; });
+    var anySlideChart = p.slides.some(function (s) { return s.hasChart; });
+    var anySlideNotes = p.slides.some(function (s) { return (s.notes || "").trim().length >= 8; });
+    var anySlideLink = p.slides.some(function (s) { return (s.hyperlink || "").toLowerCase().indexOf("https://www.winter.example") !== -1; });
+
+    var results = {
+      A1: !!w.sourceOpened,
+      A2: w.pageSize === "A4" && w.orientation === "Portrait" &&
+          Math.abs(Number(w.margins.top) - 2) < 0.05 &&
+          Math.abs(Number(w.margins.bottom) - 2) < 0.05 &&
+          Math.abs(Number(w.margins.left) - 2.5) < 0.05 &&
+          Math.abs(Number(w.margins.right) - 2.5) < 0.05 &&
+          Number(w.columns) === 2 &&
+          Math.abs(Number(w.colSpacing) - 1.3) < 0.05,
+      A3: w.titleFont === "Arial" && Number(w.titleSize) === 28 && w.titleColor.toLowerCase() === "#145c8a" &&
+          w.bodyFont === "Times New Roman" && Number(w.bodySize) === 11,
+      A4: w.headerText.trim().toLowerCase() === "winter wonderland" && footerHasCand && !!w.autoPageNumber,
+      A5: !!w.imageInserted && Math.abs(Number(w.imageWidthCm) - 6.5) < 0.05 && w.imageWrap === "Tight",
+      A6: !!w.tableInserted && Number(w.tableRows) === 5 && Number(w.tableCols) === 4 && !!w.tableBorders,
+      A7: !!w.chartInserted && w.chartType === "2-D Line" && w.chartTitle.trim().toLowerCase() === "monthly snowfall" && !w.chartLegend,
+      A8: countProofingFixed() === 4,
+      A9: w.savedAs.trim() === "D_Winter.docx",
+      A10: hasEvWord,
+
+      B1: !!a.guestsImported,
+      B2: !!b2Ok,
+      B3: !!a.guestsImported && !!a.hotelsImported && !!a.relationshipCreated,
+      B4: !!b4Ok,
+      B5: !!b5Ok,
+      B6: a.savedAs.trim() === "D_Guests.accdb" && hasEvAcc,
+
+      C1: !!p.slidesImported && p.slides.length === 7,
+      C2: !!p.masterApplied && p.masterBg.toLowerCase() === "#e8f4fc" &&
+          p.masterTitleFont === "Arial" && p.masterTitleColor.toLowerCase() === "#145c8a" &&
+          p.masterFooter.trim().toLowerCase() === "winter wonderland",
+      C3: !!p.slidesImported && anySlideImg && anySlideChart,
+      C4: !!p.slidesImported && anySlideNotes && anySlideLink,
+      C5: !!p.slidesImported && p.transition === "Fade" && !!p.transitionAll && p.bulletAnim === "Fly In",
+      C6: p.savedAs.trim() === "D_Winter.pptx" && p.handoutLayout === "3 slides per page" && !!p.handoutExported && hasEvPpt && ev.savedAs.trim() === "Evidence.docx"
+    };
+
+    var totalScore = 0;
+    var doneCount = 0;
+    var totalTasks = 0;
+    var secScores = { A: 0, B: 0, C: 0 };
+
+    SECTIONS.forEach(function (sec) {
+      sec.tasks.forEach(function (t) {
+        totalTasks++;
+        if (results[t.id]) {
+          totalScore += t.marks;
+          secScores[sec.id] += t.marks;
+          doneCount++;
+        }
+      });
+    });
+
+    return {
+      results: results,
+      totalScore: totalScore,
+      secScores: secScores,
+      doneCount: doneCount,
+      totalTasks: totalTasks,
+      pct: Math.round((doneCount / totalTasks) * 100)
+    };
+  }
+
+  /* ======================== RENDER SVG LINE CHART ======================== */
+  function buildSnowfallChartSvg(title, showLegend, compact) {
+    var w = compact ? 290 : 480;
+    var h = compact ? 165 : 210;
+    var padL = 42, padR = 18, padT = 30, padB = showLegend ? 44 : 30;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+    var maxVal = 160;
+    var pts = SNOWFALL_CSV.map(function (d, i) {
+      var x = padL + (plotW * i) / (SNOWFALL_CSV.length - 1);
+      var y = padT + plotH - (d.cm / maxVal) * plotH;
+      return { x: x, y: y, month: d.month, cm: d.cm };
+    });
+    var poly = pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+    var grid = "";
+    [0, 40, 80, 120, 160].forEach(function (val) {
+      var gy = padT + plotH - (val / maxVal) * plotH;
+      grid += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1"/>';
+      grid += '<text x="' + (padL - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#64748b" font-family="Arial,sans-serif">' + val + '</text>';
+    });
+    var dots = "";
+    pts.forEach(function (p) {
+      dots += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.5" fill="#145c8a"/>';
+      dots += '<text x="' + p.x.toFixed(1) + '" y="' + (padT + plotH + 14).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="#475569" font-family="Arial,sans-serif">' + p.month + '</text>';
+    });
+    var legend = showLegend
+      ? '<rect x="' + (w / 2 - 46) + '" y="' + (h - 14) + '" width="14" height="3" fill="#145c8a"/><text x="' + (w / 2 - 28) + '" y="' + (h - 9) + '" font-size="9.5" fill="#475569" font-family="Arial,sans-serif">Snowfall (cm)</text>'
+      : "";
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:' + w + 'px;display:block;margin:0 auto" aria-label="Snowfall line chart">' +
+      '<rect width="' + w + '" height="' + h + '" fill="#ffffff"/>' +
+      '<text x="' + (w / 2) + '" y="18" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14365d" font-family="Arial,sans-serif">' + escHtml(title || "Chart Title") + '</text>' +
+      grid +
+      '<polyline fill="none" stroke="#145c8a" stroke-width="2.4" points="' + poly + '"/>' +
+      dots + legend +
+      '</svg>';
+  }
+
+  /* ======================== RENDER TOP BAR & SIDEBAR ======================== */
+  function renderHeaderAndSidebar(evalData) {
+    document.getElementById("score-val").textContent = evalData.totalScore + " / 70";
+    document.getElementById("prog-pct").textContent = evalData.pct + "%";
+    document.getElementById("prog-fill").style.width = evalData.pct + "%";
+    document.getElementById("btn-mode").textContent = state.mode;
+    document.getElementById("dock-ev-count").textContent = String(state.evidence.items.length);
+
+    var workFiles = getCandidateFiles();
+    var wc = document.getElementById("exp-work-count");
+    var ec = document.getElementById("exp-ev-count");
+    if (wc) wc.textContent = String(workFiles.length);
+    if (ec) ec.textContent = String(state.evidence.items.length);
+
+    document.querySelectorAll(".qp-sec-tab").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-sec") === state.activeSection);
+    });
+
+    var container = document.getElementById("qp-scroll");
+    var html = "";
+    SECTIONS.forEach(function (sec) {
+      var collapsed = !!state.collapsedSections[sec.id];
+      html += '<div class="qp-section' + (collapsed ? " collapsed" : "") + '" data-sec-box="' + sec.id + '">';
+      html += '<button type="button" class="qp-sec-head" data-toggle-sec="' + sec.id + '">';
+      html += '<span class="qp-sec-title">' + escHtml(sec.title) + '</span>';
+      html += '<span class="qp-sec-score tabular">' + evalData.secScores[sec.id] + ' / ' + sec.marks + ' m</span>';
+      html += '</button><div class="qp-sec-body">';
+
+      sec.tasks.forEach(function (t) {
+        var done = !!evalData.results[t.id];
+        var hintOpen = !!state.openHints[t.id];
+        html += '<div class="task-item' + (done ? " done" : "") + '" id="task-' + t.id + '">';
+        html += '<div class="task-row">';
+        html += '<span class="task-check" aria-label="' + (done ? "Verified" : "Incomplete") + '">' + (done ? "&#10003;" : "") + '</span>';
+        html += '<div class="task-content">';
+        html += '<div class="task-top"><span class="task-id">' + t.id + '</span><span class="task-marks">' + t.marks + ' ' + (t.marks === 1 ? "mark" : "marks") + '</span></div>';
+        html += '<p class="task-desc">' + escHtml(t.text) + '</p>';
+        html += '<div class="task-actions">';
+        html += '<button type="button" class="btn-hint-toggle" data-hint="' + t.id + '">' + (hintOpen ? "[Hide hint]" : "[Hint]") + '</button>';
+        html += '<span class="task-status-txt">' + (done ? "Verified" : "Pending") + '</span>';
+        html += '</div>';
+        if (hintOpen) {
+          html += '<div class="hint-box">';
+          html += '<div class="hint-meta"><span><strong>Work in:</strong> ' + escHtml(t.workIn) + '</span><span><strong>Goal:</strong> ' + escHtml(t.goal) + '</span></div>';
+          html += '<ol>' + t.steps.map(function (st) { return "<li>" + escHtml(st) + "</li>"; }).join("") + '</ol>';
+          html += '<button type="button" class="hint-jump" data-jump-app="' + t.app + '" data-jump-sec="' + sec.id + '">Open ' + escHtml(appLabel(t.app)) + ' &rarr;</button>';
+          html += '</div>';
+        }
+        html += '</div></div></div>';
+      });
+
+      html += '</div></div>';
+    });
+    container.innerHTML = html;
+
+    container.querySelectorAll("[data-toggle-sec]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-toggle-sec");
+        state.collapsedSections[id] = !state.collapsedSections[id];
+        state.activeSection = id;
+        renderAll();
+      });
+    });
+
+    container.querySelectorAll("[data-hint]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-hint");
+        state.openHints[id] = !state.openHints[id];
+        renderAll();
+      });
+    });
+
+    container.querySelectorAll("[data-jump-app]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchApp(btn.getAttribute("data-jump-app"));
+      });
+    });
+  }
+
+  function appLabel(app) {
+    return { word: "Microsoft Word", access: "Microsoft Access", ppt: "PowerPoint", explorer: "File Explorer", evidence: "Evidence" }[app] || app;
+  }
+
+  /* ======================== RENDER WORD APP ======================== */
+  function renderWord() {
+    var w = state.word;
+    document.getElementById("word-titlebar").textContent = (w.savedAs || w.sourceName) + " — Microsoft Word";
+    document.getElementById("word-save-status").textContent = w.savedAs ? "Saved as " + w.savedAs : "Unsaved (" + w.sourceName + ")";
+
+    document.querySelectorAll("#word-ribbon-tabs .rtab").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-wtab") === state.wordTab);
+    });
+
+    var rp = document.getElementById("word-ribbon-panel");
+    if (state.wordTab === "file") {
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<button type="button" class="rbtn" id="w-open-rtf">Open winter_article.rtf</button>' +
+        '<button type="button" class="rbtn pri" id="w-save-as">Save As (.docx)...</button>' +
+        '<button type="button" class="rbtn" id="w-quick-save">Quick Save D_Winter.docx</button>' +
+        '</div>' +
+        '<div class="rgroup"><span class="rlabel">2027 Paperless Rule: Save in native .docx format with exact filename.</span></div>';
+      document.getElementById("w-open-rtf").onclick = function () {
+        pushUndo();
+        state.word.sourceOpened = true;
+        showToast("Opened Source File", "winter_article.rtf is active in Microsoft Word.");
+        renderAll();
+      };
+      document.getElementById("w-save-as").onclick = function () { openSaveAs("word", state.word.savedAs || "D_Winter.docx"); };
+      document.getElementById("w-quick-save").onclick = function () {
+        pushUndo();
+        state.word.savedAs = "D_Winter.docx";
+        showToast("File Saved", "Saved D_Winter.docx into Candidate Work.");
+        renderAll();
+      };
+    } else if (state.wordTab === "home") {
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<span class="rlabel">Styles:</span>' +
+        '<button type="button" class="rbtn' + (w.titleFont === "Arial" && w.titleSize == 28 && w.titleColor.toLowerCase() === "#145c8a" ? " active" : "") + '" id="w-apply-title">Title (Arial 28 #145c8a)</button>' +
+        '<button type="button" class="rbtn' + (w.bodyFont === "Times New Roman" && w.bodySize == 11 ? " active" : "") + '" id="w-apply-body">Body (TNR 11pt)</button>' +
+        '<button type="button" class="rbtn' + (w.formatPainter ? " active" : "") + '" id="w-fp">Format Painter</button>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<span class="rlabel">Title:</span>' +
+        '<select class="rselect" id="w-tfont"><option value="Calibri">Calibri</option><option value="Arial">Arial</option><option value="Times New Roman">Times New Roman</option></select>' +
+        '<input class="rinput sm" type="number" id="w-tsize" min="12" max="48" value="' + w.titleSize + '">' +
+        '<input type="color" id="w-tcolor" value="' + w.titleColor + '" title="Title color" style="height:27px;width:30px;padding:1px;border:1px solid var(--border-strong);border-radius:4px">' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<span class="rlabel">Body:</span>' +
+        '<select class="rselect" id="w-bfont"><option value="Calibri">Calibri</option><option value="Times New Roman">Times New Roman</option><option value="Arial">Arial</option></select>' +
+        '<input class="rinput sm" type="number" id="w-bsize" min="8" max="24" value="' + w.bodySize + '">' +
+        '<button type="button" class="rbtn' + (w.bodyBold ? " active" : "") + '" id="w-bold"><strong>B</strong></button>' +
+        '<button type="button" class="rbtn' + (w.bodyItalic ? " active" : "") + '" id="w-italic"><em>I</em></button>' +
+        '<button type="button" class="rbtn' + (w.bodyUnderline ? " active" : "") + '" id="w-under"><u>U</u></button>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<select class="rselect" id="w-align"><option value="left">Left</option><option value="justify">Justify</option><option value="center">Center</option><option value="right">Right</option></select>' +
+        '<select class="rselect" id="w-spacing"><option value="1">1.0</option><option value="1.15">1.15</option><option value="1.5">1.5</option></select>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<input class="rinput" id="w-find" placeholder="Find..." style="width:92px">' +
+        '<input class="rinput" id="w-replace" placeholder="Replace..." style="width:92px">' +
+        '<button type="button" class="rbtn" id="w-do-replace">Replace All</button>' +
+        '</div>';
+
+      document.getElementById("w-tfont").value = w.titleFont;
+      document.getElementById("w-bfont").value = w.bodyFont;
+      document.getElementById("w-align").value = w.bodyAlign;
+      document.getElementById("w-spacing").value = String(w.lineSpacing);
+
+      document.getElementById("w-apply-title").onclick = function () {
+        pushUndo(); w.titleFont = "Arial"; w.titleSize = 28; w.titleColor = "#145c8a"; renderAll();
+      };
+      document.getElementById("w-apply-body").onclick = function () {
+        pushUndo(); w.bodyFont = "Times New Roman"; w.bodySize = 11; renderAll();
+      };
+      document.getElementById("w-fp").onclick = function () { w.formatPainter = !w.formatPainter; renderAll(); };
+      document.getElementById("w-tfont").onchange = function (e) { pushUndo(); w.titleFont = e.target.value; renderAll(); };
+      document.getElementById("w-tsize").onchange = function (e) { pushUndo(); w.titleSize = Number(e.target.value) || 28; renderAll(); };
+      document.getElementById("w-tcolor").onchange = function (e) { pushUndo(); w.titleColor = e.target.value; renderAll(); };
+      document.getElementById("w-bfont").onchange = function (e) { pushUndo(); w.bodyFont = e.target.value; renderAll(); };
+      document.getElementById("w-bsize").onchange = function (e) { pushUndo(); w.bodySize = Number(e.target.value) || 11; renderAll(); };
+      document.getElementById("w-bold").onclick = function () { pushUndo(); w.bodyBold = !w.bodyBold; renderAll(); };
+      document.getElementById("w-italic").onclick = function () { pushUndo(); w.bodyItalic = !w.bodyItalic; renderAll(); };
+      document.getElementById("w-under").onclick = function () { pushUndo(); w.bodyUnderline = !w.bodyUnderline; renderAll(); };
+      document.getElementById("w-align").onchange = function (e) { pushUndo(); w.bodyAlign = e.target.value; renderAll(); };
+      document.getElementById("w-spacing").onchange = function (e) { pushUndo(); w.lineSpacing = Number(e.target.value); renderAll(); };
+      document.getElementById("w-do-replace").onclick = function () {
+        var f = document.getElementById("w-find").value;
+        var r = document.getElementById("w-replace").value;
+        if (!f) return;
+        pushUndo();
+        var re = new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+        var count = 0;
+        w.paragraphs = w.paragraphs.map(function (p) {
+          return p.replace(re, function () { count++; return r; });
+        });
+        showToast("Find & Replace", count ? ("Replaced " + count + " occurrence(s) of \"" + f + "\".") : ("No matches for \"" + f + "\"."));
+        renderAll();
+      };
+    } else if (state.wordTab === "insert") {
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<span class="rlabel">Header:</span><input class="rinput md" id="w-hdr" value="' + escHtml(w.headerText) + '" placeholder="Winter Wonderland">' +
+        '<span class="rlabel">Footer:</span><input class="rinput md" id="w-ftr" value="' + escHtml(w.footerText) + '" placeholder="Glen, CN565, 1223">' +
+        '<label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="w-pnum"' + (w.autoPageNumber ? " checked" : "") + '> Auto Page #</label>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<button type="button" class="rbtn' + (w.imageInserted ? " active" : "") + '" id="w-ins-img">' + (w.imageInserted ? "snow.jpg Inserted" : "Insert snow.jpg") + '</button>' +
+        '<span class="rlabel">W(cm):</span><input class="rinput sm" type="number" step="0.1" id="w-imgw" value="' + w.imageWidthCm + '">' +
+        '<select class="rselect" id="w-imgwrap"><option value="Inline">Inline</option><option value="Square">Square</option><option value="Tight">Tight</option></select>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<button type="button" class="rbtn' + (w.tableInserted ? " active" : "") + '" id="w-ins-tbl">' + (w.tableInserted ? "5×4 Table Inserted" : "Insert 5×4 Table") + '</button>' +
+        '<label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="w-tblb"' + (w.tableBorders ? " checked" : "") + '> Borders</label>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<button type="button" class="rbtn' + (w.chartInserted ? " active" : "") + '" id="w-ins-cht">' + (w.chartInserted ? "Chart Inserted" : "Insert Chart (snowfall.csv)") + '</button>' +
+        '<select class="rselect" id="w-chttype"><option value="2-D Line">2-D Line</option><option value="Bar">Bar</option></select>' +
+        '<input class="rinput md" id="w-chttitle" value="' + escHtml(w.chartTitle) + '" placeholder="Monthly snowfall">' +
+        '<label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="w-chtleg"' + (w.chartLegend ? " checked" : "") + '> Legend</label>' +
+        '</div>';
+
+      document.getElementById("w-imgwrap").value = w.imageWrap;
+      document.getElementById("w-chttype").value = w.chartType;
+
+      document.getElementById("w-hdr").onchange = function (e) { pushUndo(); w.headerText = e.target.value; renderAll(); };
+      document.getElementById("w-ftr").onchange = function (e) { pushUndo(); w.footerText = e.target.value; renderAll(); };
+      document.getElementById("w-pnum").onchange = function (e) { pushUndo(); w.autoPageNumber = e.target.checked; renderAll(); };
+      document.getElementById("w-ins-img").onclick = function () { pushUndo(); w.imageInserted = true; showToast("Image Inserted", "snow.jpg added. Set width 6.5 cm and Tight wrap."); renderAll(); };
+      document.getElementById("w-imgw").onchange = function (e) { pushUndo(); w.imageWidthCm = Number(e.target.value) || 6.5; renderAll(); };
+      document.getElementById("w-imgwrap").onchange = function (e) { pushUndo(); w.imageWrap = e.target.value; renderAll(); };
+      document.getElementById("w-ins-tbl").onclick = function () { pushUndo(); w.tableInserted = true; w.tableRows = 5; w.tableCols = 4; showToast("Table Inserted", "5×4 lift pass table added with borders."); renderAll(); };
+      document.getElementById("w-tblb").onchange = function (e) { pushUndo(); w.tableBorders = e.target.checked; renderAll(); };
+      document.getElementById("w-ins-cht").onclick = function () { pushUndo(); w.chartInserted = true; showToast("Chart Inserted", "Snowfall chart loaded from snowfall.csv."); renderAll(); };
+      document.getElementById("w-chttype").onchange = function (e) { pushUndo(); w.chartType = e.target.value; renderAll(); };
+      document.getElementById("w-chttitle").onchange = function (e) { pushUndo(); w.chartTitle = e.target.value; renderAll(); };
+      document.getElementById("w-chtleg").onchange = function (e) { pushUndo(); w.chartLegend = e.target.checked; renderAll(); };
+    } else if (state.wordTab === "layout") {
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<span class="rlabel">Size:</span><select class="rselect" id="w-size"><option value="A4">A4</option><option value="Letter">Letter</option></select>' +
+        '<span class="rlabel">Orientation:</span><select class="rselect" id="w-ori"><option value="Portrait">Portrait</option><option value="Landscape">Landscape</option></select>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<span class="rlabel">Margins (cm) T/B/L/R:</span>' +
+        '<input class="rinput sm" type="number" step="0.1" id="w-mt" value="' + w.margins.top + '">' +
+        '<input class="rinput sm" type="number" step="0.1" id="w-mb" value="' + w.margins.bottom + '">' +
+        '<input class="rinput sm" type="number" step="0.1" id="w-ml" value="' + w.margins.left + '">' +
+        '<input class="rinput sm" type="number" step="0.1" id="w-mr" value="' + w.margins.right + '">' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<span class="rlabel">Columns:</span><select class="rselect" id="w-cols"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>' +
+        '<span class="rlabel">Spacing (cm):</span><input class="rinput sm" type="number" step="0.1" id="w-cspace" value="' + w.colSpacing + '">' +
+        '</div>';
+      document.getElementById("w-size").value = w.pageSize;
+      document.getElementById("w-ori").value = w.orientation;
+      document.getElementById("w-cols").value = String(w.columns);
+
+      document.getElementById("w-size").onchange = function (e) { pushUndo(); w.pageSize = e.target.value; renderAll(); };
+      document.getElementById("w-ori").onchange = function (e) { pushUndo(); w.orientation = e.target.value; renderAll(); };
+      document.getElementById("w-mt").onchange = function (e) { pushUndo(); w.margins.top = Number(e.target.value); renderAll(); };
+      document.getElementById("w-mb").onchange = function (e) { pushUndo(); w.margins.bottom = Number(e.target.value); renderAll(); };
+      document.getElementById("w-ml").onchange = function (e) { pushUndo(); w.margins.left = Number(e.target.value); renderAll(); };
+      document.getElementById("w-mr").onchange = function (e) { pushUndo(); w.margins.right = Number(e.target.value); renderAll(); };
+      document.getElementById("w-cols").onchange = function (e) { pushUndo(); w.columns = Number(e.target.value); renderAll(); };
+      document.getElementById("w-cspace").onchange = function (e) { pushUndo(); w.colSpacing = Number(e.target.value); renderAll(); };
+    } else if (state.wordTab === "review") {
+      var fixedCount = countProofingFixed();
+      var fullText = w.paragraphs.join(" ").toLowerCase();
+      var btns = PROOFING_ERRORS.map(function (err) {
+        var isFixed = fullText.indexOf(err.wrong) === -1 && fullText.indexOf(err.right) !== -1;
+        return '<button type="button" class="rbtn' + (isFixed ? " active" : "") + '" data-fix-err="' + err.wrong + '">' +
+          (isFixed ? "Fixed: " + err.right : "Fix: " + err.wrong + " → " + err.right) + '</button>';
+      }).join("");
+      rp.innerHTML =
+        '<div class="rgroup"><span class="rlabel">Spell Check (' + fixedCount + ' / 4 fixed):</span>' + btns + '</div>' +
+        '<div class="rgroup"><button type="button" class="rbtn pri" id="w-fix-all">Fix All Remaining</button></div>';
+      rp.querySelectorAll("[data-fix-err]").forEach(function (b) {
+        b.onclick = function () {
+          var wrong = b.getAttribute("data-fix-err");
+          var item = PROOFING_ERRORS.find(function (x) { return x.wrong === wrong; });
+          if (!item) return;
+          pushUndo();
+          w.paragraphs = w.paragraphs.map(function (p) { return p.replace(new RegExp(item.wrong, "gi"), item.right); });
+          renderAll();
+        };
+      });
+      document.getElementById("w-fix-all").onclick = function () {
+        pushUndo();
+        w.paragraphs = w.paragraphs.map(function (p) {
+          var out = p;
+          PROOFING_ERRORS.forEach(function (err) { out = out.replace(new RegExp(err.wrong, "gi"), err.right); });
+          return out;
+        });
+        showToast("Proofing Complete", "All 4 spelling errors corrected.");
+        renderAll();
+      };
+    } else if (state.wordTab === "view") {
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<span class="rlabel">Zoom:</span>' +
+        '<button type="button" class="rbtn' + (w.zoom === 85 ? " active" : "") + '" data-zoom="85">85%</button>' +
+        '<button type="button" class="rbtn' + (w.zoom === 100 ? " active" : "") + '" data-zoom="100">100%</button>' +
+        '<button type="button" class="rbtn' + (w.zoom === 115 ? " active" : "") + '" data-zoom="115">115%</button>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="w-vruler"' + (w.showRuler ? " checked" : "") + '> Show Ruler</label>' +
+        '<label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="w-vguides"' + (w.showMarginGuides ? " checked" : "") + '> Margin Guides</label>' +
+        '</div>';
+      rp.querySelectorAll("[data-zoom]").forEach(function (b) {
+        b.onclick = function () { w.zoom = Number(b.getAttribute("data-zoom")); renderAll(); };
+      });
+      document.getElementById("w-vruler").onchange = function (e) { w.showRuler = e.target.checked; renderAll(); };
+      document.getElementById("w-vguides").onchange = function (e) { w.showMarginGuides = e.target.checked; renderAll(); };
+    }
+
+    /* Render A4 Canvas */
+    var ruler = document.getElementById("word-ruler");
+    ruler.style.display = w.showRuler ? "flex" : "none";
+
+    var page = document.getElementById("word-page");
+    page.classList.toggle("landscape", w.orientation === "Landscape");
+    page.style.transform = w.zoom === 100 ? "none" : ("scale(" + (w.zoom / 100) + ")");
+
+    document.getElementById("canvas-header-left").textContent = w.headerText || "(No header set)";
+    document.getElementById("canvas-footer-left").textContent = w.footerText || "(No footer set)";
+    document.getElementById("canvas-footer-right").textContent = w.autoPageNumber ? "Page 1 of 1" : "";
+
+    var pad = document.getElementById("word-content-pad");
+    pad.classList.toggle("margins-guide", !!w.showMarginGuides);
+    pad.style.paddingTop = Math.max(12, Math.round(w.margins.top * 10)) + "px";
+    pad.style.paddingBottom = Math.max(12, Math.round(w.margins.bottom * 10)) + "px";
+    pad.style.paddingLeft = Math.max(14, Math.round(w.margins.left * 11)) + "px";
+    pad.style.paddingRight = Math.max(14, Math.round(w.margins.right * 11)) + "px";
+
+    var titleEl = document.getElementById("doc-title");
+    if (document.activeElement !== titleEl) titleEl.textContent = w.titleText;
+    titleEl.style.fontFamily = w.titleFont + ", sans-serif";
+    titleEl.style.fontSize = Math.round(w.titleSize * 0.92) + "px";
+    titleEl.style.color = w.titleColor;
+
+    var colsEl = document.getElementById("doc-columns");
+    colsEl.className = "doc-columns" + (w.columns === 2 ? " cols-2" : w.columns === 3 ? " cols-3" : "");
+    colsEl.style.columnGap = Math.round(w.colSpacing * 14) + "px";
+
+    var imgSlot = document.getElementById("doc-img-slot");
+    if (w.imageInserted) {
+      var pxW = Math.max(110, Math.min(340, Math.round(w.imageWidthCm * 26)));
+      imgSlot.innerHTML =
+        '<div class="doc-img-wrap' + (w.imageWrap === "Tight" ? " wrap-tight" : "") + '" style="width:' + pxW + 'px">' +
+        '<img src="' + SNOW_SVG_DATA + '" alt="Winter Resort snow photograph" style="display:block;width:100%;height:auto">' +
+        '<div class="doc-img-cap">snow.jpg &bull; ' + w.imageWidthCm + ' cm &bull; ' + escHtml(w.imageWrap) + ' wrap</div>' +
+        '</div>';
+    } else {
+      imgSlot.innerHTML = "";
+    }
+
+    var bodyEl = document.getElementById("doc-body");
+    bodyEl.style.fontFamily = w.bodyFont + ", serif";
+    bodyEl.style.fontSize = (w.bodySize + 1.5) + "px";
+    bodyEl.style.fontWeight = w.bodyBold ? "700" : "400";
+    bodyEl.style.fontStyle = w.bodyItalic ? "italic" : "normal";
+    bodyEl.style.textDecoration = w.bodyUnderline ? "underline" : "none";
+    bodyEl.style.textAlign = w.bodyAlign;
+    bodyEl.style.lineHeight = String(w.lineSpacing * 1.32);
+
+    if (document.activeElement !== bodyEl) {
+      bodyEl.innerHTML = w.paragraphs.map(function (p) {
+        var safe = escHtml(p);
+        PROOFING_ERRORS.forEach(function (err) {
+          safe = safe.replace(new RegExp("\\b(" + err.wrong + ")\\b", "gi"), '<span class="typo-mark">$1</span>');
+        });
+        return "<p>" + safe + "</p>";
+      }).join("");
+    }
+
+    var tblSlot = document.getElementById("doc-table-slot");
+    if (w.tableInserted) {
+      var thtml = '<div class="doc-table-wrap"><table class="doc-table' + (w.tableBorders ? " bordered" : "") + '">';
+      w.tableData.forEach(function (row, ri) {
+        thtml += "<tr>";
+        row.forEach(function (cell, ci) {
+          var tag = ri === 0 ? "th" : "td";
+          thtml += "<" + tag + " contenteditable=\"true\" data-cell=\"" + ri + "," + ci + "\">" + escHtml(cell) + "</" + tag + ">";
+        });
+        thtml += "</tr>";
+      });
+      thtml += "</table></div>";
+      tblSlot.innerHTML = thtml;
+      tblSlot.querySelectorAll("[data-cell]").forEach(function (c) {
+        c.addEventListener("blur", function () {
+          var parts = c.getAttribute("data-cell").split(",").map(Number);
+          w.tableData[parts[0]][parts[1]] = c.textContent;
+          persistState();
+        });
+      });
+    } else {
+      tblSlot.innerHTML = "";
+    }
+
+    var chtSlot = document.getElementById("doc-chart-slot");
+    if (w.chartInserted) {
+      chtSlot.innerHTML = '<div class="doc-chart-wrap">' + buildSnowfallChartSvg(w.chartTitle, w.chartLegend, false) + '</div>';
+    } else {
+      chtSlot.innerHTML = "";
+    }
+
+    /* Render Right-hand Document State Inspector */
+    var fixed = countProofingFixed();
+    var ins = document.getElementById("word-inspector");
+    ins.innerHTML =
+      insRow("Source", w.sourceName, true) +
+      insRow("Page", w.pageSize + " · " + w.orientation + " · " + w.margins.top + "/" + w.margins.bottom + "/" + w.margins.left + "/" + w.margins.right + " cm", w.pageSize === "A4" && w.orientation === "Portrait" && w.margins.top == 2 && w.margins.left == 2.5) +
+      insRow("Pages", "1", true) +
+      insRow("Columns", w.columns + (w.columns > 1 ? " (" + w.colSpacing + " cm spacing)" : ""), w.columns === 2 && Math.abs(w.colSpacing - 1.3) < 0.05) +
+      insRow("Styles", "Title: " + w.titleFont + " " + w.titleSize + "pt " + w.titleColor + " · Body: " + w.bodyFont + " " + w.bodySize + "pt", w.titleFont === "Arial" && w.titleSize == 28 && w.bodyFont === "Times New Roman" && w.bodySize == 11) +
+      insRow("Header / Footer", (w.headerText || "None") + " / " + (w.footerText ? w.footerText + (w.autoPageNumber ? " · Auto #" : "") : "None"), w.headerText.trim().toLowerCase() === "winter wonderland" && w.autoPageNumber) +
+      insRow("Image", w.imageInserted ? ("snow.jpg (" + w.imageWidthCm + " cm · " + w.imageWrap + ")") : "None", w.imageInserted && Math.abs(w.imageWidthCm - 6.5) < 0.05 && w.imageWrap === "Tight") +
+      insRow("Table", w.tableInserted ? (w.tableRows + "×" + w.tableCols + (w.tableBorders ? " · Borders" : " · No borders")) : "None", w.tableInserted && w.tableBorders) +
+      insRow("Chart", w.chartInserted ? (w.chartType + " · " + w.chartTitle + (w.chartLegend ? " · Legend" : " · No legend")) : "None", w.chartInserted && !w.chartLegend && w.chartTitle.trim().toLowerCase() === "monthly snowfall") +
+      insRow("Proofing", fixed + " / 4 fixed", fixed === 4) +
+      insRow("Saved", w.savedAs || "Unsaved (.rtf)", w.savedAs === "D_Winter.docx");
+  }
+
+  function insRow(k, v, ok) {
+    return '<div class="ins-row"><span class="ins-k">' + escHtml(k) + '</span><span class="ins-v ' + (ok ? "ok" : "") + '">' + escHtml(v) + '</span></div>';
+  }
+
+  /* ======================== RENDER EXPLORER ======================== */
+  function getCandidateFiles() {
+    var files = [];
+    if (state.word.savedAs) files.push({ name: state.word.savedAs, type: "Word Document", size: "48 KB", app: "word" });
+    if (state.access.savedAs) files.push({ name: state.access.savedAs, type: "Access Database", size: "312 KB", app: "access" });
+    if (state.ppt.savedAs) files.push({ name: state.ppt.savedAs, type: "PowerPoint Presentation", size: "224 KB", app: "ppt" });
+    if (state.ppt.handoutExported) files.push({ name: "D_Winter_Handout.pdf", type: "PDF Handout (3/page)", size: "118 KB", app: "ppt" });
+    if (state.evidence.savedAs) files.push({ name: state.evidence.savedAs, type: "Evidence Document", size: "96 KB", app: "evidence" });
+    return files;
+  }
+
+  function renderExplorer() {
+    var folder = state.explorerFolder;
+    document.querySelectorAll("#view-explorer .nav-item").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-folder") === folder);
+    });
+    var pane = document.getElementById("explorer-pane");
+
+    if (folder === "source") {
+      var srcFiles = [
+        { name: "winter_article.rtf", type: "Rich Text Format", size: "6 KB", app: "word", desc: "Starter article with 4 proofing errors for Section A." },
+        { name: "snow.jpg", type: "JPEG Image", size: "142 KB", app: "word", desc: "Alpine winter resort landscape photograph for Word & PowerPoint." },
+        { name: "snowfall.csv", type: "CSV Data File", size: "1 KB", app: "word", desc: "Monthly snowfall depth (Oct–Apr, cm) for 2-D Line chart." },
+        { name: "guests.csv", type: "CSV Data File", size: "2 KB", app: "access", desc: "10 winter resort guest records (GuestID, HotelCode, Nights, Amount, Paid)." },
+        { name: "hotels.csv", type: "CSV Data File", size: "1 KB", app: "access", desc: "4 partner alpine hotels keyed by HotelCode (H01–H04)." },
+        { name: "winter_slides.rtf", type: "Rich Text Outline", size: "4 KB", app: "ppt", desc: "7-slide presentation outline for Section C." }
+      ];
+      var rows = srcFiles.map(function (f) {
+        return '<tr><td><strong>' + f.name + '</strong></td><td>' + f.type + '</td><td class="tabular">' + f.size + '</td>' +
+          '<td><button type="button" class="rbtn" data-prev-file="' + f.name + '">Preview</button> ' +
+          '<button type="button" class="rbtn pri" data-open-src="' + f.name + '">Open in ' + appLabel(f.app).replace("Microsoft ", "") + '</button></td></tr>';
+      }).join("");
+
+      pane.innerHTML =
+        '<h3 style="margin:0 0 6px;color:var(--navy)">Source Files (6 items)</h3>' +
+        '<table class="data-table"><thead><tr><th>Name</th><th>Type</th><th>Size</th><th>Action</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div class="card-box" style="margin-top:14px" id="exp-preview-box"></div>';
+
+      renderFilePreview(state.explorerPreviewFile);
+
+      pane.querySelectorAll("[data-prev-file]").forEach(function (b) {
+        b.onclick = function () { state.explorerPreviewFile = b.getAttribute("data-prev-file"); renderFilePreview(state.explorerPreviewFile); };
+      });
+      pane.querySelectorAll("[data-open-src]").forEach(function (b) {
+        b.onclick = function () {
+          var name = b.getAttribute("data-open-src");
+          if (name === "winter_article.rtf") { state.word.sourceOpened = true; switchApp("word"); }
+          else if (name === "snow.jpg" || name === "snowfall.csv") { state.wordTab = "insert"; switchApp("word"); }
+          else if (name === "guests.csv" || name === "hotels.csv") { state.accTab = "import"; switchApp("access"); }
+          else if (name === "winter_slides.rtf") { state.pptTab = "file"; switchApp("ppt"); }
+        };
+      });
+    } else if (folder === "work") {
+      var work = getCandidateFiles();
+      if (!work.length) {
+        pane.innerHTML = '<h3 style="margin:0 0 6px;color:var(--navy)">Candidate Work (0 files)</h3><p style="color:var(--muted)">No deliverables saved yet. Save <code>D_Winter.docx</code>, <code>D_Guests.accdb</code>, <code>D_Winter.pptx</code>, <code>D_Winter_Handout.pdf</code> and <code>Evidence.docx</code> as you finish each section.</p>';
+      } else {
+        pane.innerHTML =
+          '<h3 style="margin:0 0 6px;color:var(--navy)">Candidate Work (' + work.length + ' files)</h3>' +
+          '<table class="data-table"><thead><tr><th>Filename</th><th>Type</th><th>Size</th><th>Open</th></tr></thead><tbody>' +
+          work.map(function (f) {
+            return '<tr><td><strong>' + escHtml(f.name) + '</strong></td><td>' + f.type + '</td><td class="tabular">' + f.size + '</td>' +
+              '<td><button type="button" class="rbtn" data-open-app="' + f.app + '">Open</button></td></tr>';
+          }).join("") + '</tbody></table>';
+        pane.querySelectorAll("[data-open-app]").forEach(function (b) {
+          b.onclick = function () { switchApp(b.getAttribute("data-open-app")); };
+        });
+      }
+    } else {
+      pane.innerHTML =
+        '<h3 style="margin:0 0 6px;color:var(--navy)">Evidence Captures (' + state.evidence.items.length + ')</h3>' +
+        '<p style="margin:0 0 10px;color:var(--muted)">Status: <strong>' + (state.evidence.savedAs || "Evidence.docx not yet saved") + '</strong></p>' +
+        '<button type="button" class="rbtn pri" id="exp-open-ev">Open Evidence Document</button>';
+      document.getElementById("exp-open-ev").onclick = function () { switchApp("evidence"); };
+    }
+  }
+
+  function renderFilePreview(name) {
+    var box = document.getElementById("exp-preview-box");
+    if (!box) return;
+    if (name === "snow.jpg") {
+      box.innerHTML = '<h4>Preview: snow.jpg</h4><img src="' + SNOW_SVG_DATA + '" alt="snow.jpg preview" style="max-width:320px;border:1px solid var(--border);border-radius:4px">';
+    } else if (name === "snowfall.csv") {
+      box.innerHTML = '<h4>Preview: snowfall.csv</h4><pre style="margin:0;font-family:var(--mono);font-size:11.5px">Month,Snowfall_cm\n' + SNOWFALL_CSV.map(function (r) { return r.month + "," + r.cm; }).join("\n") + '</pre>';
+    } else if (name === "guests.csv") {
+      box.innerHTML = '<h4>Preview: guests.csv (10 records)</h4><pre style="margin:0;font-family:var(--mono);font-size:11px;overflow:auto">GuestID,GuestName,HotelCode,Nights,Amount,Paid\n' +
+        GUESTS_CSV.map(function (g) { return [g.GuestID, g.GuestName, g.HotelCode, g.Nights, g.Amount, g.Paid].join(","); }).join("\n") + '</pre>';
+    } else if (name === "hotels.csv") {
+      box.innerHTML = '<h4>Preview: hotels.csv (4 records)</h4><pre style="margin:0;font-family:var(--mono);font-size:11px">HotelCode,HotelName,Stars,LiftDistanceM\n' +
+        HOTELS_CSV.map(function (h) { return [h.HotelCode, h.HotelName, h.Stars, h.LiftDistanceM].join(","); }).join("\n") + '</pre>';
+    } else if (name === "winter_slides.rtf") {
+      box.innerHTML = '<h4>Preview: winter_slides.rtf (7 slides)</h4><ol style="margin:4px 0 0 18px;font-size:12px">' +
+        WINTER_SLIDES_DATA.map(function (s) { return "<li><strong>" + escHtml(s.title) + "</strong></li>"; }).join("") + '</ol>';
+    } else {
+      box.innerHTML = '<h4>Preview: winter_article.rtf</h4><p style="margin:0;font-size:12px;color:var(--ink-2)">' + escHtml(DEFAULT_PARAGRAPHS[0]) + '</p>';
+    }
+  }
+
+  /* ======================== RENDER ACCESS APP ======================== */
+  function runAccessQueryRows() {
+    var nightsCrit = (state.access.queryNightsCrit || "").replace(/\s+/g, "");
+    var paidCrit = (state.access.queryPaidCrit || "").trim().toLowerCase();
+    return GUESTS_CSV.filter(function (g) {
+      var nOk = true;
+      if (nightsCrit.startsWith(">=")) nOk = g.Nights >= Number(nightsCrit.slice(2));
+      else if (nightsCrit.startsWith(">")) nOk = g.Nights > Number(nightsCrit.slice(1));
+      else if (nightsCrit.startsWith("<=")) nOk = g.Nights <= Number(nightsCrit.slice(2));
+      else if (nightsCrit.startsWith("=")) nOk = g.Nights === Number(nightsCrit.slice(1));
+      else if (nightsCrit && !isNaN(Number(nightsCrit))) nOk = g.Nights === Number(nightsCrit);
+
+      var pOk = true;
+      if (paidCrit === "no" || paidCrit === "false" || paidCrit === "0") pOk = g.Paid === "No";
+      else if (paidCrit === "yes" || paidCrit === "true" || paidCrit === "1") pOk = g.Paid === "Yes";
+
+      return nOk && pOk;
+    });
+  }
+
+  function renderAccess() {
+    var a = state.access;
+    document.getElementById("acc-titlebar").textContent = (a.savedAs || "Database1") + " — Microsoft Access";
+    document.getElementById("acc-save-status").textContent = a.savedAs ? "Saved as " + a.savedAs : "Unsaved";
+
+    document.querySelectorAll("#acc-ribbon-tabs .rtab").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-atab") === state.accTab);
+    });
+
+    var rp = document.getElementById("acc-ribbon-panel");
+    rp.innerHTML =
+      '<div class="rgroup">' +
+      '<button type="button" class="rbtn' + (a.guestsImported ? " active" : " acc-pri") + '" id="a-imp-g">' + (a.guestsImported ? "Guests Imported" : "Import guests.csv → Guests") + '</button>' +
+      '<button type="button" class="rbtn' + (a.hotelsImported ? " active" : "") + '" id="a-imp-h">' + (a.hotelsImported ? "Hotels Imported" : "Import hotels.csv → Hotels") + '</button>' +
+      '</div>' +
+      '<div class="rgroup">' +
+      '<button type="button" class="rbtn acc-pri" id="a-save">Save D_Guests.accdb</button>' +
+      '<button type="button" class="rbtn" id="a-ev">Capture Query Design Evidence</button>' +
+      '</div>';
+
+    document.getElementById("a-imp-g").onclick = function () { pushUndo(); a.guestsImported = true; showToast("Table Imported", "guests.csv imported as table Guests (10 records)."); renderAll(); };
+    document.getElementById("a-imp-h").onclick = function () { pushUndo(); a.hotelsImported = true; showToast("Table Imported", "hotels.csv imported as table Hotels (4 records)."); renderAll(); };
+    document.getElementById("a-save").onclick = function () { openSaveAs("access", a.savedAs || "D_Guests.accdb"); };
+    document.getElementById("a-ev").onclick = function () { captureEvidence("access"); };
+
+    /* Left nav */
+    var nav = document.getElementById("acc-nav");
+    nav.innerHTML =
+      '<div class="app-nav-title">Tables</div>' +
+      '<button type="button" class="nav-item' + (state.accTab === "import" || state.accTab === "design" ? " active" : "") + '" data-at="design"><span>Guests</span><span class="tabular">' + (a.guestsImported ? "10" : "—") + '</span></button>' +
+      '<button type="button" class="nav-item" data-at="import"><span>Hotels</span><span class="tabular">' + (a.hotelsImported ? "4" : "—") + '</span></button>' +
+      '<div class="app-nav-title">Schema</div>' +
+      '<button type="button" class="nav-item' + (state.accTab === "rel" ? " active" : "") + '" data-at="rel"><span>Relationships</span><span>' + (a.relationshipCreated ? "1:∞" : "—") + '</span></button>' +
+      '<div class="app-nav-title">Queries</div>' +
+      '<button type="button" class="nav-item' + (state.accTab === "query" ? " active" : "") + '" data-at="query"><span>' + escHtml(a.queryName || "Query1") + '</span><span>' + (a.queryRan ? "OK" : "—") + '</span></button>' +
+      '<div class="app-nav-title">Reports</div>' +
+      '<button type="button" class="nav-item' + (state.accTab === "report" ? " active" : "") + '" data-at="report"><span>' + escHtml(a.reportTitle || "New Report") + '</span><span>' + (a.reportGenerated ? "OK" : "—") + '</span></button>';
+    nav.querySelectorAll("[data-at]").forEach(function (b) {
+      b.onclick = function () { state.accTab = b.getAttribute("data-at"); renderAll(); };
+    });
+
+    var pane = document.getElementById("acc-pane");
+    if (state.accTab === "import") {
+      if (!a.guestsImported) {
+        pane.innerHTML = '<div class="card-box"><h4>Step B1: Import CSV Source Tables</h4><p style="margin:0 0 8px">Click <strong>Import guests.csv → Guests</strong> and <strong>Import hotels.csv → Hotels</strong> in the ribbon above to populate your database.</p></div>';
+      } else {
+        pane.innerHTML =
+          '<h3 style="margin:0 0 6px;color:var(--navy)">Datasheet View: Guests (' + GUESTS_CSV.length + ' records)</h3>' +
+          '<table class="data-table"><thead><tr><th>GuestID</th><th>GuestName</th><th>HotelCode</th><th>Nights</th><th>Amount</th><th>Paid</th></tr></thead><tbody>' +
+          GUESTS_CSV.map(function (g) {
+            return '<tr><td class="tabular">' + g.GuestID + '</td><td>' + g.GuestName + '</td><td class="tabular">' + g.HotelCode + '</td><td class="tabular">' + g.Nights + '</td><td class="tabular">$' + g.Amount + '</td><td>' + g.Paid + '</td></tr>';
+          }).join("") + '</tbody></table>' +
+          (a.hotelsImported ? '<h4 style="margin:14px 0 4px;color:var(--navy)">Datasheet View: Hotels (4 records)</h4><table class="data-table"><thead><tr><th>HotelCode (PK)</th><th>HotelName</th><th>Stars</th><th>LiftDistanceM</th></tr></thead><tbody>' +
+          HOTELS_CSV.map(function (h) { return '<tr><td class="tabular">' + h.HotelCode + '</td><td>' + h.HotelName + '</td><td class="tabular">' + h.Stars + '</td><td class="tabular">' + h.LiftDistanceM + ' m</td></tr>'; }).join("") + '</tbody></table>' : "");
+      }
+    } else if (state.accTab === "design") {
+      if (!a.guestsImported) {
+        pane.innerHTML = '<div class="card-box"><h4>Import Guests First</h4><p style="margin:0">Import <code>guests.csv</code> from the ribbon before editing Table Design.</p></div>';
+      } else {
+        pane.innerHTML =
+          '<h3 style="margin:0 0 6px;color:var(--navy)">Table Design — Guests</h3>' +
+          '<p style="margin:0 0 8px;font-size:12px;color:var(--muted)">Set <strong>GuestID</strong> as Primary Key and assign exact data types: Nights = Number, Amount = Currency, Paid = Yes/No.</p>' +
+          '<table class="data-table"><thead><tr><th>Primary Key</th><th>Field Name</th><th>Data Type</th></tr></thead><tbody>' +
+          a.fields.map(function (f, idx) {
+            return '<tr><td><button type="button" class="rbtn' + (f.pk ? " active" : "") + '" data-pk="' + idx + '">' + (f.pk ? "PK Active" : "Set PK") + '</button></td>' +
+              '<td><strong>' + f.name + '</strong></td>' +
+              '<td><select class="rselect" data-ftype="' + idx + '">' +
+              ["Short Text", "Number", "Currency", "Yes/No", "Date/Time"].map(function (t) {
+                return '<option value="' + t + '"' + (f.type === t ? " selected" : "") + '>' + t + '</option>';
+              }).join("") + '</select></td></tr>';
+          }).join("") + '</tbody></table>';
+        pane.querySelectorAll("[data-pk]").forEach(function (b) {
+          b.onclick = function () {
+            pushUndo();
+            var idx = Number(b.getAttribute("data-pk"));
+            a.fields.forEach(function (f, i) { f.pk = i === idx ? !f.pk : false; });
+            renderAll();
+          };
+        });
+        pane.querySelectorAll("[data-ftype]").forEach(function (sel) {
+          sel.onchange = function () {
+            pushUndo();
+            a.fields[Number(sel.getAttribute("data-ftype"))].type = sel.value;
+            renderAll();
+          };
+        });
+      }
+    } else if (state.accTab === "rel") {
+      pane.innerHTML =
+        '<h3 style="margin:0 0 6px;color:var(--navy)">Database Relationships</h3>' +
+        '<p style="margin:0 0 8px;font-size:12px;color:var(--muted)">Link primary key <code>Hotels.HotelCode</code> (1) to foreign key <code>Guests.HotelCode</code> (∞).</p>' +
+        '<button type="button" class="rbtn acc-pri" id="a-make-rel">' + (a.relationshipCreated ? "1-to-Many Join Active (Hotels.HotelCode → Guests.HotelCode)" : "Create 1-to-Many Join (HotelCode)") + '</button>' +
+        '<div class="rel-canvas">' +
+        '<div class="rel-box"><div class="rel-box-h">Hotels ' + (a.hotelsImported ? "(Loaded)" : "(Not imported)") + '</div><ul><li><strong>HotelCode</strong><span>PK (1)</span></li><li>HotelName<span>Text</span></li><li>Stars<span>Num</span></li><li>LiftDistanceM<span>Num</span></li></ul></div>' +
+        '<div class="rel-link-card' + (a.relationshipCreated ? " linked" : "") + '">' + (a.relationshipCreated ? "<strong>1 &mdash;&mdash;&mdash; &infin;</strong><br>HotelCode = HotelCode<br>Referential Integrity ON" : "No relationship linked yet") + '</div>' +
+        '<div class="rel-box"><div class="rel-box-h">Guests ' + (a.guestsImported ? "(Loaded)" : "(Not imported)") + '</div><ul><li>GuestID<span>PK</span></li><li>GuestName<span>Text</span></li><li><strong>HotelCode</strong><span>FK (&infin;)</span></li><li>Nights<span>Num</span></li><li>Amount<span>Curr</span></li><li>Paid<span>Y/N</span></li></ul></div>' +
+        '</div>';
+      document.getElementById("a-make-rel").onclick = function () {
+        if (!a.guestsImported || !a.hotelsImported) {
+          showToast("Import Required", "Import both guests.csv and hotels.csv before linking HotelCode.");
+          return;
+        }
+        pushUndo();
+        a.relationshipCreated = true;
+        showToast("Relationship Created", "1-to-many join established on HotelCode.");
+        renderAll();
+      };
+    } else if (state.accTab === "query") {
+      var rows = a.queryRan ? runAccessQueryRows() : [];
+      pane.innerHTML =
+        '<h3 style="margin:0 0 8px;color:var(--navy)">Query Design Builder</h3>' +
+        '<div class="card-box"><div class="form-grid">' +
+        '<div class="field"><label for="q-name">Query Name</label><input id="q-name" value="' + escHtml(a.queryName) + '" placeholder="UnpaidLongStay"></div>' +
+        '<div class="field"><label for="q-nights">Nights Criteria</label><input id="q-nights" value="' + escHtml(a.queryNightsCrit) + '" placeholder=">= 5"></div>' +
+        '<div class="field"><label for="q-paid">Paid Criteria</label><input id="q-paid" value="' + escHtml(a.queryPaidCrit) + '" placeholder="No"></div>' +
+        '</div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button type="button" class="rbtn acc-pri" id="q-run">Run Query</button>' +
+        '<button type="button" class="rbtn" id="q-cap">Capture Query Design Evidence</button>' +
+        '</div></div>' +
+        (a.queryRan
+          ? '<h4 style="margin:10px 0 4px;color:var(--navy)">Query Results: ' + escHtml(a.queryName) + ' (' + rows.length + ' matching records)</h4>' +
+            '<table class="data-table"><thead><tr><th>GuestID</th><th>GuestName</th><th>HotelCode</th><th>Nights</th><th>Amount</th><th>Paid</th></tr></thead><tbody>' +
+            rows.map(function (g) { return '<tr><td class="tabular">' + g.GuestID + '</td><td>' + g.GuestName + '</td><td class="tabular">' + g.HotelCode + '</td><td class="tabular">' + g.Nights + '</td><td class="tabular">$' + g.Amount + '</td><td>' + g.Paid + '</td></tr>'; }).join("") +
+            '</tbody></table>'
+          : '<p style="font-size:12px;color:var(--muted)">Set Query Name = <code>UnpaidLongStay</code>, Nights = <code>&gt;= 5</code>, Paid = <code>No</code>, then click <strong>Run Query</strong>.</p>');
+
+      document.getElementById("q-name").onchange = function (e) { pushUndo(); a.queryName = e.target.value; renderAll(); };
+      document.getElementById("q-nights").onchange = function (e) { pushUndo(); a.queryNightsCrit = e.target.value; renderAll(); };
+      document.getElementById("q-paid").onchange = function (e) { pushUndo(); a.queryPaidCrit = e.target.value; renderAll(); };
+      document.getElementById("q-run").onclick = function () {
+        if (!a.guestsImported) { showToast("Import Guests First", "Import guests.csv before running the query."); return; }
+        pushUndo();
+        a.queryName = document.getElementById("q-name").value;
+        a.queryNightsCrit = document.getElementById("q-nights").value;
+        a.queryPaidCrit = document.getElementById("q-paid").value;
+        a.queryRan = true;
+        showToast("Query Executed", a.queryName + " returned " + runAccessQueryRows().length + " records.");
+        renderAll();
+      };
+      document.getElementById("q-cap").onclick = function () { captureEvidence("access"); };
+    } else if (state.accTab === "report") {
+      var rRows = runAccessQueryRows().slice();
+      if (a.reportSort === "Amount DESC") rRows.sort(function (x, y) { return y.Amount - x.Amount; });
+      else if (a.reportSort === "Amount ASC") rRows.sort(function (x, y) { return x.Amount - y.Amount; });
+      var totalAmt = rRows.reduce(function (s, r) { return s + r.Amount; }, 0);
+
+      pane.innerHTML =
+        '<h3 style="margin:0 0 8px;color:var(--navy)">Report Wizard</h3>' +
+        '<div class="card-box"><div class="form-grid">' +
+        '<div class="field"><label for="r-title">Report Title</label><input id="r-title" value="' + escHtml(a.reportTitle) + '" placeholder="Unpaid Long-Stay Guests"></div>' +
+        '<div class="field"><label for="r-sort">Sort Order</label><select id="r-sort"><option value="None">Unsorted</option><option value="Amount DESC">Amount Descending</option><option value="Amount ASC">Amount Ascending</option></select></div>' +
+        '<div class="field"><label for="r-ori">Orientation</label><select id="r-ori"><option value="Portrait">Portrait</option><option value="Landscape">Landscape</option></select></div>' +
+        '</div><div style="margin-top:10px"><button type="button" class="rbtn acc-pri" id="r-gen">Generate Report Preview</button></div></div>' +
+        (a.reportGenerated
+          ? '<div style="border:1px solid var(--border-strong);border-radius:6px;padding:14px;background:#fff;max-width:' + (a.reportOrientation === "Landscape" ? "760px" : "520px") + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:6px;margin-bottom:8px">' +
+            '<strong style="font-size:15px;color:var(--navy)">' + escHtml(a.reportTitle || "Untitled Report") + '</strong>' +
+            '<span class="tabular" style="font-size:11px;color:var(--muted)">' + escHtml(a.reportOrientation) + ' &bull; ' + escHtml(a.reportSort) + '</span></div>' +
+            '<table class="data-table"><thead><tr><th>GuestID</th><th>GuestName</th><th>HotelCode</th><th>Nights</th><th>Amount</th><th>Paid</th></tr></thead><tbody>' +
+            rRows.map(function (g) { return '<tr><td class="tabular">' + g.GuestID + '</td><td>' + g.GuestName + '</td><td class="tabular">' + g.HotelCode + '</td><td class="tabular">' + g.Nights + '</td><td class="tabular">$' + g.Amount + '</td><td>' + g.Paid + '</td></tr>'; }).join("") +
+            '</tbody></table>' +
+            '<div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:6px;border-top:1px solid var(--border);font-size:11.5px"><span>Glen &bull; Centre CN565 &bull; Candidate 1223</span><strong>Total Outstanding: $' + totalAmt + ' (' + rRows.length + ' guests)</strong></div>' +
+            '</div>'
+          : '<p style="font-size:12px;color:var(--muted)">Configure title <strong>Unpaid Long-Stay Guests</strong>, sort <strong>Amount Descending</strong> and <strong>Landscape</strong> orientation, then click Generate Report Preview.</p>');
+
+      document.getElementById("r-sort").value = a.reportSort;
+      document.getElementById("r-ori").value = a.reportOrientation;
+      document.getElementById("r-gen").onclick = function () {
+        pushUndo();
+        a.reportTitle = document.getElementById("r-title").value;
+        a.reportSort = document.getElementById("r-sort").value;
+        a.reportOrientation = document.getElementById("r-ori").value;
+        a.reportGenerated = true;
+        showToast("Report Generated", (a.reportTitle || "Report") + " ready in " + a.reportOrientation + " view.");
+        renderAll();
+      };
+    }
+  }
+
+  /* ======================== RENDER POWERPOINT APP ======================== */
+  function renderPpt() {
+    var p = state.ppt;
+    document.getElementById("ppt-titlebar").textContent = (p.savedAs || "Presentation1") + " — Microsoft PowerPoint";
+    document.getElementById("ppt-save-status").textContent = p.savedAs ? "Saved as " + p.savedAs : "Unsaved";
+
+    document.querySelectorAll("#ppt-ribbon-tabs .rtab").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-ptab") === state.pptTab);
+    });
+
+    var rp = document.getElementById("ppt-ribbon-panel");
+    if (state.pptTab === "file") {
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<button type="button" class="rbtn' + (p.slidesImported ? " active" : " ppt-pri") + '" id="p-open-rtf">' + (p.slidesImported ? "winter_slides.rtf Loaded (7 slides)" : "Open winter_slides.rtf (7 slides)") + '</button>' +
+        '<button type="button" class="rbtn ppt-pri" id="p-save-as">Save D_Winter.pptx</button>' +
+        '</div>';
+      document.getElementById("p-open-rtf").onclick = function () {
+        pushUndo();
+        p.slidesImported = true;
+        p.slides = JSON.parse(JSON.stringify(WINTER_SLIDES_DATA));
+        p.activeSlide = 0;
+        showToast("Outline Imported", "winter_slides.rtf opened into 7 slides.");
+        renderAll();
+      };
+      document.getElementById("p-save-as").onclick = function () { openSaveAs("ppt", p.savedAs || "D_Winter.pptx"); };
+    } else if (state.pptTab === "master") {
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<span class="rlabel">Background:</span><select class="rselect" id="p-bg"><option value="#ffffff">White</option><option value="#e8f4fc">Pale Blue (#e8f4fc)</option><option value="#f1f5f9">Light Grey</option></select>' +
+        '<span class="rlabel">Title Font:</span><select class="rselect" id="p-font"><option value="Calibri">Calibri</option><option value="Arial">Arial</option><option value="Times New Roman">Times New Roman</option></select>' +
+        '<span class="rlabel">Title Colour:</span><select class="rselect" id="p-col"><option value="#1b2433">Black</option><option value="#145c8a">Dark Blue (#145c8a)</option></select>' +
+        '<span class="rlabel">Footer:</span><input class="rinput md" id="p-ftr" value="' + escHtml(p.masterFooter) + '" placeholder="Winter Wonderland">' +
+        '<button type="button" class="rbtn ppt-pri" id="p-apply-master">Apply Master to All Slides</button>' +
+        '</div>';
+      document.getElementById("p-bg").value = p.masterBg;
+      document.getElementById("p-font").value = p.masterTitleFont;
+      document.getElementById("p-col").value = p.masterTitleColor;
+      document.getElementById("p-apply-master").onclick = function () {
+        pushUndo();
+        p.masterBg = document.getElementById("p-bg").value;
+        p.masterTitleFont = document.getElementById("p-font").value;
+        p.masterTitleColor = document.getElementById("p-col").value;
+        p.masterFooter = document.getElementById("p-ftr").value;
+        p.masterApplied = true;
+        showToast("Slide Master Applied", "Master background, title typography and footer updated across all slides.");
+        renderAll();
+      };
+    } else if (state.pptTab === "insert") {
+      var cur = p.slides[p.activeSlide];
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<button type="button" class="rbtn' + (cur && cur.hasImage ? " active" : "") + '" id="p-ins-img">Toggle snow.jpg on Slide</button>' +
+        '<button type="button" class="rbtn' + (cur && cur.hasChart ? " active" : "") + '" id="p-ins-cht">Toggle Snowfall 2-D Line Chart</button>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<span class="rlabel">Hyperlink:</span><input class="rinput md" id="p-link" value="' + escHtml(cur ? cur.hyperlink : "") + '" placeholder="https://www.winter.example">' +
+        '<button type="button" class="rbtn ppt-pri" id="p-add-link">Apply Link</button>' +
+        '</div>';
+      document.getElementById("p-ins-img").onclick = function () {
+        if (!cur) { showToast("Open Slides First", "Open winter_slides.rtf first."); return; }
+        pushUndo(); cur.hasImage = !cur.hasImage; renderAll();
+      };
+      document.getElementById("p-ins-cht").onclick = function () {
+        if (!cur) { showToast("Open Slides First", "Open winter_slides.rtf first."); return; }
+        pushUndo(); cur.hasChart = !cur.hasChart; renderAll();
+      };
+      document.getElementById("p-add-link").onclick = function () {
+        if (!cur) { showToast("Open Slides First", "Open winter_slides.rtf first."); return; }
+        pushUndo(); cur.hyperlink = document.getElementById("p-link").value.trim(); showToast("Hyperlink Added", cur.hyperlink || "Link cleared"); renderAll();
+      };
+    } else if (state.pptTab === "anim") {
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<span class="rlabel">Transition:</span><select class="rselect" id="p-trans"><option value="None">None</option><option value="Fade">Fade</option><option value="Wipe">Wipe</option></select>' +
+        '<button type="button" class="rbtn' + (p.transitionAll ? " active" : "") + '" id="p-trans-all">Apply to All Slides</button>' +
+        '</div>' +
+        '<div class="rgroup">' +
+        '<span class="rlabel">Bullet Animation:</span><select class="rselect" id="p-anim"><option value="None">None</option><option value="Fly In">Fly In</option><option value="Appear">Appear</option></select>' +
+        '<button type="button" class="rbtn" id="p-preview-anim">Preview</button>' +
+        '<button type="button" class="rbtn ppt-pri" id="p-cap-ev">Capture Transition/Anim Evidence</button>' +
+        '</div>';
+      document.getElementById("p-trans").value = p.transition;
+      document.getElementById("p-anim").value = p.bulletAnim;
+      document.getElementById("p-trans").onchange = function (e) { pushUndo(); p.transition = e.target.value; renderAll(); };
+      document.getElementById("p-trans-all").onclick = function () { pushUndo(); p.transition = document.getElementById("p-trans").value; p.transitionAll = true; showToast("Transitions Applied", p.transition + " applied to all 7 slides."); renderAll(); };
+      document.getElementById("p-anim").onchange = function (e) { pushUndo(); p.bulletAnim = e.target.value; renderAll(); };
+      document.getElementById("p-preview-anim").onclick = function () {
+        var sc = document.getElementById("slide-canvas-el");
+        if (!sc) return;
+        sc.classList.remove("fade-anim");
+        void sc.offsetWidth;
+        if (p.transition === "Fade") sc.classList.add("fade-anim");
+        sc.querySelectorAll(".slide-bullets li").forEach(function (li, i) {
+          li.classList.remove("fly-anim");
+          void li.offsetWidth;
+          if (p.bulletAnim === "Fly In") {
+            li.style.animationDelay = (i * 0.12) + "s";
+            li.classList.add("fly-anim");
+          }
+        });
+      };
+      document.getElementById("p-cap-ev").onclick = function () { captureEvidence("ppt"); };
+    } else if (state.pptTab === "handout") {
+      rp.innerHTML =
+        '<div class="rgroup">' +
+        '<span class="rlabel">Handout Layout:</span><select class="rselect" id="p-hlay"><option value="Full Page">Full Page Slides</option><option value="3 slides per page">3 slides per page</option><option value="6 slides per page">6 slides per page</option></select>' +
+        '<button type="button" class="rbtn ppt-pri" id="p-export-h">' + (p.handoutExported ? "Exported D_Winter_Handout.pdf" : "Export Handout PDF") + '</button>' +
+        '<button type="button" class="rbtn" id="p-save-pptx2">Save D_Winter.pptx</button>' +
+        '</div>';
+      document.getElementById("p-hlay").value = p.handoutLayout;
+      document.getElementById("p-hlay").onchange = function (e) { pushUndo(); p.handoutLayout = e.target.value; renderAll(); };
+      document.getElementById("p-export-h").onclick = function () {
+        pushUndo();
+        p.handoutLayout = document.getElementById("p-hlay").value;
+        p.handoutExported = true;
+        showToast("Handout Exported", "Saved D_Winter_Handout.pdf (" + p.handoutLayout + ") to Candidate Work.");
+        renderAll();
+      };
+      document.getElementById("p-save-pptx2").onclick = function () { openSaveAs("ppt", p.savedAs || "D_Winter.pptx"); };
+    }
+
+    /* Render Slide Workspace */
+    var layout = document.getElementById("ppt-layout");
+    if (!p.slidesImported || !p.slides.length) {
+      layout.innerHTML =
+        '<div class="slide-list"><div style="font-size:11.5px;color:var(--muted);padding:8px">No slides loaded.</div></div>' +
+        '<div class="ppt-main"><div class="card-box" style="max-width:520px;margin:24px auto"><h4>Step C1: Open winter_slides.rtf</h4><p style="margin:0 0 10px">Click <strong>Open winter_slides.rtf (7 slides)</strong> in the ribbon above to import the 7 Winter Resort slides.</p></div></div>';
+      return;
+    }
+
+    var thumbs = p.slides.map(function (s, idx) {
+      return '<button type="button" class="slide-thumb' + (idx === p.activeSlide ? " active" : "") + '" data-sidx="' + idx + '">' +
+        '<div class="slide-thumb-num">Slide ' + (idx + 1) + (p.transition !== "None" ? " · " + p.transition : "") + '</div>' +
+        '<div class="slide-thumb-title">' + escHtml(s.title) + '</div>' +
+        '</button>';
+    }).join("");
+
+    var slide = p.slides[p.activeSlide];
+    var mediaHtml = "";
+    if (slide.hasImage) {
+      mediaHtml += '<img src="' + SNOW_SVG_DATA + '" alt="snow.jpg on slide" style="width:210px;border:1px solid #cbd5e1;border-radius:4px;display:block;margin-bottom:6px">';
+    }
+    if (slide.hasChart) {
+      mediaHtml += '<div style="width:265px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;padding:4px">' + buildSnowfallChartSvg("Monthly snowfall", false, true) + '</div>';
+    }
+
+    var mainHtml = "";
+    if (state.pptTab === "handout" && p.handoutLayout === "3 slides per page") {
+      mainHtml =
+        '<div class="handout-grid">' +
+        '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><strong>Handout Preview — 3 slides per page</strong><span>Glen · CN565 · 1223</span></div>' +
+        p.slides.slice(0, 3).map(function (s, idx) {
+          return '<div class="handout-row"><div style="border:1px solid var(--border-strong);padding:8px;background:' + p.masterBg + ';border-radius:4px"><div style="font-size:10px;color:var(--muted)">Slide ' + (idx + 1) + '</div><strong style="font-size:11.5px;color:' + p.masterTitleColor + ';font-family:' + p.masterTitleFont + ',sans-serif">' + escHtml(s.title) + '</strong></div>' +
+            '<div class="handout-lines"><span></span><span></span><span></span><span></span></div></div>';
+        }).join("") + '</div>';
+    } else {
+      mainHtml =
+        '<div class="slide-canvas" id="slide-canvas-el" style="background:' + p.masterBg + '">' +
+        '<div class="slide-title-edit" id="ppt-slide-title" contenteditable="true" style="font-family:' + p.masterTitleFont + ',sans-serif;color:' + p.masterTitleColor + '">' + escHtml(slide.title) + '</div>' +
+        '<div class="slide-body-grid">' +
+        '<div><ul class="slide-bullets">' + slide.bullets.map(function (b) { return '<li>' + escHtml(b) + '</li>'; }).join("") + '</ul>' +
+        (slide.hyperlink ? '<div class="slide-link-box">' + escHtml(slide.hyperlink) + '</div>' : '') +
+        '</div>' +
+        (mediaHtml ? '<div>' + mediaHtml + '</div>' : '') +
+        '</div>' +
+        '<div class="slide-footer"><span>' + escHtml(p.masterFooter || "(No master footer)") + '</span><span>Glen · CN565 · 1223 &nbsp;|&nbsp; Slide ' + (p.activeSlide + 1) + ' / 7</span></div>' +
+        '</div>' +
+        '<div class="notes-box"><label for="ppt-notes">Presenter Notes — Slide ' + (p.activeSlide + 1) + '</label><textarea id="ppt-notes" placeholder="Type speaker notes for this slide...">' + escHtml(slide.notes) + '</textarea></div>';
+    }
+
+    layout.innerHTML = '<div class="slide-list">' + thumbs + '</div><div class="ppt-main">' + mainHtml + '</div>';
+
+    layout.querySelectorAll("[data-sidx]").forEach(function (b) {
+      b.onclick = function () { p.activeSlide = Number(b.getAttribute("data-sidx")); renderAll(); };
+    });
+    var stEl = document.getElementById("ppt-slide-title");
+    if (stEl) stEl.onblur = function () { slide.title = stEl.textContent.trim() || slide.title; persistState(); };
+    var ntEl = document.getElementById("ppt-notes");
+    if (ntEl) ntEl.onchange = function () { pushUndo(); slide.notes = ntEl.value; renderAll(); };
+  }
+
+  /* ======================== EVIDENCE CAPTURE & VIEW ======================== */
+  function captureEvidence(kind) {
+    pushUndo();
+    var nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    var item = null;
+    if (kind === "word") {
+      var w = state.word;
+      item = {
+        id: "ev-word",
+        kind: "word",
+        title: "Evidence 1 — Word Document Production",
+        time: nowStr,
+        summary: "Layout, Styles, Proofing & Saved File Snapshot",
+        details:
+          "File: " + (w.savedAs || w.sourceName + " (unsaved)") + "\n" +
+          "Page: " + w.pageSize + " " + w.orientation + " · Margins T/B/L/R = " + w.margins.top + "/" + w.margins.bottom + "/" + w.margins.left + "/" + w.margins.right + " cm\n" +
+          "Columns: " + w.columns + " (" + w.colSpacing + " cm)\n" +
+          "Title Style: " + w.titleFont + ", " + w.titleSize + "pt, " + w.titleColor + "\n" +
+          "Body Style: " + w.bodyFont + ", " + w.bodySize + "pt\n" +
+          "Proofing: " + countProofingFixed() + "/4 fixed · Image: " + (w.imageInserted ? w.imageWidthCm + "cm " + w.imageWrap : "None") + " · Chart: " + (w.chartInserted ? w.chartTitle : "None")
+      };
+    } else if (kind === "access") {
+      var a = state.access;
+      item = {
+        id: "ev-access",
+        kind: "access",
+        title: "Evidence 2 — Access Query Design & Relationship",
+        time: nowStr,
+        summary: "UnpaidLongStay Criteria & 1-to-Many Join",
+        details:
+          "Database: " + (a.savedAs || "Unsaved") + "\n" +
+          "Relationship: " + (a.relationshipCreated ? "Hotels.HotelCode (1) → Guests.HotelCode (∞)" : "Not linked") + "\n" +
+          "Query Name: " + a.queryName + "\n" +
+          "Criteria: Nights " + (a.queryNightsCrit || "(none)") + " AND Paid = " + (a.queryPaidCrit || "(none)") + "\n" +
+          "Report: " + (a.reportTitle || "None") + " (" + a.reportOrientation + ", " + a.reportSort + ")"
+      };
+    } else if (kind === "ppt") {
+      var p = state.ppt;
+      item = {
+        id: "ev-ppt",
+        kind: "ppt",
+        title: "Evidence 3 — PowerPoint Transitions, Animations & Master",
+        time: nowStr,
+        summary: "Slide Master, Fade Transition & Fly In Animation",
+        details:
+          "File: " + (p.savedAs || "Unsaved") + " · Handout: " + p.handoutLayout + (p.handoutExported ? " (PDF exported)" : "") + "\n" +
+          "Slide Master: BG " + p.masterBg + ", Title " + p.masterTitleFont + " " + p.masterTitleColor + ", Footer \"" + p.masterFooter + "\"\n" +
+          "Transition: " + p.transition + (p.transitionAll ? " (Applied to all 7 slides)" : " (Current slide only)") + "\n" +
+          "Bullet Animation: " + p.bulletAnim
+      };
+    }
+    if (!item) return;
+    state.evidence.items = state.evidence.items.filter(function (x) { return x.kind !== kind; });
+    state.evidence.items.push(item);
+    showToast("Evidence Captured", item.title + " added to Evidence.docx.");
+    renderAll();
+  }
+
+  function renderEvidence() {
+    var ev = state.evidence;
+    document.getElementById("ev-titlebar").textContent = (ev.savedAs || "Evidence.docx (Unsaved)") + " — Candidate Evidence Document";
+    document.getElementById("ev-save-status").textContent = ev.savedAs ? "Saved as " + ev.savedAs : "Not saved yet";
+
+    var pane = document.getElementById("evidence-pane");
+    var headerBox =
+      '<div class="card-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+      '<div><strong>Candidate Evidence Document Header:</strong> Glen &bull; Centre CN565 &bull; Candidate 1223</div>' +
+      '<span class="tabular" style="font-size:11.5px;color:' + (ev.savedAs ? "var(--good)" : "var(--warn)") + '">' + (ev.savedAs ? "Saved: " + ev.savedAs : "Unsaved") + '</span></div>';
+
+    if (!ev.items.length) {
+      pane.innerHTML = headerBox + '<p style="color:var(--muted)">No evidence screenshots captured yet. Use <strong>Capture evidence</strong> in Word, Access, or PowerPoint, or click the capture buttons in the ribbon above.</p>';
+      return;
+    }
+
+    pane.innerHTML = headerBox + '<div class="ev-grid">' + ev.items.map(function (it) {
+      return '<div class="ev-card"><div class="ev-card-h"><span>' + escHtml(it.title) + '</span><span class="tabular" style="font-size:10.5px;opacity:.85">' + escHtml(it.time) + '</span></div>' +
+        '<div class="ev-card-b"><strong>' + escHtml(it.summary) + '</strong><pre>' + escHtml(it.details) + '</pre></div></div>';
+    }).join("") + '</div>';
+  }
+
+  /* ======================== APP SWITCHING & SAVE AS ======================== */
+  function switchApp(app) {
+    if (app === "qpaper") {
+      var sb = document.getElementById("qp-sidebar");
+      sb.classList.toggle("mobile-hidden");
+      sb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
+    state.activeApp = app;
+    if (app === "word") state.activeSection = "A";
+    else if (app === "access") state.activeSection = "B";
+    else if (app === "ppt") state.activeSection = "C";
+
+    document.querySelectorAll(".app-view").forEach(function (v) {
+      v.classList.toggle("active", v.id === "view-" + app);
+    });
+    document.querySelectorAll(".dock-btn[data-app]").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-app") === app);
+    });
+    document.querySelectorAll(".tb-btn[data-quick-app]").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-quick-app") === app);
+    });
+    renderAll();
+  }
+
+  function openSaveAs(target, suggested) {
+    pendingSaveTarget = target;
+    var inp = document.getElementById("saveas-input");
+    inp.value = suggested;
+    document.getElementById("saveas-modal").classList.add("open");
+    setTimeout(function () { inp.focus(); inp.select(); }, 40);
+  }
+
+  /* ======================== SUBMIT MARKING BREAKDOWN MODAL ======================== */
+  function openSubmitModal() {
+    var ev = evaluateTasks();
+    var body = document.getElementById("submit-modal-body");
+    var pctScore = Math.round((ev.totalScore / 70) * 100);
+    var html =
+      '<div class="score-summary-grid">' +
+      '<div class="sum-box"><div class="k">TOTAL SCORE</div><div class="v tabular">' + ev.totalScore + ' / 70</div></div>' +
+      '<div class="sum-box"><div class="k">SECTION A (WORD)</div><div class="v tabular">' + ev.secScores.A + ' / 30</div></div>' +
+      '<div class="sum-box"><div class="k">SECTION B (ACCESS)</div><div class="v tabular">' + ev.secScores.B + ' / 20</div></div>' +
+      '<div class="sum-box"><div class="k">SECTION C (PPT)</div><div class="v tabular">' + ev.secScores.C + ' / 20</div></div>' +
+      '</div>' +
+      '<p style="margin:0 0 12px;font-size:12.5px;color:var(--ink-2)">Candidate: <strong>Glen</strong> (Centre CN565 &bull; Candidate 1223) &mdash; Overall: <strong>' + pctScore + '%</strong> (' + ev.doneCount + ' of ' + ev.totalTasks + ' tasks verified).</p>';
+
+    SECTIONS.forEach(function (sec) {
+      html += '<h4 style="margin:12px 0 6px;color:var(--navy)">' + escHtml(sec.title) + ' (' + ev.secScores[sec.id] + ' / ' + sec.marks + ' marks)</h4>';
+      html += '<table class="data-table"><thead><tr><th>Task</th><th>Criterion</th><th>Status</th><th>Marks</th></tr></thead><tbody>';
+      sec.tasks.forEach(function (t) {
+        var ok = !!ev.results[t.id];
+        html += '<tr><td class="tabular"><strong>' + t.id + '</strong></td><td>' + escHtml(t.text) + '</td>' +
+          '<td style="color:' + (ok ? "var(--good)" : "var(--bad)") + ';font-weight:700">' + (ok ? "PASS" : "MISSING") + '</td>' +
+          '<td class="tabular">' + (ok ? t.marks : 0) + ' / ' + t.marks + '</td></tr>';
+      });
+      html += '</tbody></table>';
+    });
+
+    body.innerHTML = html;
+    document.getElementById("submit-modal").classList.add("open");
+  }
+
+  /* ======================== TIMER ======================== */
+  function formatTime(sec) {
+    var s = Math.max(0, Math.floor(sec));
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var r = s % 60;
+    return [h, m, r].map(function (n) { return (n < 10 ? "0" : "") + n; }).join(":");
+  }
+
+  function tickTimer() {
+    document.getElementById("timer-val").textContent = formatTime(state.secondsRemaining);
+    document.getElementById("btn-timer-toggle").textContent = state.timerRunning ? "Pause" : "Resume";
+  }
+
+  setInterval(function () {
+    if (state.timerRunning && state.secondsRemaining > 0) {
+      state.secondsRemaining--;
+      tickTimer();
+      if (state.secondsRemaining % 10 === 0) persistState();
+    }
+  }, 1000);
+
+  /* ======================== MASTER RENDER ======================== */
+  function renderAll() {
+    var evalData = evaluateTasks();
+    renderHeaderAndSidebar(evalData);
+    renderWord();
+    renderExplorer();
+    renderAccess();
+    renderPpt();
+    renderEvidence();
+    updateUndoButtons();
+    tickTimer();
+    persistState();
+  }
+
+  /* ======================== EVENT WIRING ======================== */
+  document.querySelectorAll(".dock-btn[data-app]").forEach(function (b) {
+    b.addEventListener("click", function () { switchApp(b.getAttribute("data-app")); });
+  });
+  document.querySelectorAll(".tb-btn[data-quick-app]").forEach(function (b) {
+    b.addEventListener("click", function () { switchApp(b.getAttribute("data-quick-app")); });
+  });
+  document.querySelectorAll(".qp-sec-tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sec = b.getAttribute("data-sec");
+      state.activeSection = sec;
+      state.collapsedSections[sec] = false;
+      switchApp(sec === "A" ? "word" : sec === "B" ? "access" : "ppt");
+      var box = document.querySelector('[data-sec-box="' + sec + '"]');
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  document.querySelectorAll("#word-ribbon-tabs .rtab").forEach(function (b) {
+    b.addEventListener("click", function () { state.wordTab = b.getAttribute("data-wtab"); renderAll(); });
+  });
+  document.querySelectorAll("#acc-ribbon-tabs .rtab").forEach(function (b) {
+    b.addEventListener("click", function () { state.accTab = b.getAttribute("data-atab"); renderAll(); });
+  });
+  document.querySelectorAll("#ppt-ribbon-tabs .rtab").forEach(function (b) {
+    b.addEventListener("click", function () { state.pptTab = b.getAttribute("data-ptab"); renderAll(); });
+  });
+  document.querySelectorAll("#view-explorer .nav-item").forEach(function (b) {
+    b.addEventListener("click", function () { state.explorerFolder = b.getAttribute("data-folder"); renderExplorer(); });
+  });
+
+  /* Direct canvas editing in Word */
+  document.getElementById("doc-title").addEventListener("input", function (e) {
+    state.word.titleText = e.target.textContent;
+    persistState();
+  });
+  document.getElementById("doc-body").addEventListener("blur", function (e) {
+    var ps = Array.prototype.slice.call(e.target.querySelectorAll("p")).map(function (p) { return p.textContent.trim(); }).filter(Boolean);
+    if (ps.length) {
+      state.word.paragraphs = ps;
+      renderAll();
+    }
+  });
+
+  /* Word inspector buttons */
+  document.getElementById("btn-word-capture").addEventListener("click", function () { captureEvidence("word"); });
+  document.getElementById("btn-word-quick-save").addEventListener("click", function () {
+    pushUndo();
+    state.word.savedAs = "D_Winter.docx";
+    showToast("Saved Word Document", "D_Winter.docx saved in Candidate Work.");
+    renderAll();
+  });
+
+  /* Evidence ribbon buttons */
+  document.getElementById("btn-ev-save").addEventListener("click", function () { openSaveAs("evidence", state.evidence.savedAs || "Evidence.docx"); });
+  document.getElementById("btn-ev-cap-word").addEventListener("click", function () { captureEvidence("word"); });
+  document.getElementById("btn-ev-cap-acc").addEventListener("click", function () { captureEvidence("access"); });
+  document.getElementById("btn-ev-cap-ppt").addEventListener("click", function () { captureEvidence("ppt"); });
+
+  /* Guided hint & Check current section */
+  document.getElementById("btn-guided-hint").addEventListener("click", function () {
+    var ev = evaluateTasks();
+    var sec = SECTIONS.find(function (s) { return s.id === state.activeSection; }) || SECTIONS[0];
+    var nextTask = sec.tasks.find(function (t) { return !ev.results[t.id]; });
+    if (!nextTask) {
+      showToast("Section " + sec.id + " Complete", "Every task in " + sec.title + " is verified!");
+      return;
+    }
+    state.collapsedSections[sec.id] = false;
+    state.openHints[nextTask.id] = true;
+    renderAll();
+    var el = document.getElementById("task-" + nextTask.id);
+    if (el) {
+      el.classList.add("highlight");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { el.classList.remove("highlight"); }, 1800);
+    }
+  });
+
+  document.getElementById("btn-check-section").addEventListener("click", function () {
+    var ev = evaluateTasks();
+    var sec = SECTIONS.find(function (s) { return s.id === state.activeSection; }) || SECTIONS[0];
+    var passed = sec.tasks.filter(function (t) { return ev.results[t.id]; }).length;
+    renderAll();
+    showToast(
+      sec.title + ": " + ev.secScores[sec.id] + " / " + sec.marks + " marks",
+      passed + " of " + sec.tasks.length + " tasks verified. Total paper score: " + ev.totalScore + " / 70."
+    );
+  });
+
+  /* Save / Undo / Redo taskbar */
+  document.getElementById("tb-save").addEventListener("click", function () {
+    if (state.activeApp === "word") openSaveAs("word", state.word.savedAs || "D_Winter.docx");
+    else if (state.activeApp === "access") openSaveAs("access", state.access.savedAs || "D_Guests.accdb");
+    else if (state.activeApp === "ppt") openSaveAs("ppt", state.ppt.savedAs || "D_Winter.pptx");
+    else openSaveAs("evidence", state.evidence.savedAs || "Evidence.docx");
+  });
+
+  document.getElementById("tb-undo").addEventListener("click", function () {
+    if (!undoStack.length) return;
+    redoStack.push(JSON.stringify({ word: state.word, access: state.access, ppt: state.ppt, evidence: state.evidence }));
+    var prev = JSON.parse(undoStack.pop());
+    state.word = prev.word; state.access = prev.access; state.ppt = prev.ppt; state.evidence = prev.evidence;
+    renderAll();
+  });
+
+  document.getElementById("tb-redo").addEventListener("click", function () {
+    if (!redoStack.length) return;
+    undoStack.push(JSON.stringify({ word: state.word, access: state.access, ppt: state.ppt, evidence: state.evidence }));
+    var next = JSON.parse(redoStack.pop());
+    state.word = next.word; state.access = next.access; state.ppt = next.ppt; state.evidence = next.evidence;
+    renderAll();
+  });
+
+  /* Topbar actions */
+  document.getElementById("btn-mode").addEventListener("click", function () {
+    state.mode = state.mode === "Practice" ? "Exam" : "Practice";
+    renderAll();
+  });
+  document.getElementById("btn-timer-toggle").addEventListener("click", function () {
+    state.timerRunning = !state.timerRunning;
+    tickTimer();
+    persistState();
+  });
+  document.getElementById("btn-submit").addEventListener("click", openSubmitModal);
+  document.getElementById("btn-restart").addEventListener("click", function () {
+    document.getElementById("restart-modal").classList.add("open");
+  });
+  document.getElementById("btn-confirm-restart").addEventListener("click", function () {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    state = createDefaultState();
+    undoStack = [];
+    redoStack = [];
+    document.getElementById("restart-modal").classList.remove("open");
+    switchApp("word");
+    showToast("Session Reset", "Set D — Winter Resort restored to 2 / 70 starting state.");
+  });
+  document.getElementById("btn-confirm-saveas").addEventListener("click", function () {
+    var name = document.getElementById("saveas-input").value.trim();
+    if (!name) return;
+    pushUndo();
+    if (pendingSaveTarget === "word") state.word.savedAs = name;
+    else if (pendingSaveTarget === "access") state.access.savedAs = name;
+    else if (pendingSaveTarget === "ppt") state.ppt.savedAs = name;
+    else if (pendingSaveTarget === "evidence") state.evidence.savedAs = name;
+    document.getElementById("saveas-modal").classList.remove("open");
+    showToast("File Saved", name + " saved to Candidate Work.");
+    renderAll();
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.getElementById(b.getAttribute("data-close-modal")).classList.remove("open");
+    });
+  });
+
+  /* Initialize active app view & render */
+  switchApp(state.activeApp || "word");
+})();
+</script>
+<script src="../assets/site-nav.js"></script>
+</body>
+</html>

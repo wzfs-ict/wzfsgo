@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 8 Final Exam — HTML, CSS &amp; JavaScript | Mr. Joshua's ICT</title>
-<meta name="description" content="Grade 8 Fall 2026 ICT Final Exam study and practice guide covering HTML, CSS and JavaScript (70% of the exam), with live code sandboxes, MCQs, code drills and EN/한국어 flashcards.">
+<title>Grade 8 Web Development Studio — HTML, CSS &amp; JavaScript | Mr. Joshua's ICT</title>
+<meta name="description" content="Grade 8 ICT canonical Web Development studio (AY 2026–27): HTML, CSS &amp; JavaScript study guide, interactive HTML/CSS Quest, Make It React JS Lab, MCQs, code drills and EN/한국어 flashcards.">
 <link rel="stylesheet" href="practice.css">
 <link rel="stylesheet" href="../study-guides/study-guides.css">
 </head>
@@ -12,14 +12,13 @@
 
 <header class="banner">
   <div class="wrap">
-    <a class="home" href="../finals.html#g8">← Back to Fall 2026 Final Exams Hub</a>
-    <div class="eyebrow" style="margin-top:10px">G R A D E &nbsp; 8 &nbsp; I C T &nbsp; · &nbsp; F A L L &nbsp; 2 0 2 6 &nbsp; F I N A L &nbsp; E X A M</div>
-    <h1>HTML, CSS &amp; JavaScript — Study &amp; Practice Guide</h1>
-    <div class="ko">8학년 기말고사 핵심 범위 · HTML · CSS · JavaScript (시험의 70%)</div>
+    <a class="home" href="../middle.html">&larr; Grade 8 Pathway</a>
+    <div class="eyebrow" style="margin-top:10px">G R A D E &nbsp; 8 &nbsp; I C T &nbsp; · &nbsp; W E B &nbsp; D E V E L O P M E N T &nbsp; S T U D I O &nbsp; (A Y &nbsp; 2 0 2 6 – 2 7)</div>
+    <h1>HTML, CSS &amp; JavaScript — Web Development Studio</h1>
+    <div class="ko">8학년 웹 개발 통합 학습실 · HTML · CSS · JavaScript (IGCSE Unit 21 기초)</div>
     <div class="meta">
-      <span class="chip">Exam: Mon 4 Jan · 8:15 am (Period 1)</span>
-      <span class="chip">70% HTML, CSS &amp; JS</span>
-      <span class="chip">30% Vector Graphics (Inkscape)</span>
+      <span class="chip">AY 2026–27 · IGCSE Unit 21 Foundation</span>
+      <span class="chip">Study Guide · HTML/CSS Quest · Make It React JS Lab</span>
       <span class="chip">Mr Glen Joshua · WZFS</span>
     </div>
   </div>
@@ -268,6 +267,7 @@ for (let i = 1; i &lt;= 5; i++) {
       box.textContent = "Clicks so far: " + clicks;
     }
   </script>
+<script src="../assets/site-nav.js"></script>
 </body>
 </html></script>
 
@@ -497,5 +497,17 @@ window.PRACTICE = {
 };
 </script>
 <script src="practice.js"></script>
+<script src="../assets/eal-bar.js"></script>
+<script>
+window.STUDIO_TABS = {
+  defaultTab: "guide",
+  tabs: [
+    { id: "guide", label: "Study Guide & Live Sandbox" },
+    { id: "html-css-quest", label: "HTML & CSS AO Quest", src: "modules/g8-html-css-quest.html?embed=1" },
+    { id: "js-quest", label: "JavaScript Quest & Make It React", src: "modules/g8-js-quest.html?embed=1" }
+  ]
+};
+</script>
+<script src="../assets/studio-tabs.js"></script>
 </body>
 </html>

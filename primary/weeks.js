@@ -38,9 +38,9 @@
     return "#475569";
   }
 
-  var SHOW_ICON = {
-    "Gallery walk": "🖼️", "Predict and Run": "🤔", "Human micro:bit": "🧍", "Class vote": "✋",
-    "Bug swap": "🐞", "One-minute demo": "⏱️", "Simple test": "✅"
+  var SHOW_TAG = {
+    "Gallery walk": "Share", "Predict and Run": "Test", "Human micro:bit": "Act", "Class vote": "Vote",
+    "Bug swap": "Debug", "One-minute demo": "Demo", "Simple test": "Check"
   };
 
   function store(k, v) {
@@ -64,19 +64,19 @@
       }).join("");
       card.innerHTML =
         '<div class="wk-head"><span class="wk-num">Week ' + w.week + '</span><span class="wk-date">' + range(w.week) + "</span>" +
-        (w.week === now ? '<span class="badge now">⭐ THIS WEEK</span>' : "") +
-        (w.check ? '<span class="badge check">✅ CHECK WEEK</span>' : "") + "</div>" +
+        (w.week === now ? '<span class="badge now">THIS WEEK</span>' : "") +
+        (w.check ? '<span class="badge check">CHECK WEEK</span>' : "") + "</div>" +
         '<div class="wk-body">' +
           '<div><h3 class="wk-title">' + esc(w.task) + '</h3><span class="concept">' + esc(w.concept) + "</span></div>" +
           '<ol class="three">' + w.steps.map(function (s, i) { return "<li><b>" + (i + 1) + "</b><span>" + esc(s) + "</span></li>"; }).join("") + "</ol>" +
           '<div><div class="lbl">Blocks</div><div class="chips">' + chips + "</div></div>" +
           '<div class="say">' + esc(w.stem) + "</div>" +
           '<div class="row2">' +
-            '<div class="mini show"><div class="lbl">Show time</div>' + (SHOW_ICON[w.showcase] || "⭐") + " " + esc(w.showcase) + "</div>" +
+            '<div class="mini show"><div class="lbl">Show time (' + (SHOW_TAG[w.showcase] || "Show") + ')</div>' + esc(w.showcase) + "</div>" +
             '<div class="mini bible"><div class="lbl">' + esc(w.ref) + "</div>" + esc(w.verse) + "</div>" +
           "</div>" +
           '<div class="self" role="group" aria-label="How did I do?">' +
-            '<button type="button" data-v="got">😀 Got it</button><button type="button" data-v="nearly">🙂 Nearly</button><button type="button" data-v="not">😟 Not yet</button>' +
+            '<button type="button" data-v="got">Got it</button><button type="button" data-v="nearly">Nearly</button><button type="button" data-v="not">Not yet</button>' +
           "</div>" +
         "</div>";
       var btns = card.querySelectorAll(".self button");

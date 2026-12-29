@@ -49,7 +49,7 @@
     <a href="#s-cards">Flashcards</a>
     <span class="sep"></span>
     <a class="prac" href="../finals.html#g8">Fall Finals (Web + Inkscape)</a>
-    <a class="prac" href="g8-practical-ao-lab.html">G8 AO Sort</a>
+    <a class="prac" href="#ao-lab">G8 AO Sort</a>
     <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
   </div>
 </nav>
@@ -416,5 +416,17 @@ window.PRACTICE = {
   });
 })();
 </script>
+<script src="../assets/eal-bar.js"></script>
+<script>
+window.STUDIO_TABS = {
+  defaultTab: "spring",
+  tabs: [
+    { id: "spring", label: "Spreadsheets & Python Lab" },
+    { id: "ao-lab", label: "AO Card Sort & Paperless Naming", src: "modules/g8-practical-ao-lab.html?embed=1" }
+  ]
+};
+</script>
+<script src="../assets/studio-tabs.js"></script>
+<script src="../assets/site-nav.js"></script>
 </body>
 </html>

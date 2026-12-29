@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 8 Vector Graphics Practice</title>
-<meta name="description" content="Grade 8 ICT study and practice guide: Vector Graphics in Inkscape, the foundation for Cambridge IGCSE ICT 0417 Unit 12 Images. Notes, MCQ practice, SVG code blanks and a mock test.">
+<title>Grade 8 Vector Graphics Studio — Guide, Tasks, AO Lab &amp; Mock | Mr. Joshua's ICT</title>
+<meta name="description" content="Grade 8 ICT canonical Vector Graphics studio in Inkscape (IGCSE 0417 Unit 12 foundation): full guide, weekly tasks, SVG inspector &amp; AO sort, and timed mock test.">
 <link rel="stylesheet" href="practice.css">
 </head>
 <body>
 
 <header class="banner">
   <div class="wrap">
-    <a class="home" href="../middle.html">← Middle School ICT</a>
-    <div class="eyebrow" style="margin-top:10px">G R A D E &nbsp; 8 &nbsp; · &nbsp; U N I T &nbsp; 1 2 &nbsp; F O U N D A T I O N</div>
-    <h1>Vector Graphics — Study &amp; Practice Guide</h1>
-    <div class="ko">벡터 그래픽 — 학습 및 연습 가이드</div>
+    <a class="home" href="../middle.html">&larr; Grade 8 Pathway</a>
+    <div class="eyebrow" style="margin-top:10px">G R A D E &nbsp; 8 &nbsp; I C T &nbsp; · &nbsp; V E C T O R &nbsp; G R A P H I C S &nbsp; S T U D I O</div>
+    <h1>Vector Graphics — Study Guide, Tasks, AO Lab &amp; Mock</h1>
+    <div class="ko">벡터 그래픽 통합 학습실 — 가이드 · 주간 과제 · AO 실습 · 모의고사</div>
     <div class="meta">
-      <span class="chip">Cambridge IGCSE ICT 0417 · Unit 12 Images</span>
+      <span class="chip">Cambridge IGCSE ICT 0417 · Unit 12 Foundation</span>
       <span class="chip">Software: Inkscape</span>
-      <span class="chip">Test: 35 minutes</span>
+      <span class="chip">Guide · Weekly Tasks · AO Lab · Timed Mock</span>
       <span class="chip">Mr Glen Joshua · WZFS <span id="year">2026–27</span></span>
     </div>
   </div>
@@ -43,8 +43,8 @@
     <a class="prac" href="#p-howto">How to answer</a>
     <a class="prac" href="#p-written">Written</a>
     <a class="prac" href="#p-mock">Mock Test</a>
-    <a class="prac" href="grade8-tasks.html">Weekly tasks</a>
-    <a class="prac" href="grade8-mock.html">⏱ Timed mock</a>
+    <a class="prac" href="#tasks">Weekly tasks</a>
+    <a class="prac" href="#mock">Timed mock</a>
     <a class="prac" href="#p-cards">Flashcards</a>
     <button class="theme-btn" type="button" aria-label="Toggle dark mode">◐</button>
   </div>
@@ -59,8 +59,8 @@
 
   <div id="progress" class="progress-panel" aria-live="polite"></div>
   <div class="grid two" style="margin-top:12px">
-    <a class="card" href="grade8-tasks.html" style="text-decoration:none;color:inherit"><h3 style="margin-top:0">Weekly practice tasks</h3><p>Weeks 1–7 missions in Inkscape — steps to tick, files to save, exit tickets with answers.</p></a>
-    <a class="card" href="grade8-mock.html" style="text-decoration:none;color:inherit"><h3 style="margin-top:0">⏱ Mock test — theory + practical</h3><p>Section A Theory (multiple choice + written answers) and Section B Practical (the real 35-minute test format). Take the full mock, or theory only or practical only. Two versions, a grade at the end.</p></a>
+    <a class="card" href="#tasks" style="text-decoration:none;color:inherit"><h3 style="margin-top:0">Weekly practice tasks</h3><p>Weeks 1–7 missions in Inkscape — steps to tick, files to save, exit tickets with answers.</p></a>
+    <a class="card" href="#mock" style="text-decoration:none;color:inherit"><h3 style="margin-top:0">Mock test — theory + practical</h3><p>Section A Theory (multiple choice + written answers) and Section B Practical (the real 35-minute test format). Take the full mock, or theory only or practical only. Two versions, a grade at the end.</p></a>
   </div>
 
   <div class="grid two" style="margin-top:12px">
@@ -1083,6 +1083,19 @@ window.PRACTICE = {
 };
 </script>
 <script src="practice.js"></script>
+<script src="../assets/eal-bar.js"></script>
+<script>
+window.STUDIO_TABS = {
+  defaultTab: "guide",
+  tabs: [
+    { id: "guide", label: "Study Guide & SVG Labs" },
+    { id: "tasks", label: "Weekly Practice Tasks", src: "modules/grade8-tasks.html?embed=1" },
+    { id: "ao-lab", label: "AO Card Sort & SVG Inspector", src: "modules/g8-practical-ao-lab.html?embed=1" },
+    { id: "mock", label: "Timed Mock Test", src: "modules/grade8-mock.html?embed=1" }
+  ]
+};
+</script>
+<script src="../assets/studio-tabs.js"></script>
 <script>
 document.querySelectorAll(".howto-ta").forEach(function(t){
   var k="wzfs-g8-howto-"+t.dataset.key;
@@ -1090,5 +1103,6 @@ document.querySelectorAll(".howto-ta").forEach(function(t){
   t.addEventListener("input",function(){ try{ localStorage.setItem(k,t.value); }catch(e){} });
 });
 </script>
+<script src="../assets/site-nav.js"></script>
 </body>
 </html>
