@@ -52,6 +52,7 @@
 
     /* Grade 10 */
     { path: "grade10.html", title: "Grade 10 Pathway Hub (Year 2 · Zone 4)", group: "Grade 10 (IGCSE Year 2)", meta: "0417/13, 22, 32", tags: "grade 10 g10 pathway zone 4" },
+    { path: "practice/g10-network-3d-lab.html", title: "Unit 4 — 3D Network Topology & Data Packet Simulator", group: "Grade 10 (IGCSE Year 2)", meta: "Paper 13 · Interactive 3D Lab", tags: "3d network topology packet switch router firewall star bus ring mesh lan wan cloud unit 4 section 4 g10" },
     { path: "practice/unit21-web.html", title: "Unit 21 — Website Authoring Studio + AO Quest", group: "Grade 10 (IGCSE Year 2)", meta: "Paper 32 · 14-Mission Live Lab", tags: "unit 21 web html css tables video metatags ao quest" },
     { path: "practice/paper3.html", title: "Paper 32 Formula Lab & Weihai Cycle Hire Web Lab", group: "Grade 10 (IGCSE Year 2)", meta: "Unit 20 & 21 · Interactive Drills", tags: "paper 3 spreadsheets vlookup xlookup sumifs countifs weihai" },
     { path: "practice/databases.html", title: "Unit 18 — Databases Interactive Query Lab", group: "Grade 10 (IGCSE Year 2)", meta: "Paper 22 · SQL / Query Drills", tags: "unit 18 databases access primary key relationship query report" },
