@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G10 ICT — 3D Network Topology &amp; Data Packet Lab</title>
+    <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #0ea5e9;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; background: var(--background); color: var(--foreground); }
+    canvas { touch-action: none; }
+    .max-w-7xl { max-width: 1280px; } .mx-auto { margin-left: auto; margin-right: auto; }
+    .p-2 { padding: 8px; } .p-2\.5 { padding: 10px; } .p-3 { padding: 12px; } .p-3\.5 { padding: 14px; } .p-4 { padding: 16px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; } .px-3 { padding-left: 12px; padding-right: 12px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; } .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pr-1 { padding-right: 4px; } .pl-4 { padding-left: 18px; }
+    .m-0 { margin: 0; } .mt-0\.5 { margin-top: 2px; } .mt-1 { margin-top: 4px; } .mb-1\.5 { margin-bottom: 6px; } .mb-2 { margin-bottom: 8px; } .mr-1 { margin-right: 4px; } .ml-auto { margin-left: auto; }
+    .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; } .space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; }
+    .flex { display: flex; } .flex-1 { flex: 1 1 0%; } .flex-wrap { flex-wrap: wrap; } .items-center { align-items: center; } .items-start { align-items: flex-start; } .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; }
+    .grid { display: grid; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    @media (min-width: 640px) { .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sm\:p-4 { padding: 16px; } .sm\:text-lg { font-size: 1.125rem; } }
+    @media (min-width: 1024px) { .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } .lg\:col-span-8 { grid-column: span 8 / span 8; } .lg\:col-span-4 { grid-column: span 4 / span 4; } }
+    .w-full { width: 100%; } .h-full { height: 100%; } .w-44 { width: 11rem; } .w-20 { width: 5rem; } .w-7 { width: 28px; } .h-7 { height: 28px; } .w-2\.5 { width: 10px; } .h-2\.5 { height: 10px; } .min-w-0 { min-width: 0; }
+    .max-h-36 { max-height: 9rem; } .max-h-80 { max-height: 22rem; } .overflow-hidden { overflow: hidden; } .overflow-y-auto { overflow-y: auto; }
+    .relative { position: relative; } .absolute { position: absolute; } .top-3 { top: 12px; } .left-3 { left: 12px; } .bottom-3 { bottom: 12px; } .right-3 { right: 12px; }
+    .block { display: block; } .inline-block { display: inline-block; } .hidden { display: none !important; } .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .pointer-events-none { pointer-events: none; } .cursor-pointer { cursor: pointer; } .cursor-grab { cursor: grab; }
+    .rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-lg { border-radius: 8px; } .rounded-xl { border-radius: 12px; } .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); } .border-t { border-top: 1px solid var(--border); } .border-b { border-bottom: 1px solid var(--border); }
+    .bg-\[var\(--background\)\] { background: var(--background); } .bg-\[var\(--card\)\] { background: var(--card); }
+    .bg-\[var\(--card\)\]\/90 { background: rgba(30,41,59,0.92); } .bg-\[var\(--background\)\]\/60 { background: rgba(15,23,42,0.65); }
+    .bg-\[var\(--primary\)\] { background: var(--primary); } .bg-\[var\(--success\)\]\/15 { background: rgba(34,197,94,0.18); } .bg-\[var\(--success\)\]\/10 { background: rgba(34,197,94,0.10); } .bg-\[var\(--error\)\]\/15 { background: rgba(239,68,68,0.18); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); } .border-\[var\(--success\)\] { border-color: var(--success); } .border-\[var\(--error\)\] { border-color: var(--error); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); } .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); } .text-\[var\(--primary\)\] { color: var(--primary); } .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); } .text-\[var\(--success\)\] { color: var(--success); } .text-\[var\(--warning\)\] { color: var(--warning); } .text-\[var\(--error\)\] { color: var(--error); }
+    .text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+    .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .uppercase { text-transform: uppercase; } .tracking-wider { letter-spacing: 0.05em; } .leading-relaxed { line-height: 1.55; } .leading-snug { line-height: 1.35; } .text-left { text-align: left; } .break-all { word-break: break-word; }
+    .list-disc { list-style-type: disc; } .opacity-65 { opacity: 0.65; }
+    button, input, select { color: inherit; font-family: inherit; }
+    button:hover { opacity: 0.92; }
+    .tab-btn[aria-selected="true"], .topo-btn[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto p-3 sm:p-4 space-y-3">
+
+        <nav style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px;font-size:12px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <a href="../grade10.html" style="color:var(--primary);text-decoration:none;font-weight:600">&larr; Grade 10 Pathway</a>
+        <a href="index.html" style="color:var(--muted-foreground);text-decoration:none">Practice Labs</a>
+        <a href="../study-guides/units3-5.html#u4" style="color:var(--muted-foreground);text-decoration:none">Unit 4 Notes</a>
+      </div>
+      <span style="color:var(--muted-foreground)">IGCSE ICT 0417 (2026&ndash;2028) &middot; Section 4: Networks</span>
+    </nav>
+
+    <!-- Top Header & Student Name / Report Bar -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">IGCSE ICT · G10</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">3D Network Topology &amp; Data Packet Lab</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          Drag to orbit in 3D · Scroll to zoom · Click any device to inspect · Simulate packets, firewalls &amp; faults
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+          <span class="sr-only">Student name</span>
+          <input
+            id="studentName"
+            type="text"
+            maxlength="50"
+            placeholder="Student Name (이름 입력)"
+            class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] w-44"
+          />
+        </label>
+        <button
+          id="exportReportBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer"
+        >
+          Save Report (.txt)
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace: 3D Viewport + Side Inspector/Mission Panel -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+
+      <!-- Left / Center: 3D Canvas & Simulation Controls -->
+      <section class="lg:col-span-8 space-y-3 min-w-0">
+
+        <!-- Topology & Simulation Toolbar -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Network topology">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Topology:</span>
+              <button type="button" class="topo-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-topo="star" aria-pressed="true">Star + Cloud</button>
+              <button type="button" class="topo-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-topo="bus" aria-pressed="false">Bus</button>
+              <button type="button" class="topo-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-topo="ring" aria-pressed="false">Ring</button>
+              <button type="button" class="topo-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-topo="mesh" aria-pressed="false">Mesh</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="camIso" type="button" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer">3D Orbit</button>
+              <button id="camTop" type="button" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer">Top View</button>
+              <button id="autoSpinBtn" type="button" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:opacity-80 cursor-pointer" aria-pressed="false">Auto-Spin: Off</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]">
+            <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] min-w-0">
+              <span>Scenario:</span>
+              <select id="scenarioSel" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="https">HTTPS Web Request (PC-1 → Cloud, 3 packets)</option>
+                <option value="lan">Local LAN File Share (PC-1 → File Server)</option>
+                <option value="attack">Malicious Port Scan (Cloud → PC-2 · Firewall Test)</option>
+                <option value="broadcast">Peer Message (PC-1 → PC-4)</option>
+              </select>
+            </label>
+
+            <button id="sendPacketBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              Send Packets
+            </button>
+
+            <button id="firewallToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              Firewall: ON
+            </button>
+
+            <button id="faultToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              Cable Fault: OFF
+            </button>
+
+            <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] ml-auto">
+              <span>Speed</span>
+              <input id="speedSlider" type="range" min="0.4" max="2.2" step="0.2" value="1" class="w-20 accent-[var(--primary)]" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Canvas Container -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden relative">
+          <div class="relative w-full" style="height: 440px;">
+            <canvas id="sceneCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing" aria-label="Interactive 3D network topology and data packet simulator"></canvas>
+
+            <!-- Floating HUD Badges -->
+            <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pointer-events-none">
+              <span id="hudTopoBadge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--card)]/90 border border-[var(--border)] backdrop-blur-xs">Star + Cloud Gateway</span>
+              <span id="hudFwBadge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--card)]/90 border border-[var(--border)] backdrop-blur-xs">Firewall Active</span>
+              <span id="hudFaultBadge" class="hidden px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--card)]/90 border border-[var(--border)] backdrop-blur-xs">Link Fault Simulated</span>
+            </div>
+
+            <!-- Zoom Controls -->
+            <div class="absolute bottom-3 right-3 flex items-center gap-1">
+              <button id="zoomOutBtn" type="button" aria-label="Zoom out" class="w-7 h-7 rounded-lg text-xs font-bold bg-[var(--card)]/90 border border-[var(--border)] hover:opacity-80 cursor-pointer">−</button>
+              <button id="zoomInBtn" type="button" aria-label="Zoom in" class="w-7 h-7 rounded-lg text-xs font-bold bg-[var(--card)]/90 border border-[var(--border)] hover:opacity-80 cursor-pointer">+</button>
+            </div>
+
+            <!-- Legend -->
+            <div class="absolute bottom-3 left-3 flex flex-wrap items-center gap-2 text-xs bg-[var(--card)]/90 border border-[var(--border)] rounded-lg px-2.5 py-1 pointer-events-none">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#38bdf8"></span>Data Packet</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#ef4444"></span>Threat / Blocked</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#22c55e"></span>Delivered / ACK</span>
+            </div>
+          </div>
+
+          <!-- Live Packet Structure Bar (Header | Payload | Trailer) -->
+          <div class="border-t border-[var(--border)] p-3 bg-[var(--background)]/60">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold">Live Data Packet Structure (IGCSE Packet Switching)</span>
+              <span id="packetStatusText" class="text-xs font-mono text-[var(--muted-foreground)]">Idle — click "Send Packets" to trace live headers</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
+                <div class="font-semibold text-[var(--primary)]">1. HEADER</div>
+                <div id="pktHeader" class="font-mono text-xs text-[var(--muted-foreground)] mt-0.5 break-all">Src: 192.168.1.11 → Dst: 52.14.88.20 · Pkt #— · TCP:443</div>
+              </div>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
+                <div class="font-semibold text-[var(--success)]">2. PAYLOAD (DATA)</div>
+                <div id="pktPayload" class="font-mono text-xs text-[var(--muted-foreground)] mt-0.5 break-all">Waiting for transmission…</div>
+              </div>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
+                <div class="font-semibold text-[var(--warning)]">3. TRAILER (CRC)</div>
+                <div id="pktTrailer" class="font-mono text-xs text-[var(--muted-foreground)] mt-0.5 break-all">Checksum: — · End-of-Packet Flag</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hop-by-Hop Event Log -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Live Routing &amp; Hop-by-Hop Trace</h2>
+            <button id="clearLogBtn" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Clear log</button>
+          </div>
+          <div id="eventLog" class="space-y-1 text-xs font-mono max-h-36 overflow-y-auto pr-1">
+            <div class="text-[var(--muted-foreground)]">Ready. Select a topology or click "Send Packets" to watch MAC/IP forwarding and firewall inspection.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Tabbed Device Inspector, Topology Comparison & IGCSE Quiz -->
+      <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+        <div class="flex border-b border-[var(--border)] p-2 gap-1.5" role="tablist" aria-label="Learning panels">
+          <button type="button" role="tab" id="tabInspect" aria-selected="true" aria-controls="panelInspect" class="tab-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer transition">Inspector</button>
+          <button type="button" role="tab" id="tabCompare" aria-selected="false" aria-controls="panelCompare" class="tab-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer transition">Topologies</button>
+          <button type="button" role="tab" id="tabQuiz" aria-selected="false" aria-controls="panelQuiz" class="tab-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer transition">Mission Check</button>
+        </div>
+
+        <!-- TAB 1: Device Inspector -->
+        <div id="panelInspect" role="tabpanel" class="p-3.5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="devLayerBadge" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--primary)]">Layer 3 · Gateway</span>
+              <h2 id="devTitle" class="text-base font-bold mt-1">Router (Gateway)</h2>
+            </div>
+            <span id="devAddr" class="text-xs font-mono text-[var(--muted-foreground)] bg-[var(--background)] px-2 py-1 rounded border border-[var(--border)]">192.168.1.1</span>
+          </div>
+
+          <p id="devSummary" class="text-xs leading-relaxed text-[var(--muted-foreground)]"></p>
+
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5 space-y-1.5">
+            <div class="text-xs font-bold">IGCSE Exam Key Points</div>
+            <ul id="devPoints" class="list-disc pl-4 space-y-1 text-xs text-[var(--foreground)]"></ul>
+          </div>
+
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5">
+            <div class="text-xs font-bold">School Lab Analogy</div>
+            <p id="devAnalogy" class="text-xs text-[var(--muted-foreground)] mt-1"></p>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">Quick-select a 3D device:</div>
+            <div id="deviceQuickList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Topology Comparison -->
+        <div id="panelCompare" role="tabpanel" class="hidden p-3.5 space-y-3 text-xs">
+          <div id="topoDetailsCard" class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-2">
+            <div class="font-bold text-sm" id="topoCardTitle">Star Topology (+ Cloud Gateway)</div>
+            <p id="topoCardDesc" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+            <div class="grid grid-cols-1 gap-2 pt-1">
+              <div class="rounded-md bg-[var(--card)] border border-[var(--border)] p-2">
+                <div class="font-semibold text-[var(--success)]">Advantages</div>
+                <ul id="topoPros" class="list-disc pl-4 mt-1 space-y-0.5"></ul>
+              </div>
+              <div class="rounded-md bg-[var(--card)] border border-[var(--border)] p-2">
+                <div class="font-semibold text-[var(--error)]">Disadvantages</div>
+                <ul id="topoCons" class="list-disc pl-4 mt-1 space-y-0.5"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5 space-y-1.5">
+            <div class="font-bold">Try the Fault Experiment!</div>
+            <p class="text-[var(--muted-foreground)]">
+              Switch between <b>Star</b>, <b>Bus</b>, <b>Ring</b>, and <b>Mesh</b>, turn <b>Cable Fault: ON</b>, then click <b>Send Packets</b> to watch how resilience changes in 3D.
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 3: Hands-On Missions + 5 IGCSE Quiz Questions -->
+        <div id="panelQuiz" role="tabpanel" class="hidden p-3.5 space-y-3 text-xs">
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold">Hands-on Lab Missions</span>
+              <span id="missionCountBadge" class="font-mono text-[var(--primary)] font-semibold">0/4</span>
+            </div>
+            <ul id="missionChecklist" class="space-y-1 text-xs"></ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold">IGCSE Quick Check (5 Questions)</span>
+              <span id="quizScoreBadge" class="font-mono font-semibold text-[var(--primary)]">Score: 0/5</span>
+            </div>
+            <div id="quizContainer" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    // =========================================================================
+    // 1. EDUCATIONAL CONTENT (IGCSE ICT G10 — Networks, Packets, Cloud, Security)
+    // =========================================================================
+    const DEVICE_INFO = {
+      pc1: {
+        name: "Student PC-1 (Workstation)",
+        layer: "End Device · LAN Host",
+        addr: "IP: 192.168.1.11 | MAC: AA:10:01",
+        summary: "A client workstation inside the school LAN. Its Network Interface Card (NIC) splits outgoing files into numbered data packets before transmitting them.",
+        points: [
+          "Every NIC has a unique, permanent MAC address burnt in by the manufacturer.",
+          "Receives a local IP address from the router (DHCP) to communicate across networks.",
+          "Splits data into Header + Payload + Trailer packets and reassembles incoming packets in sequence."
+        ],
+        analogy: "Like a student writing a long essay on 3 numbered postcards and dropping them in the classroom outbox."
+      },
+      pc2: {
+        name: "Student PC-2 (Workstation)",
+        layer: "End Device · LAN Host",
+        addr: "IP: 192.168.1.12 | MAC: AA:10:02",
+        summary: "A second client workstation on the LAN. Can communicate locally via the Switch or access external Cloud servers through the Router and Firewall.",
+        points: [
+          "In a Star topology, if PC-2's cable fails, other workstations keep working normally.",
+          "Protected from unsolicited incoming WAN traffic by the perimeter Firewall."
+        ],
+        analogy: "Another student desk in the ICT room with its own dedicated cable to the switch."
+      },
+      pc3: {
+        name: "Student PC-3 (Workstation)",
+        layer: "End Device · LAN Host",
+        addr: "IP: 192.168.1.13 | MAC: AA:10:03",
+        summary: "Connected workstation used to test topologies and observe packet paths across Star, Bus, Ring, and Mesh networks.",
+        points: [
+          "Shares bandwidth with everyone in a Bus topology (risk of collisions).",
+          "Gets a dedicated full-duplex collision-free link when connected to a Switch."
+        ],
+        analogy: "A desk connected to the classroom hub or shared hallway line depending on topology."
+      },
+      pc4: {
+        name: "Laptop / PC-4 (Client)",
+        layer: "End Device · LAN / Wi-Fi",
+        addr: "IP: 192.168.1.14 | MAC: AA:10:04",
+        summary: "Client device that receives peer messages or connects to the network. Demonstrates destination addressing inside the LAN.",
+        points: [
+          "Verifies the CRC checksum in the packet Trailer when data arrives.",
+          "Sends an Acknowledgement (ACK) or requests retransmission if a packet is corrupted or missing."
+        ],
+        analogy: "Checking all 3 postcards arrived intact and asking the sender to resend page 2 if it's smudged."
+      },
+      server: {
+        name: "Local Lab File Server",
+        layer: "LAN Server · Intranet",
+        addr: "IP: 192.168.1.5 | MAC: BB:20:05",
+        summary: "Hosts local class files and submissions (such as a school intranet file server). Traffic stays inside the school LAN without using external internet bandwidth.",
+        points: [
+          "Fast, low-latency local access because packets only traverse the LAN Switch.",
+          "Data remains on-premise (unlike public Cloud storage)."
+        ],
+        analogy: "The teacher's filing cabinet right inside the ICT lab — no need to leave the school building."
+      },
+      switch: {
+        name: "Network Switch",
+        layer: "Layer 2 · Data Link (MAC)",
+        addr: "MAC Table · 24 Ports",
+        summary: "Connects devices inside a LAN. Unlike an old Hub (which broadcasts to everyone), a Switch learns MAC addresses and forwards frames ONLY to the intended port.",
+        points: [
+          "Uses MAC addresses (NOT IP addresses) to forward data within a LAN.",
+          "Reduces network congestion and improves security compared to a Hub.",
+          "In a Star topology, the Switch is a single point of failure if it loses power."
+        ],
+        analogy: "A smart school receptionist who knows every student's exact seat and delivers notes directly to them."
+      },
+      router: {
+        name: "Router (WAN Gateway)",
+        layer: "Layer 3 · Network (IP)",
+        addr: "LAN: 192.168.1.1 | WAN: 203.0.113.5",
+        summary: "Connects two different networks together (your school LAN and the Internet/WAN). Reads each packet's Destination IP address and chooses the best route forward.",
+        points: [
+          "Uses IP addresses and a Routing Table to direct data packets between networks.",
+          "Performs NAT (Network Address Translation) so private LAN IPs can share a public IP.",
+          "Different packets from the same file can take different paths across the WAN."
+        ],
+        analogy: "An international airport hub reading the country & city on envelopes and sending them on the fastest flight."
+      },
+      firewall: {
+        name: "Hardware Firewall",
+        layer: "Security Perimeter · Packet Filter",
+        addr: "Rules: Allow 443 | Deny 23/Scan",
+        summary: "Monitors and filters all incoming and outgoing packets between the trusted LAN and untrusted WAN using security rules (ports, IPs, protocols).",
+        points: [
+          "Inspects packet headers against allow/block rules to stop unauthorized access.",
+          "Blocks malicious port scans, suspicious IPs, and disallowed traffic before it reaches student PCs.",
+          "Can be hardware (network perimeter) or software (installed on a PC)."
+        ],
+        analogy: "The school security gate checking visitor ID badges before anyone enters campus."
+      },
+      cloud: {
+        name: "Cloud Server Cluster (WAN)",
+        layer: "Remote Data Centre · Internet",
+        addr: "IP: 52.14.88.20 (HTTPS:443)",
+        summary: "Remote servers accessed over the Internet (WAN) for cloud storage, web apps, and online services (such as cloud storage, virtual learning environments, and online web applications).",
+        points: [
+          "Accessible from anywhere with an internet connection and scalable on demand.",
+          "Requires encryption (HTTPS/TLS) because packets cross public WAN links.",
+          "Data privacy, internet dependency, and ongoing subscription costs are key IGCSE evaluation points."
+        ],
+        analogy: "Renting a secure vault in another city that you can reach anytime via express courier."
+      }
+    };
+
+    const TOPO_INFO = {
+      star: {
+        title: "Star Topology (+ Cloud Gateway)",
+        desc: "Every workstation connects via its own dedicated cable to a central Switch. The Switch links to a Router and Firewall to reach the Cloud (WAN). This is how modern school ICT labs are built.",
+        pros: [
+          "If one workstation cable breaks, all other PCs stay online.",
+          "Easy to add new devices and diagnose faulty cables.",
+          "Switch eliminates collisions by sending frames only to the target port."
+        ],
+        cons: [
+          "Requires more cabling than a Bus topology.",
+          "If the central Switch fails, the entire LAN goes down (single point of failure)."
+        ]
+      },
+      bus: {
+        title: "Bus Topology (Shared Backbone)",
+        desc: "All workstations tap into a single main backbone cable with terminators at both ends to absorb signals and prevent bounce-back.",
+        pros: [
+          "Cheap and uses the least amount of cable.",
+          "Simple to set up for very small temporary networks."
+        ],
+        cons: [
+          "If the main backbone cable breaks, the ENTIRE network stops working.",
+          "Heavy traffic causes data collisions and slow performance.",
+          "Low security: every node sees packets travelling along the shared cable."
+        ]
+      },
+      ring: {
+        title: "Ring Topology (Closed Loop)",
+        desc: "Each workstation connects to exactly two neighbours, forming a continuous closed loop. Packets travel in one direction around the ring until reaching their destination.",
+        pros: [
+          "No data collisions when packets travel in one direction (token passing).",
+          "Consistent performance even under moderate load."
+        ],
+        cons: [
+          "A single broken cable or failed device disrupts the entire ring.",
+          "Adding or removing a computer requires temporarily breaking the loop."
+        ]
+      },
+      mesh: {
+        title: "Mesh Topology (Redundant Paths)",
+        desc: "Nodes have multiple direct interconnections to other nodes. If one link breaks, packets automatically reroute along an alternate path!",
+        pros: [
+          "Extremely fault-tolerant: no single cable failure can bring the network down.",
+          "Handles high traffic well with multiple simultaneous paths."
+        ],
+        cons: [
+          "Expensive and complex to cable and maintain.",
+          "Redundant links require smart routing logic (commonly used in WAN backbones and Wi-Fi mesh)."
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: "q1",
+        q: "Which device uses MAC addresses to forward frames only to the correct port inside a LAN?",
+        opts: ["Hub", "Switch", "Firewall", "Modem"],
+        ans: 1,
+        why: "A Switch maintains a MAC address table for Layer 2 LAN forwarding, avoiding broadcast traffic like a Hub."
+      },
+      {
+        id: "q2",
+        q: "Which part of a data packet contains the Source IP, Destination IP, and Packet Sequence Number?",
+        opts: ["Header", "Payload", "Trailer", "Terminator"],
+        ans: 0,
+        why: "The Header holds routing metadata (IPs, packet number, protocol), Payload holds the data, and Trailer holds error-checking (CRC)."
+      },
+      {
+        id: "q3",
+        q: "In which topology does a single break in the main cable bring down the ENTIRE network?",
+        opts: ["Mesh", "Star (workstation cable)", "Bus (backbone cable)", "Cloud"],
+        ans: 2,
+        why: "In a Bus topology, the shared backbone cable is a single point of failure for every connected device."
+      },
+      {
+        id: "q4",
+        q: "Why does a Mesh topology keep delivering packets when one link is cut?",
+        opts: [
+          "It disables the firewall automatically",
+          "It provides multiple redundant paths so traffic reroutes",
+          "It converts IP addresses into MAC addresses",
+          "It broadcasts data through a terminator"
+        ],
+        ans: 1,
+        why: "Mesh networks have multiple paths between nodes, enabling automatic rerouting around faults."
+      },
+      {
+        id: "q5",
+        q: "What is the primary role of a Firewall placed between a school LAN and the Cloud (WAN)?",
+        opts: [
+          "Increase Wi-Fi signal range",
+          "Store student files locally",
+          "Inspect packets and block unauthorized traffic using security rules",
+          "Assign permanent MAC addresses to NICs"
+        ],
+        ans: 2,
+        why: "A Firewall filters incoming and outgoing traffic based on configured rules (ports, IPs, protocols)."
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & MISSIONS TRACKING
+    // =========================================================================
+    const state = {
+      topology: "star",
+      firewallOn: true,
+      faultOn: false,
+      autoSpin: false,
+      speed: 1.0,
+      selectedNode: "router",
+      hoveredNode: null,
+      yaw: -0.58,
+      pitch: 0.46,
+      zoom: 1.05,
+      dragging: false,
+      dragMoved: false,
+      lastX: 0,
+      lastY: 0,
+      time: 0,
+      packets: [],
+      sparks: [],
+      missions: {
+        sentHttps: false,
+        testedFirewall: false,
+        testedFault: false,
+        triedMesh: false
+      },
+      quizAnswers: {}
+    };
+
+    // =========================================================================
+    // 3. TOPOLOGY DEFINITIONS (3D WORLD COORDINATES)
+    // =========================================================================
+    function getTopologyScene(topo) {
+      if (topo === "star") {
+        const nodes = [
+          { id: "pc1", label: "PC-1", type: "pc", x: -4.2, y: 0, z: -2.4, color: "#38bdf8" },
+          { id: "pc2", label: "PC-2", type: "pc", x: -4.2, y: 0, z: 0.2, color: "#38bdf8" },
+          { id: "pc3", label: "PC-3", type: "pc", x: -4.2, y: 0, z: 2.6, color: "#38bdf8" },
+          { id: "pc4", label: "PC-4", type: "pc", x: -1.8, y: 0, z: 3.2, color: "#38bdf8" },
+          { id: "server", label: "Lab Server", type: "server", x: -1.8, y: 0, z: -3.1, color: "#818cf8" },
+          { id: "switch", label: "Switch", type: "switch", x: -1.5, y: 0, z: 0.1, color: "#10b981" },
+          { id: "router", label: "Router", type: "router", x: 1.4, y: 0, z: 0.1, color: "#f59e0b" },
+          { id: "firewall", label: "Firewall", type: "firewall", x: 3.2, y: 0, z: 0.1, color: "#ef4444" },
+          { id: "cloud", label: "Cloud", type: "cloud", x: 5.5, y: 0.6, z: 0.1, color: "#06b6d4" }
+        ];
+        const links = [
+          { a: "pc1", b: "switch", faultable: false },
+          { a: "pc2", b: "switch", faultable: true },
+          { a: "pc3", b: "switch", faultable: false },
+          { a: "pc4", b: "switch", faultable: false },
+          { a: "server", b: "switch", faultable: false },
+          { a: "switch", b: "router", faultable: false },
+          { a: "router", b: "firewall", faultable: false },
+          { a: "firewall", b: "cloud", faultable: false }
+        ];
+        return { nodes, links };
+      }
+
+      if (topo === "bus") {
+        const nodes = [
+          { id: "pc1", label: "PC-1", type: "pc", x: -4.4, y: 0, z: -2.0, color: "#38bdf8" },
+          { id: "pc2", label: "PC-2", type: "pc", x: -2.2, y: 0, z: 2.0, color: "#38bdf8" },
+          { id: "server", label: "Lab Server", type: "server", x: 0.0, y: 0, z: -2.0, color: "#818cf8" },
+          { id: "pc3", label: "PC-3", type: "pc", x: 1.8, y: 0, z: 2.0, color: "#38bdf8" },
+          { id: "pc4", label: "PC-4", type: "pc", x: 3.6, y: 0, z: -2.0, color: "#38bdf8" },
+          { id: "router", label: "Router", type: "router", x: 4.5, y: 0, z: 0.0, color: "#f59e0b" },
+          { id: "firewall", label: "Firewall", type: "firewall", x: 5.8, y: 0, z: 0.0, color: "#ef4444" },
+          { id: "cloud", label: "Cloud", type: "cloud", x: 7.4, y: 0.5, z: 0.0, color: "#06b6d4" }
+        ];
+        // Virtual backbone waypoints rendered cleanly + hop chain
+        const links = [
+          { a: "pc1", b: "pc2", faultable: false, bus: true },
+          { a: "pc2", b: "server", faultable: true, bus: true },
+          { a: "server", b: "pc3", faultable: false, bus: true },
+          { a: "pc3", b: "pc4", faultable: false, bus: true },
+          { a: "pc4", b: "router", faultable: false, bus: true },
+          { a: "router", b: "firewall", faultable: false },
+          { a: "firewall", b: "cloud", faultable: false }
+        ];
+        return { nodes, links, isBus: true };
+      }
+
+      if (topo === "ring") {
+        const nodes = [
+          { id: "pc1", label: "PC-1", type: "pc", x: -3.8, y: 0, z: -1.8, color: "#38bdf8" },
+          { id: "server", label: "Lab Server", type: "server", x: -1.2, y: 0, z: -3.1, color: "#818cf8" },
+          { id: "router", label: "Router", type: "router", x: 1.5, y: 0, z: -1.4, color: "#f59e0b" },
+          { id: "pc4", label: "PC-4", type: "pc", x: 1.0, y: 0, z: 2.1, color: "#38bdf8" },
+          { id: "pc3", label: "PC-3", type: "pc", x: -1.8, y: 0, z: 3.1, color: "#38bdf8" },
+          { id: "pc2", label: "PC-2", type: "pc", x: -4.1, y: 0, z: 1.2, color: "#38bdf8" },
+          { id: "firewall", label: "Firewall", type: "firewall", x: 3.5, y: 0, z: -1.4, color: "#ef4444" },
+          { id: "cloud", label: "Cloud", type: "cloud", x: 5.7, y: 0.5, z: -1.4, color: "#06b6d4" }
+        ];
+        const links = [
+          { a: "pc1", b: "server", faultable: false },
+          { a: "server", b: "router", faultable: true },
+          { a: "router", b: "pc4", faultable: false },
+          { a: "pc4", b: "pc3", faultable: false },
+          { a: "pc3", b: "pc2", faultable: false },
+          { a: "pc2", b: "pc1", faultable: false },
+          { a: "router", b: "firewall", faultable: false },
+          { a: "firewall", b: "cloud", faultable: false }
+        ];
+        return { nodes, links, directedRing: true };
+      }
+
+      // MESH
+      const nodes = [
+        { id: "pc1", label: "PC-1", type: "pc", x: -4.0, y: 0, z: -2.2, color: "#38bdf8" },
+        { id: "pc2", label: "PC-2", type: "pc", x: -4.0, y: 0, z: 2.2, color: "#38bdf8" },
+        { id: "server", label: "Lab Server", type: "server", x: -1.1, y: 0, z: -2.7, color: "#818cf8" },
+        { id: "pc4", label: "PC-4", type: "pc", x: -1.1, y: 0, z: 2.7, color: "#38bdf8" },
+        { id: "switch", label: "Core Switch", type: "switch", x: -1.5, y: 0, z: 0.0, color: "#10b981" },
+        { id: "router", label: "Router", type: "router", x: 1.7, y: 0, z: 0.0, color: "#f59e0b" },
+        { id: "firewall", label: "Firewall", type: "firewall", x: 3.5, y: 0, z: 0.0, color: "#ef4444" },
+        { id: "cloud", label: "Cloud", type: "cloud", x: 5.7, y: 0.5, z: 0.0, color: "#06b6d4" }
+      ];
+      const links = [
+        { a: "pc1", b: "switch", faultable: true },
+        { a: "pc1", b: "server", faultable: false },
+        { a: "pc1", b: "pc2", faultable: false },
+        { a: "pc2", b: "switch", faultable: false },
+        { a: "pc2", b: "pc4", faultable: false },
+        { a: "server", b: "switch", faultable: false },
+        { a: "server", b: "router", faultable: false },
+        { a: "pc4", b: "switch", faultable: false },
+        { a: "pc4", b: "router", faultable: false },
+        { a: "switch", b: "router", faultable: false },
+        { a: "router", b: "firewall", faultable: false },
+        { a: "firewall", b: "cloud", faultable: false }
+      ];
+      return { nodes, links };
+    }
+
+    // BFS shortest path respecting faulted links & ring direction
+    function findPath(scene, startId, endId) {
+      const adj = {};
+      scene.nodes.forEach(n => { adj[n.id] = []; });
+      for (const l of scene.links) {
+        if (state.faultOn && l.faultable) continue;
+        adj[l.a].push(l.b);
+        if (!scene.directedRing || l.a === "router" && l.b === "firewall" || l.a === "firewall" && l.b === "cloud") {
+          adj[l.b].push(l.a);
+        }
+      }
+      // In Ring, WAN side (cloud <-> firewall <-> router) is bidirectional
+      if (scene.directedRing) {
+        if (!adj["firewall"].includes("router")) adj["firewall"].push("router");
+        if (!adj["cloud"].includes("firewall")) adj["cloud"].push("firewall");
+      }
+      const q = [[startId]];
+      const seen = new Set([startId]);
+      while (q.length) {
+        const path = q.shift();
+        const cur = path[path.length - 1];
+        if (cur === endId) return path;
+        for (const nxt of adj[cur] || []) {
+          if (!seen.has(nxt)) {
+            seen.add(nxt);
+            q.push([...path, nxt]);
+          }
+        }
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 4. LIGHTWEIGHT TRUE-3D ENGINE (Perspective Camera, Shaded 3D Meshes)
+    // =========================================================================
+    const canvas = document.getElementById("sceneCanvas");
+    const ctx = canvas.getContext("2d");
+    let screenNodeHits = [];
+
+    function getThemePalette() {
+      const cs = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains("light") ||
+        (cs.getPropertyValue("--background").trim().startsWith("#f") ||
+         cs.getPropertyValue("--background").trim().startsWith("#F") ||
+         cs.getPropertyValue("--background").trim() === "white");
+      return {
+        isLight,
+        bgTop: isLight ? "#f1f5f9" : "#0b1120",
+        bgBot: isLight ? "#e2e8f0" : "#111827",
+        grid: isLight ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.12)",
+        cable: isLight ? "rgba(51,65,85,0.45)" : "rgba(148,163,184,0.42)",
+        cableActive: "#38bdf8",
+        cableFault: "#ef4444",
+        labelBg: isLight ? "rgba(255,255,255,0.9)" : "rgba(15,23,42,0.88)",
+        labelBorder: isLight ? "rgba(15,23,42,0.15)" : "rgba(148,163,184,0.28)",
+        labelText: isLight ? "#0f172a" : "#f8fafc",
+        subText: isLight ? "#475569" : "#94a3b8"
+      };
+    }
+
+    function project(x, y, z, w, h) {
+      const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+      const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      // Rotate around Y (yaw)
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      // Rotate around X (pitch)
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const camDist = 14.5 / state.zoom;
+      const depth = camDist - z2;
+      const fov = Math.min(w, h) * 1.18;
+      const scale = fov / Math.max(2.2, depth);
+      return {
+        sx: w * 0.5 + x1 * scale,
+        sy: h * 0.54 - y2 * scale,
+        depth,
+        scale
+      };
+    }
+
+    function shadeHex(hex, factor) {
+      const n = parseInt(hex.replace("#", ""), 16);
+      const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round((n & 255) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    // Push a 3D box's 6 faces into the depth-sorted render queue
+    function addBox(queue, cx, cy, cz, sx, sy, sz, color, w, h, alpha = 1, stroke = null) {
+      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const verts = [
+        [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+        [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+        [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+        [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+      ].map(v => project(v[0], v[1], v[2], w, h));
+
+      const faces = [
+        { idx: [3, 2, 6, 7], light: 1.18 }, // top
+        { idx: [4, 5, 6, 7], light: 0.96 }, // front
+        { idx: [0, 1, 2, 3], light: 0.72 }, // back
+        { idx: [1, 5, 6, 2], light: 0.86 }, // right
+        { idx: [0, 4, 7, 3], light: 0.66 }, // left
+        { idx: [0, 1, 5, 4], light: 0.50 }  // bottom
+      ];
+
+      for (const f of faces) {
+        const pts = f.idx.map(i => verts[i]);
+        const avgDepth = pts.reduce((a, p) => a + p.depth, 0) / 4;
+        queue.push({
+          depth: avgDepth,
+          draw: () => {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.moveTo(pts[0].sx, pts[0].sy);
+            for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+            ctx.closePath();
+            ctx.fillStyle = shadeHex(color, f.light);
+            ctx.fill();
+            ctx.strokeStyle = stroke || "rgba(15,23,42,0.28)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      }
+    }
+
+    function drawNode3D(queue, node, w, h, pal) {
+      const isSelected = state.selectedNode === node.id;
+      const isHovered = state.hoveredNode === node.id;
+      const base = project(node.x, node.y, node.z, w, h);
+      const top = project(node.x, node.y + 1.1, node.z, w, h);
+
+      screenNodeHits.push({
+        id: node.id,
+        sx: base.sx,
+        sy: (base.sy + top.sy) / 2,
+        r: Math.max(22, base.scale * 0.62)
+      });
+
+      // Selection halo ring on floor
+      if (isSelected || isHovered) {
+        queue.push({
+          depth: base.depth + 0.6,
+          draw: () => {
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(base.sx, base.sy + 2, base.scale * 0.68, base.scale * 0.34, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = isSelected ? "#38bdf8" : "#94a3b8";
+            ctx.lineWidth = isSelected ? 2.5 : 1.5;
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      }
+
+      if (node.type === "pc") {
+        // Desk plinth + monitor + screen + tower
+        addBox(queue, node.x, 0.08, node.z, 1.05, 0.16, 0.78, "#475569", w, h);
+        addBox(queue, node.x - 0.12, 0.56, node.z - 0.05, 0.72, 0.52, 0.1, "#1e293b", w, h);
+        addBox(queue, node.x - 0.12, 0.56, node.z + 0.01, 0.62, 0.4, 0.04, "#38bdf8", w, h);
+        addBox(queue, node.x + 0.36, 0.42, node.z, 0.22, 0.52, 0.48, "#334155", w, h);
+      } else if (node.type === "server") {
+        // Tall 3D server rack with glowing stripes
+        addBox(queue, node.x, 0.65, node.z, 0.85, 1.3, 0.85, "#312e81", w, h);
+        addBox(queue, node.x, 0.95, node.z + 0.44, 0.68, 0.14, 0.04, "#818cf8", w, h);
+        addBox(queue, node.x, 0.65, node.z + 0.44, 0.68, 0.14, 0.04, "#38bdf8", w, h);
+        addBox(queue, node.x, 0.35, node.z + 0.44, 0.68, 0.14, 0.04, "#22c55e", w, h);
+      } else if (node.type === "switch") {
+        addBox(queue, node.x, 0.22, node.z, 1.35, 0.42, 0.85, "#065f46", w, h);
+        // Blinking port LEDs
+        for (let i = -2; i <= 2; i++) {
+          const blink = Math.sin(state.time * 5 + i * 1.3) > -0.2;
+          addBox(queue, node.x + i * 0.22, 0.25, node.z + 0.44, 0.1, 0.08, 0.04, blink ? "#34d399" : "#064e3b", w, h);
+        }
+      } else if (node.type === "router") {
+        addBox(queue, node.x, 0.26, node.z, 1.15, 0.48, 0.88, "#b45309", w, h);
+        // Dual Wi-Fi / WAN antennas
+        addBox(queue, node.x - 0.38, 0.82, node.z - 0.26, 0.07, 0.68, 0.07, "#fbbf24", w, h);
+        addBox(queue, node.x + 0.38, 0.82, node.z - 0.26, 0.07, 0.68, 0.07, "#fbbf24", w, h);
+        addBox(queue, node.x, 0.30, node.z + 0.45, 0.65, 0.1, 0.04, "#fde68a", w, h);
+      } else if (node.type === "firewall") {
+        const fwColor = state.firewallOn ? "#ef4444" : "#64748b";
+        const fwAlpha = state.firewallOn ? 0.72 : 0.28;
+        addBox(queue, node.x, 0.85, node.z, 0.28, 1.7, 2.3, fwColor, w, h, fwAlpha, state.firewallOn ? "#fca5a5" : "#94a3b8");
+        addBox(queue, node.x, 0.1, node.z, 0.52, 0.2, 2.45, "#334155", w, h);
+      } else if (node.type === "cloud") {
+        const bob = Math.sin(state.time * 2.2) * 0.14;
+        addBox(queue, node.x, node.y + 0.55 + bob, node.z, 1.35, 0.7, 1.15, "#0284c7", w, h, 0.92);
+        addBox(queue, node.x - 0.48, node.y + 0.38 + bob, node.z + 0.2, 0.8, 0.52, 0.85, "#38bdf8", w, h, 0.88);
+        addBox(queue, node.x + 0.48, node.y + 0.42 + bob, node.z - 0.15, 0.82, 0.56, 0.82, "#0ea5e9", w, h, 0.88);
+      }
+
+      // Crisp floating label
+      const lblPos = project(node.x, node.y + (node.type === "firewall" ? 1.95 : node.type === "cloud" ? 1.55 : 1.35), node.z, w, h);
+      queue.push({
+        depth: lblPos.depth - 2.0,
+        draw: () => {
+          ctx.save();
+          ctx.font = "600 12px system-ui, -apple-system, sans-serif";
+          const txt = node.type === "firewall" ? (state.firewallOn ? "Firewall (ON)" : "Firewall (OFF)") : node.label;
+          const tw = ctx.measureText(txt).width;
+          const px = 8, py = 4;
+          const bx = lblPos.sx - tw / 2 - px;
+          const by = lblPos.sy - 12;
+          ctx.fillStyle = isSelected ? "#0284c7" : pal.labelBg;
+          ctx.strokeStyle = isSelected ? "#38bdf8" : pal.labelBorder;
+          ctx.lineWidth = isSelected ? 1.5 : 1;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw + px * 2, 20, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = isSelected ? "#ffffff" : pal.labelText;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(txt, lblPos.sx, by + 10);
+          ctx.restore();
+        }
+      });
+    }
+
+    function renderFrame() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, Math.round(rect.width));
+      const h = Math.max(280, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const pal = getThemePalette();
+
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, pal.bgTop);
+      grad.addColorStop(1, pal.bgBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 3D Floor Grid
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (let gx = -7; gx <= 8; gx += 1.5) {
+        const p1 = project(gx, 0, -5, w, h);
+        const p2 = project(gx, 0, 5, w, h);
+        ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+      }
+      for (let gz = -4.5; gz <= 4.5; gz += 1.5) {
+        const p1 = project(-7, 0, gz, w, h);
+        const p2 = project(8, 0, gz, w, h);
+        ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+      }
+
+      // Zone labels (LAN vs WAN)
+      const lanPt = project(-3.1, 0, 4.3, w, h);
+      const wanPt = project(5.4, 0, 4.3, w, h);
+      ctx.font = "700 12px system-ui, -apple-system, sans-serif";
+      ctx.fillStyle = pal.subText;
+      ctx.textAlign = "center";
+      ctx.fillText("SCHOOL LAN (192.168.1.x)", lanPt.sx, lanPt.sy);
+      ctx.fillText("WAN / CLOUD (INTERNET)", wanPt.sx, wanPt.sy);
+
+      const scene = getTopologyScene(state.topology);
+      const nodeMap = Object.fromEntries(scene.nodes.map(n => [n.id, n]));
+
+      // Bus visual backbone line if Bus topology
+      if (scene.isBus) {
+        const b1 = project(-5.2, 0.12, 0, w, h);
+        const b2 = project(4.5, 0.12, 0, w, h);
+        ctx.save();
+        ctx.strokeStyle = state.faultOn ? "#ef4444" : "#f59e0b";
+        ctx.lineWidth = 4;
+        if (state.faultOn) ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw Links
+      for (const link of scene.links) {
+        const na = nodeMap[link.a], nb = nodeMap[link.b];
+        if (!na || !nb) continue;
+        const pa = project(na.x, na.y + 0.18, na.z, w, h);
+        const pb = project(nb.x, nb.y + 0.18, nb.z, w, h);
+        const isFault = state.faultOn && link.faultable;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pa.sx, pa.sy);
+        ctx.lineTo(pb.sx, pb.sy);
+        ctx.strokeStyle = isFault ? pal.cableFault : pal.cable;
+        ctx.lineWidth = isFault ? 3 : 2;
+        if (isFault) ctx.setLineDash([6, 5]);
+        ctx.stroke();
+
+        if (isFault) {
+          const mx = (pa.sx + pb.sx) / 2;
+          const my = (pa.sy + pb.sy) / 2;
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#ef4444";
+          ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 12px system-ui";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("✕", mx, my + 0.5);
+        }
+        ctx.restore();
+      }
+
+      // Collect 3D meshes + packets into depth-sorted painter's queue
+      const queue = [];
+      screenNodeHits = [];
+      for (const node of scene.nodes) {
+        drawNode3D(queue, node, w, h, pal);
+      }
+
+      // Active Packets in 3D space
+      for (const p of state.packets) {
+        if (p.done) continue;
+        const na = nodeMap[p.path[p.hop]];
+        const nb = nodeMap[p.path[p.hop + 1]];
+        if (!na || !nb) continue;
+        const t = p.progress;
+        const px = na.x + (nb.x - na.x) * t;
+        const pz = na.z + (nb.z - na.z) * t;
+        const py = na.y + (nb.y - na.y) * t + 0.42 + Math.sin(t * Math.PI) * 0.45;
+        const sp = project(px, py, pz, w, h);
+        const col = p.blocked ? "#ef4444" : p.ack ? "#22c55e" : p.isThreat ? "#f97316" : "#38bdf8";
+
+        queue.push({
+          depth: sp.depth - 0.8,
+          draw: () => {
+            ctx.save();
+            // Outer glow
+            const rad = Math.max(8, sp.scale * 0.16);
+            const g = ctx.createRadialGradient(sp.sx, sp.sy, 1, sp.sx, sp.sy, rad * 2.1);
+            g.addColorStop(0, col);
+            g.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(sp.sx, sp.sy, rad * 2.1, 0, Math.PI * 2); ctx.fill();
+            // Core packet cube dot
+            ctx.fillStyle = col;
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(sp.sx, sp.sy, rad * 0.72, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            // Sequence tag
+            ctx.font = "700 11px monospace";
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            ctx.fillText(p.tag, sp.sx, sp.sy - rad - 4);
+            ctx.restore();
+          }
+        });
+      }
+
+      // Sparks (Firewall drop / arrival burst)
+      for (const s of state.sparks) {
+        const sp = project(s.x, s.y, s.z, w, h);
+        queue.push({
+          depth: sp.depth - 1.2,
+          draw: () => {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, s.life);
+            ctx.strokeStyle = s.color;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(sp.sx, sp.sy, (1 - s.life) * 26 + 6, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      }
+
+      // Back-to-front painter's sort
+      queue.sort((a, b) => b.depth - a.depth);
+      for (const item of queue) item.draw();
+    }
+
+    // =========================================================================
+    // 5. PACKET SIMULATION LOOP & HOP LOGGING
+    // =========================================================================
+    const logEl = document.getElementById("eventLog");
+    function addLog(msg, tone = "info") {
+      const div = document.createElement("div");
+      const ts = new Date().toLocaleTimeString([], { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const toneColor = tone === "error" ? "text-[var(--error)]" : tone === "success" ? "text-[var(--success)]" : tone === "warn" ? "text-[var(--warning)]" : "text-[var(--foreground)]";
+      div.className = toneColor;
+      div.textContent = `[${ts}] ${msg}`;
+      logEl.prepend(div);
+      while (logEl.children.length > 35) logEl.removeChild(logEl.lastChild);
+    }
+
+    function updatePacketInspector(pkt) {
+      document.getElementById("pktHeader").textContent = pkt.header;
+      document.getElementById("pktPayload").textContent = pkt.payload;
+      document.getElementById("pktTrailer").textContent = pkt.trailer;
+      document.getElementById("packetStatusText").textContent = pkt.status;
+    }
+
+    function triggerScenario() {
+      const sc = document.getElementById("scenarioSel").value;
+      const scene = getTopologyScene(state.topology);
+      const nodeMap = Object.fromEntries(scene.nodes.map(n => [n.id, n]));
+
+      let startId = "pc1", endId = "cloud", count = 3, isThreat = false, proto = "TCP:443 (HTTPS)";
+      let payloads = [
+        "GET /igcse/unit4_notes.html (Bytes 0–512)",
+        "TLS_ENCRYPTED_CHUNK_2 (Bytes 513–1024)",
+        "TLS_ENCRYPTED_CHUNK_3 (Bytes 1025–1480)"
+      ];
+
+      if (sc === "lan") {
+        startId = "pc1"; endId = "server"; count = 2; proto = "SMB/HTTP (LAN)";
+        payloads = ["UPLOAD: Lab_Evidence.docx [Part 1/2]", "UPLOAD: Lab_Evidence.docx [Part 2/2]"];
+      } else if (sc === "attack") {
+        startId = "cloud"; endId = "pc2"; count = 2; isThreat = true; proto = "TCP:23 (TELNET SCAN)";
+        payloads = ["SUSPICIOUS_PROBE: Port 23 Brute-Force", "UNAUTHORIZED_PAYLOAD: Shell Attempt"];
+      } else if (sc === "broadcast") {
+        startId = "pc1"; endId = "pc4"; count = 2; proto = "UDP:5000 (LAN Msg)";
+        payloads = ["MSG: Group project slide 1", "MSG: Group project slide 2"];
+      }
+
+      if (state.faultOn) {
+        state.missions.testedFault = true;
+        renderMissions();
+      }
+      if (sc === "https") {
+        state.missions.sentHttps = true;
+        renderMissions();
+      }
+
+      const path = findPath(scene, startId, endId);
+      if (!path) {
+        addLog(`TRANSMISSION FAILED (${state.topology.toUpperCase()}): No unbroken route from ${startId.toUpperCase()} to ${endId.toUpperCase()} because of the cable fault!`, "error");
+        updatePacketInspector({
+          header: `Src: ${startId.toUpperCase()} → Dst: ${endId.toUpperCase()} · ${proto}`,
+          payload: "DROPPED — Cable / link fault broke the path!",
+          trailer: "ICMP Destination Host Unreachable",
+          status: "Failed — fault isolated path"
+        });
+        return;
+      }
+
+      if (state.topology === "mesh" && state.faultOn) {
+        addLog(`MESH REROUTE: Primary link faulted — packets automatically rerouted via ${path.map(x => x.toUpperCase()).join(" → ")}!`, "success");
+      } else {
+        addLog(`Sending ${count} packet(s) (${proto}): ${path.map(x => x.toUpperCase()).join(" → ")}`, isThreat ? "warn" : "info");
+      }
+
+      for (let i = 0; i < count; i++) {
+        const delay = i * 0.42;
+        const srcIp = startId === "cloud" ? "185.44.9.102" : "192.168.1.11";
+        const dstIp = endId === "cloud" ? "52.14.88.20" : endId === "server" ? "192.168.1.5" : endId === "pc2" ? "192.168.1.12" : "192.168.1.14";
+        const crc = ["0x9F2A", "0x4C81", "0xE71B"][i % 3];
+        state.packets.push({
+          path,
+          hop: 0,
+          progress: -delay,
+          tag: `${i + 1}/${count}`,
+          isThreat,
+          ack: false,
+          blocked: false,
+          done: false,
+          header: `Src: ${srcIp} → Dst: ${dstIp} · Pkt #${i + 1}/${count} · ${proto}`,
+          payload: payloads[i % payloads.length],
+          trailer: `CRC32: ${crc} (Valid) · EOP Flag`,
+          status: `In transit (${i + 1}/${count})`
+        });
+      }
+    }
+
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      state.time += dt;
+      if (state.autoSpin && !state.dragging) {
+        state.yaw += dt * 0.35;
+      }
+
+      const scene = getTopologyScene(state.topology);
+      const nodeMap = Object.fromEntries(scene.nodes.map(n => [n.id, n]));
+
+      for (const p of state.packets) {
+        if (p.done) continue;
+        p.progress += dt * 0.95 * state.speed;
+        if (p.progress < 0) continue;
+        if (p.progress >= 1) {
+          p.progress = 0;
+          p.hop += 1;
+          const arrivedId = p.path[p.hop];
+          const node = nodeMap[arrivedId];
+
+          if (arrivedId === "switch") {
+            addLog(`Switch read Destination MAC for Pkt ${p.tag} → forwarded to dedicated port.`, "info");
+          } else if (arrivedId === "router") {
+            addLog(`Router inspected Destination IP for Pkt ${p.tag} → routed via Routing Table.`, "info");
+          } else if (arrivedId === "firewall") {
+            if (p.isThreat && state.firewallOn) {
+              p.done = true;
+              p.blocked = true;
+              state.missions.testedFirewall = true;
+              renderMissions();
+              if (node) state.sparks.push({ x: node.x, y: 0.9, z: node.z, life: 1, color: "#ef4444" });
+              addLog(`FIREWALL BLOCKED Pkt ${p.tag}: Malicious Telnet/Port-23 probe dropped!`, "error");
+              updatePacketInspector({
+                header: p.header,
+                payload: "DROPPED BY FIREWALL RULE #12 (Deny Inbound Port 23)",
+                trailer: "Logged to Security Audit",
+                status: "Blocked by Firewall ✓"
+              });
+              continue;
+            } else if (p.isThreat && !state.firewallOn) {
+              addLog(`WARNING: Firewall is OFF — suspicious Pkt ${p.tag} passed into the LAN!`, "warn");
+            } else {
+              addLog(`Firewall inspected Pkt ${p.tag} (Port 443 HTTPS) → ALLOWED.`, "info");
+            }
+          }
+
+          updatePacketInspector({
+            header: p.header,
+            payload: p.payload,
+            trailer: p.trailer,
+            status: `At ${arrivedId.toUpperCase()} · Hop ${p.hop}/${p.path.length - 1}`
+          });
+
+          if (p.hop >= p.path.length - 1) {
+            p.done = true;
+            if (node) state.sparks.push({ x: node.x, y: node.y + 0.6, z: node.z, life: 1, color: p.isThreat ? "#f97316" : "#22c55e" });
+            if (p.isThreat) {
+              addLog(`COMPROMISE RISK: Malicious Pkt ${p.tag} reached ${arrivedId.toUpperCase()} because Firewall was OFF!`, "error");
+            } else {
+              addLog(`DELIVERED: Pkt ${p.tag} arrived at ${arrivedId.toUpperCase()} — CRC verified & reassembled.`, "success");
+              updatePacketInspector({
+                header: p.header,
+                payload: p.payload,
+                trailer: p.trailer + " · ACK Sent",
+                status: `Delivered to ${arrivedId.toUpperCase()} ✓`
+              });
+            }
+          }
+        }
+      }
+
+      // Clean finished packets & decay sparks
+      if (state.packets.length > 40) state.packets = state.packets.filter(p => !p.done);
+      state.sparks.forEach(s => { s.life -= dt * 1.6; });
+      state.sparks = state.sparks.filter(s => s.life > 0);
+
+      renderFrame();
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 6. POINTER INTERACTION (ORBIT, ZOOM, CLICK-TO-INSPECT)
+    // =========================================================================
+    function hitTest(clientX, clientY) {
+      const r = canvas.getBoundingClientRect();
+      const x = clientX - r.left;
+      const y = clientY - r.top;
+      let best = null, bestD = Infinity;
+      for (const h of screenNodeHits) {
+        const d = Math.hypot(x - h.sx, y - h.sy);
+        if (d <= h.r && d < bestD) { best = h.id; bestD = d; }
+      }
+      return best;
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      state.dragging = true;
+      state.dragMoved = false;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (state.dragging) {
+        const dx = e.clientX - state.lastX;
+        const dy = e.clientY - state.lastY;
+        if (Math.hypot(dx, dy) > 3) state.dragMoved = true;
+        state.yaw += dx * 0.009;
+        state.pitch = Math.max(0.12, Math.min(1.42, state.pitch + dy * 0.008));
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+      } else {
+        state.hoveredNode = hitTest(e.clientX, e.clientY);
+        canvas.style.cursor = state.hoveredNode ? "pointer" : "grab";
+      }
+    });
+    canvas.addEventListener("pointerup", e => {
+      if (!state.dragMoved) {
+        const hit = hitTest(e.clientX, e.clientY);
+        if (hit) {
+          selectDevice(hit);
+          switchTab("Inspect");
+        }
+      }
+      state.dragging = false;
+    });
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      state.zoom = Math.max(0.65, Math.min(1.8, state.zoom - e.deltaY * 0.0008));
+    }, { passive: false });
+
+    // =========================================================================
+    // 7. UI RENDERERS (Inspector, Topology Card, Missions, Quiz, Report Export)
+    // =========================================================================
+    function selectDevice(id) {
+      if (!DEVICE_INFO[id]) return;
+      state.selectedNode = id;
+      const d = DEVICE_INFO[id];
+      document.getElementById("devLayerBadge").textContent = d.layer;
+      document.getElementById("devTitle").textContent = d.name;
+      document.getElementById("devAddr").textContent = d.addr;
+      document.getElementById("devSummary").textContent = d.summary;
+      document.getElementById("devAnalogy").textContent = d.analogy;
+      const ul = document.getElementById("devPoints");
+      ul.innerHTML = "";
+      d.points.forEach(pt => {
+        const li = document.createElement("li");
+        li.textContent = pt;
+        ul.appendChild(li);
+      });
+      renderQuickDeviceChips();
+    }
+
+    function renderQuickDeviceChips() {
+      const wrap = document.getElementById("deviceQuickList");
+      const scene = getTopologyScene(state.topology);
+      wrap.innerHTML = "";
+      scene.nodes.forEach(n => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = n.id === state.selectedNode;
+        btn.className = "px-2 py-1 rounded-md text-xs border cursor-pointer transition " +
+          (active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold" : "bg-[var(--background)] border-[var(--border)] hover:opacity-80");
+        btn.textContent = n.label;
+        btn.onclick = () => selectDevice(n.id);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderTopologyCard() {
+      const info = TOPO_INFO[state.topology];
+      document.getElementById("hudTopoBadge").textContent = info.title;
+      document.getElementById("topoCardTitle").textContent = info.title;
+      document.getElementById("topoCardDesc").textContent = info.desc;
+      const pros = document.getElementById("topoPros");
+      const cons = document.getElementById("topoCons");
+      pros.innerHTML = info.pros.map(p => `<li>${p}</li>`).join("");
+      cons.innerHTML = info.cons.map(c => `<li>${c}</li>`).join("");
+    }
+
+    function renderMissions() {
+      const items = [
+        { k: "sentHttps", text: "Send a 3-packet HTTPS request from PC-1 to the Cloud" },
+        { k: "testedFirewall", text: "Block a Malicious Port Scan using the Hardware Firewall" },
+        { k: "testedFault", text: "Turn Cable Fault ON and test packet routing" },
+        { k: "triedMesh", text: "Switch to Mesh topology and inspect redundant paths" }
+      ];
+      const done = items.filter(i => state.missions[i.k]).length;
+      document.getElementById("missionCountBadge").textContent = `${done}/${items.length}`;
+      const ul = document.getElementById("missionChecklist");
+      ul.innerHTML = items.map(i => {
+        const ok = state.missions[i.k];
+        return `<li class="flex items-start gap-1.5 ${ok ? "text-[var(--success)] font-medium" : "text-[var(--muted-foreground)]"}">
+          <span>${ok ? "✓" : "○"}</span><span>${i.text}</span>
+        </li>`;
+      }).join("");
+    }
+
+    function renderQuiz() {
+      const wrap = document.getElementById("quizContainer");
+      wrap.innerHTML = "";
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const chosen = state.quizAnswers[q.id];
+        if (chosen === q.ans) score++;
+        const card = document.createElement("div");
+        card.className = "rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5 space-y-1.5";
+        const qTitle = document.createElement("div");
+        qTitle.className = "font-semibold leading-snug";
+        qTitle.textContent = `${idx + 1}. ${q.q}`;
+        card.appendChild(qTitle);
+
+        q.opts.forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isPicked = chosen === oi;
+          const isCorrect = oi === q.ans;
+          let cls = "w-full text-left px-2.5 py-1.5 rounded-md border text-xs cursor-pointer transition ";
+          if (chosen === undefined) {
+            cls += "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]";
+          } else if (isPicked && isCorrect) {
+            cls += "bg-[var(--success)]/15 border-[var(--success)] font-semibold";
+          } else if (isPicked && !isCorrect) {
+            cls += "bg-[var(--error)]/15 border-[var(--error)] font-semibold";
+          } else if (isCorrect) {
+            cls += "bg-[var(--success)]/10 border-[var(--success)]/50";
+          } else {
+            cls += "bg-[var(--card)] border-[var(--border)] opacity-65";
+          }
+          btn.className = cls;
+          btn.textContent = opt;
+          btn.onclick = () => {
+            state.quizAnswers[q.id] = oi;
+            renderQuiz();
+          };
+          card.appendChild(btn);
+        });
+
+        if (chosen !== undefined) {
+          const fb = document.createElement("div");
+          fb.className = "text-xs pt-1 " + (chosen === q.ans ? "text-[var(--success)]" : "text-[var(--error)]");
+          fb.textContent = (chosen === q.ans ? "Correct! " : "Review: ") + q.why;
+          card.appendChild(fb);
+        }
+        wrap.appendChild(card);
+      });
+      document.getElementById("quizScoreBadge").textContent = `Score: ${score}/${QUIZ_QUESTIONS.length}`;
+    }
+
+    function switchTab(name) {
+      ["Inspect", "Compare", "Quiz"].forEach(t => {
+        document.getElementById("tab" + t).setAttribute("aria-selected", t === name ? "true" : "false");
+        document.getElementById("panel" + t).classList.toggle("hidden", t !== name);
+      });
+    }
+
+    // Bind tabs & controls
+    document.getElementById("tabInspect").onclick = () => switchTab("Inspect");
+    document.getElementById("tabCompare").onclick = () => switchTab("Compare");
+    document.getElementById("tabQuiz").onclick = () => switchTab("Quiz");
+
+    document.querySelectorAll(".topo-btn").forEach(btn => {
+      btn.onclick = () => {
+        state.topology = btn.dataset.topo;
+        state.packets = [];
+        document.querySelectorAll(".topo-btn").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        if (state.topology === "mesh") {
+          state.missions.triedMesh = true;
+          renderMissions();
+        }
+        renderTopologyCard();
+        renderQuickDeviceChips();
+        addLog(`Switched 3D scene to ${TOPO_INFO[state.topology].title}.`, "info");
+      };
+    });
+
+    document.getElementById("sendPacketBtn").onclick = triggerScenario;
+    document.getElementById("clearLogBtn").onclick = () => { logEl.innerHTML = ""; };
+
+    document.getElementById("firewallToggleBtn").onclick = e => {
+      state.firewallOn = !state.firewallOn;
+      e.target.textContent = `Firewall: ${state.firewallOn ? "ON" : "OFF"}`;
+      document.getElementById("hudFwBadge").textContent = state.firewallOn ? "Firewall Active" : "Firewall Disabled";
+      addLog(`Hardware Firewall switched ${state.firewallOn ? "ON (protecting LAN)" : "OFF (unfiltered traffic)"}.`, state.firewallOn ? "success" : "warn");
+    };
+
+    document.getElementById("faultToggleBtn").onclick = e => {
+      state.faultOn = !state.faultOn;
+      e.target.textContent = `Cable Fault: ${state.faultOn ? "ON" : "OFF"}`;
+      document.getElementById("hudFaultBadge").classList.toggle("hidden", !state.faultOn);
+      addLog(`Cable fault simulation turned ${state.faultOn ? "ON (red dashed link broken)" : "OFF (all links healthy)"}.`, state.faultOn ? "error" : "success");
+    };
+
+    document.getElementById("speedSlider").oninput = e => { state.speed = parseFloat(e.target.value); };
+    document.getElementById("camIso").onclick = () => { state.yaw = -0.58; state.pitch = 0.46; state.zoom = 1.05; };
+    document.getElementById("camTop").onclick = () => { state.yaw = 0.0; state.pitch = 1.38; state.zoom = 0.95; };
+    document.getElementById("zoomInBtn").onclick = () => { state.zoom = Math.min(1.8, state.zoom + 0.15); };
+    document.getElementById("zoomOutBtn").onclick = () => { state.zoom = Math.max(0.65, state.zoom - 0.15); };
+    document.getElementById("autoSpinBtn").onclick = e => {
+      state.autoSpin = !state.autoSpin;
+      e.target.setAttribute("aria-pressed", state.autoSpin ? "true" : "false");
+      e.target.textContent = `Auto-Spin: ${state.autoSpin ? "On" : "Off"}`;
+    };
+
+    // Export Lab-Website compatible _Report.txt for ICT-Grader
+    document.getElementById("exportReportBtn").onclick = () => {
+      const rawName = (document.getElementById("studentName").value || "").trim() || "Student";
+      const safeName = rawName.replace(/[^a-zA-Z0-9_-]+/g, "_");
+      const mDone = Object.values(state.missions).filter(Boolean).length;
+      let qScore = 0;
+      const qLines = QUIZ_QUESTIONS.map((q, i) => {
+        const c = state.quizAnswers[q.id];
+        const ok = c === q.ans;
+        if (ok) qScore++;
+        return `  Q${i + 1}: ${c === undefined ? "Unanswered" : ok ? "CORRECT" : "INCORRECT (" + q.opts[c] + ")"}`;
+      });
+      const report = [
+        "====================================================",
+        "WZFS G10 ICT — 3D Network & Data Packet Lab Report",
+        "====================================================",
+        `Student: ${rawName}`,
+        `Date: ${new Date().toLocaleString()}`,
+        `Hands-on Lab Missions Completed: ${mDone}/4`,
+        `  - Sent 3-packet HTTPS request to Cloud: ${state.missions.sentHttps ? "YES" : "NO"}`,
+        `  - Blocked Malicious Port Scan via Firewall: ${state.missions.testedFirewall ? "YES" : "NO"}`,
+        `  - Tested Cable Fault resilience: ${state.missions.testedFault ? "YES" : "NO"}`,
+        `  - Explored Mesh redundant paths: ${state.missions.triedMesh ? "YES" : "NO"}`,
+        `IGCSE Quick Check Score: ${qScore}/${QUIZ_QUESTIONS.length}`,
+        ...qLines,
+        "====================================================",
+        "Upload this .txt file in Lab-Website -> Hand in your work."
+      ].join("\n");
+      const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${safeName}_G10_Network_3D_Report.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      addLog(`Downloaded ${safeName}_G10_Network_3D_Report.txt — ready to upload to Lab-Website!`, "success");
+    };
+
+    window.addEventListener("themechange", renderFrame);
+
+    // Boot
+    selectDevice("router");
+    renderTopologyCard();
+    renderMissions();
+    renderQuiz();
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>
