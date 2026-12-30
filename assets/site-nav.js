@@ -11,7 +11,7 @@
   "use strict";
 
   var params = new URLSearchParams(window.location.search || "");
-  if (params.get("embed") === "1" || window.self !== window.top) return;
+  if (params.get("embed") === "1") return;
 
   function computeRootPrefix() {
     var scripts = document.getElementsByTagName("script");

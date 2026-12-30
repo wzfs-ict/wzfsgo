@@ -46,7 +46,15 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.static(__dirname, { dotfiles: 'ignore' }));
+app.use(express.static(__dirname, {
+  dotfiles: 'ignore',
+  etag: false,
+  setHeaders(res, filePath) {
+    if (/\.(html|js|css)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-store, must-revalidate');
+    }
+  },
+}));
 
 app.listen(PORT, HOST, () => {
   console.log(`Server running at http://${HOST}:${PORT}`);
