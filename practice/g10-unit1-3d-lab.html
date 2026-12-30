@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Computer Systems & Architecture Lab (Unit 1) | Grade 10 IGCSE ICT 0417</title>
+<meta name="description" content="Interactive Three.js 3D lab for Cambridge IGCSE ICT 0417 Unit 1: explore Motherboard, CPU, volatile RAM vs non-volatile ROM, Backing Storage, ADC/DAC signal conversion, and OS interfaces.">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../assets/vendor/three/three.module.js",
+    "three/addons/": "../assets/vendor/three/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #131c2e;
+    --panel-2: #1a263d;
+    --border: #2a3a57;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #0ea5e9;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --violet: #a78bfa;
+    --font: "Plus Jakarta Sans", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.5; }
+  a { color: inherit; }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Lab Sub-Header */
+  .lab-header {
+    background: #101829;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+  }
+  .lab-header-inner {
+    max-width: 1460px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lab-title-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 7px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    color: #e2e8f0; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    transition: border-color .15s, background .15s;
+  }
+  .back-btn:hover { border-color: var(--accent); background: #22324f; }
+  .lab-title-group h1 {
+    margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff;
+  }
+  .lab-sub { font-size: 12px; color: var(--muted); }
+  .student-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .student-bar input {
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 10px; font-size: 12.5px; width: 175px;
+  }
+  .student-bar input::placeholder { color: #64748b; }
+  .btn-export {
+    padding: 6px 12px; border-radius: 7px; border: 1px solid #0284c7;
+    background: #0284c7; color: #ffffff; font-size: 12.5px; font-weight: 700;
+    transition: background .15s;
+  }
+  .btn-export:hover { background: #0369a1; }
+
+  /* Main Split Workspace */
+  .workspace {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 410px;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  /* Left 3D Stage Card */
+  .stage-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .toolbar-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 10px 12px;
+    background: #0f172a; border-bottom: 1px solid var(--border);
+  }
+  .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ctrl-btn {
+    border: 1px solid var(--border); background: var(--panel-2); color: #e2e8f0;
+    font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 7px;
+    transition: background .14s, border-color .14s, color .14s;
+    white-space: nowrap;
+  }
+  .ctrl-btn:hover { border-color: var(--accent); color: #ffffff; }
+  .ctrl-btn.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+  .ctrl-btn.emerald { background: #065f46; border-color: #10b981; color: #ecfdf5; }
+  .ctrl-btn.emerald:hover { background: #047857; }
+  .ctrl-btn.amber { background: #78350f; border-color: #f59e0b; color: #fffbeb; }
+  .ctrl-btn.amber:hover { background: #92400e; }
+  .ctrl-btn.danger { background: #7f1d1d; border-color: #f43f5e; color: #fff1f2; }
+  .ctrl-btn.danger:hover { background: #991b1b; }
+
+  .slider-wrap {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--muted); font-weight: 600;
+    padding: 4px 10px; border-radius: 7px; background: var(--panel); border: 1px solid var(--border);
+  }
+  .slider-wrap input[type="range"] { width: 88px; accent-color: var(--accent); cursor: pointer; }
+
+  /* WebGL Viewport Container */
+  .viewport-box {
+    position: relative;
+    width: 100%;
+    height: 510px;
+    background: #0c1425;
+    overflow: hidden;
+  }
+  @media (max-width: 720px) {
+    .viewport-box { height: 390px; }
+  }
+  #webgl-container {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+  /* Opaque HUD badges (NO backdrop-filter over WebGL canvas) */
+  .hud-top-left {
+    position: absolute; top: 12px; left: 12px; pointer-events: none;
+    display: flex; flex-direction: column; gap: 6px; z-index: 4;
+  }
+  .hud-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 10px; border-radius: 7px;
+    background: #111b2e; border: 1px solid #2a3a57;
+    font-size: 11.5px; font-weight: 600; color: #e2e8f0;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .hud-bottom-left {
+    position: absolute; bottom: 12px; left: 12px; z-index: 4;
+    background: #111b2e; border: 1px solid #2a3a57; border-radius: 7px;
+    padding: 5px 10px; font-size: 11.5px; color: var(--muted);
+    pointer-events: none;
+  }
+  .hud-top-right {
+    position: absolute; top: 12px; right: 12px; z-index: 4;
+    display: flex; gap: 6px;
+  }
+  .cam-btn {
+    padding: 5px 9px; border-radius: 6px;
+    background: #111b2e; border: 1px solid #2a3a57; color: #cbd5e1;
+    font-size: 11.5px; font-weight: 600;
+  }
+  .cam-btn:hover, .cam-btn.active { border-color: var(--accent); color: #ffffff; background: #1a2942; }
+
+  .webgl-fallback {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 24px; background: #0f172a; color: #e2e8f0; z-index: 10;
+  }
+  .webgl-fallback[hidden] { display: none; }
+
+  /* Interface Switcher & Simulation Action Strip */
+  .sim-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 12px;
+    background: #0f172a; border-top: 1px solid var(--border);
+  }
+  .sim-label {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--muted); margin-right: 4px;
+  }
+
+  /* Live Event / Signal Log */
+  .log-panel {
+    border-top: 1px solid var(--border);
+    background: #09101d;
+    padding: 10px 12px;
+  }
+  .log-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .log-list {
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.5;
+    max-height: 108px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px;
+  }
+  .log-entry { color: #cbd5e1; }
+  .log-entry .ts { color: #64748b; margin-right: 6px; }
+  .log-entry.ok { color: #34d399; }
+  .log-entry.warn { color: #fbbf24; }
+  .log-entry.err { color: #fb7185; }
+  .log-entry.info { color: #38bdf8; }
+
+  /* Right Inspector / Compare / Mission Panel */
+  .side-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 760px;
+  }
+  @media (max-width: 1080px) {
+    .side-card { max-height: none; }
+  }
+  .side-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: #0f172a; border-bottom: 1px solid var(--border);
+  }
+  .side-tab {
+    border: 0; border-bottom: 2px solid transparent;
+    background: transparent; color: var(--muted);
+    font-size: 12.5px; font-weight: 700; padding: 11px 8px;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .side-tab:hover { color: #ffffff; }
+  .side-tab.active {
+    color: var(--accent); border-bottom-color: var(--accent); background: var(--panel);
+  }
+  .side-body {
+    padding: 14px; overflow-y: auto; flex: 1;
+  }
+  .tab-pane[hidden] { display: none; }
+
+  /* Component Selector Strip */
+  .comp-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 14px;
+  }
+  .comp-btn {
+    text-align: left; padding: 7px 9px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--panel-2); color: #cbd5e1;
+    font-size: 12px; font-weight: 600; transition: border-color .14s, background .14s;
+  }
+  .comp-btn:hover { border-color: var(--accent); color: #ffffff; }
+  .comp-btn.active { background: #173459; border-color: var(--accent); color: #ffffff; }
+  .comp-btn small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+
+  /* Inspector Details */
+  .insp-card {
+    background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  }
+  .insp-kicker {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .insp-title { margin: 4px 0 2px; font-size: 17px; font-weight: 700; color: #ffffff; }
+  .insp-ko { font-size: 12px; color: #93c5fd; margin-bottom: 10px; display: block; }
+  .insp-def { margin: 0 0 10px; font-size: 13px; color: #dbeafe; line-height: 1.55; }
+  .insp-list { margin: 0 0 12px; padding-left: 17px; color: #cbd5e1; font-size: 12.5px; }
+  .insp-list li { margin-bottom: 5px; }
+  .exam-box {
+    background: #132338; border-left: 3px solid var(--emerald); border-radius: 6px;
+    padding: 9px 11px; font-size: 12.5px; color: #e2e8f0;
+  }
+  .exam-box strong { color: #34d399; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .trap-box {
+    margin-top: 10px; background: #261622; border-left: 3px solid var(--rose); border-radius: 6px;
+    padding: 8px 11px; font-size: 12px; color: #fecdd3;
+  }
+  .trap-box strong { color: #fb7185; }
+
+  /* Comparison Tables */
+  .cmp-title {
+    margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: #ffffff;
+  }
+  .cmp-table {
+    width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top;
+  }
+  .cmp-table th { background: #0f172a; color: var(--accent); font-weight: 700; }
+  .cmp-table td { background: #152036; color: #e2e8f0; }
+
+  /* Missions & Quiz */
+  .mission-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+  .mission-item {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 9px 10px; border-radius: 8px;
+    background: #0f172a; border: 1px solid var(--border); font-size: 12.5px;
+  }
+  .mission-item.done { border-color: #10b981; background: #0b2421; }
+  .m-check {
+    width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; margin-top: 1px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid #475569; font-size: 11px; font-weight: 700; color: transparent;
+  }
+  .mission-item.done .m-check { background: #10b981; border-color: #10b981; color: #052e16; }
+
+  .quiz-card {
+    background: #0f172a; border: 1px solid var(--border); border-radius: 9px;
+    padding: 11px; margin-bottom: 10px;
+  }
+  .quiz-q { font-size: 12.5px; font-weight: 700; color: #ffffff; margin: 0 0 8px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 5px; }
+  .quiz-opt {
+    text-align: left; padding: 7px 9px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--panel-2); color: #cbd5e1;
+    font-size: 12px; transition: border-color .14s;
+  }
+  .quiz-opt:hover { border-color: var(--accent); color: #ffffff; }
+  .quiz-opt.correct { background: #064e3b; border-color: #10b981; color: #ecfdf5; }
+  .quiz-opt.wrong { background: #4c0519; border-color: #f43f5e; color: #ffe4e6; }
+  .quiz-fb { margin-top: 7px; font-size: 11.5px; color: #93c5fd; }
+  .score-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 11px; border-radius: 8px; background: #15233c; border: 1px solid var(--border);
+    margin-bottom: 12px; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+
+<header class="lab-header">
+  <div class="lab-header-inner">
+    <div class="lab-title-group">
+      <a class="back-btn" href="../study-guides/unit1.html">&larr; Unit 1 Notes</a>
+      <a class="back-btn" href="../grade10.html">Grade 10 Hub</a>
+      <div>
+        <h1>Unit 1 · 3D Computer Systems &amp; Architecture Lab</h1>
+        <div class="lab-sub">Cambridge IGCSE ICT 0417 (2026–2028) · Motherboard, CPU, RAM vs ROM, Backing Storage, ADC/DAC &amp; OS Interfaces</div>
+      </div>
+    </div>
+    <div class="student-bar">
+      <input id="student-name" type="text" placeholder="Student Name (for report)" aria-label="Student Name">
+      <button type="button" class="btn-export" id="btn-export">Export Lab Report (.txt)</button>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- LEFT: THREE.JS 3D STAGE -->
+  <section class="stage-card" aria-label="Interactive 3D Computer System">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <button type="button" class="ctrl-btn emerald" id="btn-cycle">Run Fetch &rarr; Process &rarr; Output</button>
+        <button type="button" class="ctrl-btn amber" id="btn-adcdac">Run Sensor &rarr; ADC &rarr; CPU &rarr; DAC</button>
+        <button type="button" class="ctrl-btn danger" id="btn-power">Simulate Power Cut (RAM vs ROM)</button>
+      </div>
+      <div class="slider-wrap">
+        <label for="explode-slider">Exploded View</label>
+        <input id="explode-slider" type="range" min="0" max="100" value="0">
+        <span id="explode-val" style="min-width:30px;text-align:right">0%</span>
+      </div>
+    </div>
+
+    <div class="viewport-box">
+      <div id="webgl-container" aria-label="3D Three.js Computer Motherboard Scene"></div>
+
+      <div class="hud-top-left">
+        <div class="hud-chip">
+          <span class="hud-dot" id="hud-power-dot" style="background:#10b981"></span>
+          <span id="hud-power-text">POWER: ON · RAM Active · ROM &amp; SSD Retained</span>
+        </div>
+        <div class="hud-chip" id="hud-selected-chip">Selected: Central Processing Unit (CPU)</div>
+      </div>
+
+      <div class="hud-top-right">
+        <button type="button" class="cam-btn active" data-cam="orbit">3D Orbit</button>
+        <button type="button" class="cam-btn" data-cam="top">Top PCB</button>
+        <button type="button" class="cam-btn" data-cam="io">ADC / DAC</button>
+        <button type="button" class="cam-btn" id="btn-spin">Auto-Spin</button>
+      </div>
+
+      <div class="hud-bottom-left">Drag to orbit · Scroll to zoom · Click any 3D component to inspect</div>
+
+      <div class="webgl-fallback" id="webgl-fallback" hidden>
+        <h2 style="margin:0 0 8px">3D WebGL View Unavailable</h2>
+        <p style="max-width:440px;color:#94a3b8;margin:0">Your browser could not initialize a WebGL context. You can still use the Component buttons, Comparisons, and Unit 1 Exam Quiz on the right panel.</p>
+      </div>
+    </div>
+
+    <div class="sim-bar">
+      <div class="btn-group">
+        <span class="sim-label">3D Monitor OS Interface:</span>
+        <button type="button" class="ctrl-btn active" data-iface="gui">GUI (WIMP)</button>
+        <button type="button" class="ctrl-btn" data-iface="cli">CLI (Command Line)</button>
+        <button type="button" class="ctrl-btn" data-iface="dialogue">Dialogue-Based</button>
+        <button type="button" class="ctrl-btn" data-iface="gesture">Gesture-Based</button>
+      </div>
+      <div class="btn-group">
+        <span class="sim-label">ADC Sample Rate:</span>
+        <button type="button" class="ctrl-btn active" data-rate="low">Low (Small file)</button>
+        <button type="button" class="ctrl-btn" data-rate="high">High (Accurate)</button>
+      </div>
+    </div>
+
+    <div class="log-panel">
+      <div class="log-head">
+        <span>Live Hardware Bus &amp; Signal Monitor</span>
+        <button type="button" class="ctrl-btn" id="btn-clear-log" style="padding:2px 8px;font-size:11px">Clear</button>
+      </div>
+      <div class="log-list" id="event-log" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT: INSPECTOR, COMPARISONS & MISSIONS -->
+  <aside class="side-card" aria-label="Unit 1 Inspector and Missions">
+    <div class="side-tabs" role="tablist">
+      <button type="button" class="side-tab active" data-tab="inspector" role="tab" aria-selected="true">Inspector</button>
+      <button type="button" class="side-tab" data-tab="compare" role="tab" aria-selected="false">Compare</button>
+      <button type="button" class="side-tab" data-tab="missions" role="tab" aria-selected="false">Missions &amp; Quiz</button>
+    </div>
+
+    <div class="side-body">
+      <!-- TAB 1: INSPECTOR -->
+      <div class="tab-pane" id="pane-inspector">
+        <div class="comp-grid" id="comp-selector"></div>
+        <div class="insp-card" id="insp-detail"></div>
+      </div>
+
+      <!-- TAB 2: COMPARE -->
+      <div class="tab-pane" id="pane-compare" hidden>
+        <h3 class="cmp-title">1. RAM vs ROM vs Backing Storage (Unit 1.2)</h3>
+        <table class="cmp-table">
+          <thead>
+            <tr><th>Feature</th><th>RAM</th><th>ROM</th><th>Backing Storage</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Volatility</strong></td><td>Volatile (loses data on power cut)</td><td>Non-volatile (keeps data)</td><td>Non-volatile (permanent files)</td></tr>
+            <tr><td><strong>Read / Write</strong></td><td>Read &amp; Write</td><td>Read-Only (factory written)</td><td>Read &amp; Write</td></tr>
+            <tr><td><strong>CPU Access</strong></td><td>Direct (internal memory)</td><td>Direct (internal memory)</td><td>Indirect (loaded into RAM first)</td></tr>
+            <tr><td><strong>Stores</strong></td><td>Running OS, open apps &amp; active data</td><td>Start-up / boot instructions (BIOS)</td><td>OS files, apps, user documents</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="cmp-title">2. System vs Applications Software (Unit 1.1)</h3>
+        <table class="cmp-table">
+          <thead>
+            <tr><th>Type</th><th>Purpose</th><th>Generic Exam Examples (No Brands!)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>System Software</strong></td><td>Manages hardware &amp; provides a platform for apps to run</td><td>Operating system, device drivers, linkers, compilers, utility software</td></tr>
+            <tr><td><strong>Applications Software</strong></td><td>Allows the user to perform specific real-world tasks</td><td>Word processor, spreadsheet, database management system, photo editor, CAD</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="cmp-title">3. Operating System Interfaces (Unit 1.3)</h3>
+        <table class="cmp-table">
+          <thead>
+            <tr><th>Interface</th><th>Best For</th><th>Trade-Off (AO3)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>CLI</strong></td><td>Technicians / programmers needing direct control &amp; scripts</td><td>Low RAM/CPU usage, whereas exact command syntax must be memorised.</td></tr>
+            <tr><td><strong>GUI (WIMP)</strong></td><td>Everyday / novice users (Windows, Icons, Menus, Pointer)</td><td>Intuitive visual icons, whereas it needs much more RAM and storage.</td></tr>
+            <tr><td><strong>Dialogue</strong></td><td>Hands-free control (drivers, smart homes, visually impaired)</td><td>Natural spoken commands, whereas background noise causes errors.</td></tr>
+            <tr><td><strong>Gesture</strong></td><td>Touchscreens, kiosks &amp; accessibility without keyboard</td><td>Fast intuitive swipes, whereas unintentional movements may trigger actions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TAB 3: MISSIONS & QUIZ -->
+      <div class="tab-pane" id="pane-missions" hidden>
+        <div class="score-strip">
+          <span id="mission-progress">Missions: 0 / 4</span>
+          <span id="quiz-progress">Unit 1 MCQ: 0 / 5</span>
+        </div>
+
+        <h3 class="cmp-title">Hands-On 3D Lab Missions</h3>
+        <div class="mission-list" id="mission-list"></div>
+
+        <h3 class="cmp-title">Cambridge 0417 Unit 1 Exam Check</h3>
+        <div id="quiz-container"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ============================================================================
+   UNIT 1 SYLLABUS DATA (Cambridge IGCSE ICT 0417 · 2026–2028)
+   ============================================================================ */
+const COMPONENTS = {
+  cpu: {
+    id: 'cpu',
+    short: 'CPU (Processor)',
+    kicker: '1.1 Internal Hardware · Processing',
+    title: 'Central Processing Unit (CPU)',
+    ko: '중앙처리장치 (CPU) · 명령어 해석 및 실행',
+    def: 'The main internal hardware component that interprets and executes program instructions, performing calculations and controlling data movement across the motherboard.',
+    points: [
+      'Mounted in the motherboard socket beneath a finned aluminium heatsink and cooling fan to dissipate heat.',
+      'Processes digital binary signals (1s and 0s) fetched from RAM.',
+      'Cambridge 0417 Note: Focus on the CPU\'s role in processing instructions (separate CU/ALU detail is not required).'
+    ],
+    nst: 'NAME: Central Processing Unit (CPU) · SAY: interprets and executes software instructions rapidly · TIE: so the school computer can calculate spreadsheet formulas without lag.',
+    trap: 'Do not write "Intel" or "Apple M3" in Paper 1 — always use the generic term "CPU" or "microprocessor".',
+    camPos: [2.8, 3.3, 3.6],
+    camTarget: [-0.3, 0.7, 0.0]
+  },
+  ram: {
+    id: 'ram',
+    short: 'RAM (Volatile)',
+    kicker: '1.2 Internal Memory · Read/Write',
+    title: 'Random Access Memory (RAM)',
+    ko: '주기억장치 RAM · 휘발성 (전원 차단 시 데이터 소실)',
+    def: 'Volatile internal memory that temporarily stores the running operating system, open applications, and active user data so the CPU can access them directly.',
+    points: [
+      'Volatile: loses all contents immediately when electrical power is cut (test with the Power Cut button!).',
+      'Both Read and Write — contents change constantly while you work.',
+      'Much faster than backing storage, allowing smooth multitasking.'
+    ],
+    nst: 'NAME: RAM · SAY: is fast volatile internal memory directly accessed by the CPU · TIE: so multiple open documents and spreadsheets run smoothly without slowing down.',
+    trap: 'Never say "RAM stores your saved files permanently". Saved files live on non-volatile backing storage (SSD/HDD).',
+    camPos: [4.2, 2.9, 2.2],
+    camTarget: [1.35, 0.75, -0.35]
+  },
+  rom: {
+    id: 'rom',
+    short: 'ROM (BIOS)',
+    kicker: '1.2 Internal Memory · Read-Only',
+    title: 'Read-Only Memory (ROM)',
+    ko: '읽기 전용 메모리 ROM · 비휘발성 (부팅 명령어 저장)',
+    def: 'Non-volatile internal memory permanently programmed by the manufacturer to hold start-up (boot / BIOS) instructions that initialize hardware and load the OS.',
+    points: [
+      'Non-volatile: retains start-up instructions even when power is completely switched off.',
+      'Read-only: cannot easily be overwritten by users or normal software.',
+      'Runs first at power-on to check hardware and locate the operating system on backing storage.'
+    ],
+    nst: 'NAME: ROM · SAY: is non-volatile read-only memory storing boot instructions · TIE: so the computer always knows how to start up and load the OS after being switched off.',
+    trap: 'Never say "ROM stores the user\'s saved homework". ROM only stores permanent system start-up firmware.',
+    camPos: [1.5, 2.7, 3.9],
+    camTarget: [-1.45, 0.4, 1.35]
+  },
+  storage: {
+    id: 'storage',
+    short: 'Backing Storage',
+    kicker: '1.2 External / Secondary Storage',
+    title: 'Backing Storage (SSD / HDD)',
+    ko: '보조기억장치 (SSD / HDD) · 비휘발성 영구 저장',
+    def: 'Non-volatile storage used to permanently store the operating system, applications software, and user files even when the computer is switched off.',
+    points: [
+      'Not directly accessed by the CPU — data must be copied into RAM first for processing.',
+      'Solid-State Drives (SSD) have no moving parts, giving fast read/write speeds and high shock resistance.',
+      'Much larger capacity per dollar than internal RAM or ROM.'
+    ],
+    nst: 'NAME: Solid-State Drive (SSD) · SAY: is non-volatile backing storage with no moving parts · TIE: so a travelling student\'s project files stay safe even if the laptop is dropped.',
+    trap: 'Do not confuse "memory" (RAM/ROM, internal) with "backing storage" (SSD/HDD, permanent file storage).',
+    camPos: [4.6, 2.8, 3.6],
+    camTarget: [2.1, 0.5, 1.45]
+  },
+  adc: {
+    id: 'adc',
+    short: 'Sensor + ADC',
+    kicker: '1.1 Signal Conversion · Input',
+    title: 'Analogue Sensor & ADC',
+    ko: '아날로그 센서 및 ADC (아날로그 → 디지털 변환기)',
+    def: 'Physical sensors measure continuous analogue quantities (temperature, light, pressure); the Analogue-to-Digital Converter (ADC) samples these into binary digits for the CPU.',
+    points: [
+      'Computers can only process discrete digital binary values (0s and 1s).',
+      'Higher ADC sample rate = more accurate representation of the real-world signal, whereas file size increases.',
+      'Essential bridge in computer control, weather stations, and microphones.'
+    ],
+    nst: 'NAME: Analogue-to-Digital Converter (ADC) · SAY: converts continuous analogue sensor readings into binary data · TIE: so the microprocessor can compare the room temperature against the preset value.',
+    trap: 'Do not say the sensor itself outputs digital data unless specified; in 0417 questions, always state ADC converts analogue to digital for the CPU.',
+    camPos: [-4.6, 2.9, 2.8],
+    camTarget: [-2.45, 0.55, -0.55]
+  },
+  dac: {
+    id: 'dac',
+    short: 'DAC + Actuator',
+    kicker: '1.1 Signal Conversion · Output',
+    title: 'DAC & Actuator / Speaker',
+    ko: 'DAC (디지털 → 아날로그 변환기) 및 액추에이터',
+    def: 'The Digital-to-Analogue Converter (DAC) translates binary signals from the CPU back into continuous analogue voltages to drive physical actuators, motors, or speakers.',
+    points: [
+      'Required whenever a digital computer controls real-world physical output (sound waves, heating valves, motors).',
+      'Works at the output end of the Input → Process → Output control loop.',
+      'Directly drives speakers, buzzers, servos, and variable-speed fans.'
+    ],
+    nst: 'NAME: Digital-to-Analogue Converter (DAC) · SAY: converts digital CPU signals into continuous analogue signals · TIE: so the cooling fan motor or alarm speaker can operate smoothly.',
+    trap: 'Never mix up the direction: ADC is Input (Analogue → Digital) and DAC is Output (Digital → Analogue).',
+    camPos: [-4.3, 2.8, 3.8],
+    camTarget: [-2.45, 0.55, 1.35]
+  },
+  motherboard: {
+    id: 'motherboard',
+    short: 'Motherboard',
+    kicker: '1.1 Internal Hardware · Backbone',
+    title: 'Motherboard & System Buses',
+    ko: '메인보드 (마더보드) 및 시스템 버스',
+    def: 'The main printed circuit board (PCB) inside a computer system that physically connects and allows communication between the CPU, RAM, ROM, storage, and I/O interfaces.',
+    points: [
+      'Contains copper data, address, and control buses that carry electrical pulses between components.',
+      'Provides expansion slots, power regulation, and external peripheral connectors.',
+      'Holds internal cards such as the Sound Card, Graphics Card (GPU), and Network Interface Card (NIC).'
+    ],
+    nst: 'NAME: Motherboard · SAY: is the main printed circuit board interconnecting all internal hardware · TIE: so the CPU, RAM, and storage devices can exchange signals reliably.',
+    trap: 'Avoid vague answers like "it makes the computer work". Always specify it connects components and enables communication.',
+    camPos: [0.0, 5.8, 4.8],
+    camTarget: [0.0, 0.2, 0.2]
+  },
+  interface: {
+    id: 'interface',
+    short: 'OS Interface Display',
+    kicker: '1.3 Operating Systems · User Interface',
+    title: 'User Interface (GUI / CLI / Dialogue / Gesture)',
+    ko: '운영체제 사용자 인터페이스 (GUI · CLI · 음성 · 제스처)',
+    def: 'The visual, text, voice, or motion layer provided by the Operating System that allows humans to interact with computer hardware and applications.',
+    points: [
+      'GUI (WIMP): Windows, Icons, Menus, Pointer — intuitive for beginners, uses more RAM & processing power.',
+      'CLI: Typed text commands — minimal memory footprint and direct control, but requires memorising exact syntax.',
+      'Dialogue-based (voice) and Gesture-based (touch/motion) improve accessibility and hands-free usability.'
+    ],
+    nst: 'NAME: Graphical User Interface (GUI) · SAY: uses icons and menus instead of memorised text commands · TIE: so new office staff can navigate files easily with minimal training.',
+    trap: 'Never say "Windows is a GUI" as a brand answer — write "a Graphical User Interface (WIMP)".',
+    camPos: [1.6, 3.6, 4.9],
+    camTarget: [0.1, 1.5, -2.1]
+  }
+};
+
+const MISSIONS = [
+  { id: 'inspect3', text: 'Click & inspect CPU, RAM, and ROM in the 3D scene' },
+  { id: 'powercut', text: 'Run "Simulate Power Cut" to observe RAM volatility vs ROM/SSD' },
+  { id: 'adcdac',   text: 'Trigger the Sensor → ADC → CPU → DAC signal conversion flow' },
+  { id: 'iface',    text: 'Switch the 3D Monitor between GUI and CLI (or adjust Exploded View)' }
+];
+
+const QUIZ = [
+  {
+    q: '1. Which statement accurately describes RAM compared with ROM?',
+    opts: [
+      'RAM is non-volatile and stores BIOS boot instructions',
+      'RAM is volatile read/write internal memory storing active programs and data',
+      'RAM cannot be accessed directly by the CPU',
+      'RAM permanently stores user files when the power is turned off'
+    ],
+    ans: 1,
+    exp: 'RAM is volatile (loses data on power loss) and read/write, holding the running OS, open apps, and active data.'
+  },
+  {
+    q: '2. Why is an Analogue-to-Digital Converter (ADC) needed between a temperature sensor and a CPU?',
+    opts: [
+      'Sensors only output binary numbers that must be made analogue',
+      'The CPU can only process digital binary data, whereas sensors produce continuous analogue signals',
+      'To permanently store readings inside ROM',
+      'To cool down the motherboard during high CPU load'
+    ],
+    ans: 1,
+    exp: 'Physical sensors output continuous analogue signals; an ADC samples them into binary (0s & 1s) so the CPU can process them.'
+  },
+  {
+    q: '3. Which of the following is an example of System Software (following Cambridge 0417 generic naming)?',
+    opts: [
+      'Word processing software',
+      'Spreadsheet software',
+      'Device driver and Operating System',
+      'Photo editing software'
+    ],
+    ans: 2,
+    exp: 'System software (Operating System, device drivers, compilers, linkers, utilities) manages hardware and provides a platform for apps.'
+  },
+  {
+    q: '4. Why might a network technician prefer a Command Line Interface (CLI) over a GUI on a server?',
+    opts: [
+      'CLI uses less RAM/CPU overhead and allows direct, scriptable system control',
+      'CLI requires no typing and uses icons and pointers',
+      'CLI automatically translates voice commands',
+      'CLI prevents the need for backing storage'
+    ],
+    ans: 0,
+    exp: 'CLI requires far less RAM and processing power than a GUI and lets experienced users run precise commands and scripts directly.'
+  },
+  {
+    q: '5. A laptop is switched off unexpectedly. Which components still retain their stored contents?',
+    opts: [
+      'RAM and CPU cache only',
+      'ROM (boot instructions) and Backing Storage (SSD/HDD)',
+      'RAM and Backing Storage',
+      'Only the graphics card frame buffer'
+    ],
+    ans: 1,
+    exp: 'Both ROM and Backing Storage (SSD/HDD) are non-volatile, so they retain data when electrical power is removed.'
+  }
+];
+
+/* ============================================================================
+   APP STATE
+   ============================================================================ */
+const state = {
+  selected: 'cpu',
+  powerOn: true,
+  ifaceMode: 'gui',
+  sampleRate: 'low',
+  explodeTarget: 0,
+  explodeCurrent: 0,
+  autoSpin: false,
+  inspectedSet: new Set(['cpu']),
+  missionsDone: new Set(),
+  quizAnswers: {}
+};
+
+/* ============================================================================
+   UI HELPERS & LOGGING
+   ============================================================================ */
+const logEl = document.getElementById('event-log');
+function addLog(msg, kind = '') {
+  const now = new Date();
+  const ts = now.toTimeString().slice(0, 8);
+  const row = document.createElement('div');
+  row.className = 'log-entry ' + kind;
+  row.innerHTML = `<span class="ts">[${ts}]</span>${msg}`;
+  logEl.prepend(row);
+  while (logEl.children.length > 35) logEl.removeChild(logEl.lastChild);
+}
+
+function renderComponentButtons() {
+  const wrap = document.getElementById('comp-selector');
+  wrap.innerHTML = Object.values(COMPONENTS).map(c => `
+    <button type="button" class="comp-btn ${state.selected === c.id ? 'active' : ''}" data-comp="${c.id}">
+      ${c.short}
+      <small>${c.kicker.split('·')[0].trim()}</small>
+    </button>
+  `).join('');
+  wrap.querySelectorAll('.comp-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectComponent(btn.dataset.comp, true));
+  });
+}
+
+function renderInspector() {
+  const c = COMPONENTS[state.selected];
+  document.getElementById('hud-selected-chip').textContent = 'Selected: ' + c.title;
+  document.getElementById('insp-detail').innerHTML = `
+    <div class="insp-kicker">${c.kicker}</div>
+    <h2 class="insp-title">${c.title}</h2>
+    <span class="insp-ko">${c.ko}</span>
+    <p class="insp-def">${c.def}</p>
+    <ul class="insp-list">${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    <div class="exam-box">
+      <strong>Paper 13 Model Sentence (NAME · SAY · TIE)</strong>
+      ${c.nst}
+    </div>
+    <div class="trap-box">
+      <strong>Zero-Mark Trap:</strong> ${c.trap}
+    </div>
+  `;
+}
+
+function checkMission(id) {
+  if (!state.missionsDone.has(id)) {
+    state.missionsDone.add(id);
+    renderMissions();
+    const m = MISSIONS.find(x => x.id === id);
+    if (m) addLog(`Mission Complete: ${m.text}`, 'ok');
+  }
+}
+
+function renderMissions() {
+  const list = document.getElementById('mission-list');
+  list.innerHTML = MISSIONS.map(m => {
+    const done = state.missionsDone.has(m.id);
+    return `
+      <div class="mission-item ${done ? 'done' : ''}">
+        <span class="m-check">${done ? '✓' : ''}</span>
+        <span>${m.text}</span>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('mission-progress').textContent = `Missions: ${state.missionsDone.size} / ${MISSIONS.length}`;
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = QUIZ.map((q, qi) => {
+    const chosen = state.quizAnswers[qi];
+    const optsHtml = q.opts.map((opt, oi) => {
+      let cls = 'quiz-opt';
+      if (chosen !== undefined) {
+        if (oi === q.ans) cls += ' correct';
+        else if (oi === chosen) cls += ' wrong';
+      }
+      return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+    }).join('');
+    const fb = chosen !== undefined
+      ? `<div class="quiz-fb">${chosen === q.ans ? 'Correct — ' : 'Review — '}${q.exp}</div>`
+      : '';
+    return `<div class="quiz-card"><p class="quiz-q">${q.q}</p><div class="quiz-opts">${optsHtml}</div>${fb}</div>`;
+  }).join('');
+
+  container.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qi = Number(btn.dataset.q);
+      const oi = Number(btn.dataset.o);
+      state.quizAnswers[qi] = oi;
+      renderQuiz();
+    });
+  });
+
+  const correctCount = QUIZ.reduce((acc, q, i) => acc + (state.quizAnswers[i] === q.ans ? 1 : 0), 0);
+  document.getElementById('quiz-progress').textContent = `Unit 1 MCQ: ${correctCount} / ${QUIZ.length}`;
+}
+
+/* ============================================================================
+   THREE.JS ENGINE & SOFTWARE-WEBGL GUARD
+   ============================================================================ */
+const container = document.getElementById('webgl-container');
+const fallbackEl = document.getElementById('webgl-fallback');
+let renderer, scene, camera, controls, pmrem;
+let isSoftwareGl = false;
+let contextLost = false;
+
+const compGroups = {};
+const clickableMeshes = [];
+const activePulses = [];
+const busTraceMats = [];
+
+let cpuFanGroup = null;
+let ramLedMats = [];
+let romLedMat = null;
+let ssdLedMat = null;
+let screenMat = null;
+let screenCanvas = null;
+let screenCtx = null;
+let screenTex = null;
+
+// Pre-allocated vectors for zero-GC animation loop
+const _camGoalPos = new THREE.Vector3(6.6, 5.2, 7.2);
+const _camGoalTarget = new THREE.Vector3(0.0, 0.4, 0.1);
+let camAnimating = false;
+const _mouse = new THREE.Vector2();
+const _raycaster = new THREE.Raycaster();
+const _tmpVec = new THREE.Vector3();
+
+function detectSoftwareGl() {
+  try {
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return { supported: false, software: true };
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const ren = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : '';
+    const software = /swiftshader|llvmpipe|softpipe|mesa|warp/i.test(ren);
+    return { supported: true, software };
+  } catch {
+    return { supported: false, software: true };
+  }
+}
+
+function makeLabelTexture(title, sub, bgHex, accentHex) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = bgHex;
+  ctx.fillRect(0, 0, 256, 128);
+  ctx.strokeStyle = accentHex;
+  ctx.lineWidth = 5;
+  ctx.strokeRect(5, 5, 246, 118);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 30px Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(title, 128, 58);
+  ctx.fillStyle = accentHex;
+  ctx.font = '600 18px Consolas, monospace';
+  ctx.fillText(sub, 128, 94);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function drawMonitorScreen() {
+  if (!screenCtx || !screenTex) return;
+  const ctx = screenCtx;
+  const w = 512, h = 320;
+  ctx.fillStyle = '#07101f';
+  ctx.fillRect(0, 0, w, h);
+
+  if (!state.powerOn) {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(16, 16, w - 32, h - 32);
+    ctx.fillStyle = '#fb7185';
+    ctx.font = 'bold 28px Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('NO SIGNAL — POWER CUT', w / 2, 138);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '18px Segoe UI, sans-serif';
+    ctx.fillText('RAM data lost (Volatile) · ROM & SSD safe', w / 2, 178);
+    screenTex.needsUpdate = true;
+    return;
+  }
+
+  ctx.textAlign = 'left';
+  if (state.ifaceMode === 'gui') {
+    // Desktop wallpaper + WIMP windows
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#0f294a');
+    grad.addColorStop(1, '#0d4f6b');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    // Taskbar
+    ctx.fillStyle = '#0b1324';
+    ctx.fillRect(0, h - 36, w, 36);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(12, h - 28, 62, 20);
+    ctx.fillStyle = '#0b1324';
+    ctx.font = 'bold 12px Segoe UI, sans-serif';
+    ctx.fillText('MENU', 24, h - 14);
+    // Window
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(108, 34, 354, 212);
+    ctx.fillStyle = '#1e3a5f';
+    ctx.fillRect(108, 34, 354, 30);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 14px Segoe UI, sans-serif';
+    ctx.fillText('GUI · WIMP Desktop (Windows, Icons, Menus, Pointer)', 120, 54);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '14px Segoe UI, sans-serif';
+    ctx.fillText('• Intuitive icons & visual menus', 124, 96);
+    ctx.fillText('• Ideal for novice / everyday users', 124, 126);
+    ctx.fillText('• Requires higher RAM & CPU overhead', 124, 156);
+    ctx.fillStyle = '#0e7c86';
+    ctx.fillRect(124, 184, 150, 34);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 13px Segoe UI, sans-serif';
+    ctx.fillText('Open Spreadsheet', 138, 206);
+    // Icons on left
+    ['Docs', 'Sheet', 'DB'].forEach((lbl, i) => {
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(26, 36 + i * 74, 42, 34);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '12px Segoe UI, sans-serif';
+      ctx.fillText(lbl, 30, 86 + i * 74);
+    });
+  } else if (state.ifaceMode === 'cli') {
+    ctx.fillStyle = '#050a12';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#10b981';
+    ctx.font = 'bold 16px Consolas, monospace';
+    ctx.fillText('CLI — COMMAND LINE INTERFACE (OS KERNEL)', 20, 36);
+    ctx.fillStyle = '#34d399';
+    ctx.font = '15px Consolas, monospace';
+    ctx.fillText('C:\\SYSTEM> status --memory', 20, 78);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText('  RAM: ACTIVE (Volatile Read/Write)', 20, 108);
+    ctx.fillText('  ROM: VERIFIED (Non-Volatile Boot)', 20, 134);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText('C:\\SYSTEM> backup /source:ssd /verify', 20, 174);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('  Low RAM footprint · Direct technician control', 20, 206);
+    ctx.fillText('  Trade-off: Exact syntax must be memorised', 20, 234);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText('C:\\SYSTEM> _', 20, 276);
+  } else if (state.ifaceMode === 'dialogue') {
+    ctx.fillStyle = '#10162b';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#a78bfa';
+    ctx.font = 'bold 18px Segoe UI, sans-serif';
+    ctx.fillText('DIALOGUE-BASED INTERFACE (VOICE)', 26, 44);
+    // Sound wave bars
+    for (let i = 0; i < 24; i++) {
+      const bh = 22 + Math.abs(Math.sin(i * 0.65)) * 84;
+      ctx.fillStyle = i % 2 === 0 ? '#a78bfa' : '#38bdf8';
+      ctx.fillRect(36 + i * 18, 160 - bh / 2, 10, bh);
+    }
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '16px Segoe UI, sans-serif';
+    ctx.fillText('"Set classroom heating to 21 degrees"', 26, 250);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '13px Segoe UI, sans-serif';
+    ctx.fillText('Hands-free for drivers/accessibility · Affected by background noise', 26, 282);
+  } else {
+    ctx.fillStyle = '#0c1f2e';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 18px Segoe UI, sans-serif';
+    ctx.fillText('GESTURE-BASED INTERFACE (TOUCH / MOTION)', 26, 44);
+    // Concentric touch rings
+    [76, 52, 28].forEach((r, idx) => {
+      ctx.beginPath();
+      ctx.arc(170, 162, r, 0, Math.PI * 2);
+      ctx.strokeStyle = idx === 2 ? '#10b981' : '#38bdf8';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    });
+    // Swipe arrow
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(270, 162);
+    ctx.lineTo(440, 162);
+    ctx.lineTo(415, 140);
+    ctx.moveTo(440, 162);
+    ctx.lineTo(415, 184);
+    ctx.stroke();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '14px Segoe UI, sans-serif';
+    ctx.fillText('Pinch · Tap · Swipe · Camera Motion Tracking', 26, 266);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '13px Segoe UI, sans-serif';
+    ctx.fillText('No keyboard needed · Risk of accidental gestures', 26, 290);
+  }
+  screenTex.needsUpdate = true;
+}
+
+function tagSelectable(group, compId) {
+  group.userData.compId = compId;
+  group.traverse(child => {
+    if (child.isMesh) {
+      child.userData.compId = compId;
+      if (!isSoftwareGl) {
+        child.castShadow = true;
+        child.receiveShadow = true;
+      }
+      clickableMeshes.push(child);
+    }
+  });
+  compGroups[compId] = group;
+}
+
+function buildScene() {
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c1425);
+  scene.fog = new THREE.FogExp2(0x0c1425, 0.036);
+
+  const w = container.clientWidth || 800;
+  const h = container.clientHeight || 510;
+  camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 80);
+  camera.position.copy(_camGoalPos);
+
+  renderer = new THREE.WebGLRenderer({
+    antialias: !isSoftwareGl,
+    powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  if (!isSoftwareGl) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  }
+  container.appendChild(renderer.domElement);
+
+  // RoomEnvironment IBL on all devices
+  pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  envScene.dispose();
+
+  // Studio Three-Point + Hemisphere Lighting
+  const hemi = new THREE.HemisphereLight(0xa5d8ff, 0x162033, 0.7);
+  scene.add(hemi);
+
+  const keyLight = new THREE.DirectionalLight(0xfff4e4, 2.0);
+  keyLight.position.set(6, 9.5, 6);
+  if (!isSoftwareGl) {
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -7;
+    keyLight.shadow.camera.right = 7;
+    keyLight.shadow.camera.top = 7;
+    keyLight.shadow.camera.bottom = -7;
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 24;
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.02;
+  }
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+  rimLight.position.set(-7, 5, -6);
+  scene.add(rimLight);
+
+  // Controls
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.07;
+  controls.minDistance = 3.2;
+  controls.maxDistance = 16;
+  controls.maxPolarAngle = Math.PI / 2 - 0.04;
+  controls.target.copy(_camGoalTarget);
+  controls.addEventListener('start', () => { camAnimating = false; });
+
+  // Studio Desk Plinth & Subtle Grid
+  const plinth = new THREE.Mesh(
+    new THREE.CylinderGeometry(7.2, 7.6, 0.28, 48),
+    new THREE.MeshStandardMaterial({ color: 0x131d31, roughness: 0.85, metalness: 0.15 })
+  );
+  plinth.position.y = -0.14;
+  plinth.receiveShadow = !isSoftwareGl;
+  scene.add(plinth);
+
+  const grid = new THREE.GridHelper(12, 24, 0x263959, 0x18253d);
+  grid.position.y = 0.005;
+  scene.add(grid);
+
+  /* 1. MOTHERBOARD (Composite PCB + Standoffs + Rear I/O + Copper Traces) */
+  const mbGroup = new THREE.Group();
+  const pcbMat = new THREE.MeshStandardMaterial({ color: 0x0f3b32, roughness: 0.68, metalness: 0.12 });
+  const pcb = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.14, 4.4), pcbMat);
+  pcb.position.set(0, 0.14, 0.25);
+  mbGroup.add(pcb);
+
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4a238, roughness: 0.32, metalness: 0.85 });
+  const darkMetal = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.38, metalness: 0.72 });
+  const silverMetal = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.88 });
+
+  // Brass corner standoffs
+  [[-3.1, -1.7], [3.1, -1.7], [-3.1, 2.2], [3.1, 2.2]].forEach(([x, z]) => {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.22, 16), goldMat);
+    s.position.set(x, 0.11, z);
+    mbGroup.add(s);
+  });
+
+  // Rear I/O shield block
+  const ioShield = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.65, 1.5), silverMetal);
+  ioShield.position.set(-3.2, 0.54, -0.95);
+  mbGroup.add(ioShield);
+
+  // Motherboard label badge
+  const mbLabel = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.4, 0.45),
+    new THREE.MeshBasicMaterial({ map: makeLabelTexture('MOTHERBOARD', 'SYSTEM BUS PCB', '#0b2923', '#34d399') })
+  );
+  mbLabel.rotation.x = -Math.PI / 2;
+  mbLabel.position.set(0.0, 0.215, 2.15);
+  mbGroup.add(mbLabel);
+
+  // Copper PCB bus trace bars
+  const traceSpecs = [
+    { from: [-2.4, -0.55], to: [-0.3, 0.0], col: 0xf59e0b },  // Sensor/ADC -> CPU
+    { from: [-0.3, 0.0],   to: [1.35, -0.35], col: 0x38bdf8 }, // CPU <-> RAM
+    { from: [-0.3, 0.0],   to: [-1.45, 1.35], col: 0xfbbf24 }, // CPU <-> ROM
+    { from: [1.35, -0.35], to: [2.1, 1.45],   col: 0x10b981 }, // RAM <-> SSD
+    { from: [-0.3, 0.0],   to: [-2.4, 1.35],  col: 0xa78bfa }, // CPU -> DAC
+    { from: [-0.3, 0.0],   to: [0.0, -1.85],  col: 0x38bdf8 }  // CPU -> Monitor
+  ];
+  traceSpecs.forEach(t => {
+    const dx = t.to[0] - t.from[0];
+    const dz = t.to[1] - t.from[1];
+    const len = Math.hypot(dx, dz);
+    const mat = new THREE.MeshStandardMaterial({
+      color: t.col, emissive: t.col, emissiveIntensity: 0.25, roughness: 0.35, metalness: 0.65
+    });
+    busTraceMats.push(mat);
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(len, 0.025, 0.07), mat);
+    bar.position.set((t.from[0] + t.to[0]) / 2, 0.22, (t.from[1] + t.to[1]) / 2);
+    bar.rotation.y = -Math.atan2(dz, dx);
+    mbGroup.add(bar);
+  });
+
+  scene.add(mbGroup);
+  tagSelectable(mbGroup, 'motherboard');
+
+  /* 2. CPU (Socket + Substrate + IHS + 6 Aluminium Heatsink Fins + Spinning Fan) */
+  const cpuGroup = new THREE.Group();
+  cpuGroup.position.set(-0.3, 0.21, 0.0);
+  cpuGroup.userData.baseY = 0.21;
+  cpuGroup.userData.explodeY = 1.45;
+
+  const socket = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.09, 1.55), darkMetal);
+  socket.position.y = 0.045;
+  cpuGroup.add(socket);
+
+  const wafer = new THREE.Mesh(
+    new THREE.BoxGeometry(1.32, 0.06, 1.32),
+    new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.45, metalness: 0.3 })
+  );
+  wafer.position.y = 0.12;
+  cpuGroup.add(wafer);
+
+  const ihs = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.09, 1.06), silverMetal);
+  ihs.position.y = 0.195;
+  cpuGroup.add(ihs);
+
+  // Heatsink cooling fins
+  for (let i = -2.5; i <= 2.5; i += 1) {
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.34, 0.055), silverMetal);
+    fin.position.set(0, 0.41, i * 0.2);
+    cpuGroup.add(fin);
+  }
+
+  // Top cooling fan housing & rotating blades
+  const shroud = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.56, 0.56, 0.14, 24, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.3, side: THREE.DoubleSide })
+  );
+  shroud.position.y = 0.65;
+  cpuGroup.add(shroud);
+
+  cpuFanGroup = new THREE.Group();
+  cpuFanGroup.position.y = 0.65;
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 16), darkMetal);
+  cpuFanGroup.add(hub);
+  const bladeMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.2 });
+  for (let b = 0; b < 6; b++) {
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.025, 0.12), bladeMat);
+    const ang = (b / 6) * Math.PI * 2;
+    blade.position.set(Math.cos(ang) * 0.28, 0, Math.sin(ang) * 0.28);
+    blade.rotation.y = -ang;
+    blade.rotation.x = 0.35;
+    cpuFanGroup.add(blade);
+  }
+  cpuGroup.add(cpuFanGroup);
+
+  const cpuLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.86, 0.32),
+    new THREE.MeshBasicMaterial({ map: makeLabelTexture('CPU', 'PROCESSOR', '#0f172a', '#38bdf8') })
+  );
+  cpuLbl.rotation.x = -Math.PI / 2;
+  cpuLbl.position.set(0, 0.73, 0);
+  cpuGroup.add(cpuLbl);
+
+  scene.add(cpuGroup);
+  tagSelectable(cpuGroup, 'cpu');
+
+  /* 3. RAM MODULES (2 DDR DIMM Sticks with Silicon Chips + Volatile LED Bar) */
+  const ramGroup = new THREE.Group();
+  ramGroup.position.set(1.35, 0.21, -0.35);
+  ramGroup.userData.baseY = 0.21;
+  ramGroup.userData.explodeY = 1.25;
+
+  const chipMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4, metalness: 0.35 });
+  const ramPcbMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.55, metalness: 0.25 });
+
+  [-0.22, 0.22].forEach(xOff => {
+    // Motherboard DIMM slot
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 2.05), darkMetal);
+    slot.position.set(xOff, 0.06, 0);
+    ramGroup.add(slot);
+    // Gold contacts
+    const pins = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.08, 1.85), goldMat);
+    pins.position.set(xOff, 0.15, 0);
+    ramGroup.add(pins);
+    // RAM PCB stick
+    const stick = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.72, 1.92), ramPcbMat);
+    stick.position.set(xOff, 0.54, 0);
+    ramGroup.add(stick);
+    // DRAM IC chips
+    for (let k = -0.68; k <= 0.68; k += 0.34) {
+      const ic = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.26, 0.2), chipMat);
+      ic.position.set(xOff, 0.52, k);
+      ramGroup.add(ic);
+    }
+    // Volatile power glow top strip
+    const ledMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 1.2, roughness: 0.2
+    });
+    ramLedMats.push(ledMat);
+    const led = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 1.88), ledMat);
+    led.position.set(xOff, 0.93, 0);
+    ramGroup.add(led);
+  });
+
+  const ramLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.95, 0.42),
+    new THREE.MeshBasicMaterial({ map: makeLabelTexture('RAM', 'VOLATILE R/W', '#0c2345', '#38bdf8') })
+  );
+  ramLbl.rotation.x = -Math.PI / 2;
+  ramLbl.position.set(0, 1.0, 0);
+  ramGroup.add(ramLbl);
+
+  scene.add(ramGroup);
+  tagSelectable(ramGroup, 'ram');
+
+  /* 4. ROM / BIOS CHIP (Ceramic IC + Silver DIP Legs + Non-Volatile Amber LED) */
+  const romGroup = new THREE.Group();
+  romGroup.position.set(-1.45, 0.21, 1.35);
+  romGroup.userData.baseY = 0.21;
+  romGroup.userData.explodeY = 1.0;
+
+  const romBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.14, 0.78), darkMetal);
+  romBase.position.y = 0.07;
+  romGroup.add(romBase);
+
+  const romBody = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.16, 0.64), chipMat);
+  romBody.position.y = 0.22;
+  romGroup.add(romBody);
+
+  // Metallic DIP legs along both long sides
+  for (let p = -0.4; p <= 0.41; p += 0.16) {
+    [-0.36, 0.36].forEach(zSide => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.18, 0.06), silverMetal);
+      leg.position.set(p, 0.13, zSide);
+      romGroup.add(leg);
+    });
+  }
+
+  // Non-volatile amber indicator (stays ON even during Power Cut!)
+  romLedMat = new THREE.MeshStandardMaterial({
+    color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 1.1, roughness: 0.25
+  });
+  const romLed = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.05, 0.16), romLedMat);
+  romLed.position.set(0.36, 0.31, -0.18);
+  romGroup.add(romLed);
+
+  const romLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.92, 0.44),
+    new THREE.MeshBasicMaterial({ map: makeLabelTexture('ROM', 'NON-VOLATILE', '#2b1b07', '#f59e0b') })
+  );
+  romLbl.rotation.x = -Math.PI / 2;
+  romLbl.position.set(-0.04, 0.305, 0.04);
+  romGroup.add(romLbl);
+
+  scene.add(romGroup);
+  tagSelectable(romGroup, 'rom');
+
+  /* 5. BACKING STORAGE (Brushed Aluminium SSD Chassis + NAND Packages + Status Strip) */
+  const ssdGroup = new THREE.Group();
+  ssdGroup.position.set(2.1, 0.21, 1.45);
+  ssdGroup.userData.baseY = 0.21;
+  ssdGroup.userData.explodeY = 1.05;
+
+  const ssdCaddy = new THREE.Mesh(
+    new THREE.BoxGeometry(1.75, 0.24, 1.15),
+    new THREE.MeshStandardMaterial({ color: 0x3b4d6b, roughness: 0.32, metalness: 0.78 })
+  );
+  ssdCaddy.position.y = 0.12;
+  ssdGroup.add(ssdCaddy);
+
+  // Exposed NAND flash window
+  const nandPlate = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.06, 0.82), darkMetal);
+  nandPlate.position.y = 0.25;
+  ssdGroup.add(nandPlate);
+
+  [-0.4, 0, 0.4].forEach(nx => {
+    const nand = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.07, 0.46), chipMat);
+    nand.position.set(nx, 0.30, 0.06);
+    ssdGroup.add(nand);
+  });
+
+  ssdLedMat = new THREE.MeshStandardMaterial({
+    color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.9, roughness: 0.25
+  });
+  const ssdLed = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.05, 0.07), ssdLedMat);
+  ssdLed.position.set(0, 0.26, -0.45);
+  ssdGroup.add(ssdLed);
+
+  const ssdLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.36, 0.46),
+    new THREE.MeshBasicMaterial({ map: makeLabelTexture('SSD STORAGE', 'NON-VOLATILE', '#0a2920', '#10b981') })
+  );
+  ssdLbl.rotation.x = -Math.PI / 2;
+  ssdLbl.position.set(0, 0.345, 0.06);
+  ssdGroup.add(ssdLbl);
+
+  scene.add(ssdGroup);
+  tagSelectable(ssdGroup, 'storage');
+
+  /* 6. SENSOR + ADC (Metallic Probe + ADC Converter IC) */
+  const adcGroup = new THREE.Group();
+  adcGroup.position.set(-2.45, 0.21, -0.55);
+  adcGroup.userData.baseY = 0.21;
+  adcGroup.userData.explodeY = 1.1;
+
+  const adcBox = new THREE.Mesh(
+    new THREE.BoxGeometry(1.08, 0.32, 0.92),
+    new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.45, metalness: 0.35 })
+  );
+  adcBox.position.y = 0.16;
+  adcGroup.add(adcBox);
+
+  // Temperature sensor probe rod & tip
+  const probeStem = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.72, 16), silverMetal);
+  probeStem.rotation.z = Math.PI / 2;
+  probeStem.position.set(-0.85, 0.22, 0);
+  adcGroup.add(probeStem);
+
+  const probeBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.16, 18, 18),
+    new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.6 })
+  );
+  probeBulb.position.set(-1.24, 0.22, 0);
+  adcGroup.add(probeBulb);
+
+  const adcLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.96, 0.56),
+    new THREE.MeshBasicMaterial({ map: makeLabelTexture('ADC', 'ANALOG → 0101', '#2e1505', '#fbbf24') })
+  );
+  adcLbl.rotation.x = -Math.PI / 2;
+  adcLbl.position.set(0, 0.326, 0);
+  adcGroup.add(adcLbl);
+
+  scene.add(adcGroup);
+  tagSelectable(adcGroup, 'adc');
+
+  /* 7. DAC + ACTUATOR / SPEAKER (DAC Module + Acoustic Cone & Copper Coil) */
+  const dacGroup = new THREE.Group();
+  dacGroup.position.set(-2.45, 0.21, 1.35);
+  dacGroup.userData.baseY = 0.21;
+  dacGroup.userData.explodeY = 1.1;
+
+  const dacBox = new THREE.Mesh(
+    new THREE.BoxGeometry(1.02, 0.3, 0.88),
+    new THREE.MeshStandardMaterial({ color: 0x2e1065, roughness: 0.45, metalness: 0.35 })
+  );
+  dacBox.position.y = 0.15;
+  dacGroup.add(dacBox);
+
+  // Actuator / Speaker drum beside DAC
+  const spkBody = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.4, 0.46, 24), darkMetal);
+  spkBody.position.set(-0.98, 0.23, 0);
+  dacGroup.add(spkBody);
+
+  const spkRing = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 12, 24), goldMat);
+  spkRing.rotation.x = Math.PI / 2;
+  spkRing.position.set(-0.98, 0.46, 0);
+  dacGroup.add(spkRing);
+
+  const spkDome = new THREE.Mesh(
+    new THREE.SphereGeometry(0.16, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: 0xa78bfa, roughness: 0.3, metalness: 0.5 })
+  );
+  spkDome.position.set(-0.98, 0.42, 0);
+  dacGroup.add(spkDome);
+
+  const dacLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.92, 0.52),
+    new THREE.MeshBasicMaterial({ map: makeLabelTexture('DAC', '0101 → ANALOG', '#1e0b40', '#c4b5fd') })
+  );
+  dacLbl.rotation.x = -Math.PI / 2;
+  dacLbl.position.set(0, 0.306, 0);
+  dacGroup.add(dacLbl);
+
+  scene.add(dacGroup);
+  tagSelectable(dacGroup, 'dac');
+
+  /* 8. OS INTERFACE DISPLAY CONSOLE (Stand + Bezel + Live CanvasTexture Screen) */
+  const monGroup = new THREE.Group();
+  monGroup.position.set(0.0, 0.0, -2.55);
+  monGroup.userData.baseY = 0.0;
+  monGroup.userData.explodeY = 0.45;
+
+  const standFoot = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.1, 0.85), darkMetal);
+  standFoot.position.y = 0.05;
+  monGroup.add(standFoot);
+
+  const standNeck = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.05, 0.18), silverMetal);
+  standNeck.position.set(0, 0.55, -0.12);
+  monGroup.add(standNeck);
+
+  const bezel = new THREE.Mesh(
+    new THREE.BoxGeometry(3.55, 2.22, 0.14),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.55 })
+  );
+  bezel.position.set(0, 1.72, 0);
+  monGroup.add(bezel);
+
+  screenCanvas = document.createElement('canvas');
+  screenCanvas.width = 512;
+  screenCanvas.height = 320;
+  screenCtx = screenCanvas.getContext('2d');
+  screenTex = new THREE.CanvasTexture(screenCanvas);
+  screenTex.colorSpace = THREE.SRGBColorSpace;
+  drawMonitorScreen();
+
+  screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
+  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.32, 2.02), screenMat);
+  screenMesh.position.set(0, 1.72, 0.075);
+  monGroup.add(screenMesh);
+
+  scene.add(monGroup);
+  tagSelectable(monGroup, 'interface');
+
+  // Context loss / restore resilience
+  renderer.domElement.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    contextLost = true;
+    addLog('WebGL context lost — waiting to restore...', 'warn');
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    addLog('WebGL context restored.', 'ok');
+  });
+
+  // Pointer Picking (click without dragging)
+  let downX = 0, downY = 0;
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    downX = e.clientX; downY = e.clientY;
+  });
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    _mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    _mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    _raycaster.setFromCamera(_mouse, camera);
+    const hits = _raycaster.intersectObjects(clickableMeshes, false);
+    if (hits.length > 0) {
+      const id = hits[0].object.userData.compId;
+      if (id && COMPONENTS[id]) selectComponent(id, true);
+    }
+  });
+
+  // Throttled hover cursor
+  let lastHover = 0;
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    const now = performance.now();
+    if (now - lastHover < 60) return;
+    lastHover = now;
+    const rect = renderer.domElement.getBoundingClientRect();
+    _mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    _mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    _raycaster.setFromCamera(_mouse, camera);
+    const hits = _raycaster.intersectObjects(clickableMeshes, false);
+    renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+  });
+
+  // ResizeObserver for crisp layout transitions
+  new ResizeObserver(() => {
+    const nw = container.clientWidth;
+    const nh = container.clientHeight;
+    if (!nw || !nh) return;
+    camera.aspect = nw / nh;
+    camera.updateProjectionMatrix();
+    renderer.setSize(nw, nh);
+  }).observe(container);
+}
+
+/* ============================================================================
+   ANIMATED 3D DATA PULSES ALONG BUS PATHS
+   ============================================================================ */
+function spawnPulse(waypoints, colorHex, speed = 1.25, radius = 0.12) {
+  if (!scene) return;
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 12, 12),
+    new THREE.MeshBasicMaterial({ color: colorHex })
+  );
+  mesh.position.copy(waypoints[0]);
+  scene.add(mesh);
+  activePulses.push({
+    mesh,
+    waypoints,
+    segIdx: 0,
+    t: 0,
+    speed
+  });
+}
+
+function runFetchCycle() {
+  if (!state.powerOn) {
+    addLog('Cannot run Fetch–Process–Output while Power is OFF! Turn power ON first.', 'err');
+    return;
+  }
+  const pts1 = [
+    new THREE.Vector3(2.1, 0.55, 1.45),   // SSD
+    new THREE.Vector3(1.35, 0.65, -0.35), // RAM
+    new THREE.Vector3(-0.3, 0.65, 0.0),   // CPU
+    new THREE.Vector3(0.0, 1.45, -2.4)    // Display
+  ];
+  spawnPulse(pts1, 0x38bdf8, 1.15, 0.14);
+  setTimeout(() => spawnPulse(pts1, 0x10b981, 1.15, 0.11), 220);
+  addLog('Fetch–Process–Output: Loaded file from Backing Storage (SSD) → RAM → CPU → Display Output.', 'info');
+}
+
+function runAdcDacFlow() {
+  if (!state.powerOn) {
+    addLog('Power is OFF — restore power to observe Sensor → ADC → CPU → DAC conversion.', 'err');
+    return;
+  }
+  const count = state.sampleRate === 'high' ? 4 : 2;
+  const spacing = state.sampleRate === 'high' ? 140 : 280;
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      // Analogue wave (amber) -> ADC -> Digital binary (emerald) -> CPU -> DAC -> Actuator (violet)
+      spawnPulse([
+        new THREE.Vector3(-3.65, 0.45, -0.55),
+        new THREE.Vector3(-2.45, 0.55, -0.55)
+      ], 0xf59e0b, 1.8, 0.13);
+      setTimeout(() => {
+        spawnPulse([
+          new THREE.Vector3(-2.45, 0.55, -0.55),
+          new THREE.Vector3(-0.3, 0.65, 0.0),
+          new THREE.Vector3(-2.45, 0.55, 1.35)
+        ], 0x10b981, 1.35, 0.12);
+      }, 320);
+      setTimeout(() => {
+        spawnPulse([
+          new THREE.Vector3(-2.45, 0.55, 1.35),
+          new THREE.Vector3(-3.43, 0.65, 1.35)
+        ], 0xa78bfa, 1.8, 0.14);
+      }, 950);
+    }, i * spacing);
+  }
+  const note = state.sampleRate === 'high'
+    ? 'HIGH sample rate: higher accuracy, larger file size.'
+    : 'LOW sample rate: smaller file size, lower precision.';
+  addLog(`Signal Flow: Analogue Sensor → ADC (0101) → CPU → DAC → Actuator. ${note}`, 'ok');
+  checkMission('adcdac');
+}
+
+function togglePower() {
+  state.powerOn = !state.powerOn;
+  const dot = document.getElementById('hud-power-dot');
+  const txt = document.getElementById('hud-power-text');
+  const btn = document.getElementById('btn-power');
+
+  if (state.powerOn) {
+    dot.style.background = '#10b981';
+    txt.textContent = 'POWER: ON · RAM Active · ROM & SSD Retained';
+    btn.textContent = 'Simulate Power Cut (RAM vs ROM)';
+    btn.classList.add('danger');
+    btn.classList.remove('emerald');
+    ramLedMats.forEach(m => { m.emissiveIntensity = 1.2; m.color.setHex(0x38bdf8); });
+    busTraceMats.forEach(m => { m.emissiveIntensity = 0.28; });
+    addLog('Power Restored: ROM boot instructions ran first, loading OS from SSD into RAM.', 'ok');
+  } else {
+    dot.style.background = '#f43f5e';
+    txt.textContent = 'POWER CUT · RAM WIPED (Volatile) · ROM & SSD SAFE';
+    btn.textContent = 'Restore Power (Boot from ROM)';
+    btn.classList.remove('danger');
+    btn.classList.add('emerald');
+    // RAM loses volatile glow immediately; ROM & SSD keep non-volatile glow!
+    ramLedMats.forEach(m => { m.emissiveIntensity = 0.0; m.color.setHex(0x1e293b); });
+    busTraceMats.forEach(m => { m.emissiveIntensity = 0.02; });
+    addLog('POWER CUT TEST: RAM lost all volatile data immediately! ROM (amber) & SSD (green) retained non-volatile contents.', 'warn');
+    checkMission('powercut');
+  }
+  drawMonitorScreen();
+}
+
+function selectComponent(id, moveCamera = false) {
+  if (!COMPONENTS[id]) return;
+  state.selected = id;
+  state.inspectedSet.add(id);
+
+  // Subtle selection emissive feedback
+  Object.entries(compGroups).forEach(([cid, grp]) => {
+    grp.traverse(child => {
+      if (child.isMesh && child.material && child.material.emissive && !ramLedMats.includes(child.material) && child.material !== romLedMat && child.material !== ssdLedMat && !busTraceMats.includes(child.material)) {
+        child.material.emissive.setHex(cid === id ? 0x164e63 : 0x000000);
+        child.material.emissiveIntensity = cid === id ? 0.45 : 0;
+      }
+    });
+  });
+
+  if (moveCamera) {
+    const c = COMPONENTS[id];
+    _camGoalPos.set(...c.camPos);
+    _camGoalTarget.set(...c.camTarget);
+    camAnimating = true;
+  }
+
+  renderComponentButtons();
+  renderInspector();
+  addLog(`Inspected ${COMPONENTS[id].title}`, 'info');
+
+  if (state.inspectedSet.has('cpu') && state.inspectedSet.has('ram') && state.inspectedSet.has('rom')) {
+    checkMission('inspect3');
+  }
+}
+
+/* ============================================================================
+   FRAME PACING (Hardware RAF vs Software WebGL FenceSync Guard)
+   ============================================================================ */
+let lastTime = performance.now();
+function afterDraw(cb) {
+  if (!isSoftwareGl) {
+    requestAnimationFrame(cb);
+    return;
+  }
+  const gl = renderer.getContext();
+  if (typeof gl.fenceSync === 'function') {
+    const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    const poll = () => {
+      if (!sync) { setTimeout(cb, 80); return; }
+      const status = gl.clientWaitSync(sync, 0, 0);
+      if (status === gl.ALREADY_SIGNALED || status === gl.CONDITION_SATISFIED) {
+        gl.deleteSync(sync);
+        setTimeout(cb, 80);
+      } else {
+        setTimeout(poll, 20);
+      }
+    };
+    setTimeout(poll, 20);
+  } else {
+    setTimeout(cb, 90);
+  }
+}
+
+function tick() {
+  if (contextLost || !renderer) {
+    setTimeout(tick, 200);
+    return;
+  }
+  const now = performance.now();
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+
+  // CPU fan spins smoothly when powered ON
+  if (cpuFanGroup) {
+    const spinSpeed = state.powerOn ? 7.5 : 0;
+    cpuFanGroup.rotation.y += spinSpeed * dt;
+  }
+
+  // Smooth Exploded-View elevation via THREE.MathUtils.damp
+  state.explodeCurrent = THREE.MathUtils.damp(state.explodeCurrent, state.explodeTarget, 6, dt);
+  Object.values(compGroups).forEach(grp => {
+    if (typeof grp.userData.baseY === 'number' && typeof grp.userData.explodeY === 'number') {
+      grp.position.y = THREE.MathUtils.lerp(grp.userData.baseY, grp.userData.explodeY, state.explodeCurrent);
+    }
+  });
+
+  // Update active 3D signal pulses
+  for (let i = activePulses.length - 1; i >= 0; i--) {
+    const p = activePulses[i];
+    p.t += dt * p.speed;
+    if (p.t >= 1) {
+      p.t = 0;
+      p.segIdx++;
+      if (p.segIdx >= p.waypoints.length - 1) {
+        scene.remove(p.mesh);
+        p.mesh.geometry.dispose();
+        p.mesh.material.dispose();
+        activePulses.splice(i, 1);
+        continue;
+      }
+    }
+    _tmpVec.lerpVectors(p.waypoints[p.segIdx], p.waypoints[p.segIdx + 1], p.t);
+    p.mesh.position.copy(_tmpVec);
+  }
+
+  // Smooth damped camera preset motion
+  if (camAnimating) {
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, _camGoalPos.x, 5.5, dt);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, _camGoalPos.y, 5.5, dt);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, _camGoalPos.z, 5.5, dt);
+    controls.target.x = THREE.MathUtils.damp(controls.target.x, _camGoalTarget.x, 5.5, dt);
+    controls.target.y = THREE.MathUtils.damp(controls.target.y, _camGoalTarget.y, 5.5, dt);
+    controls.target.z = THREE.MathUtils.damp(controls.target.z, _camGoalTarget.z, 5.5, dt);
+    if (camera.position.distanceTo(_camGoalPos) < 0.04) camAnimating = false;
+  }
+
+  controls.autoRotate = state.autoSpin;
+  controls.autoRotateSpeed = 1.4;
+  controls.update();
+
+  renderer.render(scene, camera);
+  afterDraw(tick);
+}
+
+/* ============================================================================
+   WIRE CONTROLS & REPORT EXPORT
+   ============================================================================ */
+document.getElementById('btn-cycle').addEventListener('click', runFetchCycle);
+document.getElementById('btn-adcdac').addEventListener('click', runAdcDacFlow);
+document.getElementById('btn-power').addEventListener('click', togglePower);
+document.getElementById('btn-clear-log').addEventListener('click', () => { logEl.innerHTML = ''; });
+
+const explodeSlider = document.getElementById('explode-slider');
+const explodeVal = document.getElementById('explode-val');
+explodeSlider.addEventListener('input', () => {
+  const pct = Number(explodeSlider.value);
+  state.explodeTarget = pct / 100;
+  explodeVal.textContent = pct + '%';
+  if (pct >= 40) checkMission('iface');
+});
+
+document.querySelectorAll('[data-cam]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const mode = btn.dataset.cam;
+    if (mode === 'orbit') {
+      _camGoalPos.set(6.6, 5.2, 7.2);
+      _camGoalTarget.set(0.0, 0.4, 0.1);
+    } else if (mode === 'top') {
+      _camGoalPos.set(0.0, 9.6, 1.4);
+      _camGoalTarget.set(0.0, 0.2, 0.2);
+    } else if (mode === 'io') {
+      _camGoalPos.set(-5.6, 3.3, 3.4);
+      _camGoalTarget.set(-2.3, 0.5, 0.4);
+    }
+    camAnimating = true;
+  });
+});
+
+const spinBtn = document.getElementById('btn-spin');
+spinBtn.addEventListener('click', () => {
+  state.autoSpin = !state.autoSpin;
+  spinBtn.classList.toggle('active', state.autoSpin);
+});
+
+document.querySelectorAll('[data-iface]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-iface]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.ifaceMode = btn.dataset.iface;
+    drawMonitorScreen();
+    addLog(`OS User Interface switched to ${state.ifaceMode.toUpperCase()} on 3D Monitor.`, 'info');
+    if (state.ifaceMode === 'cli' || state.ifaceMode === 'dialogue' || state.ifaceMode === 'gesture') {
+      checkMission('iface');
+    }
+  });
+});
+
+document.querySelectorAll('[data-rate]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-rate]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.sampleRate = btn.dataset.rate;
+    addLog(`ADC Sample Rate set to ${state.sampleRate.toUpperCase()}.`, 'info');
+  });
+});
+
+document.querySelectorAll('.side-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.side-tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.tab-pane').forEach(p => {
+      p.hidden = p.id !== 'pane-' + target;
+    });
+  });
+});
+
+document.getElementById('btn-export').addEventListener('click', () => {
+  const name = (document.getElementById('student-name').value || 'Candidate').trim();
+  const quizScore = QUIZ.reduce((acc, q, i) => acc + (state.quizAnswers[i] === q.ans ? 1 : 0), 0);
+  const lines = [
+    'CAMBRIDGE IGCSE ICT (0417) — UNIT 1 3D COMPUTER ARCHITECTURE LAB REPORT',
+    '======================================================================',
+    `Student: ${name}`,
+    `Date: ${new Date().toLocaleString()}`,
+    `Components Inspected (${state.inspectedSet.size}/${Object.keys(COMPONENTS).length}): ${Array.from(state.inspectedSet).join(', ')}`,
+    `Missions Completed: ${state.missionsDone.size} / ${MISSIONS.length}`,
+    ...MISSIONS.map(m => `  [${state.missionsDone.has(m.id) ? 'DONE' : 'TODO'}] ${m.text}`),
+    '',
+    `Unit 1 Exam MCQ Score: ${quizScore} / ${QUIZ.length}`,
+    `Active OS Interface Tested: ${state.ifaceMode.toUpperCase()}`,
+    `Power State at Export: ${state.powerOn ? 'ON' : 'POWER CUT (RAM volatile wiped; ROM/SSD safe)'}`
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${name.replace(/[^a-z0-9_-]/gi, '_')}_Unit1_3D_Lab_Report.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  addLog(`Exported Unit 1 Lab Report for ${name}.`, 'ok');
+});
+
+/* ============================================================================
+   BOOT
+   ============================================================================ */
+renderComponentButtons();
+renderInspector();
+renderMissions();
+renderQuiz();
+
+const cap = detectSoftwareGl();
+if (!cap.supported) {
+  fallbackEl.hidden = false;
+  addLog('WebGL unavailable — switched to interactive inspector & quiz mode.', 'warn');
+} else {
+  isSoftwareGl = cap.software;
+  buildScene();
+  selectComponent('cpu', false);
+  addLog('Unit 1 3D Computer Architecture Lab ready. Click any component or run a simulation.', 'ok');
+  tick();
+}
+</script>
+<script src="../assets/site-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D ICT Applications Lab (Unit 6) | Grade 10 IGCSE ICT 0417</title>
+<meta name="description" content="Interactive Three.js 3D lab for Cambridge IGCSE ICT 0417 Unit 6 (ICT Applications): explore Greenhouse Control Loop, Retail POS & Automatic Stock Control, GPS/GIS Satellite Trilateration, and Expert Systems.">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../assets/vendor/three/three.module.js",
+    "three/addons/": "../assets/vendor/three/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #131c2e;
+    --panel-2: #1a263d;
+    --border: #2a3a57;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --violet: #a78bfa;
+    --font: "Plus Jakarta Sans", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.5; }
+  a { color: inherit; }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Lab Sub-Header */
+  .lab-header {
+    background: #101829;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+  }
+  .lab-header-inner {
+    max-width: 1460px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lab-title-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 7px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    color: #e2e8f0; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    transition: border-color .15s, background .15s;
+  }
+  .back-btn:hover { border-color: var(--accent); background: #22324f; }
+  .lab-title-group h1 {
+    margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff;
+  }
+  .lab-sub { font-size: 12px; color: var(--muted); }
+  .student-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .student-bar input {
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 10px; font-size: 12.5px; width: 175px;
+  }
+  .student-bar input::placeholder { color: #64748b; }
+  .btn-export {
+    padding: 6px 12px; border-radius: 7px; border: 1px solid #0284c7;
+    background: #0284c7; color: #ffffff; font-size: 12.5px; font-weight: 700;
+    transition: background .15s;
+  }
+  .btn-export:hover { background: #0369a1; }
+
+  /* Workspace Grid */
+  .workspace {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 410px;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  /* Left 3D Stage Card */
+  .stage-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Scenario Switcher Strip */
+  .scene-switcher {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 10px 12px;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 720px) {
+    .scene-switcher { grid-template-columns: repeat(2, 1fr); }
+  }
+  .scene-btn {
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: #cbd5e1;
+    transition: border-color .14s, background .14s;
+  }
+  .scene-btn:hover { border-color: var(--accent); color: #ffffff; }
+  .scene-btn.active { background: #0e3a5c; border-color: #38bdf8; color: #ffffff; }
+  .scene-btn strong { display: block; font-size: 12.5px; }
+  .scene-btn small { display: block; font-size: 11px; color: var(--muted); }
+  .scene-btn.active small { color: #bae6fd; }
+
+  /* WebGL Viewport */
+  .viewport-box {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background: #0c1425;
+    overflow: hidden;
+  }
+  @media (max-width: 720px) {
+    .viewport-box { height: 390px; }
+  }
+  #webgl-container { width: 100%; height: 100%; display: block; touch-action: none; }
+
+  .hud-top-left {
+    position: absolute; top: 12px; left: 12px; pointer-events: none;
+    display: flex; flex-direction: column; gap: 6px; z-index: 4;
+  }
+  .hud-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 10px; border-radius: 7px;
+    background: #111b2e; border: 1px solid #2a3a57;
+    font-size: 11.5px; font-weight: 600; color: #e2e8f0;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .hud-top-right {
+    position: absolute; top: 12px; right: 12px; z-index: 4;
+    display: flex; gap: 6px;
+  }
+  .cam-btn {
+    padding: 5px 9px; border-radius: 6px;
+    background: #111b2e; border: 1px solid #2a3a57; color: #cbd5e1;
+    font-size: 11.5px; font-weight: 600;
+  }
+  .cam-btn:hover, .cam-btn.active { border-color: var(--accent); color: #ffffff; background: #1a2942; }
+  .hud-bottom-left {
+    position: absolute; bottom: 12px; left: 12px; z-index: 4;
+    background: #111b2e; border: 1px solid #2a3a57; border-radius: 7px;
+    padding: 5px 10px; font-size: 11.5px; color: var(--muted); pointer-events: none;
+  }
+  .webgl-fallback {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 24px; background: #0f172a; color: #e2e8f0; z-index: 10;
+  }
+  .webgl-fallback[hidden] { display: none; }
+
+  /* Context-Sensitive Scenario Controls Bar */
+  .sim-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 12px;
+    background: #0f172a; border-top: 1px solid var(--border);
+  }
+  .sim-controls-set {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%;
+    justify-content: space-between;
+  }
+  .sim-controls-set[hidden] { display: none; }
+  .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ctrl-btn {
+    border: 1px solid var(--border); background: var(--panel-2); color: #e2e8f0;
+    font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 7px;
+    transition: background .14s, border-color .14s; white-space: nowrap;
+  }
+  .ctrl-btn:hover { border-color: var(--accent); color: #ffffff; }
+  .ctrl-btn.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+  .ctrl-btn.emerald { background: #065f46; border-color: #10b981; color: #ecfdf5; }
+  .ctrl-btn.emerald:hover { background: #047857; }
+  .ctrl-btn.amber { background: #78350f; border-color: #f59e0b; color: #fffbeb; }
+  .ctrl-btn.amber:hover { background: #92400e; }
+  .ctrl-btn.violet { background: #4c1d95; border-color: #a78bfa; color: #f5f3ff; }
+  .ctrl-btn.violet:hover { background: #5b21b6; }
+  .slider-wrap {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; color: #cbd5e1; font-weight: 600;
+    padding: 4px 10px; border-radius: 7px; background: var(--panel); border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  .slider-wrap input[type="range"] { width: 92px; accent-color: var(--accent); cursor: pointer; }
+
+  /* Live Event Log */
+  .log-panel {
+    border-top: 1px solid var(--border);
+    background: #09101d;
+    padding: 10px 12px;
+  }
+  .log-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .log-list {
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.5;
+    max-height: 108px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px;
+  }
+  .log-entry { color: #cbd5e1; }
+  .log-entry .ts { color: #64748b; margin-right: 6px; }
+  .log-entry.ok { color: #34d399; }
+  .log-entry.warn { color: #fbbf24; }
+  .log-entry.err { color: #fb7185; }
+  .log-entry.info { color: #38bdf8; }
+
+  /* Right Side Panel */
+  .side-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 770px;
+  }
+  @media (max-width: 1080px) { .side-card { max-height: none; } }
+  .side-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: #0f172a; border-bottom: 1px solid var(--border);
+  }
+  .side-tab {
+    border: 0; border-bottom: 2px solid transparent;
+    background: transparent; color: var(--muted);
+    font-size: 12.5px; font-weight: 700; padding: 11px 8px;
+  }
+  .side-tab:hover { color: #ffffff; }
+  .side-tab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--panel); }
+  .side-body { padding: 14px; overflow-y: auto; flex: 1; }
+  .tab-pane[hidden] { display: none; }
+
+  .comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 14px; }
+  .comp-btn {
+    text-align: left; padding: 7px 9px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--panel-2); color: #cbd5e1;
+    font-size: 12px; font-weight: 600;
+  }
+  .comp-btn:hover { border-color: var(--accent); color: #ffffff; }
+  .comp-btn.active { background: #173459; border-color: var(--accent); color: #ffffff; }
+  .comp-btn small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+
+  .insp-card {
+    background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  }
+  .insp-kicker {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .insp-title { margin: 4px 0 2px; font-size: 17px; font-weight: 700; color: #ffffff; }
+  .insp-ko { font-size: 12px; color: #93c5fd; margin-bottom: 10px; display: block; }
+  .insp-def { margin: 0 0 10px; font-size: 13px; color: #dbeafe; line-height: 1.55; }
+  .insp-list { margin: 0 0 12px; padding-left: 17px; color: #cbd5e1; font-size: 12.5px; }
+  .insp-list li { margin-bottom: 5px; }
+  .exam-box {
+    background: #132338; border-left: 3px solid var(--emerald); border-radius: 6px;
+    padding: 9px 11px; font-size: 12.5px; color: #e2e8f0;
+  }
+  .exam-box strong { color: #34d399; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .trap-box {
+    margin-top: 10px; background: #261622; border-left: 3px solid var(--rose); border-radius: 6px;
+    padding: 8px 11px; font-size: 12px; color: #fecdd3;
+  }
+  .trap-box strong { color: #fb7185; }
+
+  .cmp-title { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: #ffffff; }
+  .cmp-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px; }
+  .cmp-table th, .cmp-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+  .cmp-table th { background: #0f172a; color: var(--accent); font-weight: 700; }
+  .cmp-table td { background: #152036; color: #e2e8f0; }
+
+  .mission-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+  .mission-item {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 9px 10px; border-radius: 8px;
+    background: #0f172a; border: 1px solid var(--border); font-size: 12.5px;
+  }
+  .mission-item.done { border-color: #10b981; background: #0b2421; }
+  .m-check {
+    width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; margin-top: 1px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid #475569; font-size: 11px; font-weight: 700; color: transparent;
+  }
+  .mission-item.done .m-check { background: #10b981; border-color: #10b981; color: #052e16; }
+
+  .quiz-card {
+    background: #0f172a; border: 1px solid var(--border); border-radius: 9px;
+    padding: 11px; margin-bottom: 10px;
+  }
+  .quiz-q { font-size: 12.5px; font-weight: 700; color: #ffffff; margin: 0 0 8px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 5px; }
+  .quiz-opt {
+    text-align: left; padding: 7px 9px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--panel-2); color: #cbd5e1; font-size: 12px;
+  }
+  .quiz-opt:hover { border-color: var(--accent); color: #ffffff; }
+  .quiz-opt.correct { background: #064e3b; border-color: #10b981; color: #ecfdf5; }
+  .quiz-opt.wrong { background: #4c0519; border-color: #f43f5e; color: #ffe4e6; }
+  .quiz-fb { margin-top: 7px; font-size: 11.5px; color: #93c5fd; }
+  .score-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 11px; border-radius: 8px; background: #15233c; border: 1px solid var(--border);
+    margin-bottom: 12px; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+
+<header class="lab-header">
+  <div class="lab-header-inner">
+    <div class="lab-title-group">
+      <a class="back-btn" href="../study-guides/unit6-visuals.html">&larr; Unit 6 Visual Notes</a>
+      <a class="back-btn" href="../grade10.html">Grade 10 Hub</a>
+      <div>
+        <h1>Unit 6 · 3D ICT Applications Simulator</h1>
+        <div class="lab-sub">Cambridge IGCSE ICT 0417 (2026–2028) · Control Loop, Retail POS &amp; Stock Control, GPS/GIS Satellites &amp; Expert Systems</div>
+      </div>
+    </div>
+    <div class="student-bar">
+      <input id="student-name" type="text" placeholder="Student Name (for report)" aria-label="Student Name">
+      <button type="button" class="btn-export" id="btn-export">Export Lab Report (.txt)</button>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- LEFT: THREE.JS 3D STAGE -->
+  <section class="stage-card" aria-label="Interactive 3D Unit 6 Applications">
+    <div class="scene-switcher" role="tablist" aria-label="Unit 6 3D Scenarios">
+      <button type="button" class="scene-btn active" data-scene="control">
+        <strong>6.3 Control Loop</strong>
+        <small>Smart Greenhouse Feedback</small>
+      </button>
+      <button type="button" class="scene-btn" data-scene="retail">
+        <strong>6.8 Retail POS</strong>
+        <small>Barcode &amp; Auto-Stock</small>
+      </button>
+      <button type="button" class="scene-btn" data-scene="gps">
+        <strong>6.11 GPS &amp; GIS</strong>
+        <small>Satellite Trilateration</small>
+      </button>
+      <button type="button" class="scene-btn" data-scene="expert">
+        <strong>6.7 Expert System</strong>
+        <small>Inference &amp; Rules Engine</small>
+      </button>
+    </div>
+
+    <div class="viewport-box">
+      <div id="webgl-container" aria-label="3D Three.js Unit 6 ICT Applications Scene"></div>
+
+      <div class="hud-top-left">
+        <div class="hud-chip">
+          <span class="hud-dot" id="hud-status-dot" style="background:#10b981"></span>
+          <span id="hud-status-text">6.3 CONTROL LOOP · Temp 22°C vs Preset 22°C · Balanced</span>
+        </div>
+        <div class="hud-chip" id="hud-selected-chip">Selected: Microprocessor Controller</div>
+      </div>
+
+      <div class="hud-top-right">
+        <button type="button" class="cam-btn active" id="btn-reset-cam">Reset View</button>
+        <button type="button" class="cam-btn" id="btn-spin">Auto-Spin</button>
+      </div>
+
+      <div class="hud-bottom-left">Drag to orbit · Scroll to zoom · Click any 3D unit to inspect Cambridge exam notes</div>
+
+      <div class="webgl-fallback" id="webgl-fallback" hidden>
+        <h2 style="margin:0 0 8px">3D WebGL View Unavailable</h2>
+        <p style="max-width:440px;color:#94a3b8;margin:0">WebGL could not initialize in this browser. Switch scenarios above and use the Inspector, Compare Tables, and Unit 6 Exam Check on the right.</p>
+      </div>
+    </div>
+
+    <!-- CONTEXTUAL SIMULATION CONTROLS PER SCENARIO -->
+    <div class="sim-bar">
+      <!-- 1. Control Loop Controls -->
+      <div class="sim-controls-set" id="ctrl-control">
+        <div class="btn-group">
+          <div class="slider-wrap">
+            <label for="gh-temp">Greenhouse Temp:</label>
+            <input id="gh-temp" type="range" min="10" max="36" value="22">
+            <span id="gh-temp-val">22°C</span>
+          </div>
+          <div class="slider-wrap">
+            <label for="gh-preset">Preset Target:</label>
+            <input id="gh-preset" type="range" min="16" max="28" value="22">
+            <span id="gh-preset-val">22°C</span>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="ctrl-btn amber" id="btn-gh-cold">Test Cold (14°C)</button>
+          <button type="button" class="ctrl-btn emerald" id="btn-gh-hot">Test Hot (32°C)</button>
+          <button type="button" class="ctrl-btn" id="btn-gh-pulse">Pulse Feedback Loop</button>
+        </div>
+      </div>
+
+      <!-- 2. Retail POS Controls -->
+      <div class="sim-controls-set" id="ctrl-retail" hidden>
+        <div class="btn-group">
+          <button type="button" class="ctrl-btn emerald" id="btn-pos-scan">Scan Item at EPOS (-1 Stock)</button>
+          <button type="button" class="ctrl-btn" id="btn-pos-reset">Reset Stock (6 units)</button>
+        </div>
+        <div class="slider-wrap">
+          <span id="pos-stock-readout">Stock: 6 · Reorder Level: 3 · Price: $14.50</span>
+        </div>
+      </div>
+
+      <!-- 3. GPS & GIS Controls -->
+      <div class="sim-controls-set" id="ctrl-gps" hidden>
+        <div class="btn-group">
+          <button type="button" class="ctrl-btn emerald" id="btn-gps-ping">Trilaterate Vehicle (4 Satellites)</button>
+          <button type="button" class="ctrl-btn active" id="btn-gis-roads">GIS Layer: Roads</button>
+          <button type="button" class="ctrl-btn" id="btn-gis-weather">GIS Layer: Weather</button>
+          <button type="button" class="ctrl-btn" id="btn-gis-terrain">GIS Layer: Elevation</button>
+        </div>
+      </div>
+
+      <!-- 4. Expert System Controls -->
+      <div class="sim-controls-set" id="ctrl-expert" hidden>
+        <div class="btn-group">
+          <button type="button" class="ctrl-btn violet" id="btn-exp-run">Run Diagnosis Query (IF–THEN Rules)</button>
+          <button type="button" class="ctrl-btn active" data-case="medical">Case: Medical Symptoms</button>
+          <button type="button" class="ctrl-btn" data-case="engine">Case: Car Engine Fault</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="log-panel">
+      <div class="log-head">
+        <span>Live System Signal &amp; Decision Log</span>
+        <button type="button" class="ctrl-btn" id="btn-clear-log" style="padding:2px 8px;font-size:11px">Clear</button>
+      </div>
+      <div class="log-list" id="event-log" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT: INSPECTOR, COMPARE & MISSIONS -->
+  <aside class="side-card" aria-label="Unit 6 Inspector and Missions">
+    <div class="side-tabs" role="tablist">
+      <button type="button" class="side-tab active" data-tab="inspector" role="tab" aria-selected="true">Inspector</button>
+      <button type="button" class="side-tab" data-tab="compare" role="tab" aria-selected="false">Compare</button>
+      <button type="button" class="side-tab" data-tab="missions" role="tab" aria-selected="false">Missions &amp; Quiz</button>
+    </div>
+
+    <div class="side-body">
+      <!-- TAB 1: INSPECTOR -->
+      <div class="tab-pane" id="pane-inspector">
+        <div class="comp-grid" id="comp-selector"></div>
+        <div class="insp-card" id="insp-detail"></div>
+      </div>
+
+      <!-- TAB 2: COMPARE -->
+      <div class="tab-pane" id="pane-compare" hidden>
+        <h3 class="cmp-title">1. Computer Control Loop (6.3 — 4-Mark Sequence)</h3>
+        <table class="cmp-table">
+          <thead><tr><th>Stage</th><th>Role in Feedback Loop</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Sensor</strong></td><td>Continuously measures physical analogue environment (temperature, moisture, pH).</td></tr>
+            <tr><td><strong>2. ADC</strong></td><td>Converts analogue sensor reading into digital binary values for processing.</td></tr>
+            <tr><td><strong>3. Microprocessor</strong></td><td>Compares digital reading against stored <strong>preset value</strong> and decides action.</td></tr>
+            <tr><td><strong>4. DAC &amp; Actuator</strong></td><td>Converts digital signal to analogue to switch on heater, valve, or cooling fan; loop repeats continuously.</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="cmp-title">2. Recognition Systems (6.9 — NO MICR in 2026–2028)</h3>
+        <table class="cmp-table">
+          <thead><tr><th>System</th><th>How It Works</th><th>Typical Use</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OMR</strong></td><td>Detects shaded pencil/pen marks in fixed positions</td><td>Multiple-choice exam sheets, surveys</td></tr>
+            <tr><td><strong>OCR</strong></td><td>Scans printed/typed text and converts into editable digital text</td><td>Passports, ANPR number plates, digitising books</td></tr>
+            <tr><td><strong>RFID</strong></td><td>Radio waves read a microchip tag without line-of-sight</td><td>Contactless cards, luggage tracking, livestock, library books</td></tr>
+            <tr><td><strong>Barcode</strong></td><td>Laser/LED reads bar widths as a key field to look up DB</td><td>Supermarket EPOS checkout &amp; automatic stock control</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="cmp-title">3. GPS vs GIS (6.11) &amp; Expert Systems (6.7)</h3>
+        <table class="cmp-table">
+          <thead><tr><th>Concept</th><th>Cambridge 0417 Core Distinction</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GPS</strong></td><td>Uses timing signals from at least 3–4 satellites (trilateration) to determine exact latitude, longitude &amp; altitude.</td></tr>
+            <tr><td><strong>GIS</strong></td><td>Captures, stores &amp; displays <strong>layered geographical data</strong> (roads, flood zones, weather, population) on digital maps.</td></tr>
+            <tr><td><strong>Expert System</strong></td><td>5 core parts: <strong>User Interface</strong>, <strong>Inference Engine</strong>, <strong>Knowledge Base</strong>, <strong>Rules Base</strong> &amp; <strong>Explanation System</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TAB 3: MISSIONS & QUIZ -->
+      <div class="tab-pane" id="pane-missions" hidden>
+        <div class="score-strip">
+          <span id="mission-progress">Missions: 0 / 4</span>
+          <span id="quiz-progress">Unit 6 MCQ: 0 / 5</span>
+        </div>
+
+        <h3 class="cmp-title">Hands-On 3D Scenario Missions</h3>
+        <div class="mission-list" id="mission-list"></div>
+
+        <h3 class="cmp-title">Cambridge 0417 Unit 6 Exam Check</h3>
+        <div id="quiz-container"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ============================================================================
+   UNIT 6 SYLLABUS METADATA PER SCENARIO (0417 · 2026–2028 · NO MICR)
+   ============================================================================ */
+const SCENES_INFO = {
+  control: {
+    name: '6.3 Control Loop',
+    camPos: [7.2, 5.1, 7.6],
+    camTarget: [0.0, 0.7, 0.0],
+    items: {
+      gh_sensor: {
+        short: 'Sensor + ADC',
+        kicker: '6.3 Computer Control · Input Stage',
+        title: 'Temperature Sensor & ADC',
+        ko: '온도 센서 및 ADC (아날로그 → 디지털 변환)',
+        def: 'Measures the continuous analogue greenhouse air temperature and converts it via an ADC into digital values sent continuously to the microprocessor.',
+        points: [
+          'Sensors measure physical variables (temperature, light, moisture, pH) as analogue signals.',
+          'An ADC (Analogue-to-Digital Converter) is mandatory because microprocessors only process digital binary data.',
+          'Operates 24/7 automatically without human fatigue or reading errors.'
+        ],
+        nst: 'NAME: Temperature sensor with ADC · SAY: continuously converts analogue greenhouse temperature into binary data · TIE: so the microprocessor can detect overheating immediately.',
+        trap: 'Never forget to mention the ADC between the analogue sensor and the microprocessor — it is often worth a standalone mark!'
+      },
+      gh_mcu: {
+        short: 'Microprocessor',
+        kicker: '6.3 Computer Control · Processing Stage',
+        title: 'Microprocessor Controller & Preset Value',
+        ko: '마이크로프로세서 제어기 및 기준값(Preset Value) 비교',
+        def: 'Compares the incoming digital temperature against a stored preset target range and outputs digital control signals to keep the greenhouse balanced.',
+        points: [
+          'If Measured Temp < Preset: sends signal via DAC to switch ON the Heater.',
+          'If Measured Temp > Preset: sends signal via DAC to open vents and spin the Cooling Fan.',
+          'Continuous feedback loop: actuator changes environment, sensor re-measures, cycle repeats.'
+        ],
+        nst: 'NAME: Microprocessor · SAY: compares the digital sensor reading against the stored preset temperature · TIE: so the greenhouse switches on heating automatically if frost threatens crops.',
+        trap: 'Do not say "the sensor decides to turn on the fan". Sensors only measure; the microprocessor compares and decides.'
+      },
+      gh_actuator: {
+        short: 'DAC + Actuators',
+        kicker: '6.3 Computer Control · Output Stage',
+        title: 'DAC, Heater & Cooling Fan Actuators',
+        ko: 'DAC 및 액추에이터 (히터 · 냉각팬 제어)',
+        def: 'The DAC converts digital signals from the microprocessor into analogue electrical outputs that physically drive the heater lamp and cooling fan.',
+        points: [
+          'Actuators perform physical actions (switching heaters, spinning fans, opening valves/windows).',
+          'Closed feedback loop: the physical change alters the sensor reading on the next cycle.',
+          'Reduces human labour costs and keeps plant growth conditions consistent.'
+        ],
+        nst: 'NAME: Actuator (cooling fan & heater via DAC) · SAY: receives converted analogue signals to change the physical environment · TIE: so seedlings stay within their ideal growth temperature.',
+        trap: 'Always name the specific physical actuator (heater, fan, motor, valve) instead of just saying "output device".'
+      },
+      gh_house: {
+        short: 'Greenhouse Model',
+        kicker: '6.3 Automated Environment',
+        title: 'Controlled Greenhouse Environment',
+        ko: '자동 제어 온실 환경 (피드백 루프 대상)',
+        def: 'The real-world physical environment whose temperature changes in response to the heater and cooling fan, closing the automated feedback loop.',
+        points: [
+          'Demonstrates why computer control is safer, faster, and more consistent than manual checking.',
+          'Used in industrial manufacturing, automatic washing machines, and central heating systems.',
+          'Notice how changing the sliders above immediately changes the 3D heater glow and cooling fan speed.'
+        ],
+        nst: 'NAME: Computer-controlled greenhouse · SAY: uses a continuous sensor–microprocessor–actuator feedback loop · TIE: so crops receive consistent temperatures 24 hours a day.',
+        trap: 'Always include the phrase "continuous process / feedback loop" in 4–6 mark computer control questions.'
+      }
+    }
+  },
+  retail: {
+    name: '6.8 Retail POS',
+    camPos: [6.8, 4.9, 7.2],
+    camTarget: [0.0, 0.7, 0.0],
+    items: {
+      pos_scanner: {
+        short: 'Barcode / RFID',
+        kicker: '6.8 & 6.9 Direct Data Entry',
+        title: 'Barcode Scanner & RFID Reader',
+        ko: '바코드 스캐너 및 RFID 리더기 (직접 데이터 입력)',
+        def: 'Reads the unique product barcode (or RFID tag) at checkout rapidly and accurately without manual typing.',
+        points: [
+          'The barcode ONLY stores a unique key code (Product ID) — NOT the price!',
+          'Scanning eliminates human keying errors and speeds up customer queues.',
+          '2026–2028 Syllabus Reminder: MICR is NO LONGER in Cambridge 0417 — use Barcode, RFID, OCR, or OMR.'
+        ],
+        nst: 'NAME: Barcode reader · SAY: scans the product\'s unique ID directly without manual typing · TIE: so supermarket checkouts process customers faster with fewer pricing errors.',
+        trap: 'NEVER write "the barcode stores the price of the item". The price is looked up in the Stock Database using the barcode as the key field!'
+      },
+      pos_terminal: {
+        short: 'EPOS Terminal',
+        kicker: '6.8 Retail Checkout System',
+        title: 'Electronic Point of Sale (EPOS) Terminal',
+        ko: '전자 판매 시점 관리(EPOS) 단말기',
+        def: 'Displays itemised product names and prices retrieved from the stock database, calculates totals, processes contactless/chip-and-PIN payments, and prints itemised receipts.',
+        points: [
+          'Receives item description & price back from the central Stock Database.',
+          'Allows instant price updates across all tills by editing one database record.',
+          'Supports contactless NFC/RFID cards and chip-and-PIN transactions.'
+        ],
+        nst: 'NAME: EPOS terminal · SAY: queries the central stock database to retrieve prices and print itemised receipts · TIE: so store managers can update promotional prices instantly across every checkout.',
+        trap: 'Explain the database lookup step clearly instead of saying the till "knows the price".'
+      },
+      pos_db: {
+        short: 'Stock Database',
+        kicker: '6.8 Automatic Stock Control',
+        title: 'Central Stock Control Database',
+        ko: '중앙 재고 관리 데이터베이스 (자동 재고 차감)',
+        def: 'Stores each product\'s Barcode (Primary Key), Description, Price, Number in Stock, and Reorder Level; automatically decrements stock on every scan.',
+        points: [
+          'Every item scanned reduces Number_in_Stock by 1 in real time.',
+          'Database checks: IF Number_in_Stock <= Reorder_Level (and not already ordered).',
+          'Prevents shelves from running empty while avoiding expensive overstocking.'
+        ],
+        nst: 'NAME: Automatic stock control database · SAY: decrements stock counts on each sale and compares them to the reorder level · TIE: so popular items are restocked before shelves run empty.',
+        trap: 'Always mention BOTH the reorder level check AND the "already on order" flag to avoid duplicate orders.'
+      },
+      pos_supplier: {
+        short: 'Supplier Auto-Order',
+        kicker: '6.8 Automated Reordering',
+        title: 'Automatic Supplier Purchase Order Hub',
+        ko: '공급업체 자동 발주 시스템',
+        def: 'When stock falls to or below the reorder level, the system automatically looks up the supplier record and transmits an electronic purchase order for the preset reorder quantity.',
+        points: [
+          'Triggered automatically in this 3D lab when you scan Stock down to 3 units!',
+          'Sets an "order placed" flag so the system does not reorder again on the next scan.',
+          'When new stock arrives, deliveries are scanned in to increment Number_in_Stock.'
+        ],
+        nst: 'NAME: Automatic reordering · SAY: electronically transmits a purchase order to the supplier when stock hits the reorder level · TIE: so the supermarket avoids lost sales without manual stocktaking.',
+        trap: 'Do not say a clerk emails the supplier manually — emphasise automatic electronic ordering.'
+      }
+    }
+  },
+  gps: {
+    name: '6.11 GPS & GIS',
+    camPos: [6.8, 4.6, 7.2],
+    camTarget: [0.0, 0.8, 0.0],
+    items: {
+      gps_sats: {
+        short: 'GPS Satellites (4)',
+        kicker: '6.11 Satellite Systems · Trilateration',
+        title: 'GPS Satellite Constellation (Trilateration)',
+        ko: 'GPS 위성군 및 삼변측량 (Trilateration)',
+        def: 'Orbiting satellites transmit precise atomic-clock time stamps and orbital positions; a receiver calculates distances from at least 3–4 satellites to pinpoint exact 3D coordinates.',
+        points: [
+          'Signal travel time × speed of light = distance to each satellite.',
+          'Minimum 3 satellites for 2D position; 4 satellites for accurate 3D position (altitude) and clock sync.',
+          'Drawback: Signals can be blocked in tunnels, dense urban canyons, or thick forest.'
+        ],
+        nst: 'NAME: Global Positioning System (GPS) · SAY: uses timing signals from multiple satellites via trilateration · TIE: so delivery drivers receive accurate turn-by-turn routes in unfamiliar cities.',
+        trap: 'Write "trilateration" (using distances from timing signals), and mention signal loss in tunnels/tall buildings as a limitation.'
+      },
+      gps_earth: {
+        short: 'Earth & GIS Layers',
+        kicker: '6.11 Geographic Information Systems',
+        title: 'GIS Layered Spatial Mapping',
+        ko: 'GIS 지리정보시스템 (다중 레이어 공간 데이터)',
+        def: 'A Geographic Information System (GIS) captures, stores, analyses, and displays multiple layers of geographical data (roads, weather, elevation, utilities) on one map.',
+        points: [
+          'Toggle the Roads, Weather, and Elevation GIS layers below to see layered mapping in 3D.',
+          'Used by emergency services, urban planners, farmers, and environmental scientists.',
+          'Combines GPS coordinates with rich attribute databases (e.g., traffic congestion, flood risk).'
+        ],
+        nst: 'NAME: Geographic Information System (GIS) · SAY: overlays multiple geographical data layers such as roads and flood zones · TIE: so emergency planners can identify the safest evacuation routes.',
+        trap: 'Never confuse GPS (finding location) with GIS (analysing and displaying layered map data).'
+      },
+      gps_vehicle: {
+        short: 'GPS Receiver / Vehicle',
+        kicker: '6.11 Sat-Nav & Fleet Tracking',
+        title: 'Vehicle Satellite Navigation Receiver',
+        ko: '차량용 GPS 수신기 및 내비게이션',
+        def: 'Receives microwave timing signals from overhead satellites, computes exact location on stored digital maps, and calculates live speed, ETA, and rerouting.',
+        points: [
+          'Must keep map database updated, otherwise drivers may be directed down closed roads.',
+          'Enables fleet logistics companies to track delivery vans and optimise fuel consumption.',
+          'Click "Trilaterate Vehicle" to watch all 4 satellite timing pulses lock onto the vehicle.'
+        ],
+        nst: 'NAME: Satellite navigation system · SAY: matches GPS coordinates against stored road maps to give live directions · TIE: so couriers arrive on time, provided the map data is kept up to date.',
+        trap: 'A classic AO3 evaluation point: outdated map databases can cause drivers to take wrong/unsuitable routes.'
+      }
+    }
+  },
+  expert: {
+    name: '6.7 Expert System',
+    camPos: [6.8, 4.9, 7.2],
+    camTarget: [0.0, 0.7, 0.0],
+    items: {
+      exp_ui: {
+        short: 'User Interface',
+        kicker: '6.7 Expert System · Human Interaction',
+        title: 'Interactive User Interface & Explanation System',
+        ko: '사용자 인터페이스 및 설명 시스템 (Explanation System)',
+        def: 'Asks the user targeted diagnostic questions, collects symptoms/facts, and presents the final diagnosis alongside probabilities and reasoning from the Explanation System.',
+        points: [
+          'Displays clear yes/no or multiple-choice prompts to non-specialist users.',
+          'The Explanation System explains HOW and WHY the expert system reached its conclusion.',
+          'Used in medical diagnosis, car engine fault finding, chess, and mineral prospecting.'
+        ],
+        nst: 'NAME: Explanation System · SAY: shows the step-by-step rules used to reach a diagnosis · TIE: so a rural doctor can verify why the medical expert system suggested a particular treatment.',
+        trap: 'Remember the 5 named parts of an Expert System: User Interface, Inference Engine, Knowledge Base, Rules Base, Explanation System.'
+      },
+      exp_inference: {
+        short: 'Inference Engine',
+        kicker: '6.7 Expert System · Reasoning Core',
+        title: 'Inference Engine (Search & Logic Processor)',
+        ko: '추론 엔진 (Inference Engine · 규칙 적용 및 탐색)',
+        def: 'The "brain" of the expert system that takes user inputs, searches the Knowledge Base, and applies IF–THEN logic from the Rules Base to deduce conclusions.',
+        points: [
+          'Acts as a search and logic engine matching user facts against stored rules.',
+          'Generates follow-up questions to narrow down possible diagnoses.',
+          'Cannot show human empathy or handle brand-new problems absent from its Knowledge Base.'
+        ],
+        nst: 'NAME: Inference Engine · SAY: applies IF–THEN rules from the rules base to facts in the knowledge base · TIE: so the garage mechanic quickly narrows down the cause of an engine warning light.',
+        trap: 'Do not write "the Knowledge Base makes decisions" — the Inference Engine applies the rules to the knowledge.'
+      },
+      exp_kb: {
+        short: 'Knowledge Base',
+        kicker: '6.7 Expert System · Fact Repository',
+        title: 'Knowledge Base (Domain Facts)',
+        ko: '지식 베이스 (전문가 사실 데이터베이스)',
+        def: 'A structured database of verified facts and objects gathered from human domain experts (doctors, engineers, geologists).',
+        points: [
+          'Created by interviewing human experts and encoding their specialist knowledge.',
+          'Must be updated regularly; errors in the knowledge base lead to wrong diagnoses.',
+          'High initial setup and maintenance cost, whereas it is available 24/7 with consistent accuracy.'
+        ],
+        nst: 'NAME: Knowledge Base · SAY: stores verified specialist facts collected from human experts · TIE: so clinics without a resident specialist can still access reliable diagnostic knowledge.',
+        trap: 'Distinguish clearly: Knowledge Base = facts/objects; Rules Base = IF–THEN logic rules.'
+      },
+      exp_rules: {
+        short: 'Rules Base',
+        kicker: '6.7 Expert System · Logic Rules',
+        title: 'Rules Base (IF–THEN Inference Rules)',
+        ko: '규칙 베이스 (IF–THEN 조건 추론 규칙)',
+        def: 'A collection of logical IF–THEN rules used by the Inference Engine to connect user symptoms to facts in the Knowledge Base.',
+        points: [
+          'Example: IF fever = YES AND sore_throat = YES THEN suspect = "Viral/Bacterial Infection (82%)".',
+          'Works hand-in-hand with the Inference Engine and Knowledge Base.',
+          'Click "Run Diagnosis Query" below to animate the full 5-module reasoning trace.'
+        ],
+        nst: 'NAME: Rules Base · SAY: contains IF–THEN logical statements evaluated by the inference engine · TIE: so consistent diagnostic criteria are applied to every patient.',
+        trap: 'Never omit the "IF–THEN" structure when explaining what a Rules Base contains.'
+      }
+    }
+  }
+};
+
+const MISSIONS = [
+  { id: 'gh_both',   text: '6.3 Control Loop: Trigger BOTH Heating (Temp < Preset) and Cooling (Temp > Preset)' },
+  { id: 'pos_order', text: '6.8 Retail POS: Scan items until Automatic Supplier Reordering triggers' },
+  { id: 'gps_gis',   text: '6.11 GPS & GIS: Trilaterate the vehicle and toggle at least one GIS layer' },
+  { id: 'exp_trace', text: '6.7 Expert System: Run a complete diagnostic query through the Inference Engine' }
+];
+
+const QUIZ = [
+  {
+    q: '1. In an automated greenhouse control loop, what is the role of the microprocessor?',
+    opts: [
+      'It physically turns on the water tap directly without a DAC',
+      'It compares the digital sensor reading against a stored preset value and sends control signals',
+      'It acts as an analogue sensor measuring room heat',
+      'It prints a paper graph for a gardener to adjust manually'
+    ],
+    ans: 1,
+    exp: 'The microprocessor compares digital readings (from the ADC) against preset target values and signals actuators via a DAC.'
+  },
+  {
+    q: '2. When a barcode is scanned at a supermarket EPOS checkout, what information is stored inside the barcode itself?',
+    opts: [
+      'The item price and today\'s discount percentage',
+      'The customer\'s bank account number',
+      'A unique product identification code used as a key field to look up the stock database',
+      'The supplier\'s full street address'
+    ],
+    ans: 2,
+    exp: 'A barcode only holds a unique key ID. The EPOS looks up that ID in the central stock database to retrieve the current price and decrement stock.'
+  },
+  {
+    q: '3. Which recognition system was REMOVED from the Cambridge IGCSE ICT 0417 (2026–2028) syllabus?',
+    opts: [
+      'RFID (Radio Frequency Identification)',
+      'OMR (Optical Mark Recognition)',
+      'OCR (Optical Character Recognition)',
+      'MICR (Magnetic Ink Character Recognition)'
+    ],
+    ans: 3,
+    exp: 'MICR is excluded from the 2026–2028 0417 syllabus. Focus on OMR, OCR, RFID, and Barcode recognition.'
+  },
+  {
+    q: '4. What is the key difference between GPS and GIS?',
+    opts: [
+      'GPS determines exact location via satellite trilateration, whereas GIS stores and displays layered geographical data',
+      'GIS orbits the Earth, whereas GPS is only used indoors',
+      'GPS stores road and flood layers, whereas GIS only measures temperature',
+      'There is no difference; they are synonyms'
+    ],
+    ans: 0,
+    exp: 'GPS calculates position using timing signals from 3–4+ satellites; GIS analyses and overlays multiple geospatial map layers.'
+  },
+  {
+    q: '5. Which Expert System component applies IF–THEN rules to the Knowledge Base to deduce a diagnosis?',
+    opts: [
+      'Barcode Scanner',
+      'Inference Engine',
+      'Analogue-to-Digital Converter',
+      'Buffer Queue'
+    ],
+    ans: 1,
+    exp: 'The Inference Engine searches the Knowledge Base and applies logic from the Rules Base to reach conclusions.'
+  }
+];
+
+/* ============================================================================
+   STATE
+   ============================================================================ */
+const state = {
+  sceneKey: 'control',
+  selectedItem: 'gh_mcu',
+  autoSpin: false,
+  // Control loop state
+  ghTemp: 22,
+  ghPreset: 22,
+  ghTestedHeat: false,
+  ghTestedCool: false,
+  // Retail POS state
+  posStock: 6,
+  posReorderLevel: 3,
+  posOrderPending: false,
+  // GPS / GIS state
+  gisRoads: true,
+  gisWeather: false,
+  gisTerrain: false,
+  gpsPinged: false,
+  gisToggled: false,
+  // Expert system state
+  expCase: 'medical',
+  // Progress
+  missionsDone: new Set(),
+  quizAnswers: {}
+};
+
+/* ============================================================================
+   LOGGING & RIGHT-PANEL RENDERERS
+   ============================================================================ */
+const logEl = document.getElementById('event-log');
+function addLog(msg, kind = '') {
+  const ts = new Date().toTimeString().slice(0, 8);
+  const div = document.createElement('div');
+  div.className = 'log-entry ' + kind;
+  div.innerHTML = `<span class="ts">[${ts}]</span>${msg}`;
+  logEl.prepend(div);
+  while (logEl.children.length > 35) logEl.removeChild(logEl.lastChild);
+}
+
+function checkMission(id) {
+  if (!state.missionsDone.has(id)) {
+    state.missionsDone.add(id);
+    renderMissions();
+    const m = MISSIONS.find(x => x.id === id);
+    if (m) addLog(`Mission Complete: ${m.text}`, 'ok');
+  }
+}
+
+function renderComponentButtons() {
+  const items = SCENES_INFO[state.sceneKey].items;
+  const wrap = document.getElementById('comp-selector');
+  wrap.innerHTML = Object.entries(items).map(([id, c]) => `
+    <button type="button" class="comp-btn ${state.selectedItem === id ? 'active' : ''}" data-item="${id}">
+      ${c.short}
+      <small>${c.kicker.split('·')[0].trim()}</small>
+    </button>
+  `).join('');
+  wrap.querySelectorAll('.comp-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectItem(btn.dataset.item));
+  });
+}
+
+function renderInspector() {
+  const items = SCENES_INFO[state.sceneKey].items;
+  const c = items[state.selectedItem] || Object.values(items)[0];
+  document.getElementById('hud-selected-chip').textContent = 'Selected: ' + c.title;
+  document.getElementById('insp-detail').innerHTML = `
+    <div class="insp-kicker">${c.kicker}</div>
+    <h2 class="insp-title">${c.title}</h2>
+    <span class="insp-ko">${c.ko}</span>
+    <p class="insp-def">${c.def}</p>
+    <ul class="insp-list">${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    <div class="exam-box">
+      <strong>Paper 13 Model Sentence (NAME · SAY · TIE)</strong>
+      ${c.nst}
+    </div>
+    <div class="trap-box">
+      <strong>Zero-Mark Trap:</strong> ${c.trap}
+    </div>
+  `;
+}
+
+function renderMissions() {
+  const list = document.getElementById('mission-list');
+  list.innerHTML = MISSIONS.map(m => {
+    const done = state.missionsDone.has(m.id);
+    return `
+      <div class="mission-item ${done ? 'done' : ''}">
+        <span class="m-check">${done ? '✓' : ''}</span>
+        <span>${m.text}</span>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('mission-progress').textContent = `Missions: ${state.missionsDone.size} / ${MISSIONS.length}`;
+}
+
+function renderQuiz() {
+  const el = document.getElementById('quiz-container');
+  el.innerHTML = QUIZ.map((q, qi) => {
+    const chosen = state.quizAnswers[qi];
+    const optsHtml = q.opts.map((opt, oi) => {
+      let cls = 'quiz-opt';
+      if (chosen !== undefined) {
+        if (oi === q.ans) cls += ' correct';
+        else if (oi === chosen) cls += ' wrong';
+      }
+      return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+    }).join('');
+    const fb = chosen !== undefined
+      ? `<div class="quiz-fb">${chosen === q.ans ? 'Correct — ' : 'Review — '}${q.exp}</div>`
+      : '';
+    return `<div class="quiz-card"><p class="quiz-q">${q.q}</p><div class="quiz-opts">${optsHtml}</div>${fb}</div>`;
+  }).join('');
+  el.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.quizAnswers[Number(btn.dataset.q)] = Number(btn.dataset.o);
+      renderQuiz();
+    });
+  });
+  const score = QUIZ.reduce((acc, q, i) => acc + (state.quizAnswers[i] === q.ans ? 1 : 0), 0);
+  document.getElementById('quiz-progress').textContent = `Unit 6 MCQ: ${score} / ${QUIZ.length}`;
+}
+
+/* ============================================================================
+   THREE.JS ENGINE SETUP
+   ============================================================================ */
+const container = document.getElementById('webgl-container');
+const fallbackEl = document.getElementById('webgl-fallback');
+let renderer, scene, camera, controls, pmrem;
+let isSoftwareGl = false;
+let contextLost = false;
+
+const scenarioRoots = {};
+const clickableByScene = { control: [], retail: [], gps: [], expert: [] };
+const itemGroups = {};
+const activePulses = [];
+
+// Dynamic references for live animation
+let ghFanGroup = null;
+let ghHeaterMat = null;
+let ghMcuCanvas, ghMcuCtx, ghMcuTex;
+let posScreenCanvas, posScreenCtx, posScreenTex;
+let posLaserMat = null;
+let posBoxMesh = null;
+let posBoxAnim = 0;
+let gpsEarthGroup = null;
+let gpsSatGroups = [];
+let gpsBeams = [];
+let gisRoadsMesh = null;
+let gisWeatherMesh = null;
+let gisTerrainGroup = null;
+let expCoreRing1 = null;
+let expCoreRing2 = null;
+let expUiCanvas, expUiCtx, expUiTex;
+
+const _camGoalPos = new THREE.Vector3(7.2, 5.1, 7.6);
+const _camGoalTarget = new THREE.Vector3(0.0, 0.7, 0.0);
+let camAnimating = false;
+const _mouse = new THREE.Vector2();
+const _raycaster = new THREE.Raycaster();
+const _tmpVec = new THREE.Vector3();
+const _satWorld = new THREE.Vector3();
+const _vehWorld = new THREE.Vector3();
+
+function detectSoftwareGl() {
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl2') || c.getContext('webgl');
+    if (!gl) return { supported: false, software: true };
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const ren = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : '';
+    return { supported: true, software: /swiftshader|llvmpipe|softpipe|mesa|warp/i.test(ren) };
+  } catch {
+    return { supported: false, software: true };
+  }
+}
+
+function makeBadgeTex(title, sub, bgHex, accentHex) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = bgHex;
+  ctx.fillRect(0, 0, 256, 128);
+  ctx.strokeStyle = accentHex;
+  ctx.lineWidth = 5;
+  ctx.strokeRect(5, 5, 246, 118);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 26px Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(title, 128, 56);
+  ctx.fillStyle = accentHex;
+  ctx.font = '600 17px Consolas, monospace';
+  ctx.fillText(sub, 128, 92);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function tagItem(sceneKey, group, itemId) {
+  group.userData.itemId = itemId;
+  group.traverse(ch => {
+    if (ch.isMesh) {
+      ch.userData.itemId = itemId;
+      if (!isSoftwareGl && !ch.material.transparent) {
+        ch.castShadow = true;
+        ch.receiveShadow = true;
+      }
+      clickableByScene[sceneKey].push(ch);
+    }
+  });
+  itemGroups[itemId] = group;
+}
+
+/* ============================================================================
+   DYNAMIC CANVAS TEXTURES FOR LIVE 3D DISPLAYS
+   ============================================================================ */
+function updateGhMcuDisplay() {
+  if (!ghMcuCtx || !ghMcuTex) return;
+  const ctx = ghMcuCtx;
+  ctx.fillStyle = '#071324';
+  ctx.fillRect(0, 0, 320, 200);
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, 312, 192);
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 18px Consolas, monospace';
+  ctx.fillText('MICROPROCESSOR (6.3)', 16, 32);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 22px Segoe UI, sans-serif';
+  ctx.fillText(`Measured: ${state.ghTemp}°C`, 16, 76);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '18px Segoe UI, sans-serif';
+  ctx.fillText(`Preset:   ${state.ghPreset}°C`, 16, 108);
+
+  let status = 'BALANCED · IDLE';
+  let col = '#10b981';
+  if (state.ghTemp < state.ghPreset) { status = 'ACTUATOR: HEATER ON'; col = '#f59e0b'; }
+  else if (state.ghTemp > state.ghPreset) { status = 'ACTUATOR: COOLING FAN'; col = '#38bdf8'; }
+  ctx.fillStyle = col;
+  ctx.font = 'bold 20px Consolas, monospace';
+  ctx.fillText(status, 16, 158);
+  ghMcuTex.needsUpdate = true;
+}
+
+function updatePosDisplay(lastMsg = 'Ready — Scan barcode') {
+  if (!posScreenCtx || !posScreenTex) return;
+  const ctx = posScreenCtx;
+  ctx.fillStyle = '#081221';
+  ctx.fillRect(0, 0, 320, 200);
+  ctx.strokeStyle = '#10b981';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, 312, 192);
+  ctx.fillStyle = '#34d399';
+  ctx.font = 'bold 18px Consolas, monospace';
+  ctx.fillText('EPOS TERMINAL · UNIT 6.8', 16, 32);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '16px Consolas, monospace';
+  ctx.fillText('ID: 5012345678900', 16, 66);
+  ctx.fillText('Item: Organic Coffee $14.50', 16, 94);
+  ctx.fillStyle = state.posStock <= state.posReorderLevel ? '#fbbf24' : '#38bdf8';
+  ctx.font = 'bold 20px Segoe UI, sans-serif';
+  ctx.fillText(`DB Stock: ${state.posStock} (Min: ${state.posReorderLevel})`, 16, 134);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '14px Segoe UI, sans-serif';
+  ctx.fillText(lastMsg, 16, 172);
+  posScreenTex.needsUpdate = true;
+}
+
+function updateExpDisplay(lines) {
+  if (!expUiCtx || !expUiTex) return;
+  const ctx = expUiCtx;
+  ctx.fillStyle = '#120b24';
+  ctx.fillRect(0, 0, 384, 240);
+  ctx.strokeStyle = '#a78bfa';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(5, 5, 374, 230);
+  ctx.fillStyle = '#c4b5fd';
+  ctx.font = 'bold 19px Consolas, monospace';
+  ctx.fillText('EXPERT SYSTEM · UI & EXPLANATION', 18, 36);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '16px Segoe UI, sans-serif';
+  lines.forEach((ln, i) => {
+    ctx.fillStyle = i === lines.length - 1 ? '#34d399' : '#e2e8f0';
+    ctx.fillText(ln, 18, 76 + i * 32);
+  });
+  expUiTex.needsUpdate = true;
+}
+
+/* ============================================================================
+   BUILD ALL 4 COMPOSITE THREE.JS SCENARIOS
+   ============================================================================ */
+function buildAllScenarios() {
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c1425);
+  scene.fog = new THREE.FogExp2(0x0c1425, 0.032);
+
+  const w = container.clientWidth || 800;
+  const h = container.clientHeight || 500;
+  camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 90);
+  camera.position.copy(_camGoalPos);
+
+  renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  if (!isSoftwareGl) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  }
+  container.appendChild(renderer.domElement);
+
+  pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  envScene.dispose();
+
+  scene.add(new THREE.HemisphereLight(0xa5d8ff, 0x162033, 0.72));
+  const key = new THREE.DirectionalLight(0xfff4e4, 2.0);
+  key.position.set(6, 10, 6);
+  if (!isSoftwareGl) {
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -7.5; key.shadow.camera.right = 7.5;
+    key.shadow.camera.top = 7.5;   key.shadow.camera.bottom = -7.5;
+    key.shadow.bias = -0.0004;     key.shadow.normalBias = 0.02;
+  }
+  scene.add(key);
+
+  const rim = new THREE.DirectionalLight(0x38bdf8, 0.85);
+  rim.position.set(-7, 5, -6);
+  scene.add(rim);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.07;
+  controls.minDistance = 3.5;
+  controls.maxDistance = 17;
+  controls.maxPolarAngle = Math.PI / 2 - 0.04;
+  controls.target.copy(_camGoalTarget);
+  controls.addEventListener('start', () => { camAnimating = false; });
+
+  // Studio Plinth
+  const plinth = new THREE.Mesh(
+    new THREE.CylinderGeometry(7.2, 7.6, 0.28, 48),
+    new THREE.MeshStandardMaterial({ color: 0x131d31, roughness: 0.85, metalness: 0.15 })
+  );
+  plinth.position.y = -0.14;
+  plinth.receiveShadow = !isSoftwareGl;
+  scene.add(plinth);
+  const grid = new THREE.GridHelper(12, 24, 0x263959, 0x18253d);
+  grid.position.y = 0.005;
+  scene.add(grid);
+
+  // Shared materials
+  const darkMetal = new THREE.MeshStandardMaterial({ color: 0x2c3b55, roughness: 0.4, metalness: 0.72 });
+  const silverMetal = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.26, metalness: 0.86 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4a238, roughness: 0.32, metalness: 0.85 });
+
+  /* ==========================================================================
+     SCENARIO 1: 6.3 COMPUTER CONTROL LOOP (SMART GREENHOUSE)
+     ========================================================================== */
+  const ctrlRoot = new THREE.Group();
+  scene.add(ctrlRoot);
+  scenarioRoots.control = ctrlRoot;
+
+  // Greenhouse structure
+  const ghHouse = new THREE.Group();
+  ghHouse.position.set(-1.6, 0, 0);
+  const soil = new THREE.Mesh(
+    new THREE.BoxGeometry(3.2, 0.22, 2.8),
+    new THREE.MeshStandardMaterial({ color: 0x3b2618, roughness: 0.92 })
+  );
+  soil.position.y = 0.11;
+  ghHouse.add(soil);
+  // 4 planted crops
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.65 });
+  const stemMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 });
+  [[-0.8, -0.6], [0.4, -0.6], [-0.8, 0.6], [0.4, 0.6]].forEach(([px, pz]) => {
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.55, 8), stemMat);
+    stem.position.set(px, 0.48, pz);
+    ghHouse.add(stem);
+    const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), leafMat);
+    crown.position.set(px, 0.82, pz);
+    ghHouse.add(crown);
+  });
+  // Metallic corner beams + translucent glass enclosure
+  [[-1.6, -1.4], [1.6, -1.4], [-1.6, 1.4], [1.6, 1.4]].forEach(([bx, bz]) => {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.0, 0.09), silverMetal);
+    post.position.set(bx, 1.0, bz);
+    ghHouse.add(post);
+  });
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0xbae6fd, transparent: true, opacity: 0.22, roughness: 0.15, metalness: 0.1, depthWrite: false
+  });
+  const glassBody = new THREE.Mesh(new THREE.BoxGeometry(3.22, 1.85, 2.82), glassMat);
+  glassBody.position.y = 1.08;
+  ghHouse.add(glassBody);
+  const glassRoof = new THREE.Mesh(new THREE.ConeGeometry(2.35, 0.85, 4), glassMat);
+  glassRoof.rotation.y = Math.PI / 4;
+  glassRoof.position.y = 2.42;
+  ghHouse.add(glassRoof);
+  ctrlRoot.add(ghHouse);
+  tagItem('control', ghHouse, 'gh_house');
+
+  // Temperature Sensor + ADC Module
+  const ghSensor = new THREE.Group();
+  ghSensor.position.set(0.45, 0, -1.35);
+  const adcStand = new THREE.Mesh(
+    new THREE.BoxGeometry(1.15, 0.62, 0.85),
+    new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.48, metalness: 0.35 })
+  );
+  adcStand.position.y = 0.31;
+  ghSensor.add(adcStand);
+  const sProbe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.15, 12), silverMetal);
+  sProbe.rotation.z = Math.PI / 2;
+  sProbe.position.set(-0.85, 0.45, 0.35);
+  ghSensor.add(sProbe);
+  const sTip = new THREE.Mesh(
+    new THREE.SphereGeometry(0.14, 16, 16),
+    new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.55 })
+  );
+  sTip.position.set(-1.42, 0.45, 0.35);
+  ghSensor.add(sTip);
+  const adcFace = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.0, 0.5),
+    new THREE.MeshBasicMaterial({ map: makeBadgeTex('SENSOR + ADC', 'ANALOG → 0101', '#2e1505', '#fbbf24') })
+  );
+  adcFace.rotation.x = -Math.PI / 2;
+  adcFace.position.y = 0.625;
+  ghSensor.add(adcFace);
+  ctrlRoot.add(ghSensor);
+  tagItem('control', ghSensor, 'gh_sensor');
+
+  // Microprocessor Controller Cabinet with live CanvasTexture screen
+  const ghMcu = new THREE.Group();
+  ghMcu.position.set(2.55, 0, 0.0);
+  const mcuBody = new THREE.Mesh(new THREE.BoxGeometry(1.65, 1.85, 1.25), darkMetal);
+  mcuBody.position.y = 0.925;
+  ghMcu.add(mcuBody);
+
+  ghMcuCanvas = document.createElement('canvas');
+  ghMcuCanvas.width = 320; ghMcuCanvas.height = 200;
+  ghMcuCtx = ghMcuCanvas.getContext('2d');
+  ghMcuTex = new THREE.CanvasTexture(ghMcuCanvas);
+  ghMcuTex.colorSpace = THREE.SRGBColorSpace;
+  updateGhMcuDisplay();
+
+  const mcuScr = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.92), new THREE.MeshBasicMaterial({ map: ghMcuTex }));
+  mcuScr.position.set(0, 1.22, 0.635);
+  ghMcu.add(mcuScr);
+  ctrlRoot.add(ghMcu);
+  tagItem('control', ghMcu, 'gh_mcu');
+
+  // DAC + Actuators (Infrared Heater Lamp + Cooling Fan)
+  const ghAct = new THREE.Group();
+  ghAct.position.set(0.55, 0, 1.55);
+  const dacUnit = new THREE.Mesh(
+    new THREE.BoxGeometry(1.25, 0.58, 0.85),
+    new THREE.MeshStandardMaterial({ color: 0x3b0764, roughness: 0.45, metalness: 0.35 })
+  );
+  dacUnit.position.y = 0.29;
+  ghAct.add(dacUnit);
+  const dacFace = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.06, 0.52),
+    new THREE.MeshBasicMaterial({ map: makeBadgeTex('DAC + ACTUATOR', 'HEATER / FAN', '#1e0b40', '#c4b5fd') })
+  );
+  dacFace.rotation.x = -Math.PI / 2;
+  dacFace.position.y = 0.585;
+  ghAct.add(dacFace);
+
+  // Heater lamp post
+  const hPost = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.4, 12), silverMetal);
+  hPost.position.set(-0.9, 0.7, 0);
+  ghAct.add(hPost);
+  ghHeaterMat = new THREE.MeshStandardMaterial({
+    color: 0x7c2d12, emissive: 0xf97316, emissiveIntensity: 0.08, roughness: 0.3
+  });
+  const hBulb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 18), ghHeaterMat);
+  hBulb.position.set(-0.9, 1.45, 0);
+  ghAct.add(hBulb);
+
+  // Cooling fan assembly
+  const fanHousing = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.46, 0.46, 0.24, 24, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.6, side: THREE.DoubleSide })
+  );
+  fanHousing.rotation.x = Math.PI / 2;
+  fanHousing.position.set(0.0, 1.25, 0);
+  ghAct.add(fanHousing);
+
+  ghFanGroup = new THREE.Group();
+  ghFanGroup.position.set(0.0, 1.25, 0);
+  const fHub = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.18, 14), silverMetal);
+  fHub.rotation.x = Math.PI / 2;
+  ghFanGroup.add(fHub);
+  const fBladeMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35 });
+  for (let b = 0; b < 5; b++) {
+    const bl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.11, 0.03), fBladeMat);
+    const ang = (b / 5) * Math.PI * 2;
+    bl.position.set(Math.cos(ang) * 0.22, Math.sin(ang) * 0.22, 0);
+    bl.rotation.z = ang;
+    ghFanGroup.add(bl);
+  }
+  ghAct.add(ghFanGroup);
+  ctrlRoot.add(ghAct);
+  tagItem('control', ghAct, 'gh_actuator');
+
+  // Connecting bus bars in Control Loop
+  [
+    [[-0.95, -1.0], [0.45, -1.35], 0xf59e0b],
+    [[0.45, -1.35], [2.55, 0.0],   0x10b981],
+    [[2.55, 0.0],   [0.55, 1.55],  0xa78bfa],
+    [[0.55, 1.55],  [-0.95, 1.0],  0x38bdf8]
+  ].forEach(([a, b, col]) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(len, 0.04, 0.09),
+      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.3 })
+    );
+    bar.position.set((a[0] + b[0]) / 2, 0.05, (a[1] + b[1]) / 2);
+    bar.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+    ctrlRoot.add(bar);
+  });
+
+  /* ==========================================================================
+     SCENARIO 2: 6.8 RETAIL POS & AUTOMATIC STOCK CONTROL
+     ========================================================================== */
+  const retailRoot = new THREE.Group();
+  retailRoot.visible = false;
+  scene.add(retailRoot);
+  scenarioRoots.retail = retailRoot;
+
+  // Checkout Counter + Barcode Scanner Gate
+  const posScanGroup = new THREE.Group();
+  posScanGroup.position.set(-2.35, 0, 0.45);
+  const counter = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.85, 1.25), darkMetal);
+  counter.position.y = 0.425;
+  posScanGroup.add(counter);
+  const belt = new THREE.Mesh(
+    new THREE.BoxGeometry(2.45, 0.06, 0.85),
+    new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 })
+  );
+  belt.position.y = 0.88;
+  posScanGroup.add(belt);
+  const archL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.9, 0.14), silverMetal);
+  archL.position.set(0.3, 1.32, -0.45);
+  posScanGroup.add(archL);
+  const archR = archL.clone();
+  archR.position.z = 0.45;
+  posScanGroup.add(archR);
+  const archTop = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 1.05), darkMetal);
+  archTop.position.set(0.3, 1.76, 0);
+  posScanGroup.add(archTop);
+
+  posLaserMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.45 });
+  const laserPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.85), posLaserMat);
+  laserPlane.rotation.y = Math.PI / 2;
+  laserPlane.position.set(0.3, 1.3, 0);
+  posScanGroup.add(laserPlane);
+
+  // Moving product carton on belt
+  posBoxMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(0.55, 0.44, 0.44),
+    new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.72 })
+  );
+  posBoxMesh.position.set(-0.65, 1.13, 0);
+  posScanGroup.add(posBoxMesh);
+
+  retailRoot.add(posScanGroup);
+  tagItem('retail', posScanGroup, 'pos_scanner');
+
+  // EPOS Terminal with live CanvasTexture screen
+  const posTermGroup = new THREE.Group();
+  posTermGroup.position.set(0.15, 0, 1.35);
+  const tillBase = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.35, 1.05), darkMetal);
+  tillBase.position.y = 0.175;
+  posTermGroup.add(tillBase);
+  const tillNeck = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.75, 0.2), silverMetal);
+  tillNeck.position.set(0, 0.65, -0.15);
+  posTermGroup.add(tillNeck);
+  const tillBezel = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.18, 0.12), darkMetal);
+  tillBezel.position.set(0, 1.35, 0);
+  posTermGroup.add(tillBezel);
+
+  posScreenCanvas = document.createElement('canvas');
+  posScreenCanvas.width = 320; posScreenCanvas.height = 200;
+  posScreenCtx = posScreenCanvas.getContext('2d');
+  posScreenTex = new THREE.CanvasTexture(posScreenCanvas);
+  posScreenTex.colorSpace = THREE.SRGBColorSpace;
+  updatePosDisplay();
+
+  const tillScr = new THREE.Mesh(new THREE.PlaneGeometry(1.58, 1.0), new THREE.MeshBasicMaterial({ map: posScreenTex }));
+  tillScr.position.set(0, 1.35, 0.068);
+  posTermGroup.add(tillScr);
+  retailRoot.add(posTermGroup);
+  tagItem('retail', posTermGroup, 'pos_terminal');
+
+  // Central Stock Database Server Rack
+  const posDbGroup = new THREE.Group();
+  posDbGroup.position.set(0.35, 0, -1.65);
+  const rack = new THREE.Mesh(new THREE.BoxGeometry(1.45, 2.35, 1.15), darkMetal);
+  rack.position.y = 1.175;
+  posDbGroup.add(rack);
+  for (let s = 0; s < 5; s++) {
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.24, 0.06), silverMetal);
+    blade.position.set(0, 0.42 + s * 0.36, 0.58);
+    posDbGroup.add(blade);
+    const led = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, 0.07, 0.08),
+      new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 1.0 })
+    );
+    led.position.set(0.45, 0.42 + s * 0.36, 0.6);
+    posDbGroup.add(led);
+  }
+  const dbLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.3, 0.52),
+    new THREE.MeshBasicMaterial({ map: makeBadgeTex('STOCK DB', 'KEY: BARCODE', '#0a2920', '#10b981') })
+  );
+  dbLbl.rotation.x = -Math.PI / 2;
+  dbLbl.position.y = 2.36;
+  posDbGroup.add(dbLbl);
+  retailRoot.add(posDbGroup);
+  tagItem('retail', posDbGroup, 'pos_db');
+
+  // Supplier Auto-Order Warehouse Hub
+  const posSupGroup = new THREE.Group();
+  posSupGroup.position.set(3.05, 0, -0.2);
+  const wh = new THREE.Mesh(
+    new THREE.BoxGeometry(1.85, 1.35, 1.55),
+    new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.55, metalness: 0.3 })
+  );
+  wh.position.y = 0.675;
+  posSupGroup.add(wh);
+  const whRoof = new THREE.Mesh(
+    new THREE.ConeGeometry(1.38, 0.58, 4),
+    new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.5, metalness: 0.25 })
+  );
+  whRoof.rotation.y = Math.PI / 4;
+  whRoof.position.y = 1.64;
+  posSupGroup.add(whRoof);
+  const supLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.4, 0.56),
+    new THREE.MeshBasicMaterial({ map: makeBadgeTex('SUPPLIER', 'AUTO-REORDER', '#2b1b07', '#fbbf24') })
+  );
+  supLbl.position.set(0, 0.72, 0.79);
+  posSupGroup.add(supLbl);
+  retailRoot.add(posSupGroup);
+  tagItem('retail', posSupGroup, 'pos_supplier');
+
+  /* ==========================================================================
+     SCENARIO 3: 6.11 SATELLITE SYSTEMS (GPS TRILATERATION + GIS LAYERS)
+     ========================================================================== */
+  const gpsRoot = new THREE.Group();
+  gpsRoot.visible = false;
+  scene.add(gpsRoot);
+  scenarioRoots.gps = gpsRoot;
+
+  // Earth Globe with procedural stylized map texture
+  gpsEarthGroup = new THREE.Group();
+  gpsEarthGroup.position.set(0, 1.55, 0);
+
+  const eCanvas = document.createElement('canvas');
+  eCanvas.width = 512; eCanvas.height = 256;
+  const eCtx = eCanvas.getContext('2d');
+  eCtx.fillStyle = '#0c3b66';
+  eCtx.fillRect(0, 0, 512, 256);
+  // Stylized landmasses
+  eCtx.fillStyle = '#1f6f54';
+  [[60, 60, 110, 75], [220, 48, 120, 68], [260, 125, 85, 78], [380, 145, 72, 48], [120, 140, 56, 70]].forEach(([x, y, rw, rh]) => {
+    eCtx.beginPath();
+    eCtx.ellipse(x + rw / 2, y + rh / 2, rw / 2, rh / 2, 0.25, 0, Math.PI * 2);
+    eCtx.fill();
+  });
+  // Lat/Long grid
+  eCtx.strokeStyle = 'rgba(148, 210, 255, 0.25)';
+  eCtx.lineWidth = 1;
+  for (let gx = 0; gx <= 512; gx += 32) { eCtx.beginPath(); eCtx.moveTo(gx, 0); eCtx.lineTo(gx, 256); eCtx.stroke(); }
+  for (let gy = 0; gy <= 256; gy += 32) { eCtx.beginPath(); eCtx.moveTo(0, gy); eCtx.lineTo(512, gy); eCtx.stroke(); }
+  const earthTex = new THREE.CanvasTexture(eCanvas);
+  earthTex.colorSpace = THREE.SRGBColorSpace;
+
+  const earthSphere = new THREE.Mesh(
+    new THREE.SphereGeometry(1.45, 36, 28),
+    new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.65, metalness: 0.1 })
+  );
+  gpsEarthGroup.add(earthSphere);
+
+  // GIS Layer 1: Road Network Wire Rings
+  gisRoadsMesh = new THREE.Mesh(
+    new THREE.TorusGeometry(1.5, 0.025, 10, 48),
+    new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+  );
+  gisRoadsMesh.rotation.x = Math.PI / 2.6;
+  gpsEarthGroup.add(gisRoadsMesh);
+
+  // GIS Layer 2: Weather Cloud / Storm Shell
+  gisWeatherMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(1.56, 24, 18),
+    new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.26, wireframe: true })
+  );
+  gisWeatherMesh.visible = false;
+  gpsEarthGroup.add(gisWeatherMesh);
+
+  // GIS Layer 3: Terrain Elevation Pins
+  gisTerrainGroup = new THREE.Group();
+  gisTerrainGroup.visible = false;
+  [[0.8, 1.0, 0.7], [-0.9, 0.9, 0.65], [0.2, 1.25, -0.7], [-0.5, 0.85, -1.0]].forEach(([tx, ty, tz]) => {
+    const v = new THREE.Vector3(tx, ty, tz).normalize().multiplyScalar(1.58);
+    const pin = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.36, 6), new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.4 }));
+    pin.position.copy(v);
+    pin.lookAt(v.clone().multiplyScalar(2));
+    pin.rotateX(Math.PI / 2);
+    gisTerrainGroup.add(pin);
+  });
+  gpsEarthGroup.add(gisTerrainGroup);
+
+  gpsRoot.add(gpsEarthGroup);
+  tagItem('gps', gpsEarthGroup, 'gps_earth');
+
+  // Vehicle GPS Receiver on Earth Surface
+  const vehGroup = new THREE.Group();
+  vehGroup.position.set(0, 3.04, 0.12);
+  const vehBody = new THREE.Mesh(
+    new THREE.BoxGeometry(0.36, 0.16, 0.22),
+    new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.45 })
+  );
+  vehGroup.add(vehBody);
+  const vehAnt = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.24, 8), goldMat);
+  vehAnt.position.y = 0.16;
+  vehGroup.add(vehAnt);
+  gpsRoot.add(vehGroup);
+  tagItem('gps', vehGroup, 'gps_vehicle');
+
+  // 4 Orbiting GPS Satellites + Trilateration Beams
+  const satRoot = new THREE.Group();
+  gpsRoot.add(satRoot);
+  const solarMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.25, metalness: 0.65 });
+  const orbitAngles = [0.2, 1.8, 3.3, 4.9];
+  orbitAngles.forEach((ang, idx) => {
+    const sat = new THREE.Group();
+    sat.userData = { angle: ang, radius: 3.15 + (idx % 2) * 0.35, tilt: (idx % 2 === 0 ? 0.45 : -0.45), speed: 0.32 + idx * 0.04 };
+    const bus = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.28, 0.28), goldMat);
+    sat.add(bus);
+    const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.03, 0.24), solarMat);
+    wingL.position.x = -0.56;
+    sat.add(wingL);
+    const wingR = wingL.clone();
+    wingR.position.x = 0.56;
+    sat.add(wingR);
+    const dish = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.12, 14), silverMetal);
+    dish.position.y = -0.18;
+    sat.add(dish);
+    satRoot.add(sat);
+    gpsSatGroups.push(sat);
+
+    // Trilateration laser line from satellite to vehicle
+    const beamGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 3.1, 0.12)]);
+    const beam = new THREE.Line(beamGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 }));
+    gpsRoot.add(beam);
+    gpsBeams.push(beam);
+  });
+  tagItem('gps', satRoot, 'gps_sats');
+
+  /* ==========================================================================
+     SCENARIO 4: 6.7 EXPERT SYSTEM (UI + INFERENCE ENGINE + KB + RULES BASE)
+     ========================================================================== */
+  const expRoot = new THREE.Group();
+  expRoot.visible = false;
+  scene.add(expRoot);
+  scenarioRoots.expert = expRoot;
+
+  // User Interface & Explanation Console
+  const expUiGroup = new THREE.Group();
+  expUiGroup.position.set(-2.55, 0, 0.85);
+  const uiDesk = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.65, 1.05), darkMetal);
+  uiDesk.position.y = 0.325;
+  expUiGroup.add(uiDesk);
+  const uiBezel = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.4, 0.14), darkMetal);
+  uiBezel.position.set(0, 1.38, -0.1);
+  expUiGroup.add(uiBezel);
+
+  expUiCanvas = document.createElement('canvas');
+  expUiCanvas.width = 384; expUiCanvas.height = 240;
+  expUiCtx = expUiCanvas.getContext('2d');
+  expUiTex = new THREE.CanvasTexture(expUiCanvas);
+  expUiTex.colorSpace = THREE.SRGBColorSpace;
+  updateExpDisplay([
+    'Case: Medical Symptom Diagnosis',
+    'Input: Fever + Sore Throat + Fatigue',
+    'Status: Click "Run Diagnosis Query"',
+    'Awaiting Inference Engine...'
+  ]);
+  const uiScr = new THREE.Mesh(new THREE.PlaneGeometry(1.96, 1.22), new THREE.MeshBasicMaterial({ map: expUiTex }));
+  uiScr.position.set(0, 1.38, -0.02);
+  expUiGroup.add(uiScr);
+  expRoot.add(expUiGroup);
+  tagItem('expert', expUiGroup, 'exp_ui');
+
+  // Central Inference Engine Core
+  const expInfGroup = new THREE.Group();
+  expInfGroup.position.set(0.0, 0, 0.0);
+  const infPed = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 0.45, 24), darkMetal);
+  infPed.position.y = 0.225;
+  expInfGroup.add(infPed);
+  const infCore = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.55, 0),
+    new THREE.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0x7c3aed, emissiveIntensity: 0.7, roughness: 0.2, metalness: 0.5 })
+  );
+  infCore.position.y = 1.25;
+  expInfGroup.add(infCore);
+  expCoreRing1 = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.045, 12, 32), goldMat);
+  expCoreRing1.position.y = 1.25;
+  expInfGroup.add(expCoreRing1);
+  expCoreRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.035, 12, 32), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.5 }));
+  expCoreRing2.position.y = 1.25;
+  expInfGroup.add(expCoreRing2);
+  expRoot.add(expInfGroup);
+  tagItem('expert', expInfGroup, 'exp_inference');
+
+  // Knowledge Base Tower (Facts)
+  const expKbGroup = new THREE.Group();
+  expKbGroup.position.set(2.45, 0, -1.25);
+  const kbTower = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.2, 1.1), darkMetal);
+  kbTower.position.y = 1.1;
+  expKbGroup.add(kbTower);
+  for (let i = 0; i < 4; i++) {
+    const strip = new THREE.Mesh(
+      new THREE.BoxGeometry(1.25, 0.16, 0.08),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.75 })
+    );
+    strip.position.set(0, 0.45 + i * 0.42, 0.56);
+    expKbGroup.add(strip);
+  }
+  const kbLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.36, 0.52),
+    new THREE.MeshBasicMaterial({ map: makeBadgeTex('KNOWLEDGE BASE', 'DOMAIN FACTS', '#0c2345', '#38bdf8') })
+  );
+  kbLbl.rotation.x = -Math.PI / 2;
+  kbLbl.position.y = 2.21;
+  expKbGroup.add(kbLbl);
+  expRoot.add(expKbGroup);
+  tagItem('expert', expKbGroup, 'exp_kb');
+
+  // Rules Base Tower (IF-THEN Rules)
+  const expRulesGroup = new THREE.Group();
+  expRulesGroup.position.set(2.45, 0, 1.25);
+  const rbTower = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.0, 1.1), darkMetal);
+  rbTower.position.y = 1.0;
+  expRulesGroup.add(rbTower);
+  for (let i = 0; i < 4; i++) {
+    const strip = new THREE.Mesh(
+      new THREE.BoxGeometry(1.25, 0.16, 0.08),
+      new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.75 })
+    );
+    strip.position.set(0, 0.4 + i * 0.38, 0.56);
+    expRulesGroup.add(strip);
+  }
+  const rbLbl = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.36, 0.52),
+    new THREE.MeshBasicMaterial({ map: makeBadgeTex('RULES BASE', 'IF...THEN LOGIC', '#0a2920', '#10b981') })
+  );
+  rbLbl.rotation.x = -Math.PI / 2;
+  rbLbl.position.y = 2.01;
+  expRulesGroup.add(rbLbl);
+  expRoot.add(expRulesGroup);
+  tagItem('expert', expRulesGroup, 'exp_rules');
+
+  // Context loss resilience
+  renderer.domElement.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault(); contextLost = true;
+    addLog('WebGL context lost — waiting to restore...', 'warn');
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    addLog('WebGL context restored.', 'ok');
+  });
+
+  // Pointer picking
+  let downX = 0, downY = 0;
+  renderer.domElement.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    _mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    _mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    _raycaster.setFromCamera(_mouse, camera);
+    const hits = _raycaster.intersectObjects(clickableByScene[state.sceneKey], false);
+    if (hits.length > 0) {
+      const id = hits[0].object.userData.itemId;
+      if (id) selectItem(id);
+    }
+  });
+
+  let lastHover = 0;
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    const now = performance.now();
+    if (now - lastHover < 60) return;
+    lastHover = now;
+    const rect = renderer.domElement.getBoundingClientRect();
+    _mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    _mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    _raycaster.setFromCamera(_mouse, camera);
+    const hits = _raycaster.intersectObjects(clickableByScene[state.sceneKey], false);
+    renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+  });
+
+  new ResizeObserver(() => {
+    const nw = container.clientWidth;
+    const nh = container.clientHeight;
+    if (!nw || !nh) return;
+    camera.aspect = nw / nh;
+    camera.updateProjectionMatrix();
+    renderer.setSize(nw, nh);
+  }).observe(container);
+}
+
+/* ============================================================================
+   PULSES & INTERACTIVE SCENARIO ACTIONS
+   ============================================================================ */
+function spawnPulse(waypoints, colorHex, speed = 1.3, radius = 0.13) {
+  if (!scene) return;
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 12, 12),
+    new THREE.MeshBasicMaterial({ color: colorHex })
+  );
+  mesh.position.copy(waypoints[0]);
+  scene.add(mesh);
+  activePulses.push({ mesh, waypoints, segIdx: 0, t: 0, speed, sceneKey: state.sceneKey });
+}
+
+function clearPulses() {
+  for (let i = activePulses.length - 1; i >= 0; i--) {
+    scene.remove(activePulses[i].mesh);
+    activePulses[i].mesh.geometry.dispose();
+    activePulses[i].mesh.material.dispose();
+  }
+  activePulses.length = 0;
+}
+
+function updateHudStatus(dotColor, text) {
+  document.getElementById('hud-status-dot').style.background = dotColor;
+  document.getElementById('hud-status-text').textContent = text;
+}
+
+function evaluateGreenhouse(pulse = true) {
+  document.getElementById('gh-temp-val').textContent = state.ghTemp + '°C';
+  document.getElementById('gh-preset-val').textContent = state.ghPreset + '°C';
+  updateGhMcuDisplay();
+
+  if (state.ghTemp < state.ghPreset) {
+    if (ghHeaterMat) ghHeaterMat.emissiveIntensity = 1.85;
+    updateHudStatus('#f59e0b', `6.3 CONTROL · ${state.ghTemp}°C < ${state.ghPreset}°C Preset → HEATER ON`);
+    state.ghTestedHeat = true;
+    addLog(`Control Loop: Sensor (${state.ghTemp}°C) → ADC → Microprocessor (< ${state.ghPreset}°C) → DAC → Heater ON.`, 'warn');
+  } else if (state.ghTemp > state.ghPreset) {
+    if (ghHeaterMat) ghHeaterMat.emissiveIntensity = 0.08;
+    updateHudStatus('#38bdf8', `6.3 CONTROL · ${state.ghTemp}°C > ${state.ghPreset}°C Preset → COOLING FAN ON`);
+    state.ghTestedCool = true;
+    addLog(`Control Loop: Sensor (${state.ghTemp}°C) → ADC → Microprocessor (> ${state.ghPreset}°C) → DAC → Cooling Fan ON.`, 'info');
+  } else {
+    if (ghHeaterMat) ghHeaterMat.emissiveIntensity = 0.08;
+    updateHudStatus('#10b981', `6.3 CONTROL · ${state.ghTemp}°C = ${state.ghPreset}°C Preset · Balanced`);
+    addLog(`Control Loop: Measured (${state.ghTemp}°C) matches Preset (${state.ghPreset}°C). Actuators idle.`, 'ok');
+  }
+
+  if (pulse && state.sceneKey === 'control') {
+    spawnPulse([
+      new THREE.Vector3(-1.0, 0.5, -1.0),
+      new THREE.Vector3(0.45, 0.65, -1.35),
+      new THREE.Vector3(2.55, 0.85, 0.0),
+      new THREE.Vector3(0.55, 0.65, 1.55),
+      new THREE.Vector3(-0.35, 1.1, 1.45)
+    ], state.ghTemp < state.ghPreset ? 0xf59e0b : 0x38bdf8, 1.35, 0.14);
+  }
+
+  if (state.ghTestedHeat && state.ghTestedCool) checkMission('gh_both');
+}
+
+function scanPosItem() {
+  if (state.posStock <= 0) {
+    addLog('Stock is 0 — awaiting delivery or click Reset Stock.', 'warn');
+    return;
+  }
+  posBoxAnim = 1.0;
+  state.posStock--;
+  document.getElementById('pos-stock-readout').textContent =
+    `Stock: ${state.posStock} · Reorder Level: ${state.posReorderLevel} · Price: $14.50`;
+
+  // Barcode scan -> EPOS -> Stock DB -> Price back to EPOS
+  spawnPulse([
+    new THREE.Vector3(-2.05, 1.25, 0.45),
+    new THREE.Vector3(0.15, 1.25, 1.35),
+    new THREE.Vector3(0.35, 1.25, -1.65)
+  ], 0x38bdf8, 1.6, 0.13);
+
+  setTimeout(() => {
+    if (state.sceneKey !== 'retail') return;
+    spawnPulse([
+      new THREE.Vector3(0.35, 1.25, -1.65),
+      new THREE.Vector3(0.15, 1.25, 1.35)
+    ], 0x10b981, 1.6, 0.12);
+  }, 480);
+
+  if (state.posStock <= state.posReorderLevel && !state.posOrderPending) {
+    state.posOrderPending = true;
+    updatePosDisplay('AUTO-REORDER SENT TO SUPPLIER!');
+    updateHudStatus('#f59e0b', `6.8 RETAIL POS · Stock ${state.posStock} <= ${state.posReorderLevel} → Auto-Reorder Sent!`);
+    addLog(`EPOS Scan: Barcode looked up in DB. Stock=${state.posStock} <= Reorder Level (${state.posReorderLevel}) → Automatic Purchase Order sent to Supplier!`, 'warn');
+    setTimeout(() => {
+      if (state.sceneKey !== 'retail') return;
+      spawnPulse([
+        new THREE.Vector3(0.35, 1.35, -1.65),
+        new THREE.Vector3(3.05, 0.95, -0.2)
+      ], 0xf59e0b, 1.25, 0.16);
+    }, 680);
+    checkMission('pos_order');
+  } else {
+    updatePosDisplay(state.posOrderPending ? 'Order already pending (no dup)' : 'Stock decremented (-1)');
+    updateHudStatus('#10b981', `6.8 RETAIL POS · Barcode Scanned · DB Stock: ${state.posStock}`);
+    addLog(`EPOS Scan: Barcode ID queried DB → Price $14.50 returned → Stock decremented to ${state.posStock}.`, 'info');
+  }
+}
+
+function pingGpsSatellites() {
+  state.gpsPinged = true;
+  gpsSatGroups.forEach(sat => {
+    sat.getWorldPosition(_satWorld);
+    spawnPulse([_satWorld.clone(), new THREE.Vector3(0, 3.12, 0.12)], 0x38bdf8, 1.5, 0.11);
+  });
+  updateHudStatus('#10b981', '6.11 GPS LOCK · 4 Satellites Trilaterated · 37.51°N, 122.12°E');
+  addLog('GPS Trilateration: Timing signals from 4 satellites locked 3D position + altitude on vehicle receiver.', 'ok');
+  if (state.gpsPinged && state.gisToggled) checkMission('gps_gis');
+}
+
+function runExpertQuery() {
+  const isMed = state.expCase === 'medical';
+  updateExpDisplay([
+    isMed ? 'Case: Medical Symptom Diagnosis' : 'Case: Car Engine Fault Diagnosis',
+    isMed ? 'Facts: Fever + Sore Throat + Cough' : 'Facts: Warning Light + Rough Idle',
+    'Inference Engine querying KB & Rules...',
+    'Processing IF–THEN rules...'
+  ]);
+  updateHudStatus('#a78bfa', '6.7 EXPERT SYSTEM · Inference Engine applying IF–THEN rules...');
+
+  // UI -> Inference Engine -> KB & Rules Base -> Back to UI
+  spawnPulse([
+    new THREE.Vector3(-2.55, 1.25, 0.85),
+    new THREE.Vector3(0.0, 1.25, 0.0)
+  ], 0xa78bfa, 1.5, 0.14);
+
+  setTimeout(() => {
+    if (state.sceneKey !== 'expert') return;
+    spawnPulse([new THREE.Vector3(0, 1.25, 0), new THREE.Vector3(2.45, 1.25, -1.25), new THREE.Vector3(0, 1.25, 0)], 0x38bdf8, 1.4, 0.12);
+    spawnPulse([new THREE.Vector3(0, 1.25, 0), new THREE.Vector3(2.45, 1.25, 1.25), new THREE.Vector3(0, 1.25, 0)], 0x10b981, 1.4, 0.12);
+  }, 420);
+
+  setTimeout(() => {
+    if (state.sceneKey !== 'expert') return;
+    spawnPulse([new THREE.Vector3(0, 1.25, 0), new THREE.Vector3(-2.55, 1.25, 0.85)], 0x34d399, 1.5, 0.15);
+    updateExpDisplay(isMed
+      ? ['Diagnosis: Upper Respiratory Infection', 'Confidence: 84% (Rule #14 Matched)', 'Explanation: Fever + Cough → Viral Rule', 'Advice: Rest, fluids, consult doctor']
+      : ['Diagnosis: Faulty Oxygen (O2) Sensor', 'Confidence: 89% (Rule #42 Matched)', 'Explanation: High fuel trim + idle fault', 'Advice: Replace O2 sensor & clear code']
+    );
+    updateHudStatus('#10b981', '6.7 EXPERT SYSTEM · Diagnosis + Explanation Returned');
+    addLog(`Expert System: UI → Inference Engine ↔ Knowledge Base & Rules Base → Diagnosis + Explanation displayed.`, 'ok');
+    checkMission('exp_trace');
+  }, 1250);
+}
+
+function selectItem(itemId) {
+  const items = SCENES_INFO[state.sceneKey].items;
+  if (!items[itemId]) return;
+  state.selectedItem = itemId;
+  renderComponentButtons();
+  renderInspector();
+  addLog(`Inspected ${items[itemId].title}`, 'info');
+}
+
+function switchScenario(key) {
+  if (!SCENES_INFO[key]) return;
+  state.sceneKey = key;
+  clearPulses();
+
+  Object.entries(scenarioRoots).forEach(([k, grp]) => { grp.visible = (k === key); });
+  document.querySelectorAll('.scene-btn').forEach(b => b.classList.toggle('active', b.dataset.scene === key));
+  ['control', 'retail', 'gps', 'expert'].forEach(k => {
+    document.getElementById('ctrl-' + k).hidden = (k !== key);
+  });
+
+  const info = SCENES_INFO[key];
+  _camGoalPos.set(...info.camPos);
+  _camGoalTarget.set(...info.camTarget);
+  camAnimating = true;
+
+  const firstItem = Object.keys(info.items)[0];
+  state.selectedItem = firstItem;
+  renderComponentButtons();
+  renderInspector();
+
+  if (key === 'control') evaluateGreenhouse(false);
+  else if (key === 'retail') updateHudStatus('#10b981', `6.8 RETAIL POS · Stock: ${state.posStock} · Click Scan Item`);
+  else if (key === 'gps') updateHudStatus('#38bdf8', '6.11 GPS & GIS · 4 Satellites Orbiting · Toggle GIS Layers');
+  else if (key === 'expert') updateHudStatus('#a78bfa', '6.7 EXPERT SYSTEM · Click Run Diagnosis Query');
+}
+
+/* ============================================================================
+   RENDER LOOP WITH SOFTWARE-WEBGL GUARD
+   ============================================================================ */
+let lastTime = performance.now();
+function afterDraw(cb) {
+  if (!isSoftwareGl) { requestAnimationFrame(cb); return; }
+  const gl = renderer.getContext();
+  if (typeof gl.fenceSync === 'function') {
+    const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    const poll = () => {
+      if (!sync) { setTimeout(cb, 80); return; }
+      const st = gl.clientWaitSync(sync, 0, 0);
+      if (st === gl.ALREADY_SIGNALED || st === gl.CONDITION_SATISFIED) {
+        gl.deleteSync(sync); setTimeout(cb, 80);
+      } else { setTimeout(poll, 20); }
+    };
+    setTimeout(poll, 20);
+  } else { setTimeout(cb, 90); }
+}
+
+function tick() {
+  if (contextLost || !renderer) { setTimeout(tick, 200); return; }
+  const now = performance.now();
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+
+  // Scenario-specific continuous motion
+  if (state.sceneKey === 'control' && ghFanGroup) {
+    const fanSpeed = state.ghTemp > state.ghPreset ? 10.5 : 0.4;
+    ghFanGroup.rotation.z -= fanSpeed * dt;
+  } else if (state.sceneKey === 'retail' && posBoxMesh) {
+    if (posBoxAnim > 0) {
+      posBoxAnim = Math.max(0, posBoxAnim - dt * 1.4);
+      posBoxMesh.position.x = -0.65 + (1 - posBoxAnim) * 1.55;
+      if (posLaserMat) posLaserMat.opacity = 0.85;
+      if (posBoxAnim === 0) {
+        posBoxMesh.position.x = -0.65;
+        if (posLaserMat) posLaserMat.opacity = 0.4;
+      }
+    }
+  } else if (state.sceneKey === 'gps') {
+    if (gpsEarthGroup) gpsEarthGroup.rotation.y += dt * 0.16;
+    _vehWorld.set(0, 3.1, 0.12);
+    gpsSatGroups.forEach((sat, idx) => {
+      sat.userData.angle += dt * sat.userData.speed;
+      const a = sat.userData.angle;
+      const r = sat.userData.radius;
+      sat.position.set(
+        Math.cos(a) * r,
+        2.35 + Math.sin(a * 1.2) * 1.15 + sat.userData.tilt,
+        Math.sin(a) * r
+      );
+      sat.lookAt(0, 1.55, 0);
+      const posAttr = gpsBeams[idx].geometry.attributes.position;
+      posAttr.setXYZ(0, sat.position.x, sat.position.y, sat.position.z);
+      posAttr.setXYZ(1, _vehWorld.x, _vehWorld.y, _vehWorld.z);
+      posAttr.needsUpdate = true;
+    });
+  } else if (state.sceneKey === 'expert') {
+    if (expCoreRing1) { expCoreRing1.rotation.x += dt * 0.9; expCoreRing1.rotation.y += dt * 0.6; }
+    if (expCoreRing2) { expCoreRing2.rotation.y -= dt * 0.8; expCoreRing2.rotation.z += dt * 0.5; }
+  }
+
+  // Update active signal pulses
+  for (let i = activePulses.length - 1; i >= 0; i--) {
+    const p = activePulses[i];
+    p.t += dt * p.speed;
+    if (p.t >= 1) {
+      p.t = 0; p.segIdx++;
+      if (p.segIdx >= p.waypoints.length - 1) {
+        scene.remove(p.mesh);
+        p.mesh.geometry.dispose();
+        p.mesh.material.dispose();
+        activePulses.splice(i, 1);
+        continue;
+      }
+    }
+    _tmpVec.lerpVectors(p.waypoints[p.segIdx], p.waypoints[p.segIdx + 1], p.t);
+    p.mesh.position.copy(_tmpVec);
+  }
+
+  if (camAnimating) {
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, _camGoalPos.x, 5.5, dt);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, _camGoalPos.y, 5.5, dt);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, _camGoalPos.z, 5.5, dt);
+    controls.target.x = THREE.MathUtils.damp(controls.target.x, _camGoalTarget.x, 5.5, dt);
+    controls.target.y = THREE.MathUtils.damp(controls.target.y, _camGoalTarget.y, 5.5, dt);
+    controls.target.z = THREE.MathUtils.damp(controls.target.z, _camGoalTarget.z, 5.5, dt);
+    if (camera.position.distanceTo(_camGoalPos) < 0.04) camAnimating = false;
+  }
+
+  controls.autoRotate = state.autoSpin;
+  controls.autoRotateSpeed = 1.25;
+  controls.update();
+
+  renderer.render(scene, camera);
+  afterDraw(tick);
+}
+
+/* ============================================================================
+   EVENT LISTENERS
+   ============================================================================ */
+document.querySelectorAll('.scene-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchScenario(btn.dataset.scene));
+});
+
+const ghTempSlider = document.getElementById('gh-temp');
+const ghPresetSlider = document.getElementById('gh-preset');
+ghTempSlider.addEventListener('input', () => { state.ghTemp = Number(ghTempSlider.value); evaluateGreenhouse(true); });
+ghPresetSlider.addEventListener('input', () => { state.ghPreset = Number(ghPresetSlider.value); evaluateGreenhouse(true); });
+document.getElementById('btn-gh-cold').addEventListener('click', () => {
+  state.ghTemp = 14; ghTempSlider.value = '14'; evaluateGreenhouse(true);
+});
+document.getElementById('btn-gh-hot').addEventListener('click', () => {
+  state.ghTemp = 32; ghTempSlider.value = '32'; evaluateGreenhouse(true);
+});
+document.getElementById('btn-gh-pulse').addEventListener('click', () => evaluateGreenhouse(true));
+
+document.getElementById('btn-pos-scan').addEventListener('click', scanPosItem);
+document.getElementById('btn-pos-reset').addEventListener('click', () => {
+  state.posStock = 6; state.posOrderPending = false;
+  document.getElementById('pos-stock-readout').textContent = `Stock: 6 · Reorder Level: ${state.posReorderLevel} · Price: $14.50`;
+  updatePosDisplay('Stock replenished to 6 units');
+  updateHudStatus('#10b981', '6.8 RETAIL POS · Stock Reset to 6 units');
+  addLog('Stock replenished to 6 units in Central Stock Database.', 'ok');
+});
+
+document.getElementById('btn-gps-ping').addEventListener('click', pingGpsSatellites);
+document.getElementById('btn-gis-roads').addEventListener('click', (e) => {
+  state.gisRoads = !state.gisRoads; state.gisToggled = true;
+  if (gisRoadsMesh) gisRoadsMesh.visible = state.gisRoads;
+  e.currentTarget.classList.toggle('active', state.gisRoads);
+  addLog(`GIS Roads Layer: ${state.gisRoads ? 'ON' : 'OFF'}`, 'info');
+  if (state.gpsPinged && state.gisToggled) checkMission('gps_gis');
+});
+document.getElementById('btn-gis-weather').addEventListener('click', (e) => {
+  state.gisWeather = !state.gisWeather; state.gisToggled = true;
+  if (gisWeatherMesh) gisWeatherMesh.visible = state.gisWeather;
+  e.currentTarget.classList.toggle('active', state.gisWeather);
+  addLog(`GIS Weather Layer: ${state.gisWeather ? 'ON' : 'OFF'}`, 'info');
+  if (state.gpsPinged && state.gisToggled) checkMission('gps_gis');
+});
+document.getElementById('btn-gis-terrain').addEventListener('click', (e) => {
+  state.gisTerrain = !state.gisTerrain; state.gisToggled = true;
+  if (gisTerrainGroup) gisTerrainGroup.visible = state.gisTerrain;
+  e.currentTarget.classList.toggle('active', state.gisTerrain);
+  addLog(`GIS Elevation Layer: ${state.gisTerrain ? 'ON' : 'OFF'}`, 'info');
+  if (state.gpsPinged && state.gisToggled) checkMission('gps_gis');
+});
+
+document.getElementById('btn-exp-run').addEventListener('click', runExpertQuery);
+document.querySelectorAll('[data-case]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-case]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.expCase = btn.dataset.case;
+    updateExpDisplay([
+      state.expCase === 'medical' ? 'Case: Medical Symptom Diagnosis' : 'Case: Car Engine Fault Diagnosis',
+      'Ready to query Knowledge Base & Rules Base',
+      'Click "Run Diagnosis Query" to trace...'
+    ]);
+  });
+});
+
+document.getElementById('btn-reset-cam').addEventListener('click', () => {
+  const info = SCENES_INFO[state.sceneKey];
+  _camGoalPos.set(...info.camPos);
+  _camGoalTarget.set(...info.camTarget);
+  camAnimating = true;
+});
+document.getElementById('btn-spin').addEventListener('click', (e) => {
+  state.autoSpin = !state.autoSpin;
+  e.currentTarget.classList.toggle('active', state.autoSpin);
+});
+document.getElementById('btn-clear-log').addEventListener('click', () => { logEl.innerHTML = ''; });
+
+document.querySelectorAll('.side-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.side-tab').forEach(t => {
+      t.classList.remove('active'); t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
+    document.querySelectorAll('.tab-pane').forEach(p => { p.hidden = p.id !== 'pane-' + tab.dataset.tab; });
+  });
+});
+
+document.getElementById('btn-export').addEventListener('click', () => {
+  const name = (document.getElementById('student-name').value || 'Candidate').trim();
+  const quizScore = QUIZ.reduce((acc, q, i) => acc + (state.quizAnswers[i] === q.ans ? 1 : 0), 0);
+  const lines = [
+    'CAMBRIDGE IGCSE ICT (0417) — UNIT 6 3D ICT APPLICATIONS LAB REPORT',
+    '==================================================================',
+    `Student: ${name}`,
+    `Date: ${new Date().toLocaleString()}`,
+    `Missions Completed: ${state.missionsDone.size} / ${MISSIONS.length}`,
+    ...MISSIONS.map(m => `  [${state.missionsDone.has(m.id) ? 'DONE' : 'TODO'}] ${m.text}`),
+    '',
+    `Unit 6 Exam MCQ Score: ${quizScore} / ${QUIZ.length}`,
+    `Active Scenario at Export: ${SCENES_INFO[state.sceneKey].name}`
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${name.replace(/[^a-z0-9_-]/gi, '_')}_Unit6_3D_Lab_Report.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  addLog(`Exported Unit 6 Lab Report for ${name}.`, 'ok');
+});
+
+/* ============================================================================
+   BOOT
+   ============================================================================ */
+renderComponentButtons();
+renderInspector();
+renderMissions();
+renderQuiz();
+
+const cap = detectSoftwareGl();
+if (!cap.supported) {
+  fallbackEl.hidden = false;
+  addLog('WebGL unavailable — switched to interactive inspector & quiz mode.', 'warn');
+} else {
+  isSoftwareGl = cap.software;
+  buildAllScenarios();
+  switchScenario('control');
+  addLog('Unit 6 3D ICT Applications Simulator ready. Explore all 4 Cambridge 0417 scenarios!', 'ok');
+  tick();
+}
+</script>
+<script src="../assets/site-nav.js"></script>
+</body>
+</html>

@@ -58,6 +58,9 @@
     { path: "practice/databases.html", title: "Unit 18 — Databases Interactive Query Lab", group: "Grade 10 (IGCSE Year 2)", meta: "Paper 22 · SQL / Query Drills", tags: "unit 18 databases access primary key relationship query report" },
     { path: "practice/grade10.html", title: "Grade 10 — Paper 13 & Paper 22 Question Bank", group: "Grade 10 (IGCSE Year 2)", meta: "32 Mark-Schemed Exam Qs", tags: "question bank grade 10 theory practical eal toolkit" },
     { path: "study-guides/grade10-theory.html", title: "Paper 13 Theory Revision & Timed Mock", group: "Grade 10 (IGCSE Year 2)", meta: "Units 1–10 · 20 MCQs + Flashcards", tags: "paper 13 theory mock flashcards mcq blanks" },
+    { path: "practice/g10-unit1-3d-lab.html", title: "3D Computer Systems & Architecture Lab (Unit 1)", group: "Grade 10 (IGCSE Year 2)", meta: "Three.js 3D · CPU, RAM/ROM, ADC/DAC", tags: "3d threejs unit 1 cpu ram rom adc dac motherboard cli gui" },
+    { path: "practice/g10-network-3d-lab.html", title: "3D Network Topology & Data Packet Lab (Unit 4)", group: "Grade 10 (IGCSE Year 2)", meta: "3D Lab · Star/Bus/Ring/Mesh & Firewall", tags: "3d unit 4 network topology star bus ring mesh packet firewall" },
+    { path: "practice/g10-unit6-3d-lab.html", title: "3D ICT Applications Simulator (Unit 6)", group: "Grade 10 (IGCSE Year 2)", meta: "Three.js 3D · Control, POS, GPS/GIS, Expert", tags: "3d threejs unit 6 control loop greenhouse pos stock gps gis expert system" },
 
     /* Grade 9 */
     { path: "grade9.html", title: "Grade 9 Pathway Hub (Year 1)", group: "Grade 9 (IGCSE Year 1)", meta: "Fall U9–17 · Spring U20–21", tags: "grade 9 g9 pathway" },
